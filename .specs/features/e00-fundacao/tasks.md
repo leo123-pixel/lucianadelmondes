@@ -339,8 +339,8 @@ T19
 
 **Done when**:
 
-- [ ] Seguir o README num clone limpo sobe o site e o banco
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test`
+- [x] Seguir o README num clone limpo sobe o site e o banco
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test`
 
 **Tests**: none
 **Gate**: build
