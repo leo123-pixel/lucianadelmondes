@@ -329,9 +329,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `settings.test.ts` cobre C40
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `settings.test.ts` cobre C40
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
