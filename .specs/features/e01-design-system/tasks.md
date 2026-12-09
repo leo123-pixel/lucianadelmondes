@@ -185,9 +185,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `src/lib/compliance/forbidden-terms.test.ts` cobre C36 a C39 com um caso por termo
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `src/lib/compliance/forbidden-terms.test.ts` cobre C36 a C39 com um caso por termo
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
