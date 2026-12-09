@@ -267,9 +267,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `card.test.tsx` confere as três variantes
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `card.test.tsx` confere as três variantes
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick

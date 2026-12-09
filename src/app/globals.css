@@ -66,30 +66,42 @@
  * Superfícies. Section define data-surface; os componentes leem os tokens semânticos.
  * Fora de uma Section vale a superfície escura (o fundo da página é grafite).
  * Os tons de cartão são misturas das cores do Manual, não cores novas.
+ * Ficam em @layer base para que utilitários (bg-*, text-*) possam sobrescrever.
  */
-:root,
-[data-surface="dark"] {
-  --color-accent-text: var(--color-ouro);
-  --color-text: var(--color-off-white);
-  --color-text-muted: var(--color-cinza-nevoa);
-  --color-eyebrow: var(--color-cinza-nevoa);
-  --color-surface: var(--color-grafite);
-  --color-surface-raised: color-mix(in oklab, var(--color-grafite) 88%, var(--color-grafite-medio));
-  --color-border: color-mix(in oklab, var(--color-ouro) 25%, transparent);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-}
+@layer base {
+  :root,
+  [data-surface="dark"] {
+    --color-accent-text: var(--color-ouro);
+    --color-text: var(--color-off-white);
+    --color-text-muted: var(--color-cinza-nevoa);
+    --color-eyebrow: var(--color-cinza-nevoa);
+    --color-surface: var(--color-grafite);
+    --color-surface-raised: color-mix(
+      in oklab,
+      var(--color-grafite) 78%,
+      var(--color-grafite-medio)
+    );
+    --color-surface-featured: color-mix(
+      in oklab,
+      var(--color-grafite) 52%,
+      var(--color-grafite-medio)
+    );
+    --color-border: color-mix(in oklab, var(--color-cinza-nevoa) 18%, transparent);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
 
-[data-surface="light"] {
-  --color-accent-text: var(--color-bronze);
-  --color-text: var(--color-grafite);
-  --color-text-muted: var(--color-grafite-medio);
-  --color-eyebrow: var(--color-bronze);
-  --color-surface: var(--color-off-white);
-  --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
-  --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  [data-surface="light"] {
+    --color-accent-text: var(--color-bronze);
+    --color-text: var(--color-grafite);
+    --color-text-muted: var(--color-grafite-medio);
+    --color-eyebrow: var(--color-bronze);
+    --color-surface: var(--color-off-white);
+    --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
+    --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
 }
 
 @utility text-accent {
