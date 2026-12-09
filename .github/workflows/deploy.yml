@@ -1,0 +1,50 @@
+name: Produção
+
+# Só este workflow publica em produção: migrations primeiro, Vercel só se elas passarem.
+# A integração Git da Vercel fica com produção desligada (vercel.json) e segue gerando previews de PR.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Migrations pendentes (prévia)
+        run: pnpm exec supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --dry-run
+      - name: Aplicar migrations
+        run: pnpm exec supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
+
+  vercel:
+    needs: migrations
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Variáveis de produção da Vercel
+        run: pnpm dlx vercel@68.9.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Build
+        run: pnpm dlx vercel@68.9.0 build --prod --token="$VERCEL_TOKEN"
+      - name: Publicar
+        run: pnpm dlx vercel@68.9.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"

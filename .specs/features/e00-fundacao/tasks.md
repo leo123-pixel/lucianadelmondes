@@ -370,6 +370,302 @@ T19
 
 ---
 
+### Phase 4: Infraestrutura remota
+
+Só roda com o repositório no GitHub (Q1), as contas da Onbind (AD-010) e sua autorização explícita para cada ação remota.
+
+```
+T16 → T17 → T18
+T19
+```
+
+---
+
+## Task Breakdown
+
+### Phase 1: Projeto base · tarefas
+
+### T1: Criar o app Next.js
+
+**What**: Gerar o app com `create-next-app` (TypeScript, App Router, `src/`, Tailwind, ESLint, pnpm, alias `@/*`) e trocar a linha `**Build**` deste arquivo pelos comandos reais.
+**Where**: `package.json`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: FND-01
+
+**Done when**:
+
+- [x] `pnpm build` sai com 0
+- [x] `tsconfig.json` com `strict: true`
+- [x] Página inicial provisória em pt-BR (`<html lang="pt-BR">`)
+- [x] Gate check passes: `pnpm build && pnpm lint`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `chore(e00): cria app Next.js [E0-01/T1]`
+
+---
+
+### T2: Prettier e scripts de qualidade
+
+**What**: Prettier com config do projeto e os scripts `typecheck`, `format`, `format:check`.
+**Where**: `.prettierrc.json`
+**Depends on**: T1
+**Reuses**: config ESLint gerada em T1
+**Requirement**: FND-01
+
+**Done when**:
+
+- [x] `pnpm typecheck`, `pnpm lint` e `pnpm format:check` saem com 0 no repositório
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `chore(e00): prettier e scripts de qualidade [E0-02/T2]`
+
+---
+
+### T3: Vitest e testes de tooling
+
+**What**: Vitest com Testing Library e jsdom, script `test`, um teste sentinela em `src/` e os testes que provam que lint e format falham em fixtures ruins e que `tsconfig` é estrito.
+**Where**: `vitest.config.ts`
+**Depends on**: T2
+**Reuses**: -
+**Requirement**: FND-01
+
+**Done when**:
+
+- [x] `tests/tooling/quality.test.ts` cobre C2, C4 e C5
+- [x] `src/__sentinel__/sentinel.test.tsx` cobre C6
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: 4 tests pass
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `test(e00): vitest e testes de tooling [E0-03/T3]`
+
+---
+
+### T4: Playwright contra o build de produção
+
+**What**: Playwright com Chromium já instalado, `webServer` rodando `pnpm build && pnpm start`, script `test:e2e` e um smoke test da página inicial.
+**Where**: `playwright.config.ts`
+**Depends on**: T3
+**Reuses**: -
+**Requirement**: FND-01
+
+**Done when**:
+
+- [x] `e2e/smoke.spec.ts` cobre C7
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: 4 unit, 1 e2e
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `test(e00): playwright e smoke test [E0-03/T4]`
+
+---
+
+### Phase 2: Ambiente e banco local · tarefas
+
+### T5: Validação de variáveis de ambiente
+
+**What**: `src/env.ts` com zod, separando variáveis de servidor e públicas, falhando no boot com o nome da variável ausente, e `.env.example` com todas as variáveis.
+**Where**: `src/env.ts`
+**Depends on**: T3
+**Reuses**: -
+**Requirement**: FND-02
+
+**Done when**:
+
+- [x] `src/env.test.ts` cobre C8 e C10
+- [x] `.env.example` sem nenhum valor real
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: 6 tests pass
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e00): validação de variáveis de ambiente [E0-04/T5]`
+
+---
+
+### T6: Cliente Supabase com service role só no servidor
+
+**What**: `src/lib/supabase/service.ts` com `import "server-only"`, lendo `SUPABASE_SERVICE_ROLE_KEY` de `src/env.ts`.
+**Where**: `src/lib/supabase/service.ts`
+**Depends on**: T5
+**Reuses**: `src/env.ts`
+**Requirement**: FND-02
+
+**Done when**:
+
+- [x] `src/lib/supabase/service.test.ts` cobre C9: importar fora do servidor lança o erro do `server-only`
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: 7 tests pass
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e00): cliente service role restrito ao servidor [E0-06/T6]`
+
+---
+
+### T7: Supabase local, primeira migration e pgTAP
+
+**What**: `supabase init`, primeira migration habilitando `btree_gist` e `pgtap`, teste pgTAP de exemplo e scripts `db:start`, `db:reset`, `db:test`.
+**Where**: `supabase/migrations/0001_extensions.sql`
+**Depends on**: T1
+**Reuses**: -
+**Requirement**: FND-03
+
+**Done when**:
+
+- [x] `supabase/tests/0001_extensions.test.sql` cobre C11
+- [x] `pnpm db:start` e `pnpm db:test` passam neste ambiente (Docker)
+- [x] Gate check passes: `pnpm test && pnpm db:test`
+
+**Nota de execução**: `pgtap` é criado pelo próprio arquivo de teste (`create extension if not exists pgtap`), não pela migration, para não instalar extensão de teste em produção. `db:test` usa `supabase test db --debug` porque só assim o pg_prove imprime cada asserção, que é a linha da prova C11.
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(e00): supabase local e pgtap [E0-05/T7]`
+
+---
+
+### T8: Cliente Supabase de servidor
+
+**What**: `src/lib/supabase/server.ts` com `@supabase/ssr` e cookies do Next.
+**Where**: `src/lib/supabase/server.ts`
+**Depends on**: T5, T7
+**Reuses**: `src/env.ts`
+**Requirement**: FND-03
+
+**Done when**:
+
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `feat(e00): cliente supabase de servidor [E0-06/T8]`
+
+---
+
+### T9: Cliente Supabase de navegador
+
+**What**: `src/lib/supabase/client.ts` com `@supabase/ssr` e só as variáveis públicas.
+**Where**: `src/lib/supabase/client.ts`
+**Depends on**: T5, T7
+**Reuses**: `src/env.ts`
+**Requirement**: FND-03
+
+**Done when**:
+
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `feat(e00): cliente supabase de navegador [E0-06/T9]`
+
+---
+
+### T10: Tipos gerados do banco
+
+**What**: Script `db:types` gerando `src/lib/supabase/types.ts` a partir do banco local, com o arquivo versionado.
+**Where**: `src/lib/supabase/types.ts`
+**Depends on**: T7
+**Reuses**: -
+**Requirement**: FND-03
+
+**Done when**:
+
+- [x] C13: rodar `pnpm db:types` não altera o arquivo versionado
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `feat(e00): tipos gerados do banco [E0-06/T10]`
+
+---
+
+### T11: Redirect do link antigo da avaliação
+
+**What**: Redirect permanente (301) de `/avaliacao-auditiva` para `/lp/avaliacao-auditiva` em `next.config.ts`.
+**Where**: `next.config.ts`
+**Depends on**: T4
+**Reuses**: -
+**Requirement**: FND-05
+
+**Done when**:
+
+- [x] `e2e/redirects.spec.ts` cobre C21 com o status 301 exato
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: 1 e2e a mais
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `feat(e00): redirect de /avaliacao-auditiva [E0-11/T11]`
+
+---
+
+### T12: Guarda para a CLI do Supabase ausente
+
+**What**: `scripts/require-supabase.mjs`, chamado pelos scripts `db:*`, que sai com código 1 e imprime o comando de instalação quando a CLI não existe.
+**Where**: `scripts/require-supabase.mjs`
+**Depends on**: T7
+**Reuses**: -
+**Requirement**: FND-03
+
+**Done when**:
+
+- [x] `tests/tooling/require-supabase.test.ts` cobre C23
+- [x] Gate check passes: `pnpm test`
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e00): guarda para supabase cli ausente [E0-05/T12]`
+
+---
+
+### T13: README de ambiente local
+
+**What**: Seção "Rodar localmente" no README: requisitos, `.env.local`, `pnpm db:start`, `pnpm dev`, testes.
+**Where**: `README.md`
+**Depends on**: T5, T7
+**Reuses**: `.env.example`
+**Requirement**: FND-03
+
+**Done when**:
+
+- [x] Seguir o README num clone limpo sobe o site e o banco
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `docs(e00): como rodar localmente [E0-05/T13]`
+
+---
+
+### Phase 3: CI · tarefas
+
+### T14: Workflow de CI
+
+**What**: `.github/workflows/ci.yml` em pull requests: lint, typecheck, unit, pgTAP com Supabase CLI, build e e2e, como jobs obrigatórios.
+**Where**: `.github/workflows/ci.yml`
+**Depends on**: T4, T7
+**Reuses**: scripts de T2 a T7
+**Requirement**: FND-04
+
+**Done when**:
+
+- [x] `actionlint` sem erro no arquivo
+- [ ] C14 e C15 comprovados no repositório remoto assim que ele existir (Q1) · pendente: o repositório remoto ainda não existe; os jobs `db` e o passo de `.env.local` do `e2e` foram simulados localmente
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+
+**Tests**: none
+**Gate**: build
+**Commit**: `ci(e00): workflow de pull request [E0-07/T14]`
+
+---
+
 ### T15: Workflow de produção
 
 **What**: `.github/workflows/deploy.yml` em push para `main`: aplica migrations no Supabase remoto e, só se der certo, publica na Vercel em produção.
