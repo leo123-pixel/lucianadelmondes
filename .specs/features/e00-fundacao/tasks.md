@@ -281,8 +281,8 @@ T19
 
 **Done when**:
 
-- [ ] C13: rodar `pnpm db:types` não altera o arquivo versionado
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+- [x] C13: rodar `pnpm db:types` não altera o arquivo versionado
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
 
 **Tests**: none
 **Gate**: build
