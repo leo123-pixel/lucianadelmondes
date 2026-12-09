@@ -156,11 +156,11 @@
 
 ## Handoff
 
-- **Feature**: `.specs/features/e00-fundacao` e `e01-design-system`
-- **Phase / Task**: Tasks. Specs aprovados; `tasks.md` de E0 e E1 aguardam aprovação.
-- **Completed**: none
+- **Feature**: `.specs/features/e00-fundacao` (fases 1 a 3 concluídas) e `e01-design-system` (próxima)
+- **Phase / Task**: Execute. E0 T1 a T15 commitados; T16 a T19 bloqueadas. Próximo: E1 T1.
+- **Completed**: E0 T1 a T15
 - **In-progress** (file:line): none
-- **Next step**: Com os tasks aprovados, rodar `validate_tasks.py --execute` e começar E0 T1.
-- **Blockers**: repositório remoto no GitHub (Q1); arquivos de marca, Beltone e briefing (Q2); contas da Onbind para as tarefas de infraestrutura remota.
+- **Next step**: `validate_tasks.py e01-design-system --execute` e começar E1 T1. E0 fecha (check_proofs, Verifier, validate_verification) depois da fase 4.
+- **Blockers**: repositório remoto no GitHub (Q1); arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0.
 - **Uncommitted files**: none
 - **Branch**: main

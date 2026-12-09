@@ -845,9 +845,18 @@ Proof: walk - numa branch de teste, uma migration inválida faz o job de migrati
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:**
+- `pnpm lint` roda com `--max-warnings=0` (T3): a config do Next deixa `no-unused-vars` como aviso.
+- `pgtap` é criado pelos arquivos de teste, não pela migration (T7); `db:test` usa `--debug` para o pg_prove imprimir cada asserção.
+- Validação de ambiente no `register()` de `src/instrumentation.ts` (T5): sem variável obrigatória o servidor não sobe; o build não depende delas.
+- Redirect com `statusCode: 301` porque `permanent: true` responde 308 (T11).
+- Produção só pelo `deploy.yml`; `vercel.json` desliga o deploy de produção da integração Git (T15).
+- Fases 1 a 3 concluídas. `check_proofs.py` em 52b2d2a: 24 passam; C18, C19 e C20 falham porque domínio e scripts de DNS são da fase 4. Verifier fica para depois da fase 4, quando a feature fecha.
 **Dispatched:** none
-**Walked:** none
+**Walked:**
+- C12 (T7): teste pgTAP falso temporário faz `pnpm db:test` sair com 1; removido, volta a 0.
+- C9, AC 2 (T6): página temporária com `"use client"` importando `service.ts` faz `pnpm build` falhar com o erro do `server-only`.
+- T13: clone limpo seguindo o README (install, db:start, .env.local, pnpm dev) serve a página inicial com 200.
 
 ---
 
