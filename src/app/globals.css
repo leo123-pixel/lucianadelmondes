@@ -87,6 +87,7 @@
       var(--color-grafite-medio)
     );
     --color-border: color-mix(in oklab, var(--color-cinza-nevoa) 18%, transparent);
+    --color-surface-sunken: color-mix(in oklab, var(--color-grafite) 80%, black);
     background-color: var(--color-surface);
     color: var(--color-text);
   }

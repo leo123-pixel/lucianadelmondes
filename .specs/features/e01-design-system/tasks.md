@@ -469,9 +469,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `footer.test.tsx` cobre C15 a C18
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `footer.test.tsx` cobre C15 a C18
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
