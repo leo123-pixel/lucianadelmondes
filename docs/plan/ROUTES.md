@@ -1,0 +1,97 @@
+# Árvore de rotas · Next.js App Router
+
+**Status**: rascunho para aprovação (2026-12-09).
+
+Server Components por padrão. Client Components só onde há interação (menu mobile, filtros, fluxo de agendamento, editor). Mutações por Server Actions. Páginas públicas estáticas, revalidadas por tag quando o admin publica (AD-007).
+
+```
+src/
+├── middleware.ts                      # protege /admin, X-Robots-Tag noindex no /admin
+├── app/
+│   ├── layout.tsx                     # html lang="pt-BR", fontes, banner de consentimento
+│   ├── not-found.tsx                  # 404 com CTA
+│   ├── sitemap.ts                     # páginas, modelos ativos, posts publicados
+│   ├── robots.ts                      # disallow /admin
+│   ├── opengraph-image.tsx
+│   │
+│   ├── (site)/                        # layout com Header, Footer e WhatsApp flutuante
+│   │   ├── layout.tsx
+│   │   ├── page.tsx                                   # /
+│   │   ├── a-clinica/page.tsx                         # /a-clinica
+│   │   ├── servicos/
+│   │   │   ├── page.tsx                               # /servicos
+│   │   │   ├── avaliacao-auditiva/page.tsx
+│   │   │   ├── adaptacao-de-aparelho-auditivo/page.tsx
+│   │   │   ├── manutencao-e-acompanhamento/page.tsx
+│   │   │   └── tampoes-personalizados/page.tsx
+│   │   ├── aparelhos-auditivos/
+│   │   │   ├── page.tsx                               # vitrine com filtros (?filtro=)
+│   │   │   ├── [modelo]/page.tsx                      # generateStaticParams dos ativos
+│   │   │   ├── apps-e-acessorios/page.tsx
+│   │   │   └── comparar/page.tsx                      # Could (?m=a,b,c)
+│   │   ├── duvidas/page.tsx
+│   │   ├── blog/
+│   │   │   ├── page.tsx                               # ?categoria=&q=&pagina=
+│   │   │   └── [slug]/page.tsx
+│   │   ├── contato/page.tsx
+│   │   ├── agendar/page.tsx                           # fluxo de 5 passos (?tipo=&modelo=)
+│   │   ├── agendamento/[token]/page.tsx               # reagendar ou cancelar pelo link do e-mail
+│   │   └── privacidade/page.tsx
+│   │
+│   ├── (landing)/                     # sem menu, rodapé mínimo com identificação CFFa
+│   │   ├── layout.tsx
+│   │   └── lp/
+│   │       ├── avaliacao-auditiva/page.tsx
+│   │       └── aparelhos-auditivos/page.tsx
+│   │
+│   ├── design-system/page.tsx         # só fora de produção (404 em produção)
+│   │
+│   ├── admin/
+│   │   ├── (auth)/
+│   │   │   ├── login/page.tsx
+│   │   │   ├── recuperar-senha/page.tsx
+│   │   │   └── redefinir-senha/page.tsx
+│   │   └── (painel)/                  # sidebar; papel lido do profile
+│   │       ├── layout.tsx
+│   │       ├── page.tsx                               # painel (Etapa 2)
+│   │       ├── agenda/
+│   │       │   ├── page.tsx                           # lista (Etapa 1), calendário (Etapa 2)
+│   │       │   ├── disponibilidade/page.tsx
+│   │       │   ├── bloqueios/page.tsx
+│   │       │   ├── tipos/page.tsx                     # Etapa 2
+│   │       │   └── novo/page.tsx                      # agendamento manual, Etapa 2
+│   │       ├── pacientes/page.tsx                     # Etapa 2
+│   │       ├── leads/page.tsx
+│   │       ├── vitrine/
+│   │       │   ├── page.tsx
+│   │       │   ├── [id]/page.tsx                      # novo e edição
+│   │       │   └── apps-e-acessorios/page.tsx         # Etapa 2
+│   │       ├── blog/                                  # Etapa 2, só admin
+│   │       │   ├── page.tsx
+│   │       │   ├── [id]/page.tsx
+│   │       │   └── midia/page.tsx
+│   │       ├── depoimentos/page.tsx                   # Etapa 2, só admin
+│   │       ├── usuarios/page.tsx                      # Etapa 2, só admin
+│   │       └── configuracoes/page.tsx                 # só admin
+│   │
+│   └── api/
+│       ├── cron/lembretes/route.ts    # Vercel Cron, protegido por CRON_SECRET
+│       ├── agendamento/[token]/ics/route.ts
+│       └── google/callback/route.ts   # OAuth do Google Agenda, Etapa 2
+│
+├── components/                        # design system (E1)
+├── content/                           # site.ts, faq.ts, textos institucionais
+├── lib/
+│   ├── compliance/forbidden-terms.ts  # lista única (AD-003)
+│   ├── scheduling/                    # motor de slots, puro e testado
+│   ├── supabase/                      # clientes server, browser, service
+│   ├── analytics/                     # eventos de conversão
+│   └── security/                      # rate limit, honeypot, tokens assinados
+└── emails/                            # templates
+```
+
+Redirect em `next.config`: `/avaliacao-auditiva` → `/lp/avaliacao-auditiva` (301).
+
+Menu principal: A clínica, Serviços, Aparelhos auditivos, Blog, Dúvidas, Contato e o botão "Agendar avaliação" (`/agendar`). As capturas mostram a ordem A clínica, Serviços, Aparelhos auditivos, Dúvidas, Blog, Contato; a captura vale.
+
+Nenhuma rota de palestras corporativas nesta versão.
