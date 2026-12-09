@@ -1,13 +1,35 @@
-node_modules/
-.next/
-out/
-coverage/
-playwright-report/
-test-results/
-.env
-.env*.local
+# dependências
+/node_modules
+/.pnp
+.pnp.*
+
+# testes
+/coverage
+/playwright-report
+/test-results
+/blob-report
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# ambiente: nunca versionar segredos
+.env*
+!.env.example
+
+# vercel e supabase
 .vercel
 supabase/.branches
 supabase/.temp
-*.tsbuildinfo
+
+# diversos
 .DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+
+# python
+__pycache__/
