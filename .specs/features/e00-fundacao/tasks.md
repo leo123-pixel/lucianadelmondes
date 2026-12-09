@@ -245,7 +245,7 @@ T19
 
 **Done when**:
 
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
 
 **Tests**: none
 **Gate**: build
