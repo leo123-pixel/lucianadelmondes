@@ -300,9 +300,9 @@ T19
 
 **Done when**:
 
-- [ ] `e2e/redirects.spec.ts` cobre C21 com o status 301 exato
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: 1 e2e a mais
+- [x] `e2e/redirects.spec.ts` cobre C21 com o status 301 exato
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: 1 e2e a mais
 
 **Tests**: e2e
 **Gate**: full
