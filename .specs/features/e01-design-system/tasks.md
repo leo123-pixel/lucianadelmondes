@@ -511,9 +511,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `audiograma.test.tsx` cobre C22 e C23
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `audiograma.test.tsx` cobre C22 e C23
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
