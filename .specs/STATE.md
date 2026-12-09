@@ -156,11 +156,12 @@
 
 ## Handoff
 
-- **Feature**: `.specs/features/e00-fundacao` (fases 1 a 3 concluídas) e `e01-design-system` (próxima)
-- **Phase / Task**: Execute. E0 T1 a T15 commitados; T16 a T19 bloqueadas. Próximo: E1 T1.
-- **Completed**: E0 T1 a T15
+- **Feature**: `.specs/features/e01-design-system` (T1 a T26 commitadas) e `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: Verify do E1. `check_proofs.py` em 7c9dcf6: 43 verdes, C8 e C9 aguardam o sub-agente de telas.
+- **Completed**: E0 T1 a T15; E1 T1 a T26
 - **In-progress** (file:line): none
-- **Next step**: `validate_tasks.py e01-design-system --execute` e começar E1 T1. E0 fecha (check_proofs, Verifier, validate_verification) depois da fase 4.
+- **Next step**: despachar Verifier e sub-agente de telas para o E1 (ou rodá-los numa sessão nova, `self-verified`), fechar achados, `validate_verification.py e01-design-system`. Depois, spec do E2.
+- **Pending user decisions**: (1) texto bronze na superfície clara com 10% de grafite para passar do AA; (2) títulos em maiúsculas cheias (spec) ou versalete da Cinzel (captura). Detalhes no Handoff de `e01-design-system/tasks.md`.
 - **Blockers**: repositório remoto no GitHub (Q1); arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0.
 - **Uncommitted files**: none
 - **Branch**: main
