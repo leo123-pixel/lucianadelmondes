@@ -287,9 +287,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `assinatura.test.tsx` cobre C6
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `assinatura.test.tsx` cobre C6
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
