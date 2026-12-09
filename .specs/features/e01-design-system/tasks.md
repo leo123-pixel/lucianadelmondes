@@ -489,9 +489,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `whatsapp-button.test.tsx` cobre C20 e C21
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `whatsapp-button.test.tsx` cobre C20 e C21
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
