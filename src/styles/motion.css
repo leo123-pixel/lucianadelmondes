@@ -78,8 +78,10 @@
     animation: faixa 40s linear infinite;
   }
 
+  /* A moldura da faixa recebe o foco; a trilha dentro dela é que se move. */
   .anim-faixa:hover,
-  .anim-faixa:focus-within {
+  .anim-faixa:focus-within,
+  .faixa-pausa:is(:hover, :focus-within) .anim-faixa {
     animation-play-state: paused;
   }
 
