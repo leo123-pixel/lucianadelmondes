@@ -1,1 +1,126 @@
 @import "tailwindcss";
+
+/*
+ * Tokens da marca (Manual de Marca, via PRD). Só as 7 cores do Manual existem no tema:
+ * `--color-*: initial` remove a paleta padrão do Tailwind.
+ * Ouro nunca é texto sobre off-white: use `text-accent`, que vira bronze numa superfície clara.
+ */
+@theme {
+  --color-*: initial;
+  --color-ouro: #d6a94c;
+  --color-grafite: #1d1d1c;
+  --color-off-white: #f3f3f2;
+  --color-ouro-luz: #f2dc9b;
+  --color-bronze: #8c6a2e;
+  --color-grafite-medio: #383837;
+  --color-cinza-nevoa: #c6c6c4;
+
+  /* Famílias: as variáveis --font-cinzel etc. vêm de next/font (src/app/fonts.ts). */
+  --font-*: initial;
+  --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-body: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-ui: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-script: var(--font-italianno), "Italianno", cursive;
+
+  /* Escala tipográfica (Home em 1440 px). Texto de leitura nunca abaixo de 18 px. */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.3em;
+  --text-ui: 0.8125rem;
+  --text-ui--letter-spacing: 0.2em;
+  --text-nav: 0.875rem;
+  --text-nav--letter-spacing: 0.12em;
+  --text-body-sm: 1.25rem;
+  --text-body-sm--line-height: 1.6;
+  --text-body: 1.3125rem;
+  --text-body--line-height: 1.55;
+  --text-lead: clamp(1.3125rem, 1.7vw, 1.5625rem);
+  --text-lead--line-height: 1.5;
+  --text-card-title: 1.875rem;
+  --text-card-title--line-height: 1.15;
+  --text-h3: 2.5rem;
+  --text-h3--line-height: 1.1;
+  --text-h2: clamp(2.125rem, 3.6vw, 3.375rem);
+  --text-h2--line-height: 1.12;
+  --text-h1: clamp(2.75rem, 5.6vw, 5.25rem);
+  --text-h1--line-height: 1.04;
+  --text-assinatura: 4rem;
+  --text-assinatura--line-height: 1;
+
+  /* Espaços de layout. O espaçamento base do Tailwind (0.25rem) continua valendo. */
+  --spacing-gutter: 2rem;
+  --spacing-section: 8.125rem;
+  --spacing-section-sm: 4.5rem;
+  --container-site: 82.5rem;
+  --container-prose: 47.5rem;
+
+  /* Raios e sombras. */
+  --radius-card-sm: 1.25rem;
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 3px rgb(29 29 28 / 0.12);
+  --shadow-raised: 0 18px 40px -24px rgb(29 29 28 / 0.45);
+}
+
+/*
+ * Superfícies. Section define data-surface; os componentes leem os tokens semânticos.
+ * Os tons de cartão são misturas das cores do Manual, não cores novas.
+ */
+[data-surface="dark"] {
+  --color-accent-text: var(--color-ouro);
+  --color-text: var(--color-off-white);
+  --color-text-muted: var(--color-cinza-nevoa);
+  --color-surface: var(--color-grafite);
+  --color-surface-raised: color-mix(in oklab, var(--color-grafite) 88%, var(--color-grafite-medio));
+  --color-border: color-mix(in oklab, var(--color-ouro) 25%, transparent);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+[data-surface="light"] {
+  --color-accent-text: var(--color-bronze);
+  --color-text: var(--color-grafite);
+  --color-text-muted: var(--color-grafite-medio);
+  --color-surface: var(--color-off-white);
+  --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
+  --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+@utility text-accent {
+  color: var(--color-accent-text);
+}
+
+@utility text-muted {
+  color: var(--color-text-muted);
+}
+
+@utility bg-raised {
+  background-color: var(--color-surface-raised);
+}
+
+@utility border-surface {
+  border-color: var(--color-border);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-grafite);
+    color: var(--color-off-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+}
