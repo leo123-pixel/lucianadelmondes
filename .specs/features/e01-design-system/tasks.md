@@ -227,9 +227,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `section.test.tsx` confere o `data-surface` de cada superfície
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `section.test.tsx` confere o `data-surface` de cada superfície
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
