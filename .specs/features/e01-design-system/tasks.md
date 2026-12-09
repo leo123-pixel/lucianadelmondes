@@ -125,9 +125,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `src/app/fonts.test.ts` cobre C2
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `src/app/fonts.test.ts` cobre C2
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick

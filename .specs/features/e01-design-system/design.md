@@ -54,7 +54,7 @@ graph TD
 - **Interfaces**: classes `bg-grafite`, `bg-off-white`, `text-accent`, `font-display`, `font-body`, `font-ui`, `font-script`, `text-lead` (≥ 18 px).
 
 ### Fontes (`src/app/fonts.ts`)
-- **Purpose**: `cinzel` (400), `cormorant` (400, 500, itálico 400), `jost` (400, 500), `italianno` (400), subset latin, `display: swap`.
+- **Purpose**: `cinzel` (400), `cormorant` (400 e 500, normal e itálico: `next/font` combina pesos e estilos; o navegador só baixa a face que o texto usa), `jost` (400, 500), `italianno` (400), subset latin, `display: swap`.
 
 ### Movimento (`src/styles/motion.css`)
 - **Purpose**: `.reveal` só anima dentro de `@supports (animation-timeline: view())` e de `@media (prefers-reduced-motion: no-preference)`; keyframes `ondas`, `orelha-flutua`, `faixa`, `desenha-curva`; regra global zera animação e transição com movimento reduzido.
