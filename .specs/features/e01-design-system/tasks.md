@@ -309,9 +309,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `site.test.ts` confere CNPJ, telefones e flags desligadas
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `site.test.ts` confere CNPJ, telefones e flags desligadas
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
