@@ -139,10 +139,10 @@ T19
 
 **Done when**:
 
-- [ ] `tests/tooling/quality.test.ts` cobre C2, C4 e C5
-- [ ] `src/__sentinel__/sentinel.test.tsx` cobre C6
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: 4 tests pass
+- [x] `tests/tooling/quality.test.ts` cobre C2, C4 e C5
+- [x] `src/__sentinel__/sentinel.test.tsx` cobre C6
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: 4 tests pass
 
 **Tests**: unit
 **Gate**: quick
