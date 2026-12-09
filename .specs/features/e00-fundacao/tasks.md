@@ -223,9 +223,11 @@ T19
 
 **Done when**:
 
-- [ ] `supabase/tests/0001_extensions.test.sql` cobre C11
-- [ ] `pnpm db:start` e `pnpm db:test` passam neste ambiente (Docker)
-- [ ] Gate check passes: `pnpm test && pnpm db:test`
+- [x] `supabase/tests/0001_extensions.test.sql` cobre C11
+- [x] `pnpm db:start` e `pnpm db:test` passam neste ambiente (Docker)
+- [x] Gate check passes: `pnpm test && pnpm db:test`
+
+**Nota de execução**: `pgtap` é criado pelo próprio arquivo de teste (`create extension if not exists pgtap`), não pela migration, para não instalar extensão de teste em produção. `db:test` usa `supabase test db --debug` porque só assim o pg_prove imprime cada asserção, que é a linha da prova C11.
 
 **Tests**: integration
 **Gate**: full

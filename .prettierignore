@@ -9,3 +9,4 @@ docs
 .claude
 supabase/.temp
 src/lib/supabase/types.ts
+supabase/config.jsonc
