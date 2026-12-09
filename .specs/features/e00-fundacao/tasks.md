@@ -203,9 +203,9 @@ T19
 
 **Done when**:
 
-- [ ] `src/lib/supabase/service.test.ts` cobre C9: importar fora do servidor lança o erro do `server-only`
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: 7 tests pass
+- [x] `src/lib/supabase/service.test.ts` cobre C9: importar fora do servidor lança o erro do `server-only`
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: 7 tests pass
 
 **Tests**: unit
 **Gate**: quick
