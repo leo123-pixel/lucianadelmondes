@@ -360,9 +360,9 @@ T19
 
 **Done when**:
 
-- [ ] `actionlint` sem erro no arquivo
-- [ ] C14 e C15 comprovados no repositório remoto assim que ele existir (Q1)
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
+- [x] `actionlint` sem erro no arquivo
+- [ ] C14 e C15 comprovados no repositório remoto assim que ele existir (Q1) · pendente: o repositório remoto ainda não existe; os jobs `db` e o passo de `.env.local` do `e2e` foram simulados localmente
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint`
 
 **Tests**: none
 **Gate**: build
