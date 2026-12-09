@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FontSizeScript } from "@/components/site/font-size-toggle";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -10,7 +11,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={fontVariables}>
+    // suppressHydrationWarning: o FontSizeScript pode pôr data-font-scale antes da hidratação.
+    <html lang="pt-BR" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <FontSizeScript />
+      </head>
       <body>{children}</body>
     </html>
   );

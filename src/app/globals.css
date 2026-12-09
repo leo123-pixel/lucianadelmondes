@@ -128,6 +128,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Controle "A+" do Header (AD-018). Tudo em rem acompanha. */
+  html[data-font-scale="lg"] {
+    font-size: 112.5%;
+  }
+
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
