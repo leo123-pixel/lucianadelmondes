@@ -757,7 +757,19 @@ Proof: run e2e | ✓ rendered no horizontal overflow at 320px
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:**
+
+- Superfícies elevadas e afundadas são misturas da paleta com branco e preto (`color-mix`), não cores novas: `raised` claro = off-white 35% + branco; `raised` escuro = grafite 78% + grafite médio; `sunken` = grafite 80% + preto.
+- Texto de destaque na superfície clara = bronze 90% + grafite. Bronze puro sobre off-white mede 4,48:1 (axe, T25), abaixo do AA 4,5:1. A diferença não se percebe. **Pendente de confirmação do usuário.**
+- Regras de superfície (`[data-surface]`) ficam em `@layer base`, para utilitários vencerem; `:root` recebe os tokens da superfície escura.
+- Cormorant Garamond carrega 400 e 500, normal e itálico (itálico da faixa de queixas).
+- ESLint: `no-unused-vars` como erro, `lint` com `--max-warnings=0`.
+- `Card` ganhou `flush` (sem padding, imagem de borda a borda) e `goldBorder` (vitrine de modelos). Classes de mesma propriedade nunca vão no `className` de um componente que já as define: o CTA do Header no mobile estava visível por `hidden` contra `inline-flex` (achado na foto de T24).
+- `Section` põe a margem lateral por fora do container de 1320 px, como a captura. Margem (20 a 32 px) e respiro (64 a 130 px) são fluidos com `clamp`.
+- Nome acessível começa pelo texto visível: a logo usa o próprio texto + ", início"; o botão se chama "A+, aumentar o tamanho do texto" (axe `label-content-name-mismatch`).
+- A faixa de queixas é componente de servidor: o laço e a pausa são só CSS. A moldura é focável (`tabIndex=0`, `role=region`) e `.faixa-pausa` pausa a trilha em hover e foco.
+- Fotos `*.running.png`: build com `ENABLE_DESIGN_SYSTEM=1` (a flag vale no build), página inteira com `reducedMotion: "reduce"`, porque numa foto de página inteira os `.reveal` abaixo da janela ficam com opacidade 0.
+- **Divergência aberta com a captura:** a captura escreve os títulos em caixa mista e a Cinzel os mostra em versalete; o spec aprovado (DS-01 AC 3) pede `text-transform: uppercase`, que dá maiúsculas cheias. Mantido o spec; decisão do usuário.
 **Dispatched:** none
 **Walked:** none
 
