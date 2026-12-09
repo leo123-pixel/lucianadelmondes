@@ -20,9 +20,9 @@ export const serverSchema = publicSchema.extend({
   ENABLE_DESIGN_SYSTEM: z.preprocess(
     blankToUndefined,
     z
-      .enum(["true", "false"])
-      .default("false")
-      .transform((value) => value === "true"),
+      .enum(["1", "0", "true", "false"])
+      .default("0")
+      .transform((value) => value === "1" || value === "true"),
   ),
 });
 

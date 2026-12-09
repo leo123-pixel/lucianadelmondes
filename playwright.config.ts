@@ -19,5 +19,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    // A página /design-system é lida no build: a flag precisa estar ligada para o build do e2e.
+    env: { ENABLE_DESIGN_SYSTEM: "1" },
   },
 });

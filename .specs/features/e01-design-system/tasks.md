@@ -165,9 +165,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `src/lib/design-system.test.ts` cobre a flag; `e2e/design-system.spec.ts` abre a página com 200
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `src/lib/design-system.test.ts` cobre a flag; `e2e/design-system.spec.ts` abre a página com 200
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: full
