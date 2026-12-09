@@ -160,9 +160,9 @@ T19
 
 **Done when**:
 
-- [ ] `e2e/smoke.spec.ts` cobre C7
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: 4 unit, 1 e2e
+- [x] `e2e/smoke.spec.ts` cobre C7
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: 4 unit, 1 e2e
 
 **Tests**: e2e
 **Gate**: full
