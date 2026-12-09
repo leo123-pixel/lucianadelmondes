@@ -449,9 +449,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `selo-beltone.test.tsx` cobre C26
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `selo-beltone.test.tsx` cobre C26
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
