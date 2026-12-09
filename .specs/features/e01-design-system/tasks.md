@@ -247,9 +247,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `eyebrow.test.tsx` confere texto e papel decorativo do fio (`aria-hidden`)
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `eyebrow.test.tsx` confere texto e papel decorativo do fio (`aria-hidden`)
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick

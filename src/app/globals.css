@@ -72,6 +72,7 @@
   --color-accent-text: var(--color-ouro);
   --color-text: var(--color-off-white);
   --color-text-muted: var(--color-cinza-nevoa);
+  --color-eyebrow: var(--color-cinza-nevoa);
   --color-surface: var(--color-grafite);
   --color-surface-raised: color-mix(in oklab, var(--color-grafite) 88%, var(--color-grafite-medio));
   --color-border: color-mix(in oklab, var(--color-ouro) 25%, transparent);
@@ -83,6 +84,7 @@
   --color-accent-text: var(--color-bronze);
   --color-text: var(--color-grafite);
   --color-text-muted: var(--color-grafite-medio);
+  --color-eyebrow: var(--color-bronze);
   --color-surface: var(--color-off-white);
   --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
   --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);
