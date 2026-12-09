@@ -64,8 +64,10 @@
 
 /*
  * Superfícies. Section define data-surface; os componentes leem os tokens semânticos.
+ * Fora de uma Section vale a superfície escura (o fundo da página é grafite).
  * Os tons de cartão são misturas das cores do Manual, não cores novas.
  */
+:root,
 [data-surface="dark"] {
   --color-accent-text: var(--color-ouro);
   --color-text: var(--color-off-white);
