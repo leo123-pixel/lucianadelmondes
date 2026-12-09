@@ -11,7 +11,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Design**: inline (sem `design.md`: estrutura em `docs/plan/ROUTES.md`, decisões AD-001, AD-008, AD-009, AD-010)
 **Status**: Approved
 **Approved**: 2026-12-09 - user: "aprovado, pode executar aqui mesmo"
-**Build**: `pnpm build; pnpm lint`
+**Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test --reporter=list`
 **Run db**: `pnpm db:test`
@@ -120,8 +120,8 @@ T19
 
 **Done when**:
 
-- [ ] `pnpm typecheck`, `pnpm lint` e `pnpm format:check` saem com 0 no repositório
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check`
+- [x] `pnpm typecheck`, `pnpm lint` e `pnpm format:check` saem com 0 no repositório
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check`
 
 **Tests**: none
 **Gate**: build

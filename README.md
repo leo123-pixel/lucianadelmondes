@@ -17,14 +17,14 @@ Planejamento. Nenhum código de produto ainda. Comece por:
 
 Em conflito: Manual de Marca > PRD > telas > briefing.
 
-| Caminho | Conteúdo |
-| --- | --- |
-| `docs/brand/` | Manual de Marca e logos (pendente) |
-| `docs/PRD.md` | PRD de 2026-12-09 |
-| `docs/design/` | Canvas de telas e capturas por tela |
-| `docs/beltone/` | Material oficial autorizado pelo distribuidor (pendente) |
-| `docs/briefing/` | Briefing original da cliente (pendente) |
-| `docs/prompt-claude-code.md` | Instruções da Onbind para o desenvolvimento |
+| Caminho                      | Conteúdo                                                 |
+| ---------------------------- | -------------------------------------------------------- |
+| `docs/brand/`                | Manual de Marca e logos (pendente)                       |
+| `docs/PRD.md`                | PRD de 2026-12-09                                        |
+| `docs/design/`               | Canvas de telas e capturas por tela                      |
+| `docs/beltone/`              | Material oficial autorizado pelo distribuidor (pendente) |
+| `docs/briefing/`             | Briefing original da cliente (pendente)                  |
+| `docs/prompt-claude-code.md` | Instruções da Onbind para o desenvolvimento              |
 
 ## Stack prevista
 
