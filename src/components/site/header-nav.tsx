@@ -16,7 +16,7 @@ export function HeaderNav({ items }: { items: NavItem[] }) {
             key={item.href}
             href={item.href}
             aria-current={current ? "page" : undefined}
-            className="inline-flex min-h-11 items-center bg-linear-to-r from-ouro to-ouro bg-size-[0_1px] bg-bottom-left bg-no-repeat font-ui text-ui tracking-[0.18em] text-cinza-nevoa uppercase transition-[background-size,color] duration-300 hover:bg-size-[100%_1px] hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro aria-[current=page]:bg-size-[100%_1px] aria-[current=page]:text-ouro"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center bg-linear-to-r from-ouro to-ouro bg-size-[0_1px] bg-bottom-left bg-no-repeat font-ui text-ui tracking-[0.18em] text-cinza-nevoa uppercase transition-[background-size,color] duration-300 hover:bg-size-[100%_1px] hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro aria-[current=page]:bg-size-[100%_1px] aria-[current=page]:text-ouro"
           >
             {item.label}
           </Link>

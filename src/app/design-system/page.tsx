@@ -167,9 +167,9 @@ export default function DesignSystemPage() {
                       {etapa.numero}
                     </span>
                     <div>
-                      <h3 className="m-0 font-ui text-[0.875rem] font-medium tracking-[0.16em]">
+                      <p className="m-0 font-ui text-[0.875rem] font-medium tracking-[0.16em] uppercase">
                         {etapa.titulo}
-                      </h3>
+                      </p>
                       <p className="mt-1.5 mb-0 text-body text-grafite-medio">{etapa.texto}</p>
                     </div>
                   </li>

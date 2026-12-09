@@ -613,9 +613,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] Cobre C3, C4, C5, C7, C11, C12, C19, C28, C29, C31, C35, C41 e C42
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C3, C4, C5, C7, C11, C12, C19, C28, C29, C31, C35, C41 e C42
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: build

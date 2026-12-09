@@ -1,0 +1,362 @@
+import { expect, type Page, test } from "@playwright/test";
+
+/** Páginas que existem nesta etapa. Cada regra vale para todas. */
+const PAGES = ["/", "/design-system"];
+const VIEWPORTS = [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+];
+
+async function eachPage(page: Page, check: (path: string) => Promise<void>) {
+  for (const viewport of VIEWPORTS) {
+    await page.setViewportSize(viewport);
+    for (const path of PAGES) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      await check(`${path} @${viewport.width}`);
+    }
+  }
+}
+
+/** Funções de cor que rodam dentro da página. */
+const COLOR_HELPERS = `
+  window.__parse = (c) => {
+    const m = c.match(/rgba?\\(([^)]+)\\)/);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r, g, b, a };
+  };
+  window.__lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  window.__contrast = (x, y) => {
+    const [a, b] = [window.__lum(x), window.__lum(y)].sort((p, q) => q - p);
+    return (a + 0.05) / (b + 0.05);
+  };
+  /** Fundo opaco efetivo: sobe até o primeiro fundo sem transparência. */
+  window.__background = (el) => {
+    for (let n = el; n; n = n.parentElement) {
+      const c = window.__parse(getComputedStyle(n).backgroundColor);
+      if (c && c.a >= 0.99) return c;
+    }
+    return window.__parse(getComputedStyle(document.body).backgroundColor) ?? { r: 255, g: 255, b: 255, a: 1 };
+  };
+  /** Elementos visíveis com texto próprio (não só de filhos). */
+  window.__textElements = () =>
+    [...document.querySelectorAll("body *")].filter((el) => {
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+      if (el.closest(".sr-only, [aria-hidden='true'], svg")) return false;
+      return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
+    });
+`;
+
+test.describe("rendered", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(COLOR_HELPERS);
+  });
+
+  test("headings use Cinzel uppercase weight 400", async ({ page }) => {
+    await eachPage(page, async (where) => {
+      const headings = await page.$$eval("h1, h2, h3, h4, h5, h6", (els) =>
+        els.map((el) => {
+          const s = getComputedStyle(el);
+          return {
+            text: el.textContent?.trim().slice(0, 30),
+            family: s.fontFamily,
+            transform: s.textTransform,
+            weight: s.fontWeight,
+          };
+        }),
+      );
+      expect(headings.length, where).toBeGreaterThan(0);
+      for (const h of headings) {
+        expect(h.family, `${where} ${h.text}`).toMatch(/^"?Cinzel/);
+        expect(h.transform, `${where} ${h.text}`).toBe("uppercase");
+        expect(h.weight, `${where} ${h.text}`).toBe("400");
+      }
+    });
+  });
+
+  test("body text is at least 18px", async ({ page }) => {
+    await eachPage(page, async (where) => {
+      // Texto de leitura é o que está em Cormorant Garamond; Jost é interface e rótulo.
+      const small = await page.evaluate(() =>
+        window
+          .__textElements()
+          .filter((el) => /Cormorant/.test(getComputedStyle(el).fontFamily))
+          .map((el) => ({
+            text: el.textContent?.trim().slice(0, 40),
+            size: parseFloat(getComputedStyle(el).fontSize),
+          }))
+          .filter((t) => t.size < 18),
+      );
+      expect(small, where).toEqual([]);
+      // E a página tem texto de leitura de verdade para medir.
+      const reading = await page.evaluate(
+        () =>
+          window.__textElements().filter((el) => /Cormorant/.test(getComputedStyle(el).fontFamily))
+            .length,
+      );
+      expect(reading, where).toBeGreaterThan(0);
+    });
+  });
+
+  test("no ouro text on a light surface", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await eachPage(page, async (where) => {
+      const offenders = await page.evaluate(() => {
+        const ouro = { r: 214, g: 169, b: 76 };
+        const near = (a: { r: number; g: number; b: number }, b: typeof ouro) =>
+          Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 12;
+        return window
+          .__textElements()
+          .filter((el) => {
+            const color = window.__parse(getComputedStyle(el).color);
+            if (!color || !near(color, ouro)) return false;
+            // Superfície clara: fundo efetivo com luminância alta (off-white, branco).
+            return window.__lum(window.__background(el)) > 0.6;
+          })
+          .map((el) => el.textContent?.trim().slice(0, 40));
+      });
+      expect(offenders, where).toEqual([]);
+    });
+  });
+
+  test("assinatura appears at most once per page", async ({ page }) => {
+    await eachPage(page, async (where) => {
+      expect(await page.locator("[data-assinatura]").count(), where).toBeLessThanOrEqual(1);
+      // A Italianno só aparece dentro da Assinatura.
+      const loose = await page.evaluate(() =>
+        window
+          .__textElements()
+          .filter(
+            (el) =>
+              /Italianno/.test(getComputedStyle(el).fontFamily) && !el.closest("[data-assinatura]"),
+          )
+          .map((el) => el.textContent?.trim()),
+      );
+      expect(loose, where).toEqual([]);
+    });
+  });
+
+  test("every button and link is at least 44px", async ({ page }) => {
+    await eachPage(page, async (where) => {
+      const small = await page.$$eval(
+        "a[href], button, summary, [role='button'], input, select, textarea",
+        (els) =>
+          els
+            .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              return {
+                el: `${el.tagName.toLowerCase()} ${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}`,
+                w: Math.round(r.width),
+                h: Math.round(r.height),
+              };
+            })
+            .filter((t) => t.w < 44 || t.h < 44),
+      );
+      expect(small, where).toEqual([]);
+    });
+  });
+
+  test("focus ring is visible with 3 to 1 contrast", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const viewport of VIEWPORTS) {
+      await page.setViewportSize(viewport);
+      await page.goto("/design-system");
+      const seen = new Set<string>();
+      for (let i = 0; i < 80; i++) {
+        await page.keyboard.press("Tab");
+        const ring = await page.evaluate(() => {
+          const el = document.activeElement as HTMLElement | null;
+          if (!el || el === document.body) return null;
+          const s = getComputedStyle(el);
+          const outline = window.__parse(s.outlineColor);
+          const bg = window.__background(el.parentElement ?? el);
+          return {
+            id: `${el.tagName}:${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}`,
+            style: s.outlineStyle,
+            width: parseFloat(s.outlineWidth),
+            contrast: outline ? window.__contrast(outline, bg) : 0,
+          };
+        });
+        if (!ring) continue;
+        if (seen.has(ring.id)) break; // voltou ao começo
+        seen.add(ring.id);
+        const where = `@${viewport.width} ${ring.id}`;
+        expect(ring.style, where).not.toBe("none");
+        expect(ring.width, where).toBeGreaterThanOrEqual(2);
+        expect(ring.contrast, where).toBeGreaterThanOrEqual(3);
+      }
+      expect(seen.size).toBeGreaterThan(5);
+    }
+  });
+
+  test("no page contains Dra", async ({ page }) => {
+    await eachPage(page, async (where) => {
+      const text = await page.evaluate(
+        () =>
+          `${document.title}\n${document.body.textContent ?? ""}\n${[...document.querySelectorAll("[aria-label], [alt], meta[content]")].map((el) => el.getAttribute("aria-label") ?? el.getAttribute("alt") ?? el.getAttribute("content")).join("\n")}`,
+      );
+      expect(text, where).not.toMatch(/\bDra\b/i);
+    });
+  });
+
+  test("faixa pauses on hover and focus", async ({ page }) => {
+    await page.setViewportSize(VIEWPORTS[0]);
+    await page.goto("/design-system");
+    const faixa = page.locator("[data-faixa-queixas]");
+    const state = () =>
+      faixa.evaluate((el) => el.querySelector(".anim-faixa")!.getAnimations()[0]?.playState);
+
+    await page.mouse.move(0, 0);
+    expect(await state()).toBe("running");
+    await faixa.hover();
+    expect(await state()).toBe("paused");
+    await page.mouse.move(0, 0);
+    expect(await state()).toBe("running");
+
+    // Pelo teclado: Tab até a faixa.
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press("Tab");
+      if (await faixa.evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(faixa).toBeFocused();
+    expect(await state()).toBe("paused");
+    await page.keyboard.press("Tab");
+    expect(await state()).toBe("running");
+  });
+
+  test("reduced motion runs no animation", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await eachPage(page, async (where) => {
+      // Passa pela página inteira e pelos estados de hover para acordar tudo o que anima.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const buttons = page.locator("main a[href]");
+      if ((await buttons.count()) > 0) await buttons.first().hover();
+      const running = await page.evaluate(() =>
+        document.getAnimations().map((a) => (a as CSSAnimation).animationName ?? a.id),
+      );
+      expect(running, where).toEqual([]);
+      const timed = await page.evaluate(
+        () =>
+          [...document.querySelectorAll("*")]
+            .map((el) => getComputedStyle(el))
+            .filter(
+              (s) =>
+                s.animationName !== "none" ||
+                s.transitionDuration.split(",").some((d) => parseFloat(d) > 0),
+            ).length,
+      );
+      expect(timed, where).toBe(0);
+    });
+  });
+
+  test("reveal uses the view timeline", async ({ page }) => {
+    await page.goto("/design-system");
+    expect(await page.evaluate(() => CSS.supports("animation-timeline: view()"))).toBe(true);
+    const reveals = await page.$$eval(".reveal", (els) =>
+      els.map((el) => {
+        const s = getComputedStyle(el);
+        return { name: s.animationName, timeline: s.getPropertyValue("animation-timeline") };
+      }),
+    );
+    expect(reveals.length).toBeGreaterThan(0);
+    for (const r of reveals) expect(r).toEqual({ name: "revela", timeline: "view()" });
+
+    // Um bloco abaixo da dobra aparece quando entra na tela.
+    const last = page.locator(".reveal").last();
+    const opacity = () => last.evaluate((el) => Number(getComputedStyle(el).opacity));
+    expect(await opacity()).toBeLessThan(0.5);
+    await last.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 300));
+    await expect.poll(opacity).toBeGreaterThan(0.95);
+  });
+
+  test("font scale is applied before first paint after reload", async ({ page }) => {
+    await page.goto("/design-system");
+    await page.getByRole("button", { name: "A+, aumentar o tamanho do texto" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-font-scale", "lg");
+
+    // O primeiro requestAnimationFrame roda antes da primeira pintura.
+    await page.addInitScript(() => {
+      requestAnimationFrame(() => {
+        (window as unknown as { __firstFrame: string }).__firstFrame = getComputedStyle(
+          document.documentElement,
+        ).fontSize;
+      });
+    });
+    await page.reload();
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as unknown as { __firstFrame?: string }).__firstFrame),
+      )
+      .toBe("18px");
+
+    // Segundo clique volta a 100% e a escolha também sobrevive ao recarregar.
+    await page.getByRole("button", { name: "A+, aumentar o tamanho do texto" }).click();
+    await page.reload();
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as unknown as { __firstFrame?: string }).__firstFrame),
+      )
+      .toBe("16px");
+  });
+
+  test("header and whatsapp work without javascript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+
+    // Desktop: o menu do Header navega.
+    await page.setViewportSize(VIEWPORTS[0]);
+    await page.goto("/design-system");
+    const nav = page.getByRole("navigation", { name: "Principal" });
+    await nav.getByRole("link", { name: "Serviços" }).click();
+    await expect(page).toHaveURL(/\/servicos$/);
+
+    // Mobile: o menu abre (details/summary) e o link navega.
+    await page.setViewportSize(VIEWPORTS[1]);
+    await page.goto("/design-system");
+    await page.locator("header summary").click();
+    const menuLink = page.locator("header details").getByRole("link", { name: "Contato" });
+    await expect(menuLink).toBeVisible();
+    await menuLink.click();
+    await expect(page).toHaveURL(/\/contato$/);
+
+    // WhatsApp: é um link comum para o wa.me.
+    await page.goto("/design-system");
+    const whatsapp = page.locator("[data-whatsapp]");
+    await expect(whatsapp).toBeVisible();
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/5567991272015\?text=/);
+    await context.close();
+  });
+
+  test("no horizontal overflow at 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const path of PAGES) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const { scroll, client } = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }));
+      expect(scroll, path).toBeLessThanOrEqual(client);
+    }
+  });
+});
+
+declare global {
+  interface Window {
+    __parse(c: string): { r: number; g: number; b: number; a: number } | null;
+    __lum(c: { r: number; g: number; b: number }): number;
+    __contrast(
+      a: { r: number; g: number; b: number },
+      b: { r: number; g: number; b: number },
+    ): number;
+    __background(el: Element): { r: number; g: number; b: number; a: number };
+    __textElements(): Element[];
+  }
+}
