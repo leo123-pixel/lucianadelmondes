@@ -182,10 +182,10 @@ T19
 
 **Done when**:
 
-- [ ] `src/env.test.ts` cobre C8 e C10
-- [ ] `.env.example` sem nenhum valor real
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: 6 tests pass
+- [x] `src/env.test.ts` cobre C8 e C10
+- [x] `.env.example` sem nenhum valor real
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: 6 tests pass
 
 **Tests**: unit
 **Gate**: quick
