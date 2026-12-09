@@ -17,7 +17,8 @@ const noopSubscribe = () => () => {};
 const FOCUSABLE = 'summary, a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * Menu abaixo de 1024 px. Sem JavaScript é um <details> comum. Com JavaScript vira um
+ * Menu abaixo de 1024 px, aberto logo abaixo do Header (que é sticky e posicionado).
+ * Sem JavaScript é um <details> comum. Com JavaScript vira um
  * diálogo: o foco fica preso entre o botão e os links, Esc fecha e o foco volta ao botão.
  */
 export function MobileMenu({ items, cta, className }: MobileMenuProps) {
@@ -104,7 +105,7 @@ export function MobileMenu({ items, cta, className }: MobileMenuProps) {
         aria-label={hydrated && open ? "Menu" : undefined}
         hidden={hydrated ? !open : undefined}
         data-surface="dark"
-        className="fixed inset-x-0 top-[var(--header-height,74px)] bottom-0 z-40 overflow-y-auto border-t border-ouro/20 px-gutter py-10"
+        className="absolute inset-x-0 top-full z-40 h-[100dvh] overflow-y-auto border-t border-ouro/20 px-gutter py-10"
       >
         <nav aria-label="Principal, celular">
           <ul className="grid gap-2">
