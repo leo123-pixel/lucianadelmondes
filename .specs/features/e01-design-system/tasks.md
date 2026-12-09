@@ -531,9 +531,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `card-modelo.test.tsx` cobre C24 (com `expectTypeOf`) e C25
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `card-modelo.test.tsx` cobre C24 (com `expectTypeOf`) e C25
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
