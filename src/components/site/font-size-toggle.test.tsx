@@ -29,7 +29,7 @@ describe("font size toggle", () => {
   it("sets 112.5 percent", async () => {
     const user = userEvent.setup();
     render(<FontSizeToggle />);
-    const button = screen.getByRole("button", { name: "Aumentar o tamanho do texto" });
+    const button = screen.getByRole("button", { name: "A+, aumentar o tamanho do texto" });
     expect(button).toHaveTextContent("A+");
     expect(button).toHaveAttribute("aria-pressed", "false");
     expect(rootFontSize()).toBe("100%");
@@ -43,7 +43,7 @@ describe("font size toggle", () => {
   it("returns to 100 percent", async () => {
     const user = userEvent.setup();
     render(<FontSizeToggle />);
-    const button = screen.getByRole("button", { name: "Aumentar o tamanho do texto" });
+    const button = screen.getByRole("button", { name: "A+, aumentar o tamanho do texto" });
 
     await user.click(button);
     await user.click(button);

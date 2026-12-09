@@ -15,7 +15,9 @@ test.describe("design-system", () => {
     // Header e Footer.
     const header = page.getByRole("banner");
     await expect(header.getByRole("navigation", { name: "Principal" })).toBeVisible();
-    await expect(header.getByRole("button", { name: "Aumentar o tamanho do texto" })).toBeVisible();
+    await expect(
+      header.getByRole("button", { name: "A+, aumentar o tamanho do texto" }),
+    ).toBeVisible();
     const footer = page.getByRole("contentinfo");
     await expect(footer.locator("[data-identificacao]")).toContainText(
       "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga",

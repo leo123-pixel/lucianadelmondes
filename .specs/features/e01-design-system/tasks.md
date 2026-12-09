@@ -593,9 +593,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] Zero violação séria ou crítica
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Zero violação séria ou crítica
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: full

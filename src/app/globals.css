@@ -95,10 +95,12 @@
   }
 
   [data-surface="light"] {
-    --color-accent-text: var(--color-bronze);
+    /* Bronze puro sobre off-white dá 4,48:1, abaixo do AA (4,5:1) para texto pequeno.
+       Um toque de grafite leva o texto bronze acima do mínimo sem mudar a cor percebida. */
+    --color-accent-text: color-mix(in oklab, var(--color-bronze) 90%, var(--color-grafite));
     --color-text: var(--color-grafite);
     --color-text-muted: var(--color-grafite-medio);
-    --color-eyebrow: var(--color-bronze);
+    --color-eyebrow: var(--color-accent-text);
     --color-surface: var(--color-off-white);
     --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
     --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);

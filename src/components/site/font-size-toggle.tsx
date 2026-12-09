@@ -44,7 +44,7 @@ export function FontSizeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={large}
-      aria-label="Aumentar o tamanho do texto"
+      aria-label="A+, aumentar o tamanho do texto"
       title={large ? "Voltar o texto ao tamanho normal" : "Aumentar o tamanho do texto"}
       className={cx(
         "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-(--color-accent-text)/50 font-ui text-[0.9375rem] font-medium text-accent transition-colors hover:border-(--color-accent-text) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) aria-pressed:bg-(--color-accent-text) aria-pressed:text-(--color-surface)",

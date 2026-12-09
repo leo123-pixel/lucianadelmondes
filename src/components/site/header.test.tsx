@@ -35,7 +35,7 @@ describe("header", () => {
 
     // "A+" e o botão do menu mobile também estão no Header.
     expect(
-      within(header).getByRole("button", { name: "Aumentar o tamanho do texto" }),
+      within(header).getByRole("button", { name: "A+, aumentar o tamanho do texto" }),
     ).toBeVisible();
     expect(within(header).getByLabelText("Abrir menu")).toBeInTheDocument();
   });
