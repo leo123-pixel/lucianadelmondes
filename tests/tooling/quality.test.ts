@@ -25,7 +25,8 @@ afterAll(() => {
   rmSync(workDir, { recursive: true, force: true });
 });
 
-describe("tooling", () => {
+// Lint e Prettier sobem processos próprios: com a suíte em paralelo passam dos 5 s padrão.
+describe("tooling", { timeout: 60_000 }, () => {
   it("tsconfig is strict", () => {
     const configPath = path.join(root, "tsconfig.json");
     const parsed = ts.parseConfigFileTextToJson(configPath, readFileSync(configPath, "utf8"));

@@ -320,8 +320,8 @@ T19
 
 **Done when**:
 
-- [ ] `tests/tooling/require-supabase.test.ts` cobre C23
-- [ ] Gate check passes: `pnpm test`
+- [x] `tests/tooling/require-supabase.test.ts` cobre C23
+- [x] Gate check passes: `pnpm test`
 
 **Tests**: unit
 **Gate**: quick
