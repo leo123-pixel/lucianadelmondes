@@ -48,8 +48,10 @@
   --text-assinatura--line-height: 1;
 
   /* Espaços de layout. O espaçamento base do Tailwind (0.25rem) continua valendo. */
-  --spacing-gutter: 2rem;
-  --spacing-section: 8.125rem;
+  /* 20 px no celular (captura mobile) até 32 px em 1440 px. */
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 1.6vw, 2rem);
+  /* 64 px no celular até 130 px em 1440 px. */
+  --spacing-section: clamp(4rem, 1rem + 8vw, 8.125rem);
   --spacing-section-sm: 4.5rem;
   --container-site: 82.5rem;
   --container-prose: 47.5rem;

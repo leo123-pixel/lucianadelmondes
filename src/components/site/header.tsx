@@ -25,9 +25,13 @@ export function Header({ nav = MAIN_NAV, cta = BOOKING_CTA }: HeaderProps) {
         <HeaderNav items={nav} />
         <div className="flex items-center gap-3">
           <FontSizeToggle />
-          <Button href={cta.href} className="hidden min-h-[46px]! px-[22px]! lg:inline-flex">
-            {cta.label}
-          </Button>
+          {/* O contêiner esconde o CTA no mobile: `hidden` no próprio Button disputaria
+              com o `inline-flex` da base. */}
+          <div className="hidden lg:block">
+            <Button href={cta.href} className="min-h-[46px]! px-[22px]!">
+              {cta.label}
+            </Button>
+          </div>
           <MobileMenu items={nav} cta={cta} className="lg:hidden" />
         </div>
       </div>

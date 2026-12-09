@@ -573,9 +573,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `e2e/design-system.spec.ts` confere a presença de cada componente; fotos de C8 e C9 tiradas
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `e2e/design-system.spec.ts` confere a presença de cada componente; fotos de C8 e C9 tiradas
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: full

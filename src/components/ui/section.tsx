@@ -32,8 +32,13 @@ export function Section({
   ...rest
 }: SectionProps) {
   return (
-    <section data-surface={surface} className={cx(spacings[spacing], className)} {...rest}>
-      {contained ? <div className="mx-auto max-w-site px-gutter">{children}</div> : children}
+    <section
+      data-surface={surface}
+      className={cx(spacings[spacing], contained && "px-gutter", className)}
+      {...rest}
+    >
+      {/* Como na captura: 1320 px de conteúdo, com a margem lateral por fora. */}
+      {contained ? <div className="mx-auto max-w-site">{children}</div> : children}
     </section>
   );
 }
