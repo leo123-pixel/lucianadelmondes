@@ -349,9 +349,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `track.test.ts` confere o objeto gravado
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `track.test.ts` confere o objeto gravado
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
