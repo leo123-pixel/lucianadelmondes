@@ -145,9 +145,9 @@ T24 → T26
 
 **Done when**:
 
-- [ ] `tests/design/motion.test.ts` cobre C30 e C32 lendo o CSS com postcss
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `tests/design/motion.test.ts` cobre C30 e C32 lendo o CSS com postcss
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick

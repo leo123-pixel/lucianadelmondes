@@ -1,0 +1,115 @@
+/*
+ * Movimento. Os efeitos de rolagem só existem onde o navegador entende
+ * animation-timeline: view() e a pessoa não pediu movimento reduzido;
+ * fora disso, o conteúdo aparece parado e visível.
+ */
+
+@keyframes revela {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Anéis de som em volta do símbolo da orelha. */
+@keyframes ondas {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Símbolo da orelha flutuando. */
+@keyframes orelha-flutua {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+/* Faixa de queixas: a lista vem duplicada, então meio trajeto fecha o laço. */
+@keyframes faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Curva do audiograma sendo desenhada (pathLength="1"). */
+@keyframes desenha-curva {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Pulso do botão de WhatsApp. */
+@keyframes pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgb(214 169 76 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgb(214 169 76 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-ondas {
+    animation: ondas 3.6s ease-out infinite;
+  }
+
+  .anim-orelha-flutua {
+    animation: orelha-flutua 6s ease-in-out infinite;
+  }
+
+  .anim-faixa {
+    animation: faixa 40s linear infinite;
+  }
+
+  .anim-faixa:hover,
+  .anim-faixa:focus-within {
+    animation-play-state: paused;
+  }
+
+  .anim-pulso {
+    animation: pulso 2.4s ease-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: revela linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .desenha-curva {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: desenha-curva linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 50%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
