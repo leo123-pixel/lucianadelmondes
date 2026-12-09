@@ -1,6 +1,6 @@
 # E1 Design system Specification
 
-**Approved**: pendente (aguarda Q2, Q12 e Q16 de `docs/plan/QUESTIONS-AND-RISKS.md`)
+**Approved**: 2026-12-09 - user: "ok para as recomendações, pode seguir"
 
 ## Problem Statement
 
@@ -27,15 +27,15 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Manual de Marca e BRAND.md ausentes (Q2) | Paleta e fontes do PRD, seção Identidade visual | Única fonte disponível; revisar quando o Manual chegar | n |
-| Logo oficial ausente (Q2) | Logotipo textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel, componente `Logo` trocável | A captura mostra a imagem quebrada; nada é inventado no lugar da logo | n |
+| Manual de Marca e BRAND.md ausentes (Q2) | Paleta e fontes do PRD, seção Identidade visual | Única fonte disponível; revisar quando o Manual chegar | y (AD-019) |
+| Logo oficial ausente (Q2) | Logotipo textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel, componente `Logo` trocável | A captura mostra a imagem quebrada; nada é inventado no lugar da logo | y (AD-019) |
 | Selo Beltone ausente | Componente `SeloBeltone` com placeholder "[SELO OFICIAL BELTONE]", como na captura | Regra de marca Beltone: só arte aprovada | y (PRD) |
-| Texto do rodapé sobre teleconsulta (Q12) | "Teleconsulta para todo o MS" | É o que a captura da Home mostra | n |
-| Controle de aumentar fonte (Q16) | Botão "A+" no Header, alterna 100% e 112,5%, guardado em `localStorage` | RT-08 pede a opção; nenhuma tela a desenha | n |
+| Texto do rodapé sobre teleconsulta (Q12) | "Teleconsulta para todo o MS" | É o que a captura da Home mostra; a cliente ainda pode ajustar | y |
+| Controle de aumentar fonte (Q16) | Botão "A+" no Header, alterna 100% e 112,5%, guardado em `localStorage` | RT-08 pede a opção; nenhuma tela a desenha | y (AD-018) |
 | Estilo | Tailwind CSS com tokens no tema | Prompt, seção 3 | y (prompt) |
 | Uso de Italianno | Um componente `Assinatura` que só pode aparecer uma vez por página; teste de varredura conta ocorrências | Regra do Manual citada no prompt | y (prompt) |
 
-**Open questions:** Q2, Q12 e Q16, listadas acima com `n`.
+**Open questions:** none - all resolved or logged above.
 
 ---
 
@@ -183,8 +183,8 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 
 | Source shows | Product shows | Confirmed |
 | --- | --- | --- |
-
-None yet. As diferenças em discussão (Q12, Q16) entram aqui quando respondidas, cada uma com seu AD-NNN.
+| Header sem controle de fonte | Header com o botão "A+" | y - AD-018 |
+| Logo como imagem (quebrada na captura) | Logotipo textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel até a logo oficial chegar | y - AD-019 |
 
 ## Sources
 

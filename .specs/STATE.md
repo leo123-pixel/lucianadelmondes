@@ -2,7 +2,7 @@
 
 ## Decisions
 
-### AD-001
+### AD-001 · active
 - **Decision**: O site roda em Next.js (App Router, TypeScript estrito) com Supabase (Postgres, Auth, Storage) na Vercel, e-mail transacional pela Resend.
 - **Reason**: Definido no PRD (RT-01) e no prompt da Onbind.
 - **Trade-off**: Dependência de três fornecedores gerenciados em troca de não operar servidor.
@@ -10,7 +10,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-002
+### AD-002 · active
 - **Decision**: O catálogo Beltone não tem coluna de preço nem de condição comercial, e nenhuma Server Action aceita esses campos.
 - **Reason**: CFFa, Código de Ética art. 37, I, e PRD VT-04. Sem o campo, o erro não tem onde acontecer.
 - **Trade-off**: Se a regra mudar, exige migration.
@@ -18,7 +18,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-003
+### AD-003 · active
 - **Decision**: Existe uma única lista de termos proibidos, em `src/lib/compliance/forbidden-terms.ts`, com uma lista de exceções. A varredura do HTML na CI e a validação ao salvar no admin usam a mesma função.
 - **Reason**: Prompt, seção 6 (VT-04, BL-05). Duas listas divergiriam.
 - **Trade-off**: Termos legítimos em contexto de saúde ("promoção da saúde auditiva") precisam entrar nas exceções, revisadas pela Onbind.
@@ -26,7 +26,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-004
+### AD-004 · active
 - **Decision**: Instantes ficam em `timestamptz` (UTC). Toda regra de agenda (dia da semana, horário de atendimento, antecedência, prazo de reagendamento) é calculada no fuso `America/Campo_Grande`.
 - **Reason**: Prompt, seção 3. O servidor da Vercel roda em UTC.
 - **Trade-off**: Todo teste de agenda precisa fixar o fuso.
@@ -34,7 +34,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-005
+### AD-005 · active
 - **Decision**: Agendamento duplo é impedido no banco por uma constraint de exclusão (`btree_gist`, `tstzrange`) em `appointments`, além da checagem na aplicação.
 - **Reason**: Prompt, E5. Duas pessoas podem escolher o mesmo horário ao mesmo tempo; só o banco garante.
 - **Trade-off**: A aplicação precisa traduzir o erro de violação em "este horário acabou de ser reservado".
@@ -42,7 +42,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-006
+### AD-006 · active
 - **Decision**: Os dados da clínica vivem na linha única de `settings`, com `content/site.ts` como fallback. O número do CRFa e o título "Especialista em Audiologia" são flags desligadas por padrão.
 - **Reason**: Decisão da cliente de 2026-12-09 (CRFa fora do site) e CFFa art. 7, I.
 - **Trade-off**: Rodapé e schema dependem de leitura do banco; o fallback cobre falha.
@@ -50,7 +50,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-007
+### AD-007 · active
 - **Decision**: Páginas institucionais ficam no código; blog, agenda, catálogo, leads e depoimentos ficam no banco. Páginas públicas são estáticas e revalidadas por tag quando o admin publica.
 - **Reason**: PRD RT-09 e meta de Lighthouse ≥ 90.
 - **Trade-off**: Mudar texto institucional exige deploy.
@@ -58,7 +58,7 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
-### AD-008
+### AD-008 · active
 - **Decision**: O rate limit (login, agendamento, lead) usa uma tabela `rate_limits` no próprio Postgres, com janela fixa.
 - **Reason**: Volume baixo de uma clínica. Evita um quarto fornecedor (Redis).
 - **Trade-off**: Uma ida ao banco por requisição limitada.
@@ -66,13 +66,101 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-009 · active
+- **Decision**: Testes com Vitest (unidade e integração), Playwright (e2e, varredura CFFa, axe) e pgTAP via `supabase test db` (RLS).
+- **Reason**: Q3: "Quais testes usamos?" Opção escolhida: a recomendada. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: Três ferramentas para manter na CI.
+- **Scope**: Todas as features.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-010 · active
+- **Decision**: Contas de Supabase, Vercel, Resend e Google ficam na organização da Onbind, com a clínica como membro.
+- **Reason**: Q4: "Contas em nome da Onbind ou da clínica?" Opção escolhida: Onbind, transferível depois. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: A clínica depende da Onbind para acessar o painel das contas até a transferência.
+- **Scope**: e00-fundacao, e06, e08.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-011 · active
+- **Decision**: Ajustes de texto em relação às telas: "Começo pela sua história" vira "Começamos pela sua história"; a frase "Sem compromisso de compra." sai do formulário do modelo; o título "Conversas recuperadas" vira "Quem já passou por aqui"; todo depoimento usa primeiro nome e cidade, nunca empresa.
+- **Reason**: Q5, Q6, Q10 e Q11: voz institucional em "nós", sem vocabulário de venda, sem promessa de resultado (CFFa art. 11) e RF-06. Opções escolhidas: as recomendadas. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: O texto diverge da captura nesses quatro pontos.
+- **Scope**: e02-paginas-institucionais, e03-vitrine-publica.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-012 · active
+- **Decision**: Filtros da vitrine: Todos, Discretos, Recarregáveis, Conectam ao celular e um grupo "Grau de perda" (leve, moderada, severa, profunda) no lugar de "Perdas profundas". Nível de tecnologia aparece no card, sem filtro.
+- **Reason**: Q7: a tela e o PRD pedem filtros diferentes. Opção escolhida: a recomendada. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: Nível de tecnologia não filtra.
+- **Scope**: e03-vitrine-publica.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-013 · active
+- **Decision**: Tipos de atendimento vêm do banco; o fluxo público mostra só os marcados como agendáveis online, começando pelos 4 da tela (avaliação 40 min, adaptação 60 min, retorno 30 min, tampão 30 min). Teleconsulta é modalidade, não tipo.
+- **Reason**: Q8: a tela mostra 4 tipos e o PRD lista 7. Opção escolhida: a recomendada. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: Os outros 3 tipos só entram por agendamento manual até a clínica liberar.
+- **Scope**: e04, e05, e08.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-014 · active
+- **Decision**: O blog tem 6 categorias: as 5 da tela mais "Tecnologia em aparelhos auditivos".
+- **Reason**: Q9: o PRD acrescenta uma categoria que a tela não mostra. Opção escolhida: seguir o PRD. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: A tela do editor ganha uma opção a mais.
+- **Scope**: e04, e10, e11.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-015 · active
+- **Decision**: O clique em "Quero conhecer este aparelho" no WhatsApp é só evento de analytics com o modelo; lead no banco nasce apenas do formulário com aceite LGPD.
+- **Reason**: Q13: sem formulário não há nome nem aceite. Opção escolhida: a recomendada. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: Leads vindos só do WhatsApp não aparecem na caixa de leads; a clínica os vê no próprio WhatsApp.
+- **Scope**: e03, e09, e13.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-016 · active
+- **Decision**: O papel recepção só lê a vitrine; edita agenda, pacientes e leads.
+- **Reason**: Q14: o PRD não diz se a recepção edita a vitrine. Opção escolhida: só leitura. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: A Luciana é a única a mudar o catálogo.
+- **Scope**: e04, e09.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-017 · active
+- **Decision**: A sincronização com o Google Agenda fica na Etapa 2; o motor de slots já considera a tabela `external_busy` desde a Etapa 1.
+- **Reason**: Q15: "Google Agenda entra na Etapa 1?" Opção escolhida: Etapa 2. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: Até a Etapa 2, compromissos fora do sistema precisam virar bloqueio manual.
+- **Scope**: e05, e08.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-018 · active
+- **Decision**: O Header ganha um botão "A+" que alterna o tamanho da fonte entre 100% e 112,5% e lembra a escolha.
+- **Reason**: Q16: RT-08 pede a opção e nenhuma tela a desenha. Opção escolhida: botão "A+" no Header. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: O Header tem um controle que a captura não mostra.
+- **Scope**: e01-design-system.
+- **Date**: 2026-12-09
+- **Status**: active
+
+### AD-019 · active
+- **Decision**: Enquanto a logo oficial e o Manual não chegam, o site usa um logotipo textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel, num componente `Logo` trocável, e só a paleta e as fontes do PRD.
+- **Reason**: Q2: arquivos de marca ausentes. Opção escolhida: seguir com o PRD e trocar quando os arquivos chegarem. Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: Revisão visual depois que o Manual chegar.
+- **Scope**: e01-design-system e todas as páginas.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
-- **Feature**: planejamento geral; `.specs/features/e00-fundacao` e `e01-design-system`
-- **Phase / Task**: Specify. Specs aguardam respostas e aprovação.
+- **Feature**: `.specs/features/e00-fundacao` e `e01-design-system`
+- **Phase / Task**: Tasks. Specs aprovados; `tasks.md` de E0 e E1 aguardam aprovação.
 - **Completed**: none
 - **In-progress** (file:line): none
-- **Next step**: Registrar as respostas de `docs/plan/QUESTIONS-AND-RISKS.md` nos specs, obter aprovação de E0, escrever `tasks.md` de E0.
-- **Blockers**: arquivos de marca, Beltone e briefing ausentes; repositório remoto no GitHub não criado.
+- **Next step**: Com os tasks aprovados, rodar `validate_tasks.py --execute` e começar E0 T1.
+- **Blockers**: repositório remoto no GitHub (Q1); arquivos de marca, Beltone e briefing (Q2); contas da Onbind para as tarefas de infraestrutura remota.
 - **Uncommitted files**: none
 - **Branch**: main

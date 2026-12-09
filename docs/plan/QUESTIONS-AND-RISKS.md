@@ -1,8 +1,10 @@
 # Perguntas e riscos
 
-**Status**: aberto (2026-12-09). Cada resposta vai para o `spec.md` do épico ou para `.specs/STATE.md` no mesmo dia.
+**Status**: Q3 a Q16 respondidas em 2026-12-09 ("ok para as recomendações, pode seguir"), registradas como AD-009 a AD-019 em `.specs/STATE.md`. Q1 e Q2 continuam abertas. Cada resposta vai para o `spec.md` do épico ou para `.specs/STATE.md` no mesmo dia.
 
-## Perguntas que bloqueiam a aprovação dos specs
+## Perguntas
+
+As recomendações abaixo valem como decisão, exceto Q1 e Q2, que dependem de uma ação de vocês.
 
 Cada uma traz a recomendação primeiro.
 

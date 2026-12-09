@@ -1,6 +1,6 @@
 # E0 Fundação Specification
 
-**Approved**: pendente (aguarda Q1, Q3 e Q4 de `docs/plan/QUESTIONS-AND-RISKS.md`)
+**Approved**: 2026-12-09 - user: "ok para as recomendações, pode seguir"
 
 ## Problem Statement
 
@@ -27,15 +27,15 @@ O repositório tem só documentação. Antes de qualquer página, a Onbind preci
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Gerenciador de pacotes | pnpm | Rápido e com lockfile determinístico; a Vercel suporta | n |
-| Ferramentas de teste (Q3) | Vitest, Testing Library, Playwright, pgTAP via `supabase test db` | Cobrem unidade, e2e, varredura CFFa, axe e RLS | n |
-| Versão do Next.js | Última estável no momento do `create-next-app` | Prompt não fixa versão | n |
-| Repositório remoto (Q1) | `plenitude-centro-auditivo`, privado, na organização da Onbind | PRD RT-01: "repositório no GitHub da Onbind" | n |
-| Titular das contas (Q4) | Organização da Onbind, clínica como membro | Facilita operação e transferência | n |
+| Gerenciador de pacotes | pnpm | Rápido e com lockfile determinístico; a Vercel suporta | y |
+| Ferramentas de teste (Q3) | Vitest, Testing Library, Playwright, pgTAP via `supabase test db` | Cobrem unidade, e2e, varredura CFFa, axe e RLS | y (AD-009) |
+| Versão do Next.js | Última estável no momento do `create-next-app` | Prompt não fixa versão | y |
+| Repositório remoto (Q1) | `plenitude-centro-auditivo`, privado, na organização da Onbind | PRD RT-01: "repositório no GitHub da Onbind". O nome está aceito; a criação depende da Onbind | y (criação pendente, Q1) |
+| Titular das contas (Q4) | Organização da Onbind, clínica como membro | Facilita operação e transferência | y (AD-010) |
 | CI | GitHub Actions | Repositório no GitHub | y (PRD RT-01) |
-| Estrutura de pastas | `src/` com `app/`, `components/`, `content/`, `lib/`, `emails/` (ver `docs/plan/ROUTES.md`) | Separa rotas de lógica testável | n |
+| Estrutura de pastas | `src/` com `app/`, `components/`, `content/`, `lib/`, `emails/` (ver `docs/plan/ROUTES.md`) | Separa rotas de lógica testável | y |
 
-**Open questions:** Q1, Q3 e Q4, listadas acima com `n`.
+**Open questions:** none - all resolved or logged above. As tarefas que precisam do GitHub remoto e das contas ficam na última fase e só rodam com elas.
 
 ---
 

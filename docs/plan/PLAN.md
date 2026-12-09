@@ -1,6 +1,6 @@
 # Plano · Site Plenitude Centro Auditivo
 
-**Status**: rascunho para aprovação (2026-12-09). Nenhum código de produto foi escrito.
+**Status**: specs de E0 e E1 aprovados em 2026-12-09; tarefas de E0 e E1 aguardam aprovação. Nenhum código de produto foi escrito.
 **Método**: skill `tlc-spec-driven` (vendorizada em `.claude/skills/tlc-spec-driven`).
 **Fontes**: `docs/PRD.md`, `docs/design/telas.dc.html` (capturas em `docs/design/captures/`), `docs/prompt-claude-code.md`. Faltam `docs/brand/`, `docs/beltone/` e `docs/briefing/` (ver `QUESTIONS-AND-RISKS.md`).
 
@@ -24,7 +24,7 @@ Cada épico vira uma feature em `.specs/features/`. O ciclo de cada feature é:
 3. **Tasks**: `tasks.md` com tarefas atômicas (um componente, uma função ou um endpoint cada), `Done when`, `Tests`, `Gate` e uma prova por critério. Para e pede aprovação.
 4. **Execute**: uma tarefa por vez, gate verde, um commit por tarefa com o ID da tarefa.
 
-O backlog abaixo é o nível de épico e tarefa. As subtarefas atômicas (T1, T2...) nascem no `tasks.md` de cada feature, depois que o `spec.md` dela é aprovado. Os specs de E0 e E1 já estão escritos e aguardam suas respostas.
+O backlog abaixo é o nível de épico e tarefa. As subtarefas atômicas (T1, T2...) nascem no `tasks.md` de cada feature, depois que o `spec.md` dela é aprovado. Os specs de E0 e E1 estão aprovados; os `tasks.md` deles aguardam aprovação.
 
 ## Épicos e ordem de entrega
 

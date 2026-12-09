@@ -1,0 +1,778 @@
+# E1 Design system Tasks
+
+## Execution Protocol (MANDATORY -- do not skip)
+
+Implement these tasks with the `tlc-spec-driven` skill: **activate it by name and follow its Execute flow and Critical Rules.** Do not search for skill files by filesystem path. The skill is the source of truth for the full flow (per-task cycle, sub-agent delegation, the walk, check_proofs, the Verifier and the screens sub-agent).
+
+**If the skill cannot be activated, STOP and tell the user - do not proceed without it.**
+
+---
+
+**Design**: `.specs/features/e01-design-system/design.md`
+**Status**: Draft
+**Approved**: pendente
+**Build**: `pnpm build; pnpm typecheck; pnpm lint`
+**Run unit**: `pnpm exec vitest run --reporter=verbose`
+**Run e2e**: `pnpm exec playwright test --reporter=list`
+
+Depende de E0 Fases 1 e 2 concluídas (app, Vitest, Playwright, `src/env.ts`).
+
+---
+
+## Test Coverage Matrix
+
+> Generated from project guidelines and spec - confirm before Execute. Guidelines found: `CLAUDE.md`, AD-009, `tasks.md` de E0.
+
+| Code Layer | Required Test Type | Coverage Expectation | Location Pattern | Run Command |
+| --- | --- | --- | --- | --- |
+| Tokens e CSS | unit | Cada critério de token e de movimento lido do CSS | `tests/design/*.test.ts` | `pnpm test` |
+| Lib (`settings`, `track`, `forbidden-terms`, `design-system`) | unit | Todos os ramos; 1:1 com os critérios; um caso por termo proibido | `src/lib/**/*.test.ts` | `pnpm test` |
+| Componentes | unit (Testing Library) | Cada controle exercido pelo gesto do critério; variantes e flags | `src/components/**/*.test.tsx` | `pnpm test` |
+| Regras que só a renderização mostra | e2e | Cada critério renderizado, em 1440 e 390 px | `e2e/*.spec.ts` | `pnpm test:e2e` |
+| Telas com captura | browser | Foto na largura da captura, julgada pelo sub-agente de telas | `captures/*.running.png` | - |
+
+## Gate Check Commands
+
+| Gate Level | When to Use | Command |
+| --- | --- | --- |
+| Quick | Tarefas só com testes unitários | `pnpm test` |
+| Full | Tarefas com e2e | `pnpm test && pnpm test:e2e` |
+| Build | Fim de fase | `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test` |
+
+---
+
+## Execution Plan
+
+Phases are ordered and run sequentially - each phase completes before the next begins, and tasks within a phase execute in order.
+
+### Phase 1: Fundamentos
+
+```
+T1 → T2 → T4
+T1 → T3
+T5
+```
+
+### Phase 2: Primitivos
+
+```
+T7 → T8
+T7 → T9
+T6
+T10
+```
+
+### Phase 3: Estrutura do site
+
+```
+T11 → T12 → T19
+T18 → T19
+T14 → T17
+T15 → T17
+T16 → T17
+T12 → T20
+T13 → T20
+```
+
+### Phase 4: Componentes de conteúdo
+
+```
+T21
+T22
+T23
+```
+
+### Phase 5: Montagem e verificação
+
+```
+T24 → T25
+T24 → T26
+```
+
+---
+
+## Task Breakdown
+
+### Phase 1: Fundamentos · tarefas
+
+### T1: Tokens da marca
+
+**What**: As 7 cores do Manual, superfícies `data-surface` com o token semântico `--color-accent-text`, espaços, raios, sombras e escala tipográfica em `@theme`.
+**Where**: `src/app/globals.css`
+**Depends on**: None
+**Reuses**: CSS gerado em E0-T1
+**Requirement**: DS-01
+
+**Done when**:
+
+- [ ] `tests/design/tokens.test.ts` cobre C1
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): tokens da marca [E1-01/T1]`
+
+---
+
+### T2: Fontes da marca
+
+**What**: Cinzel, Cormorant Garamond, Jost e Italianno via `next/font/google`, só nos pesos de `design.md`, aplicadas no layout raiz.
+**Where**: `src/app/fonts.ts`
+**Depends on**: T1
+**Reuses**: -
+**Requirement**: DS-01
+
+**Done when**:
+
+- [ ] `src/app/fonts.test.ts` cobre C2
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): fontes da marca [E1-02/T2]`
+
+---
+
+### T3: Utilitários de movimento
+
+**What**: `.reveal` com `animation-timeline: view()` só dentro de `@supports` e `prefers-reduced-motion: no-preference`; keyframes `ondas`, `orelha-flutua`, `faixa`, `desenha-curva`; regra global que zera animação e transição com movimento reduzido.
+**Where**: `src/styles/motion.css`
+**Depends on**: T1
+**Reuses**: -
+**Requirement**: DS-04
+
+**Done when**:
+
+- [ ] `tests/design/motion.test.ts` cobre C30 e C32 lendo o CSS com postcss
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): utilitários de movimento [E1-03/T3]`
+
+---
+
+### T4: Página /design-system atrás de flag
+
+**What**: `isDesignSystemEnabled(env)` e a página com a paleta e a escala tipográfica; responde 404 sem `ENABLE_DESIGN_SYSTEM=1`. O Playwright liga a flag.
+**Where**: `src/app/design-system/page.tsx`
+**Depends on**: T2
+**Reuses**: `src/env.ts`
+**Requirement**: DS-01
+
+**Done when**:
+
+- [ ] `src/lib/design-system.test.ts` cobre a flag; `e2e/design-system.spec.ts` abre a página com 200
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `feat(e01): página design-system [E1-16/T4]`
+
+---
+
+### T5: Lista única de termos proibidos
+
+**What**: `FORBIDDEN_TERMS`, `ALLOWED_PHRASES` e `findForbiddenTerms(text)` com posição, normalizando caixa e acento (AD-003).
+**Where**: `src/lib/compliance/forbidden-terms.ts`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-06
+
+**Done when**:
+
+- [ ] `src/lib/compliance/forbidden-terms.test.ts` cobre C36 a C39 com um caso por termo
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): termos proibidos [E1-15/T5]`
+
+---
+
+### Phase 2: Primitivos · tarefas
+
+### T6: Botão
+
+**What**: `Button` com variantes primary, outline e link com seta; `<a>` quando há `href`; altura mínima 44 px; foco visível.
+**Where**: `src/components/ui/button.tsx`
+**Depends on**: None
+**Reuses**: tokens de T1
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `button.test.tsx` cobre C10
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): botão [E1-04/T6]`
+
+---
+
+### T7: Section
+
+**What**: `Section` com `surface` dark ou light, que define `data-surface` e o fundo.
+**Where**: `src/components/ui/section.tsx`
+**Depends on**: None
+**Reuses**: tokens de T1
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `section.test.tsx` confere o `data-surface` de cada superfície
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): section [E1-05/T7]`
+
+---
+
+### T8: Eyebrow e FioDourado
+
+**What**: `Eyebrow` (Jost, caixa alta, espaçado) e `FioDourado` (linha ouro).
+**Where**: `src/components/ui/eyebrow.tsx`
+**Depends on**: T7
+**Reuses**: `Section`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `eyebrow.test.tsx` confere texto e papel decorativo do fio (`aria-hidden`)
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): eyebrow e fio dourado [E1-05/T8]`
+
+---
+
+### T9: Card
+
+**What**: `Card` nos tons light, dark e featured, como nas capturas.
+**Where**: `src/components/ui/card.tsx`
+**Depends on**: T7
+**Reuses**: `Section`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `card.test.tsx` confere as três variantes
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): card [E1-09/T9]`
+
+---
+
+### T10: Assinatura
+
+**What**: `Assinatura` em Italianno com `data-assinatura`.
+**Where**: `src/components/ui/assinatura.tsx`
+**Depends on**: None
+**Reuses**: fontes de T2
+**Requirement**: DS-01
+
+**Done when**:
+
+- [ ] `assinatura.test.tsx` cobre C6
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): assinatura [E1-02/T10]`
+
+---
+
+### Phase 3: Estrutura do site · tarefas
+
+### T11: Dados da clínica
+
+**What**: `content/site.ts` com nome, CNPJ, responsável, telefones, WhatsApp, e-mail, endereço, Instagram, assinatura e as flags `show_crfa` e `show_specialist_title` desligadas.
+**Where**: `src/content/site.ts`
+**Depends on**: None
+**Reuses**: `docs/PRD.md`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `site.test.ts` confere CNPJ, telefones e flags desligadas
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): dados da clínica [E2-01/T11]`
+
+---
+
+### T12: Leitura de settings com fallback
+
+**What**: `getPublicSettings(fetcher?)` tenta o banco e devolve `content/site.ts` em qualquer erro.
+**Where**: `src/lib/settings.ts`
+**Depends on**: T11
+**Reuses**: `src/lib/supabase/server.ts`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `settings.test.ts` cobre C40
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): settings com fallback [E2-01/T12]`
+
+---
+
+### T13: Evento de analytics
+
+**What**: `track(event, params)` que grava em `window.dataLayer`.
+**Where**: `src/lib/analytics/track.ts`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `track.test.ts` confere o objeto gravado
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): track de analytics [E1-08/T13]`
+
+---
+
+### T14: Logo provisória
+
+**What**: `Logo` textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel, link para `/` (AD-019).
+**Where**: `src/components/site/logo.tsx`
+**Depends on**: None
+**Reuses**: fontes de T2
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `logo.test.tsx` confere texto e link
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): logo provisória [E1-06/T14]`
+
+---
+
+### T15: Controle de tamanho de fonte
+
+**What**: `FontSizeToggle` (client) alterna `data-font-scale` no `<html>` e grava em `localStorage`; `FontSizeScript` aplica a escolha antes da primeira pintura (AD-018).
+**Where**: `src/components/site/font-size-toggle.tsx`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-05
+
+**Done when**:
+
+- [ ] `font-size-toggle.test.tsx` cobre C33 e C34
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): controle de fonte [E1-14/T15]`
+
+---
+
+### T16: Menu mobile
+
+**What**: `MobileMenu` (client): diálogo com foco preso, Esc fecha e o foco volta ao botão; sem JS, vira `<details>`.
+**Where**: `src/components/site/mobile-menu.tsx`
+**Depends on**: None
+**Reuses**: `Button`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `mobile-menu.test.tsx` cobre C14
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): menu mobile [E1-06/T16]`
+
+---
+
+### T17: Header
+
+**What**: `Header` com Logo, links na ordem da captura, `FontSizeToggle`, CTA "Agendar avaliação" para `/agendar` e `MobileMenu` abaixo de 1024 px.
+**Where**: `src/components/site/header.tsx`
+**Depends on**: T14, T15, T16
+**Reuses**: `Button`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `header.test.tsx` cobre C13
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): header [E1-06/T17]`
+
+---
+
+### T18: Selo Beltone
+
+**What**: `SeloBeltone` com o placeholder "[SELO OFICIAL BELTONE]" até a arte oficial.
+**Where**: `src/components/site/selo-beltone.tsx`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-03
+
+**Done when**:
+
+- [ ] `selo-beltone.test.tsx` cobre C26
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): selo beltone [E1-11/T18]`
+
+---
+
+### T19: Footer
+
+**What**: `Footer` com navegação, atendimento, redes, bloco Beltone separado e a linha de identificação CFFa com as flags.
+**Where**: `src/components/site/footer.tsx`
+**Depends on**: T12, T18
+**Reuses**: `Eyebrow`, `getPublicSettings`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `footer.test.tsx` cobre C15 a C18
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): footer [E1-07/T19]`
+
+---
+
+### T20: WhatsApp flutuante
+
+**What**: `WhatsAppButton` (client) com link `wa.me` e mensagem da página, e `track("whatsapp_click", { path })` no clique.
+**Where**: `src/components/site/whatsapp-button.tsx`
+**Depends on**: T12, T13
+**Reuses**: `track`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `whatsapp-button.test.tsx` cobre C20 e C21
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): whatsapp flutuante [E1-08/T20]`
+
+---
+
+### Phase 4: Componentes de conteúdo · tarefas
+
+### T21: Audiograma
+
+**What**: `Audiograma` em SVG com as frequências 250 a 8k Hz, legenda, `role="img"`, descrição em texto e a classe de desenho da curva.
+**Where**: `src/components/site/audiograma.tsx`
+**Depends on**: None
+**Reuses**: keyframes de T3
+**Requirement**: DS-03
+
+**Done when**:
+
+- [ ] `audiograma.test.tsx` cobre C22 e C23
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): audiograma [E1-10/T21]`
+
+---
+
+### T22: CardModelo
+
+**What**: `CardModelo` com imagem, rótulo, nome, resumo e link para `/aparelhos-auditivos/<slug>`; o tipo das props não tem preço.
+**Where**: `src/components/site/card-modelo.tsx`
+**Depends on**: None
+**Reuses**: `Card`
+**Requirement**: DS-03
+
+**Done when**:
+
+- [ ] `card-modelo.test.tsx` cobre C24 (com `expectTypeOf`) e C25
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): card modelo [E1-12/T22]`
+
+---
+
+### T23: Faixa de queixas
+
+**What**: `FaixaQueixas` (client) em loop CSS, cópia duplicada com `aria-hidden`, pausa em hover e foco.
+**Where**: `src/components/site/faixa-queixas.tsx`
+**Depends on**: None
+**Reuses**: keyframes de T3
+**Requirement**: DS-03
+
+**Done when**:
+
+- [ ] `faixa-queixas.test.tsx` cobre C27
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `feat(e01): faixa de queixas [E1-13/T23]`
+
+---
+
+### Phase 5: Montagem e verificação · tarefas
+
+### T24: Montagem do /design-system
+
+**What**: A página mostra Header, Footer, botões, cards, Eyebrow, Assinatura, Audiograma, CardModelo, SeloBeltone, FaixaQueixas e WhatsApp, em superfícies escura e clara, com `.reveal`.
+**Where**: `src/app/design-system/page.tsx`
+**Depends on**: None
+**Reuses**: todos os componentes de E1
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] `e2e/design-system.spec.ts` confere a presença de cada componente; fotos de C8 e C9 tiradas
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `feat(e01): monta design-system [E1-16/T24]`
+
+---
+
+### T25: Acessibilidade com axe
+
+**What**: Teste axe em 1440 px e 390 px da página `/design-system`.
+**Where**: `e2e/design-system-a11y.spec.ts`
+**Depends on**: T24
+**Reuses**: `@axe-core/playwright`
+**Requirement**: DS-02
+
+**Done when**:
+
+- [ ] Zero violação séria ou crítica
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `feat(e01): axe no design-system [E1-04/T25]`
+
+---
+
+### T26: Regras renderizadas
+
+**What**: Testes e2e das regras que só a página renderizada mostra: Cinzel, 18 px, ouro sobre claro, Assinatura única, alvos de 44 px, foco, "Dra.", movimento reduzido, `view()`, pausa da faixa, fonte antes da pintura, sem JS e 320 px.
+**Where**: `e2e/rendered.spec.ts`
+**Depends on**: T24
+**Reuses**: -
+**Requirement**: DS-01
+
+**Done when**:
+
+- [ ] Cobre C3, C4, C5, C7, C11, C12, C19, C28, C29, C31, C35, C41 e C42
+- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: build
+**Commit**: `feat(e01): regras renderizadas [E1-01/T26]`
+
+---
+
+## Checks
+
+**C1** - O tema define exatamente as 7 cores do Manual com os hex do spec (DS-01, AC 1)
+Proof: run unit | ✓ tokens theme defines exactly the seven brand colors
+
+**C2** - As fontes carregam só os pesos listados em `design.md` (DS-01, AC 2)
+Proof: run unit | ✓ fonts loads only the listed weights
+
+**C3** - Títulos renderizam em Cinzel, caixa alta, peso 400 (DS-01, AC 3)
+Proof: run e2e | ✓ rendered headings use Cinzel uppercase weight 400
+
+**C4** - Texto de leitura renderiza com 18 px ou mais (DS-01, AC 4)
+Proof: run e2e | ✓ rendered body text is at least 18px
+
+**C5** - Nenhum texto renderizado em ouro `#D6A94C` sobre fundo off-white (DS-01, AC 5)
+Proof: run e2e | ✓ rendered no ouro text on a light surface
+
+**C6** - `Assinatura` renderiza Italianno com `data-assinatura` (DS-01, AC 6)
+Proof: run unit | ✓ assinatura renders Italianno with data-assinatura
+
+**C7** - Cada página tem no máximo uma `Assinatura` (DS-01, AC 6)
+Proof: run e2e | ✓ rendered assinatura appears at most once per page
+
+**C8** - Em 1440 px, Header, botões, cards e Footer seguem `captures/home-desktop.png` (DS-02, AC 1)
+Proof: browser captures/home-desktop.running.png
+
+**C9** - Em 390 px, Header, botões, cards e Footer seguem `captures/home-mobile.png` (DS-02, AC 2)
+Proof: browser captures/home-mobile.running.png
+
+**C10** - `Button` tem as variantes primary, outline e link (DS-02, AC 3)
+Proof: run unit | ✓ button renders primary outline and link variants
+
+**C11** - Todo botão e link interativo mede ao menos 44 × 44 px (DS-02, AC 3)
+Proof: run e2e | ✓ rendered every button and link is at least 44px
+
+**C12** - Foco por teclado mostra anel com contraste ≥ 3:1 (DS-02, AC 4)
+Proof: run e2e | ✓ rendered focus ring is visible with 3 to 1 contrast
+
+**C13** - Header lista Logo, A clínica, Serviços, Aparelhos auditivos, Dúvidas, Blog, Contato e Agendar avaliação, nessa ordem (DS-02, AC 5)
+Proof: run unit | ✓ header lists the menu in the capture order
+
+**C14** - Menu mobile prende o foco e fecha com Esc (DS-02, AC 6)
+Proof: run unit | ✓ mobile menu traps focus and closes on Escape
+
+**C15** - Footer mostra "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga" (DS-02, AC 7)
+Proof: run unit | ✓ footer shows the CFFa identification line
+
+**C16** - CRFa só aparece com `show_crfa` ligado (DS-02, AC 8)
+Proof: run unit | ✓ footer appends the CRFa only when show_crfa is on
+
+**C17** - "Especialista em Audiologia" só aparece com a flag ligada (DS-02, AC 9)
+Proof: run unit | ✓ footer appends Especialista em Audiologia only when the flag is on
+
+**C18** - "Representante oficial Beltone" fica num bloco separado da logo Plenitude (DS-02, AC 10)
+Proof: run unit | ✓ footer renders the Beltone block apart from the logo
+
+**C19** - Nenhuma página renderizada contém "Dra." (DS-02, AC 11)
+Proof: run e2e | ✓ rendered no page contains Dra
+
+**C20** - O WhatsApp abre `https://wa.me/5567991272015` com a mensagem da página (DS-02, AC 12)
+Proof: run unit | ✓ whatsapp button opens wa.me with the page message
+
+**C21** - O clique no WhatsApp grava `whatsapp_click` com o caminho (DS-02, AC 13)
+Proof: run unit | ✓ whatsapp button tracks whatsapp_click with the path
+
+**C22** - Audiograma mostra 250, 500, 1k, 2k, 4k, 6k e 8k Hz e a legenda do spec (DS-03, AC 1)
+Proof: run unit | ✓ audiograma renders the seven frequencies and the caption
+
+**C23** - Audiograma tem descrição em texto para leitor de tela (DS-03, AC 2)
+Proof: run unit | ✓ audiograma exposes a text description
+
+**C24** - O tipo das props de `CardModelo` não aceita preço (DS-03, AC 3)
+Proof: run unit | ✓ card modelo props have no price field
+
+**C25** - "Quero conhecer" leva a `/aparelhos-auditivos/<slug>` (DS-03, AC 4)
+Proof: run unit | ✓ card modelo links to the model page
+
+**C26** - `SeloBeltone` mostra "[SELO OFICIAL BELTONE]" sem a arte (DS-03, AC 5)
+Proof: run unit | ✓ selo beltone renders the placeholder while the artwork is missing
+
+**C27** - A faixa mostra as seis queixas da captura (DS-03, AC 6)
+Proof: run unit | ✓ faixa de queixas shows the six complaints
+
+**C28** - A faixa pausa em hover e em foco (DS-03, AC 7)
+Proof: run e2e | ✓ rendered faixa pauses on hover and focus
+
+**C29** - Com movimento reduzido, nenhuma animação roda (DS-04, AC 1)
+Proof: run e2e | ✓ rendered reduced motion runs no animation
+
+**C30** - Estilos de `.reveal` só existem dentro do bloco `@supports (animation-timeline: view())` (DS-04, AC 2)
+Proof: run unit | ✓ motion reveal styles only inside the supports block
+
+**C31** - Em navegador com suporte, `.reveal` usa `animation-timeline: view()` (DS-04, AC 3)
+Proof: run e2e | ✓ rendered reveal uses the view timeline
+
+**C32** - Os quatro keyframes existem (DS-04, AC 4)
+Proof: run unit | ✓ motion defines the four keyframes
+
+**C33** - "A+" põe a fonte raiz em 112,5% (DS-05, AC 1)
+Proof: run unit | ✓ font size toggle sets 112.5 percent
+
+**C34** - Um segundo clique volta a 100% (DS-05, AC 2)
+Proof: run unit | ✓ font size toggle returns to 100 percent
+
+**C35** - Depois de recarregar, a escala escolhida vale antes da primeira pintura (DS-05, AC 3)
+Proof: run e2e | ✓ rendered font scale is applied before first paint after reload
+
+**C36** - `findForbiddenTerms` acha cada termo da lista com a posição (DS-06, AC 1)
+Proof: run unit | ✓ forbidden terms finds every listed term
+
+**C37** - A busca ignora caixa e acento (DS-06, AC 2)
+Proof: run unit | ✓ forbidden terms ignores case and accents
+
+**C38** - Frases da lista de exceções não são reportadas (DS-06, AC 3)
+Proof: run unit | ✓ forbidden terms skips allowed phrases
+
+**C39** - Texto limpo devolve lista vazia (DS-06, AC 4)
+Proof: run unit | ✓ forbidden terms returns empty for clean text
+
+**C40** - Com o banco fora, o Footer usa `content/site.ts` (DS-02, edge case 1)
+Proof: run unit | ✓ settings falls back to site content when the database fails
+
+**C41** - Sem JavaScript, links do Header e WhatsApp funcionam (DS-02, edge case 2)
+Proof: run e2e | ✓ rendered header and whatsapp work without javascript
+
+**C42** - Em 320 px nenhum componente estoura na horizontal (DS-02, edge case 3)
+Proof: run e2e | ✓ rendered no horizontal overflow at 320px
+
+---
+
+## Handoff
+
+The feature's live state, written as it happens - a compaction gives no warning.
+
+**Settled mid-build:** none
+**Dispatched:** none
+**Walked:** none
+
+---
+
+## Phase Execution Map
+
+```
+Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
+
+Phase 1:  T1, T2, T3, T4, T5
+Phase 2:  T6, T7, T8, T9, T10
+Phase 3:  T11, T12, T13, T14, T15, T16, T17, T18, T19, T20
+Phase 4:  T21, T22, T23
+Phase 5:  T24, T25, T26
+```
+
+Execution is strictly sequential - there is no intra-phase parallelism.
