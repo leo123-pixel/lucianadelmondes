@@ -1,3 +1,4 @@
+import { HomeComoFunciona } from "@/components/home/como-funciona";
 import { HomeHero } from "@/components/home/hero";
 import { HomeQueixas } from "@/components/home/queixas";
 import { HomeServicos } from "@/components/home/servicos";
@@ -9,6 +10,7 @@ export default function Home() {
       <HomeHero />
       <HomeQueixas />
       <HomeServicos />
+      <HomeComoFunciona />
     </>
   );
 }

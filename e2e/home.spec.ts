@@ -46,4 +46,20 @@ test.describe("home", () => {
     }
     await expect(cards.first()).toHaveAttribute("data-card-servico", "destaque");
   });
+
+  test("how it works opens with começamos pela sua história", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("[data-home-section='como-funciona']");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      "Cerca de 40 minutos para sair sabendo o que está acontecendo",
+    );
+    const steps = section.locator("[data-etapas] > li");
+    await expect(steps).toHaveCount(4);
+    await expect(steps.first().locator("[data-etapa-texto]")).toHaveText(
+      /^Começamos pela sua história/,
+    );
+    // Voz da clínica: nenhuma etapa fala na primeira pessoa do singular.
+    await expect(section).not.toContainText(/\bComeço\b/);
+    await expect(section.locator("[data-audiograma]")).toBeVisible();
+  });
 });
