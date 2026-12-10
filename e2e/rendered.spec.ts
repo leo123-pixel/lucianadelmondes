@@ -8,6 +8,7 @@ const PAGES = [
   "/a-clinica",
   "/servicos/avaliacao-auditiva",
   "/servicos/adaptacao-de-aparelho-auditivo",
+  "/servicos/manutencao-e-acompanhamento",
   "/design-system",
 ];
 const VIEWPORTS = [

@@ -6,6 +6,7 @@ export const SITE_PAGES = [
   "/a-clinica",
   "/servicos/avaliacao-auditiva",
   "/servicos/adaptacao-de-aparelho-auditivo",
+  "/servicos/manutencao-e-acompanhamento",
 ];
 
 const IDENTIFICATION =

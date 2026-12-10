@@ -81,3 +81,30 @@ test.describe("adaptacao", () => {
     ).toHaveAttribute("href", "/agendar");
   });
 });
+
+test.describe("manutencao", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/servicos/manutencao-e-acompanhamento");
+  });
+
+  test("manutencao covers the five topics", async ({ page }) => {
+    await expect(page.locator("main [data-topicos] > li h3")).toHaveText([
+      /revisões periódicas/i,
+      /limpeza/i,
+      /ajustes/i,
+      /ajuste remoto pelo app beltone/i,
+      /para quem já usa aparelho/i,
+    ]);
+  });
+
+  test("manutencao ends with the cta and whatsapp", async ({ page }) => {
+    const ultima = page.locator("main > section").last();
+    await expect(
+      ultima.getByRole("link", { name: "Agende sua avaliação auditiva" }),
+    ).toHaveAttribute("href", "/agendar");
+    const whatsapp = ultima.getByRole("link", { name: /WhatsApp/ });
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/5567991272015\?text=/);
+    const texto = new URL((await whatsapp.getAttribute("href")) ?? "").searchParams.get("text");
+    expect(texto).toMatch(/manutenção/i);
+  });
+});
