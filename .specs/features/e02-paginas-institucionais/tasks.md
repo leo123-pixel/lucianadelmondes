@@ -401,9 +401,9 @@ T29
 
 **Done when**:
 
-- [ ] Cobre C14
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C14
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
