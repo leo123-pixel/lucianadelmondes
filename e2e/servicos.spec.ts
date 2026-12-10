@@ -134,3 +134,22 @@ test.describe("tampoes", () => {
     ).toHaveAttribute("href", "/agendar");
   });
 });
+
+test.describe("servicos", () => {
+  test("servicos lists the four services with avaliacao featured", async ({ page }) => {
+    await page.goto("/servicos");
+    const cartoes = page.locator("main [data-card-servico]");
+    await expect(cartoes).toHaveCount(4);
+    const hrefs = await cartoes.evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+    expect(hrefs).toEqual([
+      "/servicos/avaliacao-auditiva",
+      "/servicos/adaptacao-de-aparelho-auditivo",
+      "/servicos/manutencao-e-acompanhamento",
+      "/servicos/tampoes-personalizados",
+    ]);
+    const destaque = page.locator('main [data-card-servico="destaque"]');
+    await expect(destaque).toHaveCount(1);
+    await expect(destaque).toHaveAttribute("href", "/servicos/avaliacao-auditiva");
+    await expect(destaque.getByRole("heading")).toHaveText(/avaliação auditiva/i);
+  });
+});

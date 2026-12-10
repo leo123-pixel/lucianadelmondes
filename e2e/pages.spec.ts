@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 export const SITE_PAGES = [
   "/",
   "/a-clinica",
+  "/servicos",
   "/servicos/avaliacao-auditiva",
   "/servicos/adaptacao-de-aparelho-auditivo",
   "/servicos/manutencao-e-acompanhamento",

@@ -92,8 +92,8 @@ export function CardServico({
       <span data-numero="" className="hidden font-display text-[1.375rem] text-accent md:block">
         {numero}
       </span>
-      <div className="flex flex-1 items-center justify-between gap-3.5 md:flex-none md:flex-col md:items-stretch">
-        <h3 className="m-0 text-[1.375rem] leading-[1.15] md:text-card-title">{titulo}</h3>
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-3.5 md:flex-none md:flex-col md:items-stretch">
+        <h3 className="m-0 min-w-0 text-[1.375rem] leading-[1.15] md:text-card-title">{titulo}</h3>
         <p data-texto="" className="m-0 hidden text-body text-muted md:block">
           {texto}
         </p>
