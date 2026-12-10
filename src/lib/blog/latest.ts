@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { connection } from "next/server";
 import { getPublicEnv } from "@/env";
 
 /** Linha de `posts` com o nome da categoria (DATA-MODEL). */
@@ -25,8 +24,8 @@ export type PostResumo = {
 export type LatestPostsFetcher = (limit: number) => Promise<PostRow[]>;
 
 /** A tabela nasce no E4; até lá a consulta falha e a seção não aparece. */
+/** Quem chama na página faz `await connection()` antes: a leitura é da requisição. */
 const fetchFromDatabase: LatestPostsFetcher = async (limit) => {
-  await connection();
   const env = getPublicEnv();
   const supabase = createClient(
     env.NEXT_PUBLIC_SUPABASE_URL,

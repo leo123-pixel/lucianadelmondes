@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { connection } from "next/server";
 import type { CardModeloProps } from "@/components/site/card-modelo";
 import { MODELOS_PLACEHOLDER } from "@/content/modelos-placeholder";
 import { getPublicEnv } from "@/env";
@@ -17,8 +16,8 @@ export type FeaturedModelsFetcher = () => Promise<FeaturedModelRow[]>;
 const MAX_FEATURED = 3;
 
 /** Lê os modelos ativos e em destaque. A tabela nasce no E4; até lá a consulta falha. */
+/** Quem chama na página faz `await connection()` antes: a leitura é da requisição. */
 const fetchFromDatabase: FeaturedModelsFetcher = async () => {
-  await connection();
   const env = getPublicEnv();
   const supabase = createClient(
     env.NEXT_PUBLIC_SUPABASE_URL,
