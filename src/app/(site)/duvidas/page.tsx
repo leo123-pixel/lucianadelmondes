@@ -1,0 +1,76 @@
+import { ServicoChamada } from "@/components/servicos/servico-chamada";
+import { Accordion } from "@/components/ui/accordion";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
+import { Section } from "@/components/ui/section";
+import { FAQ, type FaqTema } from "@/content/faq";
+import { SITE } from "@/content/site";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/content/whatsapp";
+
+const GRUPOS: Array<{ tema: FaqTema; titulo: string }> = [
+  { tema: "queixa", titulo: "Sinais e primeiros passos" },
+  { tema: "avaliacao", titulo: "A avaliação auditiva" },
+  { tema: "aparelho", titulo: "Aparelho auditivo" },
+];
+
+/** Dúvidas frequentes (PG-09): todas as perguntas de content/faq.ts, por tema. */
+export default function Duvidas() {
+  return (
+    <>
+      <Section
+        surface="dark"
+        spacing="none"
+        aria-labelledby="duvidas-titulo"
+        className="pt-10 pb-section-sm md:pt-14"
+      >
+        <div className="flex max-w-[50rem] flex-col items-start gap-7">
+          <Breadcrumb
+            levels={[
+              { label: "Início", href: "/" },
+              { label: "Dúvidas", href: "/duvidas" },
+            ]}
+          />
+          <Eyebrow>Antes de agendar</Eyebrow>
+          <h1 id="duvidas-titulo" className="m-0 text-h1 max-sm:text-[2.5rem]">
+            Dúvidas frequentes
+          </h1>
+          <FioDourado size="longo" />
+          <p className="m-0 text-lead text-muted">
+            Respostas diretas sobre audição, a avaliação e o aparelho auditivo. Se a sua dúvida não
+            estiver aqui, fale com a gente pelo WhatsApp.
+          </p>
+        </div>
+      </Section>
+
+      <Section surface="light" aria-label="Perguntas e respostas">
+        <div className="mx-auto flex max-w-[60rem] flex-col gap-16" data-duvidas="">
+          {GRUPOS.map(({ tema, titulo }) => (
+            <div key={tema} className="flex flex-col gap-6">
+              <h2 className="m-0 text-[1.75rem] leading-[1.2] text-accent md:text-[2.25rem]">
+                {titulo}
+              </h2>
+              <Accordion items={FAQ.filter((q) => q.tema === tema)} />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <ServicoChamada titulo="Ainda com dúvida? Conversamos com você">
+        <Button href="/agendar" className="w-full sm:w-auto">
+          <span className="sm:hidden">Agende sua avaliação</span>
+          <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
+        </Button>
+        <Button
+          href={whatsappHref(SITE.whatsapp, DEFAULT_WHATSAPP_MESSAGE)}
+          variant="outline"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full sm:w-auto"
+        >
+          Conversar no WhatsApp
+        </Button>
+      </ServicoChamada>
+    </>
+  );
+}
