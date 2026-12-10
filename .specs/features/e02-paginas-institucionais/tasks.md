@@ -649,10 +649,10 @@ T29
 
 **Done when**:
 
-- [ ] Cobre C2, C50, C51, C52, C53, C54
-- [ ] Foto `.specs/features/e02-paginas-institucionais/captures/landing-avaliacao.running.png` na largura da captura
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C2, C50, C51, C52, C53, C54
+- [x] Foto `.specs/features/e02-paginas-institucionais/captures/landing-avaliacao.running.png` na largura da captura
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: build

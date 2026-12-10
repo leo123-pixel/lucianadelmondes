@@ -13,6 +13,7 @@ const PAGES = [
   "/servicos/tampoes-personalizados",
   "/duvidas",
   "/contato",
+  "/lp/avaliacao-auditiva",
   "/design-system",
 ];
 const VIEWPORTS = [
