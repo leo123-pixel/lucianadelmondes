@@ -1,9 +1,9 @@
 # e01-design-system proofs
 
-**HEAD**: d493be1
+**HEAD**: a962c27
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 43 pass, 2 fail
+**Result**: 57 pass, 2 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -14,8 +14,8 @@
 | C5 | `run e2e / ✓ rendered no ouro text on a light surface` | pass |
 | C6 | `run unit / ✓ assinatura renders Italianno with data-assinatura` | pass |
 | C7 | `run e2e / ✓ rendered assinatura appears at most once per page` | pass |
-| C8 | `browser captures/home-desktop.running.png` | **not judged** (screens.md) |
-| C9 | `browser captures/home-mobile.running.png` | **not judged** (screens.md) |
+| C8 | `browser captures/home-desktop.running.png` | **diverges** (screens.md) |
+| C9 | `browser captures/home-mobile.running.png` | **diverges** (screens.md) |
 | C10 | `run unit / ✓ button renders primary outline and link variants` | pass |
 | C11 | `run e2e / ✓ rendered every button and link is at least 44px` | pass |
 | C12 | `run e2e / ✓ rendered focus ring is visible with 3 to 1 contrast` | pass |
@@ -49,6 +49,20 @@
 | C40 | `run unit / ✓ settings falls back to site content when the database fails` | pass |
 | C41 | `run e2e / ✓ rendered header and whatsapp work without javascript` | pass |
 | C42 | `run e2e / ✓ rendered no horizontal overflow at 320px` | pass |
+| C43 | `run e2e / ✓ rendered audiograma points are filled with the raised surface` | pass |
+| C44 | `run unit / ✓ forbidden terms keeps positions after an emoji` | pass |
+| C45 | `run unit / ✓ forbidden terms finds Dra with the ordinal indicator` | pass |
+| C46 | `run e2e / ✓ rendered no horizontal overflow at 320px with the larger font` | pass |
+| C47 | `run unit / ✓ footer shows the teleconsulta line` | pass |
+| C48 | `run unit / ✓ site footer renders the settings it reads` | pass |
+| C49 | `run unit / ✓ button shows the arrow on primary and outline when asked` | pass |
+| C50 | `run e2e / ✓ rendered destaque is a filled ouro pill` | pass |
+| C51 | `run e2e / ✓ rendered footer follows the capture on desktop and mobile` | pass |
+| C52 | `run unit / ✓ card queixa renders number and sentence in both tones` | pass |
+| C53 | `run e2e / ✓ rendered card queixa keeps the number on the sentence line on mobile` | pass |
+| C54 | `run unit / ✓ card servico renders the full featured and compact forms` | pass |
+| C55 | `run unit / ✓ accent no component sets the ouro text colour directly` | pass |
+| C56 | `run e2e / ✓ rendered hero button reads the short label on one centred line on mobile` | pass |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
@@ -58,17 +72,17 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/content/site.test.ts > site content > holds the PRD data with the CFFa flags off 4ms
+ ✓ src/lib/settings.test.ts > settings > falls back to site content when the database fails 3ms
  ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
- ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
+ ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 2ms
  ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
 
- Test Files  28 passed (28)
-      Tests  44 passed (44)
-   Start at  03:09:21
-   Duration  20.24s (tests 47%, environment 33%, setup 11%, import 6%, transform 3%)
+ Test Files  32 passed (32)
+      Tests  54 passed (54)
+   Start at  04:22:47
+   Duration  9.93s (environment 42%, tests 34%, setup 16%, import 6%, transform 2%)
 
-Environment  jsdom was created 28 times · 18.27s total, 33% of tracked time
+Environment  jsdom was created 32 times · 10.90s total, 42% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -78,19 +92,19 @@ The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths r
 `Run e2e` - exit 0
 
 ```
-  ✓   7 [chromium] › e2e/rendered.spec.ts:81:7 › rendered › body text is at least 18px (494ms)
-  ✓   8 [chromium] › e2e/rendered.spec.ts:105:7 › rendered › no ouro text on a light surface (414ms)
-  ✓   9 [chromium] › e2e/rendered.spec.ts:126:7 › rendered › assinatura appears at most once per page (529ms)
-  ✓  10 [chromium] › e2e/rendered.spec.ts:143:7 › rendered › every button and link is at least 44px (532ms)
-  ✓  11 [chromium] › e2e/rendered.spec.ts:164:7 › rendered › focus ring is visible with 3 to 1 contrast (588ms)
-  ✓  12 [chromium] › e2e/rendered.spec.ts:197:7 › rendered › no page contains Dra (449ms)
-  ✓  13 [chromium] › e2e/rendered.spec.ts:207:7 › rendered › faixa pauses on hover and focus (649ms)
-  ✓  14 [chromium] › e2e/rendered.spec.ts:232:7 › rendered › reduced motion runs no animation (622ms)
-  ✓  15 [chromium] › e2e/rendered.spec.ts:258:7 › rendered › reveal uses the view timeline (472ms)
-  ✓  16 [chromium] › e2e/rendered.spec.ts:279:7 › rendered › font scale is applied before first paint after reload (581ms)
-  ✓  18 [chromium] › e2e/rendered.spec.ts:337:7 › rendered › no horizontal overflow at 320px (256ms)
-  ✓  17 [chromium] › e2e/rendered.spec.ts:309:7 › rendered › header and whatsapp work without javascript (608ms)
-  ✓  19 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (140ms)
-
-  19 passed (25.7s)
+[WebServer]   hint: null,
+[WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
+[WebServer] }
+[WebServer] settings: usando content/site.ts porque o banco falhou {
+[WebServer]   code: 'PGRST205',
+[WebServer]   details: null,
+[WebServer]   hint: null,
+[WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
+[WebServer] }
+[WebServer] settings: usando content/site.ts porque o banco falhou {
+[WebServer]   code: 'PGRST205',
+[WebServer]   details: null,
+[WebServer]   hint: null,
+[WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
+[WebServer] }
 ```
