@@ -33,18 +33,23 @@ export type ForbiddenTermMatch = {
   length: number;
 };
 
-/** Minúsculas sem acento, com o mapa de cada posição normalizada para a original. */
+/**
+ * Minúsculas sem acento, com o mapa de cada posição normalizada para a original.
+ * NFKD decompõe também as formas de compatibilidade: "ª" vira "a" ("Drª" → "dra").
+ * O mapa é por unidade de código (UTF-16), como os índices de string do JavaScript:
+ * um emoji ocupa duas posições nos dois textos.
+ */
 function normalize(text: string) {
   let normalized = "";
   const origin: number[] = [];
   let index = 0;
   for (const char of text) {
     const plain = char
-      .normalize("NFD")
+      .normalize("NFKD")
       .replace(/\p{Mn}/gu, "")
       .toLowerCase();
-    for (const unit of plain) {
-      normalized += unit;
+    for (let unit = 0; unit < plain.length; unit++) {
+      normalized += plain[unit];
       origin.push(index);
     }
     index += char.length;

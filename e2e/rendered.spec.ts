@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 
 /** Páginas que existem nesta etapa. Cada regra vale para todas. */
 const PAGES = ["/", "/design-system"];
@@ -200,7 +201,9 @@ test.describe("rendered", () => {
         () =>
           `${document.title}\n${document.body.textContent ?? ""}\n${[...document.querySelectorAll("[aria-label], [alt], meta[content]")].map((el) => el.getAttribute("aria-label") ?? el.getAttribute("alt") ?? el.getAttribute("content")).join("\n")}`,
       );
-      expect(text, where).not.toMatch(/\bDra\b/i);
+      // A mesma função da CI e do admin: pega "Dra", "DRA." e "Drª".
+      const dra = findForbiddenTerms(text).filter((hit) => hit.term === "Dra.");
+      expect(dra, where).toEqual([]);
     });
   });
 

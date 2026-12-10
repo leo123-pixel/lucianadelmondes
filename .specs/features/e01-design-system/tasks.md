@@ -668,9 +668,9 @@ T32
 
 **Done when**:
 
-- [ ] Cobre C44 e C45; C19 passa a pegar "Drª"
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C44 e C45; C19 passa a pegar "Drª"
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: full

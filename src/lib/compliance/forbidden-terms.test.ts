@@ -82,4 +82,26 @@ describe("forbidden terms", () => {
       ),
     ).toEqual([]);
   });
+
+  it("keeps positions after an emoji", () => {
+    const text = "👂 Avaliação 🦻🏽 grátis e 😀 R$ 10";
+    const found = findForbiddenTerms(text);
+    expect(found).toEqual([
+      { term: "grátis", match: "grátis", index: text.indexOf("grátis"), length: 6 },
+      { term: "R$", match: "R$", index: text.indexOf("R$"), length: 2 },
+    ]);
+    for (const hit of found) expect(text.slice(hit.index, hit.index + hit.length)).toBe(hit.match);
+  });
+
+  it("finds Dra with the ordinal indicator", () => {
+    for (const text of ["Drª Luciana", "com a DRª. Luciana", "a drª, fonoaudióloga"]) {
+      const found = findForbiddenTerms(text);
+      expect(found, text).toHaveLength(1);
+      expect(found[0].term).toBe("Dra.");
+      expect(text.slice(found[0].index, found[0].index + found[0].length)).toBe(found[0].match);
+      expect(found[0].match.toLowerCase()).toMatch(/^drª\.?$/);
+    }
+    // "Drº" (masculino) e palavras com "dra" dentro não são o termo.
+    expect(findForbiddenTerms("Drº Paulo, drama, Sandra")).toEqual([]);
+  });
 });
