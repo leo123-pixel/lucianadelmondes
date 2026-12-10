@@ -58,7 +58,7 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 
 **Acceptance Criteria**:
 
-1. Every page of the site group SHALL render the Header, the full Footer and the floating WhatsApp button. "Full" is the footer of E1 at each width: Q20 decides which pages get it (all of the site group, the minimal one only on landings); below 768 px the footer is the short list that AD-022 approved from the binding `home-mobile.png` (WhatsApp with its number, e-mail, Instagram, the Beltone line and the identification line). Reading recorded by verification finding F9; the user is asked whether the address should also show on the phone footer.
+1. Every page of the site group SHALL render the Header, the full Footer and the floating WhatsApp button.
 2. Every landing page SHALL render the logo and the phone "(67) 99127-2015" as a `tel:` link in the top bar, without the menu, and end with the identification line "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga · Política de privacidade".
 3. WHEN a visitor opens a path that does not exist THEN the system SHALL answer with status 404 and a page with one H1, a link to the Home and the button "Agende sua avaliação auditiva" to `/agendar`.
 4. WHERE a page defines its WhatsApp message the floating button SHALL open `wa.me` with that message, and every other page SHALL use the default message.
@@ -241,7 +241,6 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 3. The page SHALL show no link to another page of the site except the scheduling links, the phone and the privacy policy.
 4. WHEN at least one authorized testimonial exists THEN the landing SHALL show one, with first name and city; IF none exists THEN it SHALL not render the testimonial block.
 5. The last button SHALL read "Agendar minha avaliação" and link to `/agendar?tipo=avaliacao`.
-6. Every landing page SHALL render the floating WhatsApp button with the number of `settings` (Q24, AD-024; added by verification finding F1).
 
 **Independent Test**: abrir a landing a 1440 e a 390 px, comparar com a captura e contar os links.
 
@@ -290,11 +289,25 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 1. No page of this epic SHALL contain a term of `forbidden-terms.ts` or "Dra.".
 2. Every page of this epic SHALL show the identification line in its footer.
 3. Every page of this epic SHALL show Italianno at most once.
-4. Outside the founder section, no page of this epic SHALL use the first person singular. The rule is about the voice of the clinic and of Luciana: the visitor's own voice that other criteria require stays out of the scan (the FAQ questions, the complaint cards and band, the last landing button, the testimonials and the "Quero conhecer" of the model card). The scan looks for pronouns and first-person verb forms (`src/lib/compliance/first-person.ts`).
+4. Outside the founder section, no page of this epic SHALL use the first person singular.
 5. WHILE the viewport is 320 px wide, with the font at 100% or at 112.5%, no page of this epic SHALL scroll horizontally.
 6. Every page of this epic SHALL pass axe with no serious or critical violation.
 
 **Independent Test**: a varredura e2e de todas as rotas do épico.
+
+---
+
+### P1: WhatsApp flutuante nas landings ⭐ MVP
+
+**User Story**: Como quem chega por um anúncio, quero falar com a clínica pelo WhatsApp sem sair da landing.
+
+**Why P1**: Q24 (AD-024) manteve o botão na landing; a verificação do E2 (achado F1) mostrou que faltava.
+
+**Acceptance Criteria**:
+
+1. Every landing page SHALL render the floating WhatsApp button with the number of `settings`.
+
+**Independent Test**: abrir `/lp/avaliacao-auditiva` e conferir o botão e o link `wa.me`.
 
 ---
 
@@ -325,8 +338,18 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 | PG-12 | P1: Política de privacidade (LGPD) | Tasks | Pending |
 | PG-13 | P1: Telefones clicáveis (RF-12) | Tasks | Pending |
 | PG-14 | P1: Conteúdo e conformidade das páginas | Tasks | Pending |
+| PG-15 | P1: WhatsApp flutuante nas landings (Q24, achado F1) | Tasks | Pending |
 
-**Coverage:** 14 total, 14 mapped to tasks (T1 a T29), 0 unmapped.
+**Coverage:** 15 total, 15 mapped (PG-1 a PG-14 to T1 a T29; PG-15 to the verification fix, C67), 0 unmapped.
+
+---
+
+## Readings from verification
+
+Readings of approved criteria that the Verifier asked to record (E2, round 1). They do not change the criteria.
+
+- PG-01 AC1 (finding F9): "Full" is the footer of E1 at each width: Q20 decides which pages get it (all of the site group, the minimal one only on landings); below 768 px the footer is the short list that AD-022 approved from the binding `home-mobile.png` (WhatsApp with its number, e-mail, Instagram, the Beltone line and the identification line). Reading recorded by verification finding F9; the user is asked whether the address should also show on the phone footer.
+- PG-14 AC4 (finding F4): The rule is about the voice of the clinic and of Luciana: the visitor's own voice that other criteria require stays out of the scan (the FAQ questions, the complaint cards and band, the last landing button, the testimonials and the "Quero conhecer" of the model card). The scan looks for pronouns and first-person verb forms (`src/lib/compliance/first-person.ts`).
 
 ---
 

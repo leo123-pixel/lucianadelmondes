@@ -902,7 +902,7 @@ Proof: run e2e | ✓ pages no horizontal overflow at 320px at both font scales
 **C66** - Toda página passa no axe sem violação séria ou crítica (PG-14, AC 6)
 Proof: run e2e | ✓ pages every page passes axe
 
-**C67** - A landing mostra o WhatsApp flutuante com o número de `settings` (PG-11, AC 6)
+**C67** - A landing mostra o WhatsApp flutuante com o número de `settings` (PG-15, AC 1)
 Proof: run e2e | ✓ landing shows the floating whatsapp button
 
 ---
