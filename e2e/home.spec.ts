@@ -115,4 +115,57 @@ test.describe("home", () => {
       "tel:+5567991272015",
     );
   });
+
+  test("has the same sections and texts at 390 and 1440", async ({ page }) => {
+    // O que é conteúdo: seções, títulos, queixas, serviços, perguntas e a citação. O arranjo
+    // do celular (cartões compactos, foto do hero, faixa 24 · Beltone · MS) fica de fora (AD-024).
+    async function content(width: number) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      return page.evaluate(() => {
+        const visible = (sel: string) =>
+          [...document.querySelectorAll<HTMLElement>(sel)]
+            .filter((el) => el.checkVisibility())
+            .map((el) => el.innerText.replace(/\s+/g, " ").trim().toLowerCase());
+        return {
+          sections: [...document.querySelectorAll<HTMLElement>("[data-home-section]")]
+            .filter((el) => el.checkVisibility())
+            .map((el) => el.dataset.homeSection),
+          headings: visible("main h1, main h2, main h3"),
+          queixas: visible("[data-card-queixa] p"),
+          perguntas: visible("[data-home-section='faq'] summary"),
+          citacao: visible("[data-home-section='fundadora'] blockquote"),
+          bio: visible("[data-founder-bio]"),
+        };
+      });
+    }
+    const desktop = await content(1440);
+    const mobile = await content(390);
+    expect(desktop.sections).toEqual([
+      "hero",
+      "queixas",
+      "servicos",
+      "como-funciona",
+      "modelos",
+      "fundadora",
+      "faq",
+      "chamada-final",
+    ]);
+    expect(desktop.queixas).toHaveLength(6);
+    expect(desktop.perguntas).toHaveLength(5);
+    expect(mobile).toEqual(desktop);
+  });
+
+  test("mobile hero shows the photo and the 24 beltone ms strip only below 768px", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.locator("[data-hero-foto]")).toBeVisible();
+    await expect(page.locator("[data-hero-numeros] dd")).toHaveText(["24", "Beltone", "MS"]);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.locator("[data-hero-foto]")).toBeHidden();
+    await expect(page.locator("[data-hero-numeros]")).toBeHidden();
+  });
 });

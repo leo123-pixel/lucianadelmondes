@@ -461,11 +461,11 @@ T29
 
 **Done when**:
 
-- [ ] Cobre C5, C6, C7
-- [ ] Foto `.specs/features/e02-paginas-institucionais/captures/home-desktop.running.png` na largura da captura
-- [ ] Foto `.specs/features/e02-paginas-institucionais/captures/home-mobile.running.png` na largura da captura
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C5, C6, C7
+- [x] Foto `.specs/features/e02-paginas-institucionais/captures/home-desktop.running.png` na largura da captura
+- [x] Foto `.specs/features/e02-paginas-institucionais/captures/home-mobile.running.png` na largura da captura
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: build

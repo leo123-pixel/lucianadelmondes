@@ -15,14 +15,16 @@ export function HomeFundadora() {
       data-founder=""
     >
       <div className="grid gap-10 md:grid-cols-2 md:gap-0">
-        <div className="reveal flex flex-col justify-center gap-4 md:items-center md:border-r md:border-surface md:py-16">
-          <p className="m-0 font-body text-[8rem] leading-[0.85] text-accent md:text-[13rem]">24</p>
+        <div className="reveal flex flex-col justify-center gap-4 md:border-r md:border-surface md:py-24 md:pl-[100px]">
+          <p className="m-0 font-body text-[9.5rem] leading-[0.85] text-accent md:text-[15rem]">
+            24
+          </p>
           <p className="m-0 font-ui text-eyebrow tracking-[0.34em] text-muted uppercase">
             Anos de experiência da fundadora
           </p>
         </div>
-        <div className="reveal flex flex-col items-start gap-7 md:py-16 md:pl-14">
-          <blockquote className="m-0 font-body text-[1.75rem] leading-[1.6] italic md:text-[2.125rem]">
+        <div className="reveal flex max-w-[36rem] flex-col items-start gap-7 md:py-24 md:pl-14">
+          <blockquote className="m-0 font-body text-[1.5rem] leading-[1.5] italic md:text-[2.125rem] md:leading-[1.6]">
             “Ouvir é muito mais do que perceber sons. Ouvir é participar, é aprender, é criar
             vínculos e continuar conectado com o mundo.”
           </blockquote>

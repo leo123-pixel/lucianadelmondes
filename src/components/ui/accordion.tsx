@@ -25,7 +25,7 @@ export function Accordion({ items, firstOpen = false, className }: AccordionProp
           open={firstOpen && index === 0}
           className="group border-b border-(--color-accent-text)/30"
         >
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-7 text-[1.625rem] leading-snug text-(--color-text) transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.3125rem] leading-snug md:py-7 md:text-[1.625rem] text-(--color-text) transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) [&::-webkit-details-marker]:hidden">
             <span>{item.pergunta}</span>
             <svg
               width="18"

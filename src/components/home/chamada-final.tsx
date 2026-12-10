@@ -44,7 +44,8 @@ export function HomeChamadaFinal() {
         </p>
         <div className="flex w-full flex-wrap justify-center gap-3.5">
           <Button href="/agendar" className="w-full sm:w-auto">
-            Agende sua avaliação auditiva
+            <span className="sm:hidden">Agende sua avaliação</span>
+            <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>
           <Suspense
             fallback={

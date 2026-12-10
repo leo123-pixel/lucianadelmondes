@@ -19,7 +19,7 @@ function Grade({ modelos }: { modelos: CardModeloProps[] }) {
       data-modelos=""
     >
       {modelos.map((modelo) => (
-        <li key={modelo.slug} className="w-[78%] shrink-0 snap-start md:w-auto">
+        <li key={modelo.slug} className="w-[16.5rem] shrink-0 snap-start md:w-auto">
           <CardModelo {...modelo} />
         </li>
       ))}
@@ -65,7 +65,8 @@ export function HomeModelos() {
             Ver todos os aparelhos
           </Button>
           <Button href="/agendar" variant="outline" className="w-full sm:w-auto">
-            Agende sua avaliação auditiva
+            <span className="sm:hidden">Agende sua avaliação</span>
+            <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>
         </div>
       </div>

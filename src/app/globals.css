@@ -154,8 +154,16 @@
     overflow-wrap: break-word;
   }
 
-  /* Abaixo de 375 px o H2 desce para 26 px: em Cinzel caixa alta, "ACOMPANHAMENTO"
-     só cabe inteiro nos 280 px de conteúdo de uma tela de 320 px nesse tamanho. */
+  /* No celular o H2 tem 30 px, como na captura home-mobile: em Cinzel caixa alta,
+     "ACOMPANHAMENTO" cabe inteiro nos 350 px de conteúdo de uma tela de 390 px. */
+  @media (max-width: 639px) {
+    :root {
+      --text-h2: 1.875rem;
+    }
+  }
+
+  /* Abaixo de 375 px o H2 desce para 26 px: só nesse tamanho a palavra cabe nos 280 px
+     de conteúdo de uma tela de 320 px. */
   @media (max-width: 374px) {
     :root {
       --text-h2: 1.625rem;
