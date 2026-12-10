@@ -178,6 +178,14 @@
 - **Date**: 2026-12-10
 - **Status**: active
 
+### AD-023 · active
+- **Decision**: Teleconsulta é descrita como "para todo o MS" em todo o site (rodapé e página de avaliação), até a clínica confirmar outro alcance.
+- **Reason**: Q12: o rodapé diz "Teleconsulta para todo o MS"; a página de avaliação diz "para todo o MS e outras cidades". Opção escolhida: a recomendada, "Teleconsulta para todo o MS". Respondida pelo usuário em 2026-12-09: "ok para as recomendações, pode seguir".
+- **Trade-off**: A página de avaliação diverge da captura nessa frase.
+- **Scope**: e01-design-system, e02-paginas-institucionais.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `.specs/features/e01-design-system` (T1 a T34 commitadas, verificação fechada) e `e00-fundacao` (fases 1 a 3)
