@@ -31,9 +31,11 @@ test.describe("design-system", () => {
     }
 
     // Cartões nos três tons, eyebrow, assinatura e conteúdo.
-    for (const tone of ["light", "dark", "featured"]) {
-      await expect(main.locator(`[data-tone="${tone}"]`).first()).toBeVisible();
+    for (const tone of ["light", "dark"]) {
+      await expect(main.locator(`[data-card-queixa][data-tone="${tone}"]`).first()).toBeVisible();
     }
+    await expect(main.locator('[data-card-servico="destaque"] [data-destaque]')).toBeVisible();
+    await expect(main.locator('[data-card-servico="comum"]')).toHaveCount(2);
     await expect(main.locator("[data-fio-dourado]").first()).toBeAttached();
     await expect(main.locator("[data-assinatura]")).toHaveCount(1);
     await expect(main.locator("[data-audiograma]")).toBeVisible();

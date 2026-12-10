@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Audiograma } from "@/components/site/audiograma";
 import { CardModelo, type CardModeloProps } from "@/components/site/card-modelo";
+import { CardQueixa } from "@/components/site/card-queixa";
+import { CardServico } from "@/components/site/card-servico";
 import { FaixaQueixas } from "@/components/site/faixa-queixas";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
@@ -9,8 +11,6 @@ import { SeloBeltone } from "@/components/site/selo-beltone";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { Assinatura } from "@/components/ui/assinatura";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Destaque } from "@/components/ui/destaque";
 import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { SITE } from "@/content/site";
@@ -57,11 +57,30 @@ const TYPE_SCALE = [
   },
 ];
 
-/** Sinais da seção clara da Home ("Você se identifica?"). */
-const SINAIS = [
-  "Você pede para repetir com frequência, principalmente em lugares com barulho.",
-  "O volume da TV incomoda quem está ao lado.",
-  "Conversas em grupo cansam mais do que antes.",
+/** Queixas da seção clara da Home ("Você se identifica?"), na ordem da captura. */
+const QUEIXAS_CARTOES = [
+  "Escuto, mas não entendo o que dizem.",
+  "Parece que todo mundo fala baixo demais.",
+  "Em casa reclamam do volume da TV.",
+  "Tenho um zumbido que não passa.",
+  "Em reuniões e ambientes grandes, eu me perco na conversa.",
+  "Preciso olhar os lábios para entender.",
+];
+
+/** Serviços da seção escura da Home. */
+const SERVICOS = [
+  {
+    numero: "02",
+    titulo: "Aparelho auditivo",
+    texto: "Seleção, adaptação e acompanhamento de aparelhos Beltone, a partir da sua avaliação.",
+    href: "/aparelhos-auditivos",
+  },
+  {
+    numero: "03",
+    titulo: "Tampões sob medida",
+    texto: "Proteção para o trabalho, para a música e para dormir, moldada para o seu ouvido.",
+    href: "/servicos",
+  },
 ];
 
 /** Etapas da avaliação, como na Home. */
@@ -147,16 +166,21 @@ export default function DesignSystemPage() {
                 Pedir para repetir não é falta de atenção
               </h2>
             </div>
-            <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
-              {SINAIS.map((sinal, i) => (
-                <Card key={sinal} tone="light" as="li" className="reveal">
-                  <span className="font-display text-[1.375rem] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="m-0 text-body-sm">{sinal}</p>
-                </Card>
-              ))}
-            </ul>
+            <div className="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
+              {QUEIXAS_CARTOES.map((frase, i) => {
+                const ultima = i === QUEIXAS_CARTOES.length - 1;
+                return (
+                  <CardQueixa
+                    key={frase}
+                    numero={String(i + 1).padStart(2, "0")}
+                    frase={frase}
+                    tone={ultima ? "dark" : "light"}
+                    link={ultima ? { href: "/agendar", label: "Vamos entender juntos" } : undefined}
+                    className="reveal"
+                  />
+                );
+              })}
+            </div>
             <div className="grid items-center gap-16 lg:grid-cols-2">
               <ol className="m-0 list-none p-0">
                 {ETAPAS.map((etapa) => (
@@ -200,20 +224,18 @@ export default function DesignSystemPage() {
                 </p>
               </div>
             </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              <Card tone="dark" className="reveal">
-                <h3 className="m-0 text-card-title">Avaliação auditiva</h3>
-                <p className="m-0 text-body-sm text-muted">
-                  Exames completos e uma conversa sem pressa sobre o resultado.
-                </p>
-              </Card>
-              <Card tone="featured" href="/servicos" className="reveal">
-                <Destaque />
-                <h3 className="m-0 text-card-title">Adaptação de aparelho</h3>
-                <p className="m-0 text-body-sm text-muted">
-                  Ajuste fino em consultas de acompanhamento.
-                </p>
-              </Card>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              <CardServico
+                numero="01"
+                titulo="Avaliação auditiva"
+                texto="Antes de tratar, entender. Audiometria e exames complementares com tempo para ouvir a sua história e explicar cada resultado."
+                href="/servicos"
+                destaque={{ convite: "Saiba como funciona" }}
+                className="reveal md:col-span-2"
+              />
+              {SERVICOS.map((servico) => (
+                <CardServico key={servico.numero} {...servico} className="reveal" />
+              ))}
             </div>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {MODELOS.map((modelo) => (

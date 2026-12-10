@@ -391,6 +391,31 @@ test.describe("rendered", () => {
       }
     });
   });
+
+  test("card queixa keeps the number on the sentence line on mobile", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const layout = async () =>
+      page.$$eval("[data-card-queixa]", (cards) =>
+        cards.map((card) => {
+          const n = card.querySelector("[data-numero]")!.getBoundingClientRect();
+          const p = card.querySelector("p")!.getBoundingClientRect();
+          return {
+            sameLine: Math.abs(n.top - p.top) < 12 && n.right <= p.left,
+            above: n.bottom <= p.top,
+          };
+        }),
+      );
+
+    await page.setViewportSize(VIEWPORTS[1]);
+    await page.goto("/design-system");
+    const mobile = await layout();
+    expect(mobile).toHaveLength(6);
+    for (const card of mobile) expect(card).toEqual({ sameLine: true, above: false });
+
+    await page.setViewportSize(VIEWPORTS[0]);
+    await page.goto("/design-system");
+    for (const card of await layout()) expect(card).toEqual({ sameLine: false, above: true });
+  });
 });
 
 declare global {
