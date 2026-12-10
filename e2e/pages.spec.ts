@@ -10,6 +10,7 @@ export const SITE_PAGES = [
   "/servicos/manutencao-e-acompanhamento",
   "/servicos/tampoes-personalizados",
   "/duvidas",
+  "/contato",
 ];
 
 const IDENTIFICATION =

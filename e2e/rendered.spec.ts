@@ -12,6 +12,7 @@ const PAGES = [
   "/servicos/manutencao-e-acompanhamento",
   "/servicos/tampoes-personalizados",
   "/duvidas",
+  "/contato",
   "/design-system",
 ];
 const VIEWPORTS = [

@@ -629,9 +629,9 @@ T29
 
 **Done when**:
 
-- [ ] Cobre C44, C45, C46, C48, C49
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C44, C45, C46, C48, C49
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: full
