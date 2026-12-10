@@ -78,7 +78,7 @@ export function Audiograma({ className }: AudiogramaProps) {
           strokeWidth="2.5"
           strokeLinecap="round"
         />
-        <g fill="var(--surface-raised)" stroke="var(--color-bronze)" strokeWidth="2">
+        <g fill="var(--color-surface-raised)" stroke="var(--color-bronze)" strokeWidth="2">
           {PONTOS.map(([cx, cy]) => (
             <circle key={cx} cx={cx} cy={cy} r="6" />
           ))}

@@ -346,6 +346,22 @@ test.describe("rendered", () => {
       expect(scroll, path).toBeLessThanOrEqual(client);
     }
   });
+
+  test("audiograma points are filled with the raised surface", async ({ page }) => {
+    await page.goto("/design-system");
+    const fills = await page.$$eval("[data-audiograma] svg circle", (circles) =>
+      circles.map((c) => getComputedStyle(c).fill),
+    );
+    expect(fills).toHaveLength(6);
+    const raised = await page.$eval("[data-audiograma]", (el) =>
+      getComputedStyle(el).getPropertyValue("background-color"),
+    );
+    for (const fill of fills) {
+      expect(fill).not.toBe("rgb(0, 0, 0)");
+      // Mesma cor do fundo do painel: o ponto parece vazado, como na captura.
+      expect(fill).toBe(raised);
+    }
+  });
 });
 
 declare global {
