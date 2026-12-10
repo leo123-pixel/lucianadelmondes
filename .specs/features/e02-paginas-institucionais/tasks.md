@@ -239,9 +239,9 @@ T29
 
 **Done when**:
 
-- [ ] Sem check próprio: o acordeão é provado pelo C17, C28 e C41
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Sem check próprio: o acordeão é provado pelo C17, C28 e C41
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick
