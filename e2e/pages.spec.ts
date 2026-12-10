@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
-export const SITE_PAGES = ["/"];
+export const SITE_PAGES = ["/", "/a-clinica"];
 
 const IDENTIFICATION =
   "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga";
