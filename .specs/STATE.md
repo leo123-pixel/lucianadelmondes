@@ -154,6 +154,22 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-020 · active
+- **Decision**: Títulos em Cinzel com `text-transform: uppercase` (maiúsculas cheias), como pede o spec de E1, e não o versalete que a captura mostra ao escrever os títulos em caixa mista.
+- **Reason**: As fotos de E1 mostraram a diferença entre o spec aprovado (DS-01 AC 3) e a captura. Pergunta: maiúsculas cheias (spec) ou versalete (captura)? Respondida pelo usuário em 2026-12-10: "manter o spec".
+- **Trade-off**: Os títulos ficam mais largos e quebram em mais linhas que na captura.
+- **Scope**: e01-design-system e todas as páginas.
+- **Date**: 2026-12-10
+- **Status**: active
+
+### AD-021 · active
+- **Decision**: Na superfície clara, o texto de destaque (eyebrow, numerais, links) usa bronze com 10% de grafite (`color-mix`), não o bronze `#8C6A2E` puro.
+- **Reason**: O axe mediu 4,48:1 para bronze puro sobre off-white, abaixo do AA (4,5:1) para texto pequeno. Pergunta: aceitar o leve escurecimento? Respondida pelo usuário em 2026-12-10: "ok para o bronze".
+- **Trade-off**: Uma mistura derivada da paleta, em vez do hex puro do Manual, no texto pequeno sobre claro.
+- **Scope**: e01-design-system e todas as páginas.
+- **Date**: 2026-12-10
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `.specs/features/e01-design-system` (T1 a T26 commitadas) e `e00-fundacao` (fases 1 a 3)
