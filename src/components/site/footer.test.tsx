@@ -54,4 +54,14 @@ describe("footer", () => {
     expect(block).not.toContainElement(logo);
     expect(within(block as HTMLElement).queryByRole("img")).toBeNull();
   });
+
+  it("shows the teleconsulta line", () => {
+    render(<Footer settings={SITE} />);
+    const linha = screen.getByText("Teleconsulta para todo o MS");
+    // Na coluna Atendimento, junto do WhatsApp e do endereço.
+    const coluna = linha.closest("[data-footer-atendimento]");
+    expect(coluna).not.toBeNull();
+    expect(coluna).toContainElement(screen.getByRole("link", { name: /WhatsApp/ }));
+    expect(coluna).toHaveTextContent("Rua da Paz, 468");
+  });
 });

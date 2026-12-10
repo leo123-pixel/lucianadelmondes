@@ -5,9 +5,9 @@ import { CardModelo, type CardModeloProps } from "@/components/site/card-modelo"
 import { CardQueixa } from "@/components/site/card-queixa";
 import { CardServico } from "@/components/site/card-servico";
 import { FaixaQueixas } from "@/components/site/faixa-queixas";
-import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { SeloBeltone } from "@/components/site/selo-beltone";
+import { SiteFooter } from "@/components/site/site-footer";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { Assinatura } from "@/components/ui/assinatura";
 import { Button } from "@/components/ui/button";
@@ -281,7 +281,7 @@ export default function DesignSystemPage() {
           <Assinatura className="mt-12">Luciana Delmondes</Assinatura>
         </Section>
       </main>
-      <Footer settings={SITE} />
+      <SiteFooter />
       <WhatsAppButton phone={SITE.whatsapp} />
     </>
   );

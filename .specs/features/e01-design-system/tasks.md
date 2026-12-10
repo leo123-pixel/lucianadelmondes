@@ -728,9 +728,9 @@ T32
 
 **Done when**:
 
-- [ ] Cobre C47, C48 e C51
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C47, C48 e C51
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, e2e
 **Gate**: full

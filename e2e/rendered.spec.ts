@@ -416,6 +416,64 @@ test.describe("rendered", () => {
     await page.goto("/design-system");
     for (const card of await layout()) expect(card).toEqual({ sameLine: false, above: true });
   });
+
+  test("footer follows the capture on desktop and mobile", async ({ page }) => {
+    const visibleTexts = (selector: string) =>
+      page.$$eval(selector, (els) =>
+        els
+          .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+          .map((el) => (el as HTMLElement).innerText.replace(/\s+/g, " ").trim()),
+      );
+
+    await page.setViewportSize(VIEWPORTS[0]);
+    await page.goto("/design-system");
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByRole("navigation", { name: "Rodapé" })).toBeVisible();
+    expect(await visibleTexts("footer [data-footer-nav] > *")).toEqual([
+      "NAVEGAÇÃO",
+      "A CLÍNICA",
+      "SERVIÇOS",
+      "BLOG",
+      "DÚVIDAS",
+    ]);
+    expect(await visibleTexts("footer [data-footer-atendimento] > *")).toEqual([
+      "ATENDIMENTO",
+      "WhatsApp (67) 99127-2015",
+      "contato@plenitudecentroauditivo.com.br",
+      "Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS",
+      "Teleconsulta para todo o MS",
+    ]);
+    expect(await visibleTexts("footer [data-footer-redes] > *")).toEqual([
+      "REDES",
+      "Instagram @lucianacdelmondes",
+      "Fixo (67) 3301-9858",
+      "Representante oficial Beltone",
+    ]);
+    await expect(footer.locator("[data-footer-brand]")).toContainText(
+      "Ouvir bem é voltar ao que importa.",
+    );
+    expect(await visibleTexts("footer [data-legal] ~ p")).toEqual([
+      "Política de privacidade · © 2026",
+    ]);
+
+    await page.setViewportSize(VIEWPORTS[1]);
+    await page.goto("/design-system");
+    await expect(footer.getByRole("navigation", { name: "Rodapé" })).toBeHidden();
+    await expect(footer.getByText("Ouvir bem é voltar ao que importa.")).toBeHidden();
+    // Uma lista curta, sem títulos de coluna.
+    expect(
+      await visibleTexts("footer [data-footer-atendimento] > *, footer [data-footer-redes] > *"),
+    ).toEqual([
+      "WhatsApp (67) 99127-2015",
+      "contato@plenitudecentroauditivo.com.br",
+      "@lucianacdelmondes",
+      "Representante oficial Beltone",
+    ]);
+    const legal = await visibleTexts("footer [data-legal], footer [data-legal] ~ p");
+    expect(legal).toEqual([
+      "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga · Política de privacidade",
+    ]);
+  });
 });
 
 declare global {
