@@ -7,6 +7,7 @@ export const SITE_PAGES = [
   "/servicos/avaliacao-auditiva",
   "/servicos/adaptacao-de-aparelho-auditivo",
   "/servicos/manutencao-e-acompanhamento",
+  "/servicos/tampoes-personalizados",
 ];
 
 const IDENTIFICATION =

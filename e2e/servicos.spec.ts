@@ -108,3 +108,29 @@ test.describe("manutencao", () => {
     expect(texto).toMatch(/manutenção/i);
   });
 });
+
+test.describe("tampoes", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/servicos/tampoes-personalizados");
+  });
+
+  test("tampoes shows the four uses", async ({ page }) => {
+    await expect(page.locator("main [data-topicos] > li h3")).toHaveText([
+      /pré ou pós-cirúrgico/i,
+      /\(epi\)/i,
+      /natação/i,
+      /ponto musical/i,
+    ]);
+  });
+
+  test("tampoes ends with whatsapp naming custom earplugs and the cta", async ({ page }) => {
+    const ultima = page.locator("main > section").last();
+    const whatsapp = ultima.getByRole("link", { name: /WhatsApp/ });
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/5567991272015\?text=/);
+    const texto = new URL((await whatsapp.getAttribute("href")) ?? "").searchParams.get("text");
+    expect(texto).toMatch(/tampões personalizados/i);
+    await expect(
+      ultima.getByRole("link", { name: "Agende sua avaliação auditiva" }),
+    ).toHaveAttribute("href", "/agendar");
+  });
+});
