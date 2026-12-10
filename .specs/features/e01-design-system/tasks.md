@@ -968,7 +968,7 @@ The feature's live state, written as it happens - a compaction gives no warning.
 - A faixa de queixas é componente de servidor: o laço e a pausa são só CSS. A moldura é focável (`tabIndex=0`, `role=region`) e `.faixa-pausa` pausa a trilha em hover e foco.
 - Fotos `*.running.png`: build com `ENABLE_DESIGN_SYSTEM=1` (a flag vale no build), página inteira com `reducedMotion: "reduce"`, porque numa foto de página inteira os `.reveal` abaixo da janela ficam com opacidade 0.
 - Títulos: a captura escreve em caixa mista e a Cinzel mostra versalete; o spec (DS-01 AC 3) pede `uppercase`. Mantido o spec, 2026-12-10, user: "manter o spec". As duas diferenças entraram em `## Differences from the source` do spec.
-**Dispatched:** 2026-12-10 - Verifier e sub-agente de telas, round 1, sobre 409ac45+ (diff e8160ba^..HEAD) - ambos returned; sub-agente de telas, round 2, sobre c331235 (só as linhas `differs`)
+**Dispatched:** 2026-12-10 - Verifier e sub-agente de telas, round 1, sobre 409ac45+ (diff e8160ba^..HEAD) - ambos returned; sub-agente de telas, round 2, sobre c331235 (só as linhas `differs`) - returned
 **Walked:** `ENABLE_DESIGN_SYSTEM=1 pnpm build && ENABLE_DESIGN_SYSTEM=1 pnpm start --port 3101`; abrir `http://localhost:3101/design-system` numa janela de 1440 × 900 (home-desktop) e de 390 × 844 (home-mobile), com `reducedMotion: "reduce"` (sem isso, os `.reveal` abaixo da janela ficam com opacidade 0 numa foto de página inteira), esperar `document.fonts.ready` e fotografar a página inteira a 1x. A página reúne os componentes da Home; C8 e C9 julgam Header, botões, cards e Footer.
 
 ---
