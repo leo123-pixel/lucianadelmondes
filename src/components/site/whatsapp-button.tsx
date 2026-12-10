@@ -1,13 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { whatsappMessageFor } from "@/content/whatsapp";
+import { whatsappHref, whatsappMessageFor } from "@/content/whatsapp";
 import { track } from "@/lib/analytics/track";
-
-/** Link do WhatsApp com a mensagem pré-preenchida (RF-01). */
-export function whatsappHref(phone: string, message: string) {
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-}
 
 type WhatsAppButtonProps = {
   /** Só dígitos, com DDI (settings.whatsapp). */

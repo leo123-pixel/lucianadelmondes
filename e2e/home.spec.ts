@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test";
+
+const QUEIXAS = [
+  "Escuto, mas não entendo o que as pessoas dizem.",
+  "Parece que todo mundo fala baixo demais.",
+  "Em casa reclamam do volume da TV.",
+  "Tenho um zumbido que não passa.",
+  "Em reuniões e ambientes grandes, eu me perco na conversa.",
+  "Preciso olhar os lábios para entender.",
+];
+
+test.describe("home", () => {
+  test("shows six complaint cards with the dark sixth linking to agendar", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const cards = page.locator("[data-card-queixa]");
+    await expect(cards).toHaveCount(6);
+    for (const [i, frase] of QUEIXAS.entries()) {
+      await expect(cards.nth(i)).toContainText(String(i + 1).padStart(2, "0"));
+      await expect(cards.nth(i)).toContainText(frase);
+    }
+    // Só o sexto é escuro e só ele tem o convite.
+    for (let i = 0; i < 5; i++) await expect(cards.nth(i)).toHaveAttribute("data-tone", "light");
+    const sixth = cards.nth(5);
+    await expect(sixth).toHaveAttribute("data-tone", "dark");
+    await expect(sixth.getByRole("link", { name: /Vamos entender juntos/ })).toHaveAttribute(
+      "href",
+      "/agendar",
+    );
+    await expect(page.locator("[data-card-queixa] a")).toHaveCount(1);
+  });
+
+  test("service cards link to the three service pages", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("[data-home-section='servicos']");
+    const expected = [
+      ["Avaliação auditiva", "/servicos/avaliacao-auditiva"],
+      ["Aparelho auditivo", "/servicos/adaptacao-de-aparelho-auditivo"],
+      ["Tampões sob medida", "/servicos/tampoes-personalizados"],
+    ];
+    const cards = section.locator("[data-card-servico]");
+    await expect(cards).toHaveCount(3);
+    for (const [i, [titulo, href]] of expected.entries()) {
+      await expect(cards.nth(i).getByRole("heading", { level: 3 })).toHaveText(titulo!);
+      await expect(cards.nth(i)).toHaveAttribute("href", href!);
+    }
+    await expect(cards.first()).toHaveAttribute("data-card-servico", "destaque");
+  });
+});

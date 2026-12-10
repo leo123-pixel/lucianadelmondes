@@ -149,5 +149,16 @@
     font-family: var(--font-display);
     font-weight: 400;
     text-transform: uppercase;
+    /* Reserva para 320 px com a fonte maior: uma palavra que não cabe quebra em vez de
+       empurrar a página para o lado (PG-14 AC5). */
+    overflow-wrap: break-word;
+  }
+
+  /* Abaixo de 375 px o H2 desce para 26 px: em Cinzel caixa alta, "ACOMPANHAMENTO"
+     só cabe inteiro nos 280 px de conteúdo de uma tela de 320 px nesse tamanho. */
+  @media (max-width: 374px) {
+    :root {
+      --text-h2: 1.625rem;
+    }
   }
 }

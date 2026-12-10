@@ -1,8 +1,14 @@
+import { HomeHero } from "@/components/home/hero";
+import { HomeQueixas } from "@/components/home/queixas";
+import { HomeServicos } from "@/components/home/servicos";
+
+/** Home (PG-02), na ordem da captura home-desktop. */
 export default function Home() {
   return (
-    <main>
-      <h1>Plenitude Centro Auditivo</h1>
-      <p>Site em construção.</p>
-    </main>
+    <>
+      <HomeHero />
+      <HomeQueixas />
+      <HomeServicos />
+    </>
   );
 }

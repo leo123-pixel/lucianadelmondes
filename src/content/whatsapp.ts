@@ -22,3 +22,8 @@ export function whatsappMessageFor(pathname: string | null | undefined) {
   const path = (pathname ?? "/").replace(/(.)\/+$/, "$1");
   return WHATSAPP_MESSAGES[path] ?? DEFAULT_WHATSAPP_MESSAGE;
 }
+
+/** Link do WhatsApp com a mensagem pré-preenchida (RF-01). Serve ao servidor e ao cliente. */
+export function whatsappHref(phone: string, message: string) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
