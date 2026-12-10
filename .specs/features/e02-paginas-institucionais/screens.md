@@ -7,14 +7,16 @@ Pictures: taken by this sub-agent on 2026-12-10 from `pnpm build` + `ENABLE_DESI
 
 Round 2: a fresh sub-agent retook the four pictures with a `differs` row on 2026-12-10 the same way (`pnpm build` + `ENABLE_DESIGN_SYSTEM=1 pnpm start --port 3100`, Chromium via Playwright, full page, deviceScaleFactor 1, `reducedMotion: "reduce"`, scrolled to the bottom and back before the shot) and opened only the `differs` rows; rows already `same` stay as round 1 left them. `a-clinica` was not retaken.
 
+Retaken again in round 2, all five, in a window of the source capture's exact pixel size (1440 × 4185, 1440 × 9355, 390 × 6136, 1440 × 1877, 1440 × 3763), `fullPage: false`, deviceScaleFactor 1, `reducedMotion: "reduce"`, after scrolling to the bottom and back; each file has its capture's size, a page longer than its capture is cut by the window, and every marked row was checked again on these pictures.
+
 The source captures draw several images that did not load (an empty frame with a broken-image icon). Where `## Differences from the source` covers them (the logo, AD-019) or the product draws the labelled photo placeholder in the same frame, the row is `same`. Where the picture draws nothing in that place, the row is `differs`, with that caveat.
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
 | `captures/home-desktop.running.png` | `captures/home-desktop.png` | matches | 0 rows differ (round 2: 4 rows reopened, all same) |
-| `captures/home-mobile.running.png` | `captures/home-mobile.png` | matches | 0 rows differ (round 2: 10 rows reopened, all same) |
-| `captures/a-clinica.running.png` | `captures/a-clinica.png` | matches | 0 rows differ |
-| `captures/servico-avaliacao-auditiva.running.png` | `captures/servico-avaliacao-auditiva.png` | matches | 0 rows differ (round 2: 1 row reopened, same) |
+| `captures/home-mobile.running.png` | `captures/home-mobile.png` | diverges | 4 rows differ: founder, FAQ, final call and footer fall below the capture-size window (round 2 had reopened 10 rows, all same on the full-page shot) |
+| `captures/a-clinica.running.png` | `captures/a-clinica.png` | diverges | 1 row differs: the footer is cut by the capture-size window |
+| `captures/servico-avaliacao-auditiva.running.png` | `captures/servico-avaliacao-auditiva.png` | diverges | 2 rows differ: final call and footer cut by the capture-size window (round 2 had reopened 1 row, same) |
 | `captures/landing-avaliacao.running.png` | `captures/landing-avaliacao.png` | matches | 0 rows differ (round 2: 1 row reopened, same) |
 
 ### `captures/home-desktop.running.png`
@@ -67,10 +69,10 @@ Applied: AD-024 (same content as desktop at every width: six complaints, desktop
 | model cards in a row with horizontal scroll, next card peeking | same | full desktop card content (AD-024) |
 | disclaimer paragraph after the model row | same | round 2: the paragraph comes after the model row, above the buttons |
 | one outline full-width button "Ver todos os aparelhos" | same | round 2: "Ver todos os aparelhos" is an outline full-width button, followed by an outline "Agende sua avaliação" (that second button is desktop content, AD-024) |
-| founder: "24" large in lining figures, label under it, quote, "Luciana" in Italianno, outline "Conheça a clínica" | same | round 2: "24" large in lining figures, clear of the label under it. Desktop label and bio are AD-024 |
-| FAQ: H1 "Antes de agendar", questions between hairlines, first open with a "−" mark, others "+" | same | round 2: the open question is marked "−", the others "+". Eyebrow and five questions are desktop content (AD-024) |
-| final call: emblem image above the title, "Escuta precisa.", gold "Agende sua avaliação", gold arc | same | round 2: a framed placeholder labelled "[Emblema]" above the title where the capture's emblem did not load, and a gold arc crossing the section from the right. Subtitle and phone button are desktop content (AD-024) |
-| footer: logo, WhatsApp, e-mail, Instagram, hairline, identification line with "Política de privacidade" | same | text logo (AD-019); plus "Representante oficial Beltone" from the desktop footer (AD-024) |
+| founder: "24" large in lining figures, label under it, quote, "Luciana" in Italianno, outline "Conheça a clínica" | differs | not in the picture: the founder section starts at 6105 px and the capture-size window ends at 6136 px, so only its empty top 31 px are drawn (window ends at 6136 px, the page at 8899 px (the longer mobile page is AD-024 content)). On the round 2 full-page shot it drew "24" large in lining figures, clear of the label |
+| FAQ: H1 "Antes de agendar", questions between hairlines, first open with a "−" mark, others "+" | differs | not in the picture: the FAQ (6923 to 7816 px) is below the capture-size window (window ends at 6136 px, the page at 8899 px (the longer mobile page is AD-024 content)). On the round 2 full-page shot the open question was marked "−" |
+| final call: emblem image above the title, "Escuta precisa.", gold "Agende sua avaliação", gold arc | differs | not in the picture: the final call (7816 to 8370 px) is below the capture-size window (window ends at 6136 px, the page at 8899 px (the longer mobile page is AD-024 content)). On the round 2 full-page shot it drew the "[Emblema]" placeholder and the gold arc |
+| footer: logo, WhatsApp, e-mail, Instagram, hairline, identification line with "Política de privacidade" | differs | not in the picture: the footer (8370 to 8899 px) is below the capture-size window (window ends at 6136 px, the page at 8899 px (the longer mobile page is AD-024 content)). Round 1 had it same: text logo (AD-019), plus "Representante oficial Beltone" (AD-024) |
 | testimonials and blog | same | absent in both: no data (AD-024) |
 | floating WhatsApp button | same | fixed, so the full-page picture shows it over the hero caption |
 
@@ -87,7 +89,7 @@ Applied: AD-024 (same content as desktop at every width: six complaints, desktop
 | founder section light: eyebrow "A fundadora · Por que audição", bronze H1, two paragraphs, hairline, italic quote | same | |
 | timeline right: vertical line, hollow markers 2001 and SENAC, filled marker Hoje | same | without "Empresas" and the Audibel note (AD-024) |
 | "Três palavras" band: three columns Acolhimento, Experiência, Dedicação between hairlines, centred gold pill "Agende sua avaliação auditiva" | same | |
-| footer | same | full footer instead of the compact one (AD-024), text logo (AD-019) |
+| footer | differs | cut off by the window: the full footer (AD-024) runs from 3877 to 4392 px and the capture-size window ends at 4185 px, so the logo, tagline and the three columns are drawn but the hairline, the identification line and "Política de privacidade" (at 4312 px) are not |
 | floating WhatsApp button | same | |
 
 ### `captures/servico-avaliacao-auditiva.running.png`
@@ -102,8 +104,8 @@ Applied: AD-024 (same content as desktop at every width: six complaints, desktop
 | "Passo a passo" (dark): eyebrow, H1 "O que acontece na avaliação", timeline I to IV with circled numerals, IV filled gold, titles and texts, three outline chips under step II | same | Note: the vertical line is gold and stops at the IV marker; the capture's is lighter and runs to the end of step IV's text |
 | three info cards: "~40 min", "Presencial" with address and "[horários a confirmar]", dark "Teleconsulta" | same | "para todo o MS." (AD-023) |
 | FAQ "Antes da avaliação" with four questions | same | added before the final call (AD-024) |
-| final call: "Vamos entender juntos o que está acontecendo", gold "Escolher dia e horário", gold arc | same | |
-| footer | same | full footer (AD-024), text logo (AD-019) |
+| final call: "Vamos entender juntos o que está acontecendo", gold "Escolher dia e horário", gold arc | differs | cut off by the window: the section runs from 3556 to 4022 px and the window ends at 3763 px, so only the first line of the title "Vamos entender juntos" and the top of the second are drawn; the gold "Escolher dia e horário" button and most of the arc are not (the page is 4536 px long; the FAQ added by AD-024 and the full footer make it longer than the capture) |
+| footer | differs | not in the picture: the footer (4022 to 4536 px) is below the capture-size window ending at 3763 px |
 | floating WhatsApp button | same | |
 
 ### `captures/landing-avaliacao.running.png`
