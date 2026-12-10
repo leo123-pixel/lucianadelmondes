@@ -100,6 +100,12 @@ T28
 T32
 ```
 
+### Phase 7: Telas do celular, round 2
+
+```
+T34
+```
+
 ---
 
 ## Task Breakdown
@@ -778,6 +784,30 @@ T32
 
 ---
 
+### Phase 7: Telas do celular, round 2 · tarefas
+
+**Approved**: 2026-12-10 - user: "ok, corrija os 4 pontos do celular"
+
+### T34: Celular como a captura
+
+**What**: Abaixo de 640 px o botão do herói sem seta; abaixo de 768 px o cartão escuro de queixa sem link, o cartão de serviço em destaque com o texto curto e o audiograma só com a curva.
+**Where**: `src/components/ui/button.tsx`, `src/components/site/card-queixa.tsx`, `src/components/site/card-servico.tsx`, `src/components/site/audiograma.tsx`, `src/app/design-system/page.tsx`, `e2e/rendered.spec.ts`
+**Depends on**: None
+**Reuses**: componentes de E1
+**Requirement**: DS-08
+
+**Done when**:
+
+- [ ] Cobre C57, C58, C59 e C60
+- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: build
+**Commit**: `fix(e01): celular como a captura [E1-24/T34]`
+
+---
+
 ## Checks
 
 **C1** - O tema define exatamente as 7 cores do Manual com os hex do spec (DS-01, AC 1)
@@ -949,6 +979,18 @@ Proof: run unit | ✓ accent no component sets the ouro text colour directly
 **C56** - No celular, o botão do herói diz "Agende sua avaliação" em uma linha centralizada (DS-07, AC 13)
 Proof: run e2e | ✓ rendered hero button reads the short label on one centred line on mobile
 
+**C57** - Abaixo de 640 px o botão do herói não tem seta; a partir de 640 px tem (DS-08, AC 1)
+Proof: run e2e | ✓ rendered hero arrow shows only from 640px
+
+**C58** - Abaixo de 768 px o cartão escuro de queixa não mostra o link (DS-08, AC 2)
+Proof: run e2e | ✓ rendered dark card queixa shows its link only from 768px
+
+**C59** - Abaixo de 768 px o cartão de serviço em destaque mostra só o texto curto (DS-08, AC 3)
+Proof: run e2e | ✓ rendered featured card servico shows the short text on mobile
+
+**C60** - Abaixo de 768 px o audiograma desenha só a curva (DS-08, AC 4)
+Proof: run e2e | ✓ rendered audiograma draws the points only from 768px
+
 ---
 
 ## Handoff
@@ -976,7 +1018,7 @@ The feature's live state, written as it happens - a compaction gives no warning.
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6
+Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6 → Phase 7
 
 Phase 1:  T1, T2, T3, T4, T5
 Phase 2:  T6, T7, T8, T9, T10
@@ -984,6 +1026,7 @@ Phase 3:  T11, T12, T13, T14, T15, T16, T17, T18, T19, T20
 Phase 4:  T21, T22, T23
 Phase 5:  T24, T25, T26
 Phase 6:  T27, T28, T29, T30, T31, T32, T33
+Phase 7:  T34
 ```
 
 Execution is strictly sequential - there is no intra-phase parallelism.

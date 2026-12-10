@@ -184,6 +184,25 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 
 ---
 
+### P1: Ajustes das telas do celular, round 2 ⭐ MVP
+
+**Approved**: 2026-12-10 - user: "ok, corrija os 4 pontos do celular"
+
+**User Story**: Como visitante no celular, quero a página igual à captura `home-mobile.png`.
+
+**Why P1**: O sub-agente de telas, no round 2, achou 4 linhas que ainda diferem no celular (`screens.md`).
+
+**Acceptance Criteria**:
+
+1. Below 640 px the hero primary button SHALL show no arrow; from 640 px it SHALL show the arrow, as the desktop capture draws.
+2. Below 768 px the dark `CardQueixa` SHALL hide its arrow link; from 768 px it SHALL show it.
+3. Below 768 px the featured `CardServico` SHALL show only its short text ("Antes de tratar, entender."); from 768 px it SHALL show the full text.
+4. Below 768 px the Audiograma SHALL draw only the curve, without the measured points; from 768 px it SHALL draw the points.
+
+**Independent Test**: `/design-system` a 390 px comparada com `captures/home-mobile.png`; a 1440 px nada muda.
+
+---
+
 ## Edge Cases
 
 - IF `settings` cannot be read THEN the Footer SHALL render the values from `content/site.ts`.
@@ -203,6 +222,7 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 | DS-05 | P1: Tamanho de fonte ajustável (RT-08) | Tasks | Pending |
 | DS-06 | P1: Lista única de termos proibidos (VT-04, BL-05) | Tasks | Pending |
 | DS-07 | P1: Ajustes da verificação, round 1 | Tasks | Pending |
+| DS-08 | P1: Ajustes das telas do celular, round 2 | Tasks | Pending |
 
 **Coverage:** 6 total, 0 mapped to tasks, 6 unmapped (tasks.md é escrito após a aprovação deste spec).
 
