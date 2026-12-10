@@ -196,12 +196,12 @@
 
 ## Handoff
 
-- **Feature**: `.specs/features/e01-design-system` (T1 a T34 commitadas, verificação fechada) e `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E1 fechado. Round 1 do Verifier e do sub-agente de telas com todos os achados fechados (T27 a T33); round 2 das telas: desktop igual; as 4 linhas do celular corrigidas em T34 e conferidas pelo usuário.
-- **Completed**: E0 T1 a T15; E1 T1 a T34
+- **Feature**: `.specs/features/e02-paginas-institucionais` (T1 a T29 commitadas e no GitHub); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: E2 em verificação. `check_proofs.py` verde em 37bde58 (64 provas; as 5 fotos aguardam o sub-agente de telas). Verifier e sub-agente de telas despachados no round 1 sobre ae20042.
+- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29
 - **In-progress** (file:line): none
-- **Next step**: spec do E2.
-- **Pending user decisions**: none no E1.
+- **Next step**: fechar os achados do round 1 num passe, round 2 (check_proofs e telas nas linhas `differs`), `validate_verification.py e02-paginas-institucionais`, lições.
+- **Pending user decisions**: none no E2.
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
