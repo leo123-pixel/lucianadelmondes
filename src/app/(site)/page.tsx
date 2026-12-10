@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { HomeBlog } from "@/components/home/blog";
 import { HomeComoFunciona } from "@/components/home/como-funciona";
 import { HomeDepoimentos } from "@/components/home/depoimentos";
 import { HomeFundadora } from "@/components/home/fundadora";
@@ -20,6 +21,9 @@ export default function Home() {
       {/* Sem depoimento autorizado a seção não existe: nada no lugar enquanto carrega. */}
       <Suspense fallback={null}>
         <HomeDepoimentos />
+      </Suspense>
+      <Suspense fallback={null}>
+        <HomeBlog />
       </Suspense>
     </>
   );
