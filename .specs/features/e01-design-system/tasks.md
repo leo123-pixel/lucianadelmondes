@@ -748,9 +748,9 @@ T32
 
 **Done when**:
 
-- [ ] Cobre C55
-- [ ] Gate check passes: `pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C55
+- [x] Gate check passes: `pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: quick

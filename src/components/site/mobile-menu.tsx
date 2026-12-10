@@ -87,7 +87,7 @@ export function MobileMenu({ items, cta, className }: MobileMenuProps) {
           if (open) close();
           else setOpen(true);
         }}
-        className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-ouro/50 text-ouro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro [&::-webkit-details-marker]:hidden"
+        className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-ouro/50 text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro [&::-webkit-details-marker]:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
           {open ? (

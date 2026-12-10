@@ -21,7 +21,7 @@ function Lista({ copia }: { copia?: boolean }) {
       {QUEIXAS.map((queixa) => (
         <Fragment key={queixa}>
           <li>“{queixa}”</li>
-          <li aria-hidden="true" className="text-ouro">
+          <li aria-hidden="true" className="text-accent">
             ·
           </li>
         </Fragment>
