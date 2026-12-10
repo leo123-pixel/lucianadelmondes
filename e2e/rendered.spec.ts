@@ -365,6 +365,32 @@ test.describe("rendered", () => {
       expect(fill).toBe(raised);
     }
   });
+
+  test("destaque is a filled ouro pill", async ({ page }) => {
+    await eachPage(page, async (where) => {
+      if (!where.startsWith("/design-system")) return;
+      const pills = await page.$$eval("[data-destaque]", (els) =>
+        els.map((el) => {
+          const s = getComputedStyle(el);
+          return {
+            text: el.textContent,
+            bg: s.backgroundColor,
+            color: s.color,
+            pill: parseFloat(s.borderTopLeftRadius) >= el.getBoundingClientRect().height / 2,
+          };
+        }),
+      );
+      expect(pills.length, where).toBeGreaterThan(0);
+      for (const pill of pills) {
+        expect(pill, where).toEqual({
+          text: "Em destaque",
+          bg: "rgb(214, 169, 76)",
+          color: "rgb(29, 29, 28)",
+          pill: true,
+        });
+      }
+    });
+  });
 });
 
 declare global {

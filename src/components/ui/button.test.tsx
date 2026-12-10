@@ -32,9 +32,43 @@ describe("button", () => {
     expect(link.querySelector('[aria-hidden="true"]')).toHaveTextContent("→");
     expect(primary.querySelector('[aria-hidden="true"]')).toBeNull();
 
+    // Aparência de cada variante, pelos tokens da marca.
+    expect(primary).toHaveClass("bg-ouro", "text-grafite", "rounded-pill");
+    expect(outline).toHaveClass("border", "rounded-pill");
+    expect(outline).not.toHaveClass("bg-ouro");
+    expect(link).not.toHaveClass("bg-ouro", "border", "rounded-pill");
+    expect(link).toHaveClass("text-accent");
+
     // Sem href, um botão de verdade que não envia formulário por engano.
     const button = screen.getByRole("button", { name: "Enviar" });
     expect(button).toHaveAttribute("type", "button");
     expect(button).toHaveAttribute("data-variant", "outline");
+  });
+
+  it("shows the arrow on primary and outline when asked", () => {
+    render(
+      <>
+        <Button href="/agendar" arrow>
+          Agende sua avaliação auditiva
+        </Button>
+        <Button href="/servicos" variant="outline" arrow>
+          Conhecer serviços
+        </Button>
+        <Button href="/contato">Sem seta</Button>
+        <Button href="/blog" variant="link">
+          Ver todos os artigos
+        </Button>
+      </>,
+    );
+    const withArrow = (name: string) =>
+      screen.getByRole("link", { name }).querySelector('[data-arrow][aria-hidden="true"]');
+    // O nome acessível continua sendo só o rótulo.
+    expect(withArrow("Agende sua avaliação auditiva")).not.toBeNull();
+    expect(withArrow("Conhecer serviços")).not.toBeNull();
+    expect(withArrow("Sem seta")).toBeNull();
+    expect(withArrow("Ver todos os artigos")).not.toBeNull();
+    // A seta vem depois do rótulo.
+    const primary = screen.getByRole("link", { name: "Agende sua avaliação auditiva" });
+    expect(primary.lastElementChild).toHaveAttribute("data-arrow");
   });
 });

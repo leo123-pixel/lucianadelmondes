@@ -7,6 +7,8 @@ export type ButtonVariant = "primary" | "outline" | "link";
 type CommonProps = {
   variant?: ButtonVariant;
   children: ReactNode;
+  /** Seta depois do rótulo em primary e outline, como no herói da Home. O link sempre tem. */
+  arrow?: boolean;
   className?: string;
 };
 
@@ -33,17 +35,40 @@ const variants: Record<ButtonVariant, string> = {
   link: "text-accent hover:opacity-80",
 };
 
-function Content({ variant, children }: { variant: ButtonVariant; children: ReactNode }) {
+function Content({
+  variant,
+  arrow,
+  children,
+}: {
+  variant: ButtonVariant;
+  arrow?: boolean;
+  children: ReactNode;
+}) {
   return (
     <>
       {children}
       {variant === "link" ? (
         <span
           aria-hidden="true"
+          data-arrow=""
           className="text-[22px] leading-none transition-transform duration-300 group-hover:translate-x-1.5"
         >
           →
         </span>
+      ) : arrow ? (
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+          data-arrow=""
+          className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       ) : null}
     </>
   );
@@ -51,22 +76,34 @@ function Content({ variant, children }: { variant: ButtonVariant; children: Reac
 
 /** Botão da marca. Com `href` vira link; sem, `<button type="button">`. */
 export function Button(props: ButtonProps) {
-  const { variant = "primary", children, className } = props;
+  const { variant = "primary", children, className, arrow } = props;
   const classes = cx(base, variants[variant], className);
 
   if (props.href !== undefined) {
-    const { variant: _v, children: _c, className: _cn, href, ...rest } = props;
+    const { variant: _v, children: _c, className: _cn, arrow: _a, href, ...rest } = props;
     return (
       <Link href={href} className={classes} data-variant={variant} {...rest}>
-        <Content variant={variant}>{children}</Content>
+        <Content variant={variant} arrow={arrow}>
+          {children}
+        </Content>
       </Link>
     );
   }
 
-  const { variant: _v, children: _c, className: _cn, href: _h, type = "button", ...rest } = props;
+  const {
+    variant: _v,
+    children: _c,
+    className: _cn,
+    arrow: _a,
+    href: _h,
+    type = "button",
+    ...rest
+  } = props;
   return (
     <button type={type} className={classes} data-variant={variant} {...rest}>
-      <Content variant={variant}>{children}</Content>
+      <Content variant={variant} arrow={arrow}>
+        {children}
+      </Content>
     </button>
   );
 }

@@ -10,6 +10,7 @@ import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { Assinatura } from "@/components/ui/assinatura";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Destaque } from "@/components/ui/destaque";
 import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { SITE } from "@/content/site";
@@ -118,7 +119,7 @@ export default function DesignSystemPage() {
               você sente falta de ouvir.
             </p>
             <div className="mt-2 flex flex-wrap gap-3.5">
-              <Button href="/agendar" className="w-full sm:w-auto">
+              <Button href="/agendar" arrow className="w-full sm:w-auto">
                 Agende sua avaliação auditiva
               </Button>
               <Button
@@ -207,7 +208,7 @@ export default function DesignSystemPage() {
                 </p>
               </Card>
               <Card tone="featured" href="/servicos" className="reveal">
-                <Eyebrow>Em destaque</Eyebrow>
+                <Destaque />
                 <h3 className="m-0 text-card-title">Adaptação de aparelho</h3>
                 <p className="m-0 text-body-sm text-muted">
                   Ajuste fino em consultas de acompanhamento.
