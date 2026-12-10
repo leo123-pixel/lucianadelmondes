@@ -1,11 +1,11 @@
 import { ServicoChamada } from "@/components/servicos/servico-chamada";
 import { ServicoHero } from "@/components/servicos/servico-hero";
 import { type Topico, ServicoTopicos } from "@/components/servicos/servico-topicos";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { SITE } from "@/content/site";
-import { whatsappHref, whatsappMessageFor } from "@/content/whatsapp";
+import { whatsappMessageFor } from "@/content/whatsapp";
 
 const PATH = "/servicos/manutencao-e-acompanhamento";
 
@@ -68,15 +68,13 @@ export default function ManutencaoEAcompanhamento() {
           <span className="sm:hidden">Agende sua avaliação</span>
           <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
         </Button>
-        <Button
-          href={whatsappHref(SITE.whatsapp, whatsappMessageFor(PATH))}
+        <WhatsAppLink
+          message={whatsappMessageFor(PATH)}
           variant="outline"
-          target="_blank"
-          rel="noopener noreferrer"
           className="w-full sm:w-auto"
         >
           Conversar no WhatsApp
-        </Button>
+        </WhatsAppLink>
       </ServicoChamada>
     </>
   );

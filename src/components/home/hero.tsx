@@ -1,9 +1,9 @@
 import { FaixaQueixas } from "@/components/site/faixa-queixas";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { SITE } from "@/content/site";
-import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/content/whatsapp";
+import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
 
 /** Herói da Home (captura home-desktop): título, texto e os dois botões, e a faixa de queixas. */
 export function HomeHero() {
@@ -44,15 +44,13 @@ export function HomeHero() {
               <span className="sm:hidden">Agende sua avaliação</span>
               <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
             </Button>
-            <Button
-              href={whatsappHref(SITE.whatsapp, DEFAULT_WHATSAPP_MESSAGE)}
+            <WhatsAppLink
+              message={DEFAULT_WHATSAPP_MESSAGE}
               variant="outline"
-              target="_blank"
-              rel="noopener noreferrer"
               className="w-full sm:w-auto"
             >
               Conversar no WhatsApp
-            </Button>
+            </WhatsAppLink>
           </div>
           {/* Desktop: o fio que fecha o herói antes da faixa, como na captura. */}
           <span aria-hidden="true" className="mt-5 hidden border-t border-ouro/20 md:block" />

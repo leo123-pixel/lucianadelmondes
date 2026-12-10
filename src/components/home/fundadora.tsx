@@ -16,7 +16,7 @@ export function HomeFundadora() {
     >
       <div className="grid gap-10 md:grid-cols-2 md:gap-0">
         <div className="reveal flex flex-col justify-center gap-4 md:border-r md:border-surface md:py-24 md:pl-[100px]">
-          <p className="m-0 font-body text-[9.5rem] leading-[0.85] text-accent md:text-[15rem]">
+          <p className="m-0 font-body text-[9.5rem] leading-[0.9] text-accent lining-nums md:text-[15rem]">
             24
           </p>
           <p className="m-0 font-ui text-eyebrow tracking-[0.34em] text-muted uppercase">

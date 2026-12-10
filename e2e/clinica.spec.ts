@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-/** Marcas da primeira pessoa (a voz da Luciana). */
-const PRIMEIRA_PESSOA = /\b(eu|meu|minha|meus|minhas|escolhi|comigo)\b/i;
+import { findFirstPerson } from "../src/lib/compliance/first-person";
 
 test.describe("a clinica", () => {
   test.beforeEach(async ({ page }) => {
@@ -22,7 +20,7 @@ test.describe("a clinica", () => {
       return clone.textContent ?? "";
     });
     expect(fora).toContain("Ouça a vida em plenitude");
-    expect(fora.match(PRIMEIRA_PESSOA)).toBeNull();
+    expect(findFirstPerson(fora)).toBeNull();
   });
 
   test("a clinica timeline shows 2001 senac and hoje without audibel", async ({ page }) => {

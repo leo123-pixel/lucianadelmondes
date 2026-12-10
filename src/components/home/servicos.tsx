@@ -12,7 +12,8 @@ export function HomeServicos() {
           <h2 id="home-servicos" className="m-0 text-h2">
             Cuidado auditivo do primeiro exame ao acompanhamento
           </h2>
-          <FioDourado size="longo" />
+          {/* O celular desenha o título sem o fio. */}
+          <FioDourado size="longo" className="max-md:hidden" />
         </div>
         <div className="grid gap-3.5 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
           <CardServico

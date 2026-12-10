@@ -9,6 +9,8 @@ export type FeaturedModelRow = {
   name: string;
   label: string | null;
   summary: string;
+  is_active: boolean;
+  is_featured: boolean;
 };
 
 export type FeaturedModelsFetcher = () => Promise<FeaturedModelRow[]>;
@@ -26,7 +28,7 @@ const fetchFromDatabase: FeaturedModelsFetcher = async () => {
   );
   const { data, error } = await supabase
     .from("hearing_aid_models")
-    .select("slug, name, label, summary")
+    .select("slug, name, label, summary, is_active, is_featured")
     .eq("is_active", true)
     .eq("is_featured", true)
     .order("sort_order")
@@ -44,7 +46,8 @@ export async function getFeaturedModels(
   fetcher: FeaturedModelsFetcher = fetchFromDatabase,
 ): Promise<CardModeloProps[]> {
   try {
-    const rows = await fetcher();
+    // A consulta já filtra; o código filtra de novo para a regra valer onde os testes chegam.
+    const rows = (await fetcher()).filter((row) => row.is_active && row.is_featured);
     if (rows.length === 0) return MODELOS_PLACEHOLDER;
     return rows.slice(0, MAX_FEATURED).map((row) => ({
       slug: row.slug,

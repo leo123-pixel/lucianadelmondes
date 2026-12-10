@@ -13,7 +13,8 @@ type AccordionProps = {
 /**
  * Perguntas em `details`/`summary`: abre e fecha com clique, Enter e Espaço, expõe o
  * estado aberto à tecnologia assistiva e mostra as respostas sem JavaScript (PG-09).
- * O sinal "+" gira até virar "×" quando a pergunta está aberta.
+ * O sinal "+" gira até virar "×" quando a pergunta está aberta; no celular vira "−",
+ * como as capturas de cada largura.
  */
 export function Accordion({ items, firstOpen = false, className }: AccordionProps) {
   return (
@@ -32,9 +33,16 @@ export function Accordion({ items, firstOpen = false, className }: AccordionProp
               height="18"
               viewBox="0 0 18 18"
               aria-hidden="true"
-              className="shrink-0 text-accent transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
+              className="shrink-0 text-accent transition-transform duration-300 motion-reduce:transition-none md:group-open:rotate-45"
             >
-              <path d="M9 2v14M2 9h14" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M2 9h14" stroke="currentColor" strokeWidth="1.5" />
+              <path
+                d="M9 2v14"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                className="max-md:group-open:opacity-0"
+                data-traco-vertical=""
+              />
             </svg>
           </summary>
           <div className="max-w-[48rem] pb-8 text-body text-muted">{item.resposta}</div>

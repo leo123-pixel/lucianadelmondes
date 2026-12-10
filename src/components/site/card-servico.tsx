@@ -34,11 +34,21 @@ export function CardServico({
         data-card-servico="destaque"
         data-surface="dark"
         className={cx(
-          "group flex flex-col justify-between gap-4 rounded-card border border-ouro/40 bg-linear-160 from-(--color-surface-featured) to-grafite to-70% p-7 text-off-white transition duration-500 hover:-translate-y-1.5 hover:border-ouro/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro md:min-h-[420px] md:gap-8 md:p-11",
+          "group relative flex flex-col justify-between gap-4 overflow-hidden rounded-card border border-ouro/40 bg-linear-160 from-(--color-surface-featured) to-grafite to-70% p-7 text-off-white transition duration-500 hover:-translate-y-1.5 hover:border-ouro/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro md:min-h-[420px] md:gap-8 md:p-11",
           className,
         )}
       >
-        <div className="flex items-center justify-between">
+        {/* Área da foto sobre a parte direita do cartão, como a captura; a foto vem do ensaio. */}
+        <div
+          aria-hidden="true"
+          data-foto-destaque=""
+          className="pointer-events-none absolute top-7 right-0 bottom-0 left-[45%] border-t border-l border-cinza-nevoa/15 bg-radial-[70%_80%_at_70%_40%] from-grafite-medio/60 to-transparent md:top-11 md:left-[35%]"
+        >
+          <span className="absolute right-6 bottom-6 hidden font-ui text-[0.6875rem] tracking-[0.14em] text-cinza-nevoa uppercase lg:block">
+            [Foto do ensaio: cabine de audiometria]
+          </span>
+        </div>
+        <div className="relative flex items-center justify-between">
           <Destaque />
           <span
             data-numero=""
@@ -47,7 +57,7 @@ export function CardServico({
             {numero}
           </span>
         </div>
-        <div className="flex max-w-[32.5rem] flex-col gap-3 md:gap-4">
+        <div className="relative flex max-w-[32.5rem] flex-col gap-3 md:gap-4">
           <h3 className="m-0 text-[1.75rem] leading-[1.1] md:text-h3">{titulo}</h3>
           {textoCurto && (
             <p data-texto-curto="" className="m-0 text-body-sm text-muted md:hidden">

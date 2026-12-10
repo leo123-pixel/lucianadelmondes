@@ -780,7 +780,7 @@ Proof: run e2e | ✓ a clinica ends with the three words and the cta
 Proof: browser captures/servico-avaliacao-auditiva.running.png
 
 **C26** - O breadcrumb tem link em cada nível anterior (PG-04, AC 2)
-Proof: run unit | ✓ breadcrumb links every earlier level
+Proof: run e2e | ✓ avaliacao breadcrumb links inicio and servicos
 
 **C27** - "Tirar dúvidas no WhatsApp" leva mensagem que cita a avaliação (PG-04, AC 3)
 Proof: run e2e | ✓ avaliacao whatsapp button names the evaluation
@@ -901,6 +901,9 @@ Proof: run e2e | ✓ pages no horizontal overflow at 320px at both font scales
 
 **C66** - Toda página passa no axe sem violação séria ou crítica (PG-14, AC 6)
 Proof: run e2e | ✓ pages every page passes axe
+
+**C67** - A landing mostra o WhatsApp flutuante com o número de `settings` (PG-11, AC 6)
+Proof: run e2e | ✓ landing shows the floating whatsapp button
 
 ---
 

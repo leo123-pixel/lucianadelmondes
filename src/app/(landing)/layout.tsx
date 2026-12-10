@@ -3,10 +3,12 @@ import { ComSettings } from "@/components/site/com-settings";
 import { identificationLine } from "@/components/site/footer";
 import { Logo } from "@/components/site/logo";
 import { PhoneLink } from "@/components/site/phone-link";
+import { FloatingWhatsApp } from "@/components/site/site-shell";
 
 /**
- * Layout das landings (PG-01 AC2): só a logo e o telefone no topo, sem menu, e o rodapé
- * mínimo com a linha de identificação e a política de privacidade.
+ * Layout das landings (PG-01 AC2): só a logo e o telefone no topo, sem menu, o rodapé
+ * mínimo com a linha de identificação e a política de privacidade, e o WhatsApp
+ * flutuante (Q24, AD-024).
  */
 export default function LandingLayout({ children }: LayoutProps<"/">) {
   return (
@@ -40,6 +42,7 @@ export default function LandingLayout({ children }: LayoutProps<"/">) {
           </Link>
         </p>
       </footer>
+      <FloatingWhatsApp />
     </>
   );
 }

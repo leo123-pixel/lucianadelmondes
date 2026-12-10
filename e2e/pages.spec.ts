@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
+import { findFirstPerson } from "../src/lib/compliance/first-person";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
@@ -17,7 +18,7 @@ export const SITE_PAGES = [
   "/privacidade",
 ];
 
-/** Landings deste épico: layout próprio, sem menu nem botão flutuante. */
+/** Landings deste épico: layout próprio, sem menu, com o WhatsApp flutuante (Q24). */
 export const LANDING_PAGES = ["/lp/avaliacao-auditiva"];
 
 /** Todas as rotas públicas do épico, na varredura de conformidade (PG-13, PG-14). */
@@ -28,13 +29,13 @@ const ALL_PAGES = [...SITE_PAGES, ...LANDING_PAGES, "/pagina-que-nao-existe"];
 const PHONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
 
 /**
- * Primeira pessoa do singular. Fica de fora a voz do visitante, que fala de si mesmo de
- * propósito: as perguntas do FAQ (summary), os cartões e a faixa de queixas e o botão
- * "Agendar minha avaliação" da landing (captura landing-avaliacao).
+ * Voz do visitante, que fala de si mesmo de propósito e não é a voz da clínica nem da
+ * Luciana (leitura de PG-14 AC4 registrada no spec): as perguntas do FAQ (summary), os
+ * cartões e a faixa de queixas, o botão final da landing, os depoimentos e o "Quero
+ * conhecer" do cartão de modelo. A seção da fundadora é a voz da Luciana.
  */
-const FIRST_PERSON = /\b(eu|me|mim|meu|meus|minha|minhas|comigo)\b/i;
 const VISITOR_VOICE =
-  "[data-founder], summary, [data-card-queixa], [data-faixa-queixas], [data-lp-final]";
+  "[data-founder], summary, [data-card-queixa], [data-faixa-queixas], [data-lp-final], [data-depoimento], [data-cta-modelo]";
 
 /** Texto visível da página, sem o que casa com `exclude`. */
 async function visibleText(page: Page, exclude?: string) {
@@ -69,6 +70,25 @@ test.describe("pages", () => {
         "href",
         /^https:\/\/wa\.me\/5567991272015\?text=/,
       );
+
+      // No celular, o rodapé curto do E1 (AD-022, home-mobile.png), como o spec registra.
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(footer.locator("[data-footer-whatsapp]"), `${path} 390`).toHaveText(
+        "WhatsApp (67) 99127-2015",
+      );
+      for (const texto of [
+        "contato@plenitudecentroauditivo.com.br",
+        "@lucianacdelmondes",
+        "Representante oficial Beltone",
+        IDENTIFICATION,
+      ]) {
+        await expect(
+          footer.getByText(texto, { exact: false }).first(),
+          `${path} 390`,
+        ).toBeVisible();
+      }
+      await expect(whatsapp, `${path} 390`).toBeVisible();
+      await page.setViewportSize({ width: 1280, height: 720 });
     }
   });
 
@@ -96,29 +116,23 @@ test.describe("pages", () => {
       await page.goto(path);
       const phones = await page.evaluate((source) => {
         const pattern = new RegExp(source, "g");
-        const found: Array<{ text: string; href: string | null; footerWhatsapp: boolean }> = [];
+        const found: Array<{ text: string; href: string | null }> = [];
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
           const parent = node.parentElement;
           if (!parent || parent.closest("script, style, template")) continue;
           for (const match of node.textContent?.match(pattern) ?? []) {
-            const link = parent.closest("a");
             found.push({
               text: match,
-              href: link?.getAttribute("href") ?? null,
-              footerWhatsapp:
-                !!link?.closest("footer") && /^WhatsApp\s/.test(link.textContent ?? ""),
+              href: parent.closest("a")?.getAttribute("href") ?? null,
             });
           }
         }
         return found;
       }, PHONE.source);
       expect(phones.length, path).toBeGreaterThan(0);
-      for (const { text, href, footerWhatsapp } of phones) {
-        const digits = text.replace(/\D/g, "");
-        // O link do canal WhatsApp do rodapé mostra o número e leva ao wa.me (E1, DS-02).
-        const expected = footerWhatsapp ? `https://wa.me/55${digits}` : `tel:+55${digits}`;
-        expect(href, `${path} ${text}`).toBe(expected);
+      for (const { text, href } of phones) {
+        expect(href, `${path} ${text}`).toBe(`tel:+55${text.replace(/\D/g, "")}`);
       }
     }
   });
@@ -170,7 +184,7 @@ test.describe("pages", () => {
     for (const path of ALL_PAGES) {
       await page.goto(path);
       const text = await visibleText(page, VISITOR_VOICE);
-      expect(text.match(FIRST_PERSON)?.[0] ?? null, path).toBeNull();
+      expect(findFirstPerson(text), path).toBeNull();
     }
   });
 

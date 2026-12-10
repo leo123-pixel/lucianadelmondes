@@ -39,6 +39,7 @@ export function HomeQueixas() {
                 frase={frase}
                 tone={ultima ? "dark" : "light"}
                 link={ultima ? { href: "/agendar", label: "Vamos entender juntos" } : undefined}
+                linkNoCelular
                 className="reveal"
               />
             );

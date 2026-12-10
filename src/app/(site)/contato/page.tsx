@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ServicoChamada } from "@/components/servicos/servico-chamada";
-import { ComSettings, enderecoLinha } from "@/components/site/com-settings";
+import { ComSettings, enderecoLinha, HORARIOS_PENDENTES } from "@/components/site/com-settings";
 import { MapaSobDemanda } from "@/components/site/mapa";
 import { PhoneLink } from "@/components/site/phone-link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -62,7 +62,7 @@ function Canais({ s }: { s: PublicSettings }) {
             ))}
           </ul>
         ) : (
-          "[horários a confirmar]"
+          HORARIOS_PENDENTES
         )}
       </Canal>
       <Canal rotulo="Instagram" id="instagram">

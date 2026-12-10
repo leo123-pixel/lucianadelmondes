@@ -22,6 +22,13 @@ describe("featured models", () => {
     const empty = await getFeaturedModels(async () => []);
     expect(empty.map((m) => m.nome)).toEqual(PLACEHOLDER_NAMES);
     expect(empty).toEqual(MODELOS_PLACEHOLDER);
+
+    // Só modelos inativos ou fora do destaque: também os placeholders.
+    const semDestaque = await getFeaturedModels(async () => [
+      { slug: "x", name: "X", label: null, summary: "", is_active: false, is_featured: true },
+      { slug: "y", name: "Y", label: null, summary: "", is_active: true, is_featured: false },
+    ]);
+    expect(semDestaque).toEqual(MODELOS_PLACEHOLDER);
   });
 
   it("returns up to three featured models from the catalogue", async () => {
@@ -30,8 +37,15 @@ describe("featured models", () => {
       name: `Modelo ${s.toUpperCase()}`,
       label: i === 0 ? "Discreto" : null,
       summary: `Resumo ${s}`,
+      is_active: true,
+      is_featured: true,
     }));
-    const models = await getFeaturedModels(async () => rows);
+    // Um inativo e um fora do destaque, à frente, não entram.
+    const fora = [
+      { ...rows[0], slug: "inativo", name: "Inativo", is_active: false },
+      { ...rows[0], slug: "comum", name: "Comum", is_featured: false },
+    ];
+    const models = await getFeaturedModels(async () => [...fora, ...rows]);
     expect(models).toEqual([
       { slug: "modelo-a", nome: "Modelo A", rotulo: "Discreto", resumo: "Resumo a" },
       { slug: "modelo-b", nome: "Modelo B", resumo: "Resumo b" },

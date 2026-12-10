@@ -18,8 +18,13 @@ describe("site footer", () => {
         }),
       }),
     );
-    const whatsapp = screen.getByRole("link", { name: "WhatsApp (67) 98888-7777" });
+    const whatsapp = screen.getByRole("link", { name: "WhatsApp" });
     expect(whatsapp).toHaveAttribute("href", "https://wa.me/5567988887777");
+    // O número ao lado liga (PG-13 AC1).
+    expect(screen.getByRole("link", { name: "(67) 98888-7777" })).toHaveAttribute(
+      "href",
+      "tel:+5567988887777",
+    );
     expect(document.querySelector("[data-identificacao]")).toHaveTextContent(
       "Luciana Delmondes, Fonoaudióloga, CRFa 5-12345",
     );
@@ -34,9 +39,13 @@ describe("site footer", () => {
         },
       }),
     );
-    expect(screen.getByRole("link", { name: `WhatsApp ${SITE.phone_mobile}` })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
       "href",
       `https://wa.me/${SITE.whatsapp}`,
+    );
+    expect(screen.getByRole("link", { name: SITE.phone_mobile })).toHaveAttribute(
+      "href",
+      `tel:+55${SITE.phone_mobile.replace(/\D/g, "")}`,
     );
     expect(document.querySelector("[data-identificacao]")).toHaveTextContent(
       "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga",

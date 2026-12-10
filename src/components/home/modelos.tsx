@@ -35,6 +35,9 @@ export async function ModelosLista({ fetcher }: { fetcher?: FeaturedModelsFetche
   return <Grade modelos={modelos} />;
 }
 
+const TEXTO_MODELOS =
+  "Do modelo quase invisível ao recarregável conectado ao celular. A indicação depende da sua avaliação auditiva.";
+
 /** "Tecnologia Beltone": selo, modelos e os dois botões. */
 export function HomeModelos() {
   return (
@@ -46,22 +49,26 @@ export function HomeModelos() {
             <h2 id="home-modelos" className="m-0 text-h2">
               Tecnologia Beltone, escolhida e ajustada para a sua rotina
             </h2>
-            <FioDourado size="longo" />
+            {/* O celular desenha o título sem o fio. */}
+            <FioDourado size="longo" className="max-md:hidden" />
           </div>
           <div className="flex max-w-[26.25rem] flex-col gap-4">
             <SeloBeltone />
-            <p className="m-0 text-body text-muted">
-              Do modelo quase invisível ao recarregável conectado ao celular. A indicação depende da
-              sua avaliação auditiva.
-            </p>
+            <p className="m-0 text-body text-muted max-md:hidden">{TEXTO_MODELOS}</p>
           </div>
         </div>
         {/* A página sai com os placeholders; os modelos do banco chegam por streaming. */}
         <Suspense fallback={<Grade modelos={MODELOS_PLACEHOLDER} />}>
           <ModelosLista />
         </Suspense>
+        {/* No celular o texto vem depois da fileira de modelos, como na captura. */}
+        <p className="m-0 -mt-4 text-body text-muted md:hidden">{TEXTO_MODELOS}</p>
         <div className="flex flex-wrap gap-3.5">
-          <Button href="/aparelhos-auditivos" className="w-full sm:w-auto">
+          {/* O celular desenha "Ver todos os aparelhos" em contorno. */}
+          <Button href="/aparelhos-auditivos" className="max-md:hidden">
+            Ver todos os aparelhos
+          </Button>
+          <Button href="/aparelhos-auditivos" variant="outline" className="w-full md:hidden">
             Ver todos os aparelhos
           </Button>
           <Button href="/agendar" variant="outline" className="w-full sm:w-auto">

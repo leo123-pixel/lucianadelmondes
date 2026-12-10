@@ -1,7 +1,7 @@
 import { ServicoChamada } from "@/components/servicos/servico-chamada";
 import { ServicoHero } from "@/components/servicos/servico-hero";
 import { type Passo, ServicoPassos } from "@/components/servicos/servico-passos";
-import { ComSettings, enderecoLinha } from "@/components/site/com-settings";
+import { ComSettings, enderecoLinha, horariosLinha } from "@/components/site/com-settings";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -79,7 +79,7 @@ export default function AvaliacaoAuditiva() {
                 as="li"
                 tone="light"
                 flush
-                className="reveal justify-center px-6 py-5"
+                className="reveal justify-start px-6 py-5"
               >
                 <p className="m-0 text-body-sm">{item}</p>
               </Card>
@@ -114,7 +114,7 @@ export default function AvaliacaoAuditiva() {
               <ComSettings>
                 {(s) => (
                   <p className="m-0 text-body-sm text-muted">
-                    {enderecoLinha(s)} · [horários a confirmar]
+                    {enderecoLinha(s)} · {horariosLinha(s)}
                   </p>
                 )}
               </ComSettings>

@@ -10,6 +10,8 @@ type CardQueixaProps = {
   tone?: "light" | "dark";
   /** Link com seta no fim do cartão escuro, como "Vamos entender juntos". Só a partir de 768 px: a captura do celular não o desenha. */
   link?: { href: string; label: string };
+  /** Mostra o link também no celular: a Home tem o mesmo conteúdo em todas as larguras (AD-024). */
+  linkNoCelular?: boolean;
   className?: string;
 };
 
@@ -17,7 +19,14 @@ type CardQueixaProps = {
  * Cartão "Você se identifica?" da Home. No celular, o número fica na linha da frase;
  * a partir de 768 px, acima dela.
  */
-export function CardQueixa({ numero, frase, tone = "light", link, className }: CardQueixaProps) {
+export function CardQueixa({
+  numero,
+  frase,
+  tone = "light",
+  link,
+  linkNoCelular,
+  className,
+}: CardQueixaProps) {
   const dark = tone === "dark";
   return (
     <div
@@ -25,7 +34,7 @@ export function CardQueixa({ numero, frase, tone = "light", link, className }: C
       data-tone={tone}
       data-surface={dark ? "dark" : "light"}
       className={cx(
-        "flex items-baseline gap-4 rounded-2xl border border-grafite/14 p-[22px] md:flex-col md:items-stretch md:justify-between md:gap-[18px] md:rounded-card-sm md:px-8 md:py-9",
+        "flex items-baseline gap-4 rounded-2xl border border-grafite/14 p-[22px] md:flex-col md:items-stretch md:justify-start md:gap-[18px] md:rounded-card-sm md:px-8 md:py-9",
         dark ? "bg-grafite text-off-white" : "bg-raised text-grafite",
         // Com link, o número e a frase ficam juntos e o link desce para o fim.
         link && "flex-wrap",
@@ -42,7 +51,10 @@ export function CardQueixa({ numero, frase, tone = "light", link, className }: C
         <Link
           href={link.href}
           data-card-link=""
-          className="group inline-flex min-h-11 basis-full max-md:hidden items-center gap-2.5 font-ui text-ui tracking-[0.2em] text-accent uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) md:basis-auto"
+          className={cx(
+            "group inline-flex min-h-11 basis-full items-center gap-2.5 font-ui text-ui tracking-[0.2em] text-accent uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) md:mt-auto md:basis-auto",
+            !linkNoCelular && "max-md:hidden",
+          )}
         >
           {link.label}
           <span

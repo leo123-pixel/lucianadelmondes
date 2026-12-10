@@ -76,9 +76,13 @@ export function Footer({ settings }: { settings: PublicSettings }) {
             data-footer-atendimento=""
           >
             <ColumnTitle>Atendimento</ColumnTitle>
-            <a href={`https://wa.me/${settings.whatsapp}`} className={linkClass}>
-              WhatsApp {settings.phone_mobile}
-            </a>
+            {/* O canal abre o WhatsApp; o número liga (PG-13 AC1, achado F2 do E2). */}
+            <p className="flex flex-wrap items-center gap-x-1.5" data-footer-whatsapp="">
+              <a href={`https://wa.me/${settings.whatsapp}`} className={linkClass}>
+                WhatsApp
+              </a>{" "}
+              <PhoneLink phone={settings.phone_mobile} line="mobile" className={linkClass} />
+            </p>
             <a href={`mailto:${settings.email}`} className={`${linkClass} break-all`}>
               {settings.email}
             </a>

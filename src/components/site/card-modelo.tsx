@@ -47,7 +47,7 @@ export function CardModelo({ slug, nome, rotulo, resumo, foto }: CardModeloProps
         )}
         <h3 className="m-0 text-card-title">{nome}</h3>
         <p className="m-0 text-body-sm text-muted">{resumo}</p>
-        <span className="font-ui text-ui tracking-[0.2em] text-accent uppercase">
+        <span className="font-ui text-ui tracking-[0.2em] text-accent uppercase" data-cta-modelo="">
           Quero conhecer{" "}
           <span
             aria-hidden="true"

@@ -1,11 +1,11 @@
 import { ServicoChamada } from "@/components/servicos/servico-chamada";
 import { ServicoHero } from "@/components/servicos/servico-hero";
 import { type Topico, ServicoTopicos } from "@/components/servicos/servico-topicos";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { SITE } from "@/content/site";
-import { whatsappHref, whatsappMessageFor } from "@/content/whatsapp";
+import { whatsappMessageFor } from "@/content/whatsapp";
 
 const PATH = "/servicos/tampoes-personalizados";
 
@@ -55,14 +55,13 @@ export default function TampoesPersonalizados() {
       </Section>
 
       <ServicoChamada titulo="Conte para que você precisa do tampão">
-        <Button
-          href={whatsappHref(SITE.whatsapp, whatsappMessageFor(PATH))}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WhatsAppLink
+          message={whatsappMessageFor(PATH)}
+
           className="w-full sm:w-auto"
         >
           Conversar no WhatsApp
-        </Button>
+        </WhatsAppLink>
         <Button href="/agendar" variant="outline" className="w-full sm:w-auto">
           <span className="sm:hidden">Agende sua avaliação</span>
           <span className="hidden sm:inline">Agende sua avaliação auditiva</span>

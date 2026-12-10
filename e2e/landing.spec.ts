@@ -43,9 +43,20 @@ test.describe("landing", () => {
     expect(hrefs.length).toBeGreaterThan(0);
     const fora = hrefs.filter(
       (href) =>
-        !/^\/agendar(\?|$)/.test(href) && !href.startsWith("tel:") && href !== "/privacidade",
+        !/^\/agendar(\?|$)/.test(href) &&
+        !href.startsWith("tel:") &&
+        !href.startsWith("https://wa.me/") &&
+        href !== "/privacidade",
     );
     expect(fora).toEqual([]);
+  });
+
+  test("landing shows the floating whatsapp button", async ({ page }) => {
+    const whatsapp = page.locator("[data-whatsapp]");
+    await expect(whatsapp).toHaveCount(1);
+    await expect(whatsapp).toBeVisible();
+    await expect(whatsapp).toHaveAccessibleName("Conversar no WhatsApp");
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/5567991272015\?text=/);
   });
 
   test("landing last button reads agendar minha avaliação", async ({ page }) => {

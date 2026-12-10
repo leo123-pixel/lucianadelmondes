@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { SITE } from "@/content/site";
-import { whatsappHref, whatsappMessageFor } from "@/content/whatsapp";
+import { whatsappMessageFor } from "@/content/whatsapp";
 
 type ServicoHeroProps = {
   /** Caminho da página: dá o último nível do breadcrumb e a mensagem do WhatsApp. */
@@ -50,16 +50,14 @@ export function ServicoHero({ path, titulo, destaque, children, foto }: ServicoH
               <span className="sm:hidden">Agende sua avaliação</span>
               <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
             </Button>
-            <Button
-              href={whatsappHref(SITE.whatsapp, whatsappMessageFor(path))}
+            <WhatsAppLink
+              message={whatsappMessageFor(path)}
               variant="outline"
-              target="_blank"
-              rel="noopener noreferrer"
               className="w-full sm:w-auto"
               data-servico-whatsapp=""
             >
               Tirar dúvidas no WhatsApp
-            </Button>
+            </WhatsAppLink>
           </div>
         </div>
         <div

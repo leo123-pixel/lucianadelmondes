@@ -9,8 +9,15 @@ describe("home models", () => {
       name: `Beltone ${s}`,
       label: null,
       summary: `Resumo ${s}`,
+      is_active: true,
+      is_featured: true,
     }));
-    render(await ModelosLista({ fetcher: async () => rows }));
+    // Um inativo e um fora do destaque, à frente da lista, não aparecem.
+    const fora = [
+      { ...rows[0], slug: "beltone-inativo", is_active: false },
+      { ...rows[0], slug: "beltone-comum", is_featured: false },
+    ];
+    render(await ModelosLista({ fetcher: async () => [...fora, ...rows] }));
     const links = screen.getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual([
       "/aparelhos-auditivos/beltone-um",

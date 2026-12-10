@@ -25,7 +25,7 @@ export async function HomeDepoimentos({ fetcher }: { fetcher?: TestimonialsFetch
         </div>
         <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
           {depoimentos.map((d) => (
-            <li key={`${d.nome}-${d.texto.slice(0, 24)}`} className="reveal">
+            <li key={`${d.nome}-${d.texto.slice(0, 24)}`} className="reveal" data-depoimento="">
               <Card tone="dark" as="figure" goldBorder className="h-full">
                 <span
                   aria-hidden="true"

@@ -27,3 +27,12 @@ export function ComSettings({ children }: { children: Render }) {
 export function enderecoLinha(s: PublicSettings) {
   return `${s.address_street}, ${s.address_number}, ${s.address_district}, ${s.address_city}/${s.address_state}`;
 }
+
+/** Marcador enquanto a clínica não informa os horários (Q25, barrado no E14). */
+export const HORARIOS_PENDENTES = "[horários a confirmar]";
+
+/** Horários em uma linha ("Seg a sex: 8h às 18h; Sáb: 8h às 12h"), ou o marcador. */
+export function horariosLinha(s: PublicSettings) {
+  if (s.opening_hours.length === 0) return HORARIOS_PENDENTES;
+  return s.opening_hours.map(({ days, hours }) => `${days}: ${hours}`).join("; ");
+}

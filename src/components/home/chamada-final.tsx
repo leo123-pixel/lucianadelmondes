@@ -20,7 +20,7 @@ async function Telefone() {
   );
 }
 
-/** Chamada final da Home (PG-02 AC13): "Escuta precisa.", agendar e o telefone. */
+/** Chamada final da Home (PG-02 AC13): emblema, "Escuta precisa.", agendar e o telefone. */
 export function HomeChamadaFinal() {
   return (
     <Section
@@ -32,9 +32,17 @@ export function HomeChamadaFinal() {
       {/* Arco ouro da captura: decorativo. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[45%] left-1/2 hidden aspect-square w-[44rem] translate-x-[-6%] rounded-full border border-ouro/80 md:block"
+        className="pointer-events-none absolute top-[22%] left-1/2 aspect-square w-[26rem] rounded-full border border-ouro/80 md:top-[45%] md:w-[44rem] md:translate-x-[-6%]"
       />
       <div className="relative mx-auto flex max-w-[50rem] flex-col items-center gap-7 text-center">
+        {/* Lugar do emblema da marca, como a captura; entra com a logo oficial (AD-019). */}
+        <span
+          aria-hidden="true"
+          data-emblema=""
+          className="flex size-[4.75rem] items-center justify-center border border-ouro/40 p-1.5 text-center font-ui text-[0.625rem] leading-tight tracking-[0.12em] text-cinza-nevoa uppercase md:size-[3.75rem]"
+        >
+          [Emblema]
+        </span>
         <h2 id="home-chamada" className="m-0 text-h2">
           Escuta precisa.
         </h2>

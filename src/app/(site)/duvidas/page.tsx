@@ -1,12 +1,12 @@
 import { ServicoChamada } from "@/components/servicos/servico-chamada";
 import { Accordion } from "@/components/ui/accordion";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { FAQ, type FaqTema } from "@/content/faq";
-import { SITE } from "@/content/site";
-import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/content/whatsapp";
+import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
 
 const GRUPOS: Array<{ tema: FaqTema; titulo: string }> = [
   { tema: "queixa", titulo: "Sinais e primeiros passos" },
@@ -61,15 +61,13 @@ export default function Duvidas() {
           <span className="sm:hidden">Agende sua avaliação</span>
           <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
         </Button>
-        <Button
-          href={whatsappHref(SITE.whatsapp, DEFAULT_WHATSAPP_MESSAGE)}
+        <WhatsAppLink
+          message={DEFAULT_WHATSAPP_MESSAGE}
           variant="outline"
-          target="_blank"
-          rel="noopener noreferrer"
           className="w-full sm:w-auto"
         >
           Conversar no WhatsApp
-        </Button>
+        </WhatsAppLink>
       </ServicoChamada>
     </>
   );

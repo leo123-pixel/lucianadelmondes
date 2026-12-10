@@ -7,6 +7,19 @@ test.describe("avaliacao", () => {
     await page.goto(AVALIACAO);
   });
 
+  test("avaliacao breadcrumb links inicio and servicos", async ({ page }) => {
+    const trilha = page.getByRole("navigation", { name: "Você está em" });
+    await expect(trilha.getByRole("link")).toHaveCount(2);
+    await expect(trilha.getByRole("link", { name: "Início" })).toHaveAttribute("href", "/");
+    await expect(trilha.getByRole("link", { name: "Serviços" })).toHaveAttribute(
+      "href",
+      "/servicos",
+    );
+    const atual = trilha.locator('[aria-current="page"]');
+    await expect(atual).toHaveCount(1);
+    await expect(atual).toHaveText("Avaliação auditiva");
+  });
+
   test("avaliacao whatsapp button names the evaluation", async ({ page }) => {
     const botao = page.locator("main").getByRole("link", { name: "Tirar dúvidas no WhatsApp" });
     await expect(botao).toHaveCount(1);
