@@ -64,7 +64,10 @@ export default function Privacidade() {
                   O controlador dos dados é a {s.clinic_name}, CNPJ {s.cnpj}, {enderecoLinha(s)},
                   CEP {s.address_zip}. Responsável: {s.responsible_name}, {s.responsible_title}.
                   Contato para assuntos de privacidade:{" "}
-                  <a href={`mailto:${s.email}`} className="inline-flex min-h-11 items-center break-all text-accent underline">
+                  <a
+                    href={`mailto:${s.email}`}
+                    className="inline-flex min-h-11 items-center break-all text-accent underline"
+                  >
                     {s.email}
                   </a>
                   .
@@ -162,7 +165,10 @@ export default function Privacidade() {
                   Você pode pedir acesso aos seus dados, a correção de dados errados ou
                   desatualizados e a exclusão dos seus dados, além de revogar o consentimento a
                   qualquer momento. Basta escrever para{" "}
-                  <a href={`mailto:${s.email}`} className="inline-flex min-h-11 items-center break-all text-accent underline">
+                  <a
+                    href={`mailto:${s.email}`}
+                    className="inline-flex min-h-11 items-center break-all text-accent underline"
+                  >
                     {s.email}
                   </a>
                   . Respondemos em até [prazo de resposta a definir].
