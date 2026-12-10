@@ -1,0 +1,60 @@
+import { createClient } from "@supabase/supabase-js";
+import { connection } from "next/server";
+import type { CardModeloProps } from "@/components/site/card-modelo";
+import { MODELOS_PLACEHOLDER } from "@/content/modelos-placeholder";
+import { getPublicEnv } from "@/env";
+
+/** Linha de `hearing_aid_models` que a Home usa. A tabela não tem preço (AD-002). */
+export type FeaturedModelRow = {
+  slug: string;
+  name: string;
+  label: string | null;
+  summary: string;
+};
+
+export type FeaturedModelsFetcher = () => Promise<FeaturedModelRow[]>;
+
+const MAX_FEATURED = 3;
+
+/** Lê os modelos ativos e em destaque. A tabela nasce no E4; até lá a consulta falha. */
+const fetchFromDatabase: FeaturedModelsFetcher = async () => {
+  await connection();
+  const env = getPublicEnv();
+  const supabase = createClient(
+    env.NEXT_PUBLIC_SUPABASE_URL,
+    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: false, autoRefreshToken: false } },
+  );
+  const { data, error } = await supabase
+    .from("hearing_aid_models")
+    .select("slug, name, label, summary")
+    .eq("is_active", true)
+    .eq("is_featured", true)
+    .order("sort_order")
+    .limit(MAX_FEATURED)
+    .abortSignal(AbortSignal.timeout(3000));
+  if (error) throw error;
+  return (data ?? []) as FeaturedModelRow[];
+};
+
+/**
+ * Até 3 modelos em destaque para a Home. Sem banco ou sem destaque, os 3 placeholders
+ * da captura (AD-024): nunca falha e nunca inventa modelo.
+ */
+export async function getFeaturedModels(
+  fetcher: FeaturedModelsFetcher = fetchFromDatabase,
+): Promise<CardModeloProps[]> {
+  try {
+    const rows = await fetcher();
+    if (rows.length === 0) return MODELOS_PLACEHOLDER;
+    return rows.slice(0, MAX_FEATURED).map((row) => ({
+      slug: row.slug,
+      nome: row.name,
+      ...(row.label ? { rotulo: row.label } : {}),
+      resumo: row.summary,
+    }));
+  } catch (error) {
+    console.warn("catálogo: usando os modelos de exemplo porque o banco falhou", error);
+    return MODELOS_PLACEHOLDER;
+  }
+}
