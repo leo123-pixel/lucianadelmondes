@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 8,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "weak_test::identify focused elements by reference not by their text and assert the loop reached every tabbable element",
+      "text": "Identify focused elements by reference, not by their text, and assert the loop reached every tabbable element",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C12 (e2e)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-002",
+      "key": "weak_test::assert a variant s rendered look classes or computed style not the data attribute its own prop writes",
+      "text": "Assert a variant's rendered look (classes or computed style), not the data attribute its own prop writes",
+      "signal": "weak_test",
+      "scope": "components",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C10 (components)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::build text position maps per utf 16 code unit and normalize with nfkd before matching",
+      "text": "Build text position maps per UTF-16 code unit and normalize with NFKD before matching",
+      "signal": "ac_gap",
+      "scope": "compliance",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C36 (compliance)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-004",
+      "key": "weak_test::repeat layout overflow checks with the enlarged font scale not only at 100 percent",
+      "text": "Repeat layout overflow checks with the enlarged font scale, not only at 100 percent",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C42 (e2e)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-005",
+      "key": "weak_test::bar a forbidden style with a static scan of the source not only a scan of the pages that happen to render it",
+      "text": "Bar a forbidden style with a static scan of the source, not only a scan of the pages that happen to render it",
+      "signal": "weak_test",
+      "scope": "design",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C5 (design)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-006",
+      "key": "spec_deviation::write mobile criteria from the mobile capture separately a desktop element is not assumed on mobile",
+      "text": "Write mobile criteria from the mobile capture separately; a desktop element is not assumed on mobile",
+      "signal": "spec_deviation",
+      "scope": "screens",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "screens.md home-mobile (screens)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-007",
+      "key": "ac_gap::reference css custom properties by the exact token name and assert the computed value in a rendered test",
+      "text": "Reference CSS custom properties by the exact token name and assert the computed value in a rendered test",
+      "signal": "ac_gap",
+      "scope": "design",
+      "status": "candidate",
+      "features": [
+        "e01-design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md Audiograma (design)"
+      ],
+      "created": "2026-12-10T04:45:33Z",
+      "last_seen": "2026-12-10T04:45:33Z"
+    }
+  ]
+}

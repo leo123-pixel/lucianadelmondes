@@ -1,9 +1,9 @@
 # e01-design-system proofs
 
-**HEAD**: 9ade9fc
+**HEAD**: 9a9d4e9
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 62 pass, 1 fail
+**Result**: 63 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -15,7 +15,7 @@
 | C6 | `run unit / ✓ assinatura renders Italianno with data-assinatura` | pass |
 | C7 | `run e2e / ✓ rendered assinatura appears at most once per page` | pass |
 | C8 | `browser captures/home-desktop.running.png` | pass |
-| C9 | `browser captures/home-mobile.running.png` | **diverges** (screens.md) |
+| C9 | `browser captures/home-mobile.running.png` | pass |
 | C10 | `run unit / ✓ button renders primary outline and link variants` | pass |
 | C11 | `run e2e / ✓ rendered every button and link is at least 44px` | pass |
 | C12 | `run e2e / ✓ rendered focus ring is visible with 3 to 1 contrast` | pass |
@@ -76,17 +76,17 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/settings.test.ts > settings > falls back to site content when the database fails 7ms
- ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
  ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
  ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
+ ✓ src/content/site.test.ts > site content > holds the PRD data with the CFFa flags off 3ms
+ ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 3ms
 
  Test Files  32 passed (32)
       Tests  54 passed (54)
-   Start at  04:39:05
-   Duration  10.74s (environment 43%, tests 33%, setup 16%, import 6%, transform 1%)
+   Start at  04:44:48
+   Duration  10.98s (environment 43%, tests 33%, setup 17%, import 6%, transform 1%)
 
-Environment  jsdom was created 32 times · 12.18s total, 43% of tracked time
+Environment  jsdom was created 32 times · 12.36s total, 43% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
