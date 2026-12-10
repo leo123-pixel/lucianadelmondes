@@ -64,6 +64,10 @@
 | C54 | `src/components/site/card-servico.test.tsx` `card servico > renders the full featured and compact forms` | autor da correção, sem segundo Verifier: pílula, número, título, texto e convite no destaque; forma comum e compacta |
 | C55 | `tests/design/accent.test.ts` `accent > no component sets the ouro text colour directly` | autor da correção, sem segundo Verifier: varre `src/components` e `src/app`; um segundo teste prova que o padrão pega as formas barradas |
 | C56 | `e2e/rendered.spec.ts` `rendered > hero button reads the short label on one centred line on mobile` | autor da correção, sem segundo Verifier: a 390 px nome exato, uma linha, rótulo e seta centrados; a 1440 px o rótulo inteiro |
+| C57 | `e2e/rendered.spec.ts` `rendered > hero arrow shows only from 640px` | autor da correção, sem segundo Verifier: seta oculta a 390 e 639 px, visível a 640 e 1440 px |
+| C58 | `e2e/rendered.spec.ts` `rendered > dark card queixa shows its link only from 768px` | autor da correção, sem segundo Verifier: link oculto a 390 e 767 px, visível a 768 e 1440 px; o cartão segue visível |
+| C59 | `e2e/rendered.spec.ts` `rendered > featured card servico shows the short text on mobile` | autor da correção, sem segundo Verifier: textos visíveis exatos a 390 e a 1440 px |
+| C60 | `e2e/rendered.spec.ts` `rendered > audiograma draws the points only from 768px` | autor da correção, sem segundo Verifier: 0 pontos a 390 e 767 px, 6 a 768 px; a curva sempre desenhada |
 
 ## Findings
 
