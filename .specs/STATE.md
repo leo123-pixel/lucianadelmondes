@@ -197,11 +197,11 @@
 ## Handoff
 
 - **Feature**: `.specs/features/e02-paginas-institucionais` (T1 a T29 commitadas e no GitHub); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E2 em verificação. `check_proofs.py` verde em 37bde58 (64 provas; as 5 fotos aguardam o sub-agente de telas). Verifier e sub-agente de telas despachados no round 1 sobre ae20042.
-- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29
+- **Phase / Task**: E2 em verificação, round 2 concluído. Achados F1 a F9 fechados (30c94c4, dd73011); `check_proofs.py` com 67 de 70 provas verdes; as 3 que faltam são imagens.
+- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e o passe de correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: fechar os achados do round 1 num passe, round 2 (check_proofs e telas nas linhas `differs`), `validate_verification.py e02-paginas-institucionais`, lições.
-- **Pending user decisions**: none no E2.
+- **Next step**: com a resposta do usuário às duas perguntas abaixo, ajustar o que ele decidir, rodar `check_proofs.py` e `validate_verification.py e02-paginas-institucionais` e registrar as lições (uma por achado).
+- **Pending user decisions**: (1) Telas, round 2: com a janela no tamanho exato da captura, o fim de home-mobile, a-clinica e servico-avaliacao-auditiva fica fora da imagem (7 linhas `differs` em screens.md: fundadora, FAQ, chamada final e rodapé no celular; rodapé de A clínica; chamada final e rodapé da Avaliação). As páginas são mais longas pelo conteúdo que a AD-024 aprovou; nas fotos de página inteira essas linhas eram `same`. Aceitar como efeito do método ou mudar algo? (2) F9: no celular o rodapé segue a AD-022 (sem endereço nem navegação); manter ou mostrar o endereço também no celular?
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
