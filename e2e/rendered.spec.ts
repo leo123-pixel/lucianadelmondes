@@ -13,6 +13,7 @@ const PAGES = [
   "/servicos/tampoes-personalizados",
   "/duvidas",
   "/contato",
+  "/privacidade",
   "/lp/avaliacao-auditiva",
   "/design-system",
 ];

@@ -11,6 +11,7 @@ export const SITE_PAGES = [
   "/servicos/tampoes-personalizados",
   "/duvidas",
   "/contato",
+  "/privacidade",
 ];
 
 const IDENTIFICATION =
