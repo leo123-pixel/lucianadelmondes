@@ -1,10 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { whatsappMessageFor } from "@/content/whatsapp";
 import { track } from "@/lib/analytics/track";
-
-export const DEFAULT_WHATSAPP_MESSAGE =
-  "Olá! Vim pelo site da Plenitude Centro Auditivo e gostaria de agendar uma avaliação auditiva.";
 
 /** Link do WhatsApp com a mensagem pré-preenchida (RF-01). */
 export function whatsappHref(phone: string, message: string) {
@@ -14,17 +12,21 @@ export function whatsappHref(phone: string, message: string) {
 type WhatsAppButtonProps = {
   /** Só dígitos, com DDI (settings.whatsapp). */
   phone: string;
-  /** Mensagem da página; na página do modelo inclui o nome do aparelho. */
+  /**
+   * Mensagem explícita (na página do modelo, com o nome do aparelho). Sem ela, a
+   * mensagem do caminho atual em content/whatsapp.ts, ou a padrão.
+   */
   message?: string;
 };
 
 /** Botão flutuante em todas as páginas. É um link comum: funciona sem JavaScript. */
-export function WhatsAppButton({ phone, message = DEFAULT_WHATSAPP_MESSAGE }: WhatsAppButtonProps) {
+export function WhatsAppButton({ phone, message }: WhatsAppButtonProps) {
   const pathname = usePathname();
+  const text = message ?? whatsappMessageFor(pathname);
 
   return (
     <a
-      href={whatsappHref(phone, message)}
+      href={whatsappHref(phone, text)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Conversar no WhatsApp"
