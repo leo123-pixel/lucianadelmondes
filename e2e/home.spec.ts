@@ -62,4 +62,25 @@ test.describe("home", () => {
     await expect(section).not.toContainText(/\bComeço\b/);
     await expect(section.locator("[data-audiograma]")).toBeVisible();
   });
+
+  test("founder shows the bio without corporate talks", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("[data-home-section='fundadora']");
+    await expect(section.getByText("24", { exact: true })).toBeVisible();
+    await expect(section.locator("blockquote")).toContainText(
+      "Ouvir é muito mais do que perceber sons.",
+    );
+    const signature = section.locator("[data-assinatura]");
+    await expect(signature).toHaveText("Luciana");
+    expect(await signature.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Italianno/i);
+    await expect(section.locator("[data-founder-bio]")).toHaveText(
+      "Fonoaudióloga formada pela UCDB em 2001, docente no SENAC em Segurança no Trabalho.",
+    );
+    // Palestras corporativas estão fora desta versão (CLAUDE.md).
+    await expect(section).not.toContainText(/palestr|empresas/i);
+    await expect(section.getByRole("link", { name: "Conheça a clínica" })).toHaveAttribute(
+      "href",
+      "/a-clinica",
+    );
+  });
 });
