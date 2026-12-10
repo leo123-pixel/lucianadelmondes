@@ -1,22 +1,19 @@
 import Link from "next/link";
-import { connection } from "next/server";
-import { Suspense } from "react";
+import { ComSettings, enderecoLinha } from "@/components/site/com-settings";
 import { PhoneLink } from "@/components/site/phone-link";
 import { Assinatura } from "@/components/ui/assinatura";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { SITE, type PublicSettings } from "@/content/site";
-import { getPublicSettings } from "@/lib/settings";
+import type { PublicSettings } from "@/content/site";
 
 /** Endereço e fixo de "Onde estamos". */
 function OndeEstamos({ settings }: { settings: PublicSettings }) {
   return (
     <>
       <p className="m-0 text-body-sm text-muted">
-        {settings.address_street}, {settings.address_number}, {settings.address_district},{" "}
-        {settings.address_city}/{settings.address_state} · CEP {settings.address_zip}
+        {enderecoLinha(settings)} · CEP {settings.address_zip}
       </p>
       <PhoneLink
         phone={settings.phone_landline}
@@ -25,12 +22,6 @@ function OndeEstamos({ settings }: { settings: PublicSettings }) {
       />
     </>
   );
-}
-
-/** Dados de `settings`, lidos na requisição. */
-async function OndeEstamosDoBanco() {
-  await connection();
-  return <OndeEstamos settings={await getPublicSettings()} />;
 }
 
 const LINHA_DO_TEMPO = [
@@ -112,7 +103,7 @@ export default function AClinica() {
             </h2>
           </div>
           <ul className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
-            <Card as="li" tone="dark" className="reveal p-7 md:p-9">
+            <Card as="li" tone="dark" flush className="reveal gap-[18px] p-7 md:p-9">
               <h3 className="m-0 text-[1.375rem] leading-[1.2] md:text-[1.5rem]">
                 Cabine de audiometria
               </h3>
@@ -120,7 +111,7 @@ export default function AClinica() {
                 [Descrever equipamentos e exames realizados na clínica]
               </p>
             </Card>
-            <Card as="li" tone="dark" className="reveal p-7 md:p-9">
+            <Card as="li" tone="dark" flush className="reveal gap-[18px] p-7 md:p-9">
               <h3 className="m-0 text-[1.375rem] leading-[1.2] md:text-[1.5rem]">
                 Sala de adaptação
               </h3>
@@ -128,7 +119,7 @@ export default function AClinica() {
                 Teste do aparelho, ajuste fino e orientação de uso com calma.
               </p>
             </Card>
-            <Card as="li" tone="featured" className="reveal p-7 md:p-9">
+            <Card as="li" tone="featured" flush className="reveal gap-[18px] p-7 md:p-9">
               <h3 className="m-0 text-[1.375rem] leading-[1.2] md:text-[1.5rem]">
                 Representante oficial Beltone
               </h3>
@@ -142,11 +133,9 @@ export default function AClinica() {
                 Ver aparelhos <span aria-hidden="true">&nbsp;→</span>
               </Link>
             </Card>
-            <Card as="li" tone="dark" className="reveal p-7 md:p-9">
+            <Card as="li" tone="dark" flush className="reveal gap-[18px] p-7 md:p-9">
               <h3 className="m-0 text-[1.375rem] leading-[1.2] md:text-[1.5rem]">Onde estamos</h3>
-              <Suspense fallback={<OndeEstamos settings={SITE} />}>
-                <OndeEstamosDoBanco />
-              </Suspense>
+              <ComSettings>{(s) => <OndeEstamos settings={s} />}</ComSettings>
             </Card>
           </ul>
         </div>

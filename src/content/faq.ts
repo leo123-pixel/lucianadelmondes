@@ -62,7 +62,7 @@ export const FAQ: FaqItem[] = [
     id: "preparo",
     pergunta: "Como me preparar para a avaliação?",
     resposta:
-      "Se puder, evite lugares muito barulhentos nas horas anteriores. Traga exames de audição antigos, se tiver, e o seu aparelho, se já usar um.",
+      "Você não precisa se preparar de nenhuma forma especial. Se tiver exames de audição antigos, traga, e o seu aparelho, se já usar um.",
     tema: "avaliacao",
     avaliacao: true,
   },

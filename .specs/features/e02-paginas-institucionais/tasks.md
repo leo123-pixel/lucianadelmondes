@@ -506,10 +506,10 @@ T29
 
 **Done when**:
 
-- [ ] Cobre C25, C27, C28, C29, C30
-- [ ] Foto `.specs/features/e02-paginas-institucionais/captures/servico-avaliacao-auditiva.running.png` na largura da captura
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C25, C27, C28, C29, C30
+- [x] Foto `.specs/features/e02-paginas-institucionais/captures/servico-avaliacao-auditiva.running.png` na largura da captura
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: build
