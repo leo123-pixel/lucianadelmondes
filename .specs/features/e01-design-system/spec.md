@@ -185,6 +185,8 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 | --- | --- | --- |
 | Header sem controle de fonte | Header com o botão "A+" | y - AD-018 |
 | Logo como imagem (quebrada na captura) | Logotipo textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel até a logo oficial chegar | y - AD-019 |
+| Títulos em caixa mista, que a Cinzel mostra em versalete | Títulos em maiúsculas cheias (`text-transform: uppercase`, DS-01 AC 3) | y - 2026-12-10, user: "manter o spec" |
+| Texto bronze `#8C6A2E` puro sobre off-white (4,48:1) | Texto de destaque da superfície clara com 10% de grafite, acima de 4,5:1 | y - 2026-12-10, user: "ok para o bronze" |
 
 ## Sources
 
