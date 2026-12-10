@@ -1,5 +1,7 @@
 # E2 Páginas institucionais Specification
 
+**Approved**: 2026-12-10 - user: "aprovado"
+
 ## Problem Statement
 
 O site ainda não tem nenhuma página pública além da raiz provisória. Sem a Home, A clínica, as páginas de serviço, Dúvidas, Contato, a landing de avaliação e a política de privacidade, o visitante não chega à avaliação auditiva nem ao WhatsApp, o Google não encontra a clínica em Campo Grande e os anúncios não têm para onde levar. Este épico monta essas páginas com os componentes do E1, seguindo as capturas e as regras do CFFa.

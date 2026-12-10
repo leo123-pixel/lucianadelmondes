@@ -9,7 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/e02-paginas-institucionais/design.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-10 - user: "aprovado"
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test --reporter=list`
