@@ -7,8 +7,11 @@ export type ButtonVariant = "primary" | "outline" | "link";
 type CommonProps = {
   variant?: ButtonVariant;
   children: ReactNode;
-  /** Seta depois do rótulo em primary e outline, como no herói da Home. O link sempre tem. */
-  arrow?: boolean;
+  /**
+   * Seta depois do rótulo em primary e outline, como no herói da Home. O link sempre tem.
+   * `"sm"`: só a partir de 640 px, porque a captura do celular desenha o botão sem seta.
+   */
+  arrow?: boolean | "sm";
   className?: string;
 };
 
@@ -41,7 +44,7 @@ function Content({
   children,
 }: {
   variant: ButtonVariant;
-  arrow?: boolean;
+  arrow?: boolean | "sm";
   children: ReactNode;
 }) {
   return (
@@ -65,7 +68,10 @@ function Content({
           strokeWidth="1.6"
           aria-hidden="true"
           data-arrow=""
-          className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+          className={cx(
+            "shrink-0 transition-transform duration-300 group-hover:translate-x-1",
+            arrow === "sm" && "max-sm:hidden",
+          )}
         >
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>

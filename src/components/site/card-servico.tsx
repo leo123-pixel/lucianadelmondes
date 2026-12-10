@@ -6,6 +6,8 @@ type CardServicoProps = {
   numero: string;
   titulo: string;
   texto: string;
+  /** Texto do celular, abaixo de 768 px, quando a captura encurta o do desktop. */
+  textoCurto?: string;
   href: string;
   /** Cartão em destaque: pílula "Em destaque", título maior e o convite com seta. */
   destaque?: { convite: string };
@@ -20,6 +22,7 @@ export function CardServico({
   numero,
   titulo,
   texto,
+  textoCurto,
   href,
   destaque,
   className,
@@ -46,7 +49,18 @@ export function CardServico({
         </div>
         <div className="flex max-w-[32.5rem] flex-col gap-3 md:gap-4">
           <h3 className="m-0 text-[1.75rem] leading-[1.1] md:text-h3">{titulo}</h3>
-          <p className="m-0 text-body-sm text-muted md:text-[1.375rem] md:leading-[1.55]">
+          {textoCurto && (
+            <p data-texto-curto="" className="m-0 text-body-sm text-muted md:hidden">
+              {textoCurto}
+            </p>
+          )}
+          <p
+            data-texto=""
+            className={cx(
+              "m-0 text-body-sm text-muted md:text-[1.375rem] md:leading-[1.55]",
+              textoCurto && "max-md:hidden",
+            )}
+          >
             {texto}
           </p>
           <span className="inline-flex items-center gap-2.5 font-ui text-[0.75rem] tracking-[0.2em] text-accent uppercase md:text-ui">

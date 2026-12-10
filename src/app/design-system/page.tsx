@@ -139,7 +139,7 @@ export default function DesignSystemPage() {
             </p>
             <div className="mt-2 flex flex-wrap gap-3.5">
               {/* No celular a captura encurta o rótulo para caber numa linha. */}
-              <Button href="/agendar" arrow className="w-full sm:w-auto">
+              <Button href="/agendar" arrow="sm" className="w-full sm:w-auto">
                 <span className="sm:hidden">Agende sua avaliação</span>
                 <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
               </Button>
@@ -236,6 +236,7 @@ export default function DesignSystemPage() {
               <CardServico
                 numero="01"
                 titulo="Avaliação auditiva"
+                textoCurto="Antes de tratar, entender."
                 texto="Antes de tratar, entender. Audiometria e exames complementares com tempo para ouvir a sua história e explicar cada resultado."
                 href="/servicos"
                 destaque={{ convite: "Saiba como funciona" }}

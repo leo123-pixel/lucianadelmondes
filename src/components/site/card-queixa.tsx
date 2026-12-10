@@ -8,7 +8,7 @@ type CardQueixaProps = {
   frase: string;
   /** Claro (o padrão) ou o cartão grafite que fecha a grade da Home. */
   tone?: "light" | "dark";
-  /** Link com seta no fim do cartão escuro, como "Vamos entender juntos". */
+  /** Link com seta no fim do cartão escuro, como "Vamos entender juntos". Só a partir de 768 px: a captura do celular não o desenha. */
   link?: { href: string; label: string };
   className?: string;
 };
@@ -41,7 +41,8 @@ export function CardQueixa({ numero, frase, tone = "light", link, className }: C
       {link && (
         <Link
           href={link.href}
-          className="group inline-flex min-h-11 basis-full items-center gap-2.5 font-ui text-ui tracking-[0.2em] text-accent uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) md:basis-auto"
+          data-card-link=""
+          className="group inline-flex min-h-11 basis-full max-md:hidden items-center gap-2.5 font-ui text-ui tracking-[0.2em] text-accent uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) md:basis-auto"
         >
           {link.label}
           <span

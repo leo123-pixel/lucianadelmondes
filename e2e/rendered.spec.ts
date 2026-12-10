@@ -279,11 +279,12 @@ test.describe("rendered", () => {
       range.selectNodeContents(label);
       const tops = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
       const text = label.getBoundingClientRect();
-      const arrow = el.querySelector("[data-arrow]")!.getBoundingClientRect();
+      const arrow = el.querySelector<SVGElement>("[data-arrow]");
       const own = el.getBoundingClientRect();
-      // O conjunto rótulo + seta fica no meio do botão.
+      // O conteúdo visível (rótulo, e a seta quando aparece) fica no meio do botão.
+      const end = arrow?.checkVisibility() ? arrow.getBoundingClientRect().right : text.right;
       const left = text.left - own.left;
-      const right = own.right - arrow.right;
+      const right = own.right - end;
       return { lines: tops.size, text: label.textContent, left, right, height: own.height };
     });
     expect(box.text).toBe("Agende sua avaliação");
@@ -296,6 +297,78 @@ test.describe("rendered", () => {
     await expect(
       hero.getByRole("link", { name: "Agende sua avaliação auditiva", exact: true }),
     ).toBeVisible();
+  });
+
+  test("hero arrow shows only from 640px", async ({ page }) => {
+    await page.goto("/design-system");
+    const arrow = page
+      .locator("section", { has: page.locator("#ds-titulo") })
+      .locator('a[href="/agendar"] [data-arrow]');
+    for (const [width, visible] of [
+      [390, false],
+      [639, false],
+      [640, true],
+      [1440, true],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(arrow, `@${width}`).toBeVisible({ visible });
+    }
+  });
+
+  test("dark card queixa shows its link only from 768px", async ({ page }) => {
+    await page.goto("/design-system");
+    const card = page.locator('[data-card-queixa][data-tone="dark"]');
+    for (const [width, visible] of [
+      [390, false],
+      [767, false],
+      [768, true],
+      [1440, true],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(
+        card.getByRole("link", { name: "Vamos entender juntos" }),
+        `@${width}`,
+      ).toBeVisible({
+        visible,
+      });
+      // O cartão continua lá, só o link some.
+      await expect(card, `@${width}`).toBeVisible();
+    }
+  });
+
+  test("featured card servico shows the short text on mobile", async ({ page }) => {
+    await page.goto("/design-system");
+    const card = page.locator('[data-card-servico="destaque"]');
+    const visibleTexts = () =>
+      card
+        .locator("p")
+        .evaluateAll((els) =>
+          els.filter((el) => el.checkVisibility()).map((el) => el.textContent?.trim()),
+        );
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await visibleTexts()).toEqual(["Antes de tratar, entender."]);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(await visibleTexts()).toEqual([
+      "Antes de tratar, entender. Audiometria e exames complementares com tempo para ouvir a sua história e explicar cada resultado.",
+    ]);
+  });
+
+  test("audiograma draws the points only from 768px", async ({ page }) => {
+    await page.goto("/design-system");
+    const audiograma = page.locator("[data-audiograma]");
+    const drawn = () =>
+      audiograma.evaluate((el) => ({
+        points: [...el.querySelectorAll("circle")].filter(
+          (c) => c.getBoundingClientRect().width > 0,
+        ).length,
+        curve: [...el.querySelectorAll("path")].some((p) => p.getBoundingClientRect().width > 0),
+      }));
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await drawn()).toEqual({ points: 0, curve: true });
+    await page.setViewportSize({ width: 767, height: 900 });
+    expect(await drawn()).toEqual({ points: 0, curve: true });
+    await page.setViewportSize({ width: 768, height: 900 });
+    expect(await drawn()).toEqual({ points: 6, curve: true });
   });
 
   test("no page contains Dra", async ({ page }) => {

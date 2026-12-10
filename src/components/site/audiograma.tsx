@@ -78,7 +78,14 @@ export function Audiograma({ className }: AudiogramaProps) {
           strokeWidth="2.5"
           strokeLinecap="round"
         />
-        <g fill="var(--color-surface-raised)" stroke="var(--color-bronze)" strokeWidth="2">
+        {/* A captura do celular desenha só a curva; os pontos entram a partir de 768 px. */}
+        <g
+          data-pontos=""
+          className="max-md:hidden"
+          fill="var(--color-surface-raised)"
+          stroke="var(--color-bronze)"
+          strokeWidth="2"
+        >
           {PONTOS.map(([cx, cy]) => (
             <circle key={cx} cx={cx} cy={cy} r="6" />
           ))}
