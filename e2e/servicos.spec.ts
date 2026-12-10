@@ -47,3 +47,37 @@ test.describe("avaliacao", () => {
     await expect(cartao).not.toContainText(/outras cidades/i);
   });
 });
+
+test.describe("adaptacao", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/servicos/adaptacao-de-aparelho-auditivo");
+  });
+
+  test("adaptacao explains the four stages in order", async ({ page }) => {
+    await expect(page.locator("main [data-passos] > li h3")).toHaveText([
+      /seleção a partir da avaliação/i,
+      /teste do aparelho/i,
+      /ajuste fino/i,
+      /acompanhamento/i,
+    ]);
+  });
+
+  test("adaptacao links to the vitrine", async ({ page }) => {
+    await expect(
+      page.locator("main").getByRole("link", { name: "Ver aparelhos Beltone" }),
+    ).toHaveAttribute("href", "/aparelhos-auditivos");
+  });
+
+  test("adaptacao shows the indication notice", async ({ page }) => {
+    await expect(page.locator("main")).toContainText(
+      "A indicação do aparelho depende da avaliação auditiva e da adaptação com a fonoaudióloga.",
+    );
+  });
+
+  test("adaptacao ends with the evaluation cta", async ({ page }) => {
+    const ultima = page.locator("main > section").last();
+    await expect(
+      ultima.getByRole("link", { name: "Agende sua avaliação auditiva" }),
+    ).toHaveAttribute("href", "/agendar");
+  });
+});

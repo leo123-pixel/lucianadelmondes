@@ -1,5 +1,6 @@
 import { ServicoChamada } from "@/components/servicos/servico-chamada";
 import { ServicoHero } from "@/components/servicos/servico-hero";
+import { type Passo, ServicoPassos } from "@/components/servicos/servico-passos";
 import { ComSettings, enderecoLinha } from "@/components/site/com-settings";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ const QUEM = [
   "Trabalha exposto a ruído",
 ];
 
-const PASSOS = [
+const PASSOS: Passo[] = [
   {
     numero: "I",
     titulo: "Sua história primeiro",
@@ -29,7 +30,7 @@ const PASSOS = [
     titulo: "Exames em cabine",
     texto:
       "Audiometria e exames complementares, cada um explicado antes de começar. Você não precisa se preparar de nenhuma forma especial.",
-    exames: ["Audiometria tonal", "Logoaudiometria (compreensão de fala)", "Imitanciometria"],
+    itens: ["Audiometria tonal", "Logoaudiometria (compreensão de fala)", "Imitanciometria"],
   },
   {
     numero: "III",
@@ -95,47 +96,7 @@ export default function AvaliacaoAuditiva() {
               O que acontece na avaliação
             </h2>
           </div>
-          <ol className="m-0 flex list-none flex-col gap-10 p-0" data-passos="">
-            {PASSOS.map((passo, i) => {
-              const ultimo = i === PASSOS.length - 1;
-              return (
-                <li key={passo.numero} className="reveal relative flex gap-5 md:gap-6">
-                  {!ultimo && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-11 -bottom-10 left-[1.3125rem] w-px bg-ouro/60"
-                    />
-                  )}
-                  <span
-                    aria-hidden="true"
-                    className={`relative flex size-11 shrink-0 items-center justify-center rounded-full border border-ouro font-display text-[0.875rem] ${
-                      ultimo ? "bg-ouro text-grafite" : "bg-grafite text-accent"
-                    }`}
-                  >
-                    {passo.numero}
-                  </span>
-                  <div className="flex min-w-0 flex-col gap-2">
-                    <h3 className="m-0 text-[1.625rem] leading-[1.2] md:text-[1.875rem]">
-                      {passo.titulo}
-                    </h3>
-                    <p className="m-0 text-body text-muted">{passo.texto}</p>
-                    {passo.exames && (
-                      <ul className="mt-3 mb-0 flex list-none flex-wrap gap-2.5 p-0">
-                        {passo.exames.map((exame) => (
-                          <li
-                            key={exame}
-                            className="rounded-pill border border-surface px-4 py-2 font-ui text-[0.875rem] tracking-[0.04em]"
-                          >
-                            {exame}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <ServicoPassos passos={PASSOS} />
         </div>
       </Section>
 

@@ -3,7 +3,13 @@ import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 
 /** Páginas que existem nesta etapa. Cada regra vale para todas. */
-const PAGES = ["/", "/a-clinica", "/servicos/avaliacao-auditiva", "/design-system"];
+const PAGES = [
+  "/",
+  "/a-clinica",
+  "/servicos/avaliacao-auditiva",
+  "/servicos/adaptacao-de-aparelho-auditivo",
+  "/design-system",
+];
 const VIEWPORTS = [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
