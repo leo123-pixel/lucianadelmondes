@@ -186,6 +186,14 @@
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-024 · active
+- **Decision**: No E2: (Q17) o E2 vem antes do E4, com fallback em cada leitura; modelos caem nos 3 placeholders da captura e depoimentos e artigos só aparecem com dados; (Q18) a landing de avaliação leva o cartão "Escolha um horário" para `/agendar` e o seletor de horários entra no E5; (Q19) a Home tem o mesmo conteúdo em todas as larguras, com o arranjo da captura do celular; (Q20) rodapé completo em todas as páginas do site, mínimo só nas landings; (Q21) sem mapa na Home, mapa no Contato; (Q22) sem menção a palestras em empresas; (Q23) 4 perguntas próprias na página de avaliação; (Q24) WhatsApp flutuante também na landing; (Q25) textos sem captura redigidos pela Onbind para revisão da Luciana, dados pendentes como marcadores entre colchetes barrados no E14, política de privacidade como rascunho para revisão jurídica. A Audibel não aparece em nenhuma página (PRD, "O que mudou").
+- **Reason**: Perguntas Q17 a Q25 do spec do E2, cada uma com a recomendação. Pergunta: "Posso seguir todas as recomendações, ou quer mudar alguma?" Respondida pelo usuário em 2026-12-10: "pode terminar".
+- **Trade-off**: A Home e a landing divergem das capturas nesses pontos; a landing só fica completa no E5.
+- **Scope**: e02-paginas-institucionais, e05-agendamento, e14-qualidade-lancamento.
+- **Date**: 2026-12-10
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `.specs/features/e01-design-system` (T1 a T34 commitadas, verificação fechada) e `e00-fundacao` (fases 1 a 3)

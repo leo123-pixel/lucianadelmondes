@@ -29,20 +29,20 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Q17 · Ordem: o E2 lê banco (modelos, depoimentos, artigos, `settings`) que só existe a partir do E4 | Fazer o E2 agora. Cada leitura tem fallback: `settings` cai em `content/site.ts`; modelos caem nos 3 placeholders da captura (Envision, Serene, Rely); depoimentos e artigos, sem dados, não mostram a seção | O plano permite adiantar páginas que não dependem do banco; o fallback já é o padrão do Footer (AD-006) e nada inventado vai ao ar | n |
-| Q18 · A landing de avaliação desenha o seletor de horários do E5 | O E2 entrega a landing com um cartão "Escolha um horário" que leva a `/agendar?tipo=avaliacao`; o seletor entra no E5, que verifica esse trecho da captura | O seletor depende do motor de horários e da Server Action do E5 | n |
-| Q19 · Home no celular: a captura tira depoimentos e blog, mostra 4 queixas em vez de 6 e muda textos | Mesmo conteúdo em todas as larguras (6 queixas, depoimentos e blog incluídos, textos do desktop); o arranjo segue a captura do celular (foto no hero, faixa 24 · Beltone · MS, cartões compactos, fileira de modelos com rolagem lateral) | O Google indexa a versão de celular; esconder conteúdo no celular perde texto e confunde o visitante | n |
-| Q20 · Rodapé: a Home desenha o completo; A clínica e Avaliação auditiva, um compacto | Rodapé completo em todas as páginas do site; o mínimo (só a linha de identificação) só nas landings | Navegação e endereço iguais em toda página ajudam o visitante e o SEO local (NAP) | n |
-| Q21 · O PRD pede endereço e mapa na Home; a captura não tem | Seguir a captura: endereço no rodapé, mapa só no Contato | O mapa pesa no carregamento; o Contato é o lugar dele | n |
-| Q22 · Palestras corporativas estão fora desta versão, mas a captura cita "palestrante em empresas" (Home) e o marco "Empresas" (A clínica) | Tirar a frase da Home e o marco "Empresas" da linha do tempo; manter "docente no SENAC" | CLAUDE.md e PRD: palestras fora do site por enquanto | n |
-| Q23 · O PRD pede FAQ específica na página de avaliação; a captura não tem | Acrescentar 4 perguntas antes do CTA final, no acordeão do FAQ da Home | Requisito do PRD; o acordeão já existe | n |
-| Q24 · RF-01 pede WhatsApp flutuante em todas as páginas; a captura da landing não o mostra | Manter o botão flutuante na landing | RF-01 é Must; no tráfego pago, muita gente prefere o WhatsApp | n |
-| Q25 · Páginas sem captura e dados pendentes (horário, estacionamento, acessibilidade) | Eu redijo os textos de Adaptação, Manutenção, Tampões, Dúvidas, Contato, Privacidade e 404 a partir do PRD, para a Luciana revisar. Dado pendente fica como marcador entre colchetes, como nas capturas, e o E14 barra o lançamento enquanto houver marcador. A política de privacidade é um rascunho para revisão jurídica | O PRD prevê que a Onbind redija; nada pendente é inventado | n |
-| Cartão "Aparelho auditivo" dos serviços da Home | Leva a `/servicos/adaptacao-de-aparelho-auditivo`, que leva à vitrine | É o serviço; a vitrine é a página de produto | n |
+| Q17 · Ordem: o E2 lê banco (modelos, depoimentos, artigos, `settings`) que só existe a partir do E4 | Fazer o E2 agora. Cada leitura tem fallback: `settings` cai em `content/site.ts`; modelos caem nos 3 placeholders da captura (Envision, Serene, Rely); depoimentos e artigos, sem dados, não mostram a seção | O plano permite adiantar páginas que não dependem do banco; o fallback já é o padrão do Footer (AD-006) e nada inventado vai ao ar | y (AD-024) |
+| Q18 · A landing de avaliação desenha o seletor de horários do E5 | O E2 entrega a landing com um cartão "Escolha um horário" que leva a `/agendar?tipo=avaliacao`; o seletor entra no E5, que verifica esse trecho da captura | O seletor depende do motor de horários e da Server Action do E5 | y (AD-024) |
+| Q19 · Home no celular: a captura tira depoimentos e blog, mostra 4 queixas em vez de 6 e muda textos | Mesmo conteúdo em todas as larguras (6 queixas, depoimentos e blog incluídos, textos do desktop); o arranjo segue a captura do celular (foto no hero, faixa 24 · Beltone · MS, cartões compactos, fileira de modelos com rolagem lateral) | O Google indexa a versão de celular; esconder conteúdo no celular perde texto e confunde o visitante | y (AD-024) |
+| Q20 · Rodapé: a Home desenha o completo; A clínica e Avaliação auditiva, um compacto | Rodapé completo em todas as páginas do site; o mínimo (só a linha de identificação) só nas landings | Navegação e endereço iguais em toda página ajudam o visitante e o SEO local (NAP) | y (AD-024) |
+| Q21 · O PRD pede endereço e mapa na Home; a captura não tem | Seguir a captura: endereço no rodapé, mapa só no Contato | O mapa pesa no carregamento; o Contato é o lugar dele | y (AD-024) |
+| Q22 · Palestras corporativas estão fora desta versão, mas a captura cita "palestrante em empresas" (Home) e o marco "Empresas" (A clínica) | Tirar a frase da Home e o marco "Empresas" da linha do tempo; manter "docente no SENAC" | CLAUDE.md e PRD: palestras fora do site por enquanto | y (AD-024) |
+| Q23 · O PRD pede FAQ específica na página de avaliação; a captura não tem | Acrescentar 4 perguntas antes do CTA final, no acordeão do FAQ da Home | Requisito do PRD; o acordeão já existe | y (AD-024) |
+| Q24 · RF-01 pede WhatsApp flutuante em todas as páginas; a captura da landing não o mostra | Manter o botão flutuante na landing | RF-01 é Must; no tráfego pago, muita gente prefere o WhatsApp | y (AD-024) |
+| Q25 · Páginas sem captura e dados pendentes (horário, estacionamento, acessibilidade) | Eu redijo os textos de Adaptação, Manutenção, Tampões, Dúvidas, Contato, Privacidade e 404 a partir do PRD, para a Luciana revisar. Dado pendente fica como marcador entre colchetes, como nas capturas, e o E14 barra o lançamento enquanto houver marcador. A política de privacidade é um rascunho para revisão jurídica | O PRD prevê que a Onbind redija; nada pendente é inventado | y (AD-024) |
+| Cartão "Aparelho auditivo" dos serviços da Home | Leva a `/servicos/adaptacao-de-aparelho-auditivo`, que leva à vitrine | É o serviço; a vitrine é a página de produto | y (AD-024) |
 | Teleconsulta (Q12) | "Para todo o MS" também na página de avaliação, no lugar de "para todo o MS e outras cidades" | Decisão do E1 até a clínica confirmar | y (AD-023) |
 | Links para páginas de outros épicos (`/aparelhos-auditivos/*`, `/blog`, `/agendar`) | Os links já apontam para as rotas finais; até o épico chegar, respondem 404 | O lançamento (E14) só acontece com todos os épicos da Etapa 1 | y (plano) |
 
-**Open questions:** Q17 a Q25 acima, com a recomendação como padrão, aguardando resposta.
+**Open questions:** none - Q17 a Q25 respondidas em 2026-12-10 ("pode terminar"), registradas em AD-024.
 
 ---
 
@@ -199,7 +199,7 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 **Acceptance Criteria**:
 
 1. The page `/duvidas` SHALL show between 10 and 14 questions from `content/faq.ts`, covering real complaints and hearing aids (lifespan, battery, warranty, adaptation).
-2. WHEN a visitor activates a question with a click, Enter or Space THEN the system SHALL toggle its answer and its `aria-expanded` state.
+2. WHEN a visitor activates a question with a click, Enter or Space THEN the system SHALL show or hide its answer and expose the new expanded state to assistive technology.
 3. The answer about warranty SHALL describe it in general terms and send the details to the clinic's service, with no value or payment condition.
 4. The page SHALL end with the button "Agende sua avaliação auditiva" and the WhatsApp button.
 
@@ -308,22 +308,22 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| PG-01 | P1: Layouts do site e das landings, e 404 (RF-01) | Specify | Pending |
-| PG-02 | P1: Home (RF-01, RF-05, RF-06) | Specify | Pending |
-| PG-03 | P1: A clínica | Specify | Pending |
-| PG-04 | P1: Avaliação auditiva | Specify | Pending |
-| PG-05 | P1: Adaptação de aparelho auditivo | Specify | Pending |
-| PG-06 | P2: Manutenção e acompanhamento | Specify | Pending |
-| PG-07 | P2: Tampões personalizados | Specify | Pending |
-| PG-08 | P2: Índice de serviços | Specify | Pending |
-| PG-09 | P1: Dúvidas frequentes | Specify | Pending |
-| PG-10 | P1: Contato (RF-05, RF-09, RF-12) | Specify | Pending |
-| PG-11 | P1: Landing de avaliação (RF-02) | Specify | Pending |
-| PG-12 | P1: Política de privacidade (LGPD) | Specify | Pending |
-| PG-13 | P1: Telefones clicáveis (RF-12) | Specify | Pending |
-| PG-14 | P1: Conteúdo e conformidade das páginas | Specify | Pending |
+| PG-01 | P1: Layouts do site e das landings, e 404 (RF-01) | Tasks | Pending |
+| PG-02 | P1: Home (RF-01, RF-05, RF-06) | Tasks | Pending |
+| PG-03 | P1: A clínica | Tasks | Pending |
+| PG-04 | P1: Avaliação auditiva | Tasks | Pending |
+| PG-05 | P1: Adaptação de aparelho auditivo | Tasks | Pending |
+| PG-06 | P2: Manutenção e acompanhamento | Tasks | Pending |
+| PG-07 | P2: Tampões personalizados | Tasks | Pending |
+| PG-08 | P2: Índice de serviços | Tasks | Pending |
+| PG-09 | P1: Dúvidas frequentes | Tasks | Pending |
+| PG-10 | P1: Contato (RF-05, RF-09, RF-12) | Tasks | Pending |
+| PG-11 | P1: Landing de avaliação (RF-02) | Tasks | Pending |
+| PG-12 | P1: Política de privacidade (LGPD) | Tasks | Pending |
+| PG-13 | P1: Telefones clicáveis (RF-12) | Tasks | Pending |
+| PG-14 | P1: Conteúdo e conformidade das páginas | Tasks | Pending |
 
-**Coverage:** 14 total, 0 mapped to tasks, 14 unmapped (tasks.md vem depois da aprovação deste spec).
+**Coverage:** 14 total, 14 mapped to tasks (T1 a T29), 0 unmapped.
 
 ---
 
@@ -338,6 +338,14 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 | Título "Conversas recuperadas" | Título "Quem já passou por aqui" | y - AD-011 |
 | Depoimento "[NOME] · [EMPRESA]" | Primeiro nome e cidade em todos | y - AD-011 |
 | Teleconsulta "para todo o MS e outras cidades" | "para todo o MS" | y - AD-023 |
+| Seletor de dias e horários na landing de avaliação | Cartão "Escolha um horário" com o botão "Escolher dia e horário" para `/agendar?tipo=avaliacao`; o seletor entra no E5 | y - AD-024 |
+| Home no celular sem depoimentos e blog, com 4 queixas e textos mais curtos | Mesmo conteúdo do desktop (6 queixas, depoimentos e blog), no arranjo da captura do celular | y - AD-024 |
+| Seções de depoimentos e de blog sempre presentes | Só aparecem quando há depoimento autorizado ou post publicado | y - AD-024 |
+| Rodapé compacto em A clínica e Avaliação auditiva | Rodapé completo em todas as páginas do site | y - AD-024 |
+| "docente no SENAC em Segurança no Trabalho e palestrante em empresas" e o marco "Empresas" | Sem menção a palestras em empresas | y - AD-024 |
+| Marco "Hoje" com "[Confirmar se o site cita a Audibel]" | Sem a Audibel | y - AD-024 |
+| Página de avaliação sem perguntas frequentes | 4 perguntas da avaliação antes do convite final | y - AD-024 |
+| Landing sem o botão flutuante do WhatsApp | Botão flutuante presente (RF-01) | y - AD-024 |
 
 ## Sources
 
