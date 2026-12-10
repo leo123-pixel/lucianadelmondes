@@ -1,9 +1,9 @@
 # e02-paginas-institucionais proofs
 
-**HEAD**: 37bde58
+**HEAD**: 5563244
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 64 pass, 5 fail
+**Result**: 66 pass, 4 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -11,8 +11,8 @@
 | C2 | `run e2e / ✓ landing has logo phone and identification without menu` | pass |
 | C3 | `run e2e / ✓ pages unknown path answers 404 with home link and cta` | pass |
 | C4 | `run unit / ✓ whatsapp messages uses the page message and the default elsewhere` | pass |
-| C5 | `browser captures/home-desktop.running.png` | **not judged** (screens.md) |
-| C6 | `browser captures/home-mobile.running.png` | **not judged** (screens.md) |
+| C5 | `browser captures/home-desktop.running.png` | **diverges** (screens.md) |
+| C6 | `browser captures/home-mobile.running.png` | **diverges** (screens.md) |
 | C7 | `run e2e / ✓ home has the same sections and texts at 390 and 1440` | pass |
 | C8 | `run e2e / ✓ home shows six complaint cards with the dark sixth linking to agendar` | pass |
 | C9 | `run e2e / ✓ home service cards link to the three service pages` | pass |
@@ -26,13 +26,13 @@
 | C17 | `run e2e / ✓ home faq shows the five questions with the first open` | pass |
 | C18 | `run e2e / ✓ home final call shows escuta precisa with agendar and phone` | pass |
 | C19 | `run e2e / ✓ home founder shows the bio without corporate talks` | pass |
-| C20 | `browser captures/a-clinica.running.png` | **not judged** (screens.md) |
+| C20 | `browser captures/a-clinica.running.png` | pass |
 | C21 | `run e2e / ✓ a clinica uses the first person only in the founder section` | pass |
 | C22 | `run e2e / ✓ a clinica timeline shows 2001 senac and hoje without audibel` | pass |
 | C23 | `run e2e / ✓ a clinica links the beltone card and the landline` | pass |
 | C24 | `run e2e / ✓ a clinica ends with the three words and the cta` | pass |
-| C25 | `browser captures/servico-avaliacao-auditiva.running.png` | **not judged** (screens.md) |
-| C26 | `run unit / ✓ breadcrumb links every earlier level` | pass |
+| C25 | `browser captures/servico-avaliacao-auditiva.running.png` | **diverges** (screens.md) |
+| C26 | `run e2e / ✓ avaliacao breadcrumb links inicio and servicos` | pass |
 | C27 | `run e2e / ✓ avaliacao whatsapp button names the evaluation` | pass |
 | C28 | `run e2e / ✓ avaliacao shows four questions before the final call` | pass |
 | C29 | `run e2e / ✓ avaliacao final button goes to agendar with tipo avaliacao` | pass |
@@ -56,7 +56,7 @@
 | C47 | `run unit / ✓ mapa como chegar opens directions in a new tab` | pass |
 | C48 | `run e2e / ✓ contato shows the evaluation cta` | pass |
 | C49 | `run e2e / ✓ contato shows the hours placeholder when hours are empty` | pass |
-| C50 | `browser captures/landing-avaliacao.running.png` | **not judged** (screens.md) |
+| C50 | `browser captures/landing-avaliacao.running.png` | **diverges** (screens.md) |
 | C51 | `run e2e / ✓ landing scheduling card goes to agendar` | pass |
 | C52 | `run e2e / ✓ landing links only to scheduling phone and privacy` | pass |
 | C53 | `run unit / ✓ landing testimonial renders one or nothing` | pass |
@@ -73,6 +73,7 @@
 | C64 | `run e2e / ✓ pages no first person outside the founder section` | pass |
 | C65 | `run e2e / ✓ pages no horizontal overflow at 320px at both font scales` | pass |
 | C66 | `run e2e / ✓ pages every page passes axe` | pass |
+| C67 | `run e2e / ✓ landing shows the floating whatsapp button` | pass |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
@@ -91,26 +92,26 @@
 [WebServer]   hint: null,
 [WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
 [WebServer] }
-[WebServer] settings: usando content/site.ts porque o banco falhou {
+[WebServer] catálogo: usando os modelos de exemplo porque o banco falhou {
 [WebServer]   code: 'PGRST205',
 [WebServer]   details: null,
 [WebServer]   hint: null,
-[WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
+[WebServer]   message: "Could not find the table 'public.hearing_aid_models' in the schema cache"
 [WebServer] }
 ```
 
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
- ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
+ ✓ src/components/site/com-settings.test.ts > opening hours line > shows the hours from settings, or the marker while they are empty 2ms
+ ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
 
- Test Files  45 passed (45)
-      Tests  79 passed (79)
-   Start at  15:10:49
-   Duration  13.87s (environment 45%, tests 31%, setup 16%, import 6%, transform 1%)
+ Test Files  48 passed (48)
+      Tests  122 passed (122)
+   Start at  18:35:25
+   Duration  15.40s (environment 48%, tests 28%, setup 16%, import 6%, transform 1%)
 
-Environment  jsdom was created 45 times · 16.32s total, 45% of tracked time
+Environment  jsdom was created 48 times · 19.16s total, 48% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
