@@ -907,7 +907,7 @@ Proof: run e2e | ✓ pages every page passes axe
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** 2026-12-10 - Verifier e sub-agente de telas, round 1, sobre 37bde58 (diff e9aeeb8..37bde58) - enviados
 **Walked:** `pnpm build && ENABLE_DESIGN_SYSTEM=1 pnpm start --port 3100` (Supabase local no ar com `pnpm db:start`; o banco local não tem post publicado nem depoimento autorizado, então Home e landing saem sem Blog e sem depoimento, como pedem PG-02 AC8 e PG-11 AC4). Fotos de página inteira a 1x, com `reducedMotion: "reduce"` e depois de `document.fonts.ready`: `/` numa janela de 1440 × 900 (home-desktop) e de 390 × 844 (home-mobile); `/a-clinica` a 1440 × 900 (a-clinica); `/servicos/avaliacao-auditiva` a 1440 × 900 (servico-avaliacao-auditiva); `/lp/avaliacao-auditiva` a 1440 × 900 (landing-avaliacao). Percorrido como visitante: na Home, os cartões de serviço levam às três páginas e o FAQ abre a primeira pergunta; em A clínica, Ver aparelhos leva a /aparelhos-auditivos e o fixo é tel:; na Avaliação, Tirar dúvidas no WhatsApp abre o wa.me com a mensagem da avaliação e Escolher dia e horário leva a /agendar?tipo=avaliacao; em /servicos os quatro cartões abrem as suas páginas; em /duvidas o acordeão abre e fecha com clique, Enter e Espaço; em /contato nenhuma requisição vai ao Google até Carregar mapa, que troca o painel pelo mapa; a landing só tem links de agendamento, telefone e privacidade; /privacidade mostra os blocos e a data; `/qualquer-caminho` responde 404 com o H1, o início e o CTA. /agendar e /aparelhos-auditivos ainda respondem 404 (E5 e E3).
 
 ---
