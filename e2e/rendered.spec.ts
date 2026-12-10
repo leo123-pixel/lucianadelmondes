@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 
 /** Páginas que existem nesta etapa. Cada regra vale para todas. */
@@ -22,8 +23,18 @@ async function eachPage(page: Page, check: (path: string) => Promise<void>) {
 /** Funções de cor que rodam dentro da página. */
 const COLOR_HELPERS = `
   window.__parse = (c) => {
-    const m = c.match(/rgba?\\(([^)]+)\\)/);
-    if (!m) return null;
+    const m = c.match(/^rgba?\\(([^)]+)\\)$/);
+    if (!m) {
+      // oklab(), color-mix() e afins: o canvas converte para sRGB.
+      const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = "rgba(0, 0, 0, 0)";
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      if (a === 0 && !/transparent|\\/ ?0\\)$|, ?0\\)$/.test(c)) return null;
+      return { r, g, b, a: a / 255 };
+    }
     const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
     return { r, g, b, a };
   };
@@ -167,32 +178,124 @@ test.describe("rendered", () => {
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport);
       await page.goto("/design-system");
-      const seen = new Set<string>();
-      for (let i = 0; i < 80; i++) {
+      await page.evaluate(() => document.fonts.ready);
+      // Quantos elementos a página oferece ao Tab: o laço precisa passar por todos.
+      const tabbable = await page.evaluate(
+        () =>
+          [
+            ...document.querySelectorAll<HTMLElement>(
+              "a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex]",
+            ),
+          ].filter((el) => el.tabIndex >= 0 && el.checkVisibility()).length,
+      );
+      await page.evaluate(() => {
+        (window as unknown as { __focusSeen: Element[] }).__focusSeen = [];
+      });
+      const visited: { surface: string; footer: boolean }[] = [];
+      for (let i = 0; i < tabbable + 10; i++) {
         await page.keyboard.press("Tab");
         const ring = await page.evaluate(() => {
           const el = document.activeElement as HTMLElement | null;
           if (!el || el === document.body) return null;
+          // Identifica pelo próprio elemento, não pelo texto: dois links iguais contam dois.
+          const seen = (window as unknown as { __focusSeen: Element[] }).__focusSeen;
+          if (seen.includes(el)) return { repeat: true as const };
+          seen.push(el);
           const s = getComputedStyle(el);
           const outline = window.__parse(s.outlineColor);
           const bg = window.__background(el.parentElement ?? el);
           return {
+            repeat: false as const,
             id: `${el.tagName}:${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}`,
+            surface: el.closest<HTMLElement>("[data-surface]")?.dataset.surface ?? "",
+            footer: !!el.closest("footer"),
             style: s.outlineStyle,
             width: parseFloat(s.outlineWidth),
             contrast: outline ? window.__contrast(outline, bg) : 0,
           };
         });
         if (!ring) continue;
-        if (seen.has(ring.id)) break; // voltou ao começo
-        seen.add(ring.id);
+        if (ring.repeat) break; // voltou ao primeiro
+        visited.push({ surface: ring.surface, footer: ring.footer });
         const where = `@${viewport.width} ${ring.id}`;
         expect(ring.style, where).not.toBe("none");
         expect(ring.width, where).toBeGreaterThanOrEqual(2);
         expect(ring.contrast, where).toBeGreaterThanOrEqual(3);
       }
-      expect(seen.size).toBeGreaterThan(5);
+      const where = `@${viewport.width}`;
+      expect(visited.length, where).toBe(tabbable);
+      expect(
+        visited.some((v) => v.footer),
+        where,
+      ).toBe(true);
+      expect(
+        visited.some((v) => v.surface === "light"),
+        where,
+      ).toBe(true);
+      expect(
+        visited.some((v) => v.surface === "dark"),
+        where,
+      ).toBe(true);
     }
+  });
+
+  test("no horizontal overflow at 320px with the larger font", async ({ page }) => {
+    await page.addInitScript((key) => localStorage.setItem(key, "lg"), FONT_SCALE_KEY);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const path of PAGES) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const result = await page.evaluate(() => {
+        const width = document.documentElement.clientWidth;
+        const wide = [...document.querySelectorAll<HTMLElement>("main *, header *, footer *")]
+          .filter((el) => el.getBoundingClientRect().right > width + 0.5)
+          .slice(0, 6)
+          .map((el) => `${el.tagName}.${String(el.className).slice(0, 50)}`);
+        return {
+          scale: document.documentElement.dataset.fontScale,
+          rootSize: parseFloat(getComputedStyle(document.documentElement).fontSize),
+          width,
+          scroll: document.documentElement.scrollWidth,
+          wide,
+        };
+      });
+      expect(result.scale, path).toBe("lg");
+      expect(result.rootSize, path).toBeCloseTo(18, 1);
+      expect(result.scroll, `${path} ${result.wide.join(" | ")}`).toBeLessThanOrEqual(result.width);
+    }
+  });
+
+  test("hero button reads the short label on one centred line on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/design-system");
+    await page.evaluate(() => document.fonts.ready);
+    const hero = page.locator("section", { has: page.locator("#ds-titulo") });
+    const button = hero.getByRole("link", { name: "Agende sua avaliação", exact: true });
+    await expect(button).toBeVisible();
+    const box = await button.evaluate((el) => {
+      const label = [...el.querySelectorAll("span")].find((s) => s.checkVisibility())!;
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const tops = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+      const text = label.getBoundingClientRect();
+      const arrow = el.querySelector("[data-arrow]")!.getBoundingClientRect();
+      const own = el.getBoundingClientRect();
+      // O conjunto rótulo + seta fica no meio do botão.
+      const left = text.left - own.left;
+      const right = own.right - arrow.right;
+      return { lines: tops.size, text: label.textContent, left, right, height: own.height };
+    });
+    expect(box.text).toBe("Agende sua avaliação");
+    expect(box.lines).toBe(1);
+    expect(box.height).toBeLessThanOrEqual(56);
+    expect(Math.abs(box.left - box.right)).toBeLessThanOrEqual(2);
+
+    // A partir de 640 px volta o rótulo inteiro.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(
+      hero.getByRole("link", { name: "Agende sua avaliação auditiva", exact: true }),
+    ).toBeVisible();
   });
 
   test("no page contains Dra", async ({ page }) => {

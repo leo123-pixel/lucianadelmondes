@@ -768,9 +768,9 @@ T32
 
 **Done when**:
 
-- [ ] Cobre C46 e C56; C12 percorre todos os focáveis
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C46 e C56; C12 percorre todos os focáveis
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: build

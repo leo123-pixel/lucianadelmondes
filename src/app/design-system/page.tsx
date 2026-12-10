@@ -138,8 +138,10 @@ export default function DesignSystemPage() {
               você sente falta de ouvir.
             </p>
             <div className="mt-2 flex flex-wrap gap-3.5">
+              {/* No celular a captura encurta o rótulo para caber numa linha. */}
               <Button href="/agendar" arrow className="w-full sm:w-auto">
-                Agende sua avaliação auditiva
+                <span className="sm:hidden">Agende sua avaliação</span>
+                <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
               </Button>
               <Button
                 href={`https://wa.me/${SITE.whatsapp}`}
@@ -160,11 +162,17 @@ export default function DesignSystemPage() {
         {/* Superfície clara: cartões claros e o audiograma. */}
         <Section surface="light" aria-labelledby="ds-claro">
           <div className="flex flex-col gap-14">
-            <div className="reveal flex max-w-[45rem] flex-col gap-[18px]">
-              <Eyebrow>Você se identifica?</Eyebrow>
-              <h2 id="ds-claro" className="m-0 text-h2">
-                Pedir para repetir não é falta de atenção
-              </h2>
+            <div className="reveal flex flex-wrap items-end justify-between gap-8">
+              <div className="flex max-w-[45rem] flex-col gap-[18px]">
+                <Eyebrow>Você se identifica?</Eyebrow>
+                <h2 id="ds-claro" className="m-0 text-h2">
+                  Pedir para repetir não é falta de atenção
+                </h2>
+              </div>
+              {/* Link bronze sobre off-white, como "Ver todos os artigos" na Home. */}
+              <Button href="/blog" variant="link">
+                Ver todos os artigos
+              </Button>
             </div>
             <div className="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
               {QUEIXAS_CARTOES.map((frase, i) => {
