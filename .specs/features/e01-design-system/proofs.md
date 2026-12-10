@@ -1,9 +1,9 @@
 # e01-design-system proofs
 
-**HEAD**: a962c27
+**HEAD**: aa36b20
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 57 pass, 2 fail
+**Result**: 58 pass, 1 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | C5 | `run e2e / ✓ rendered no ouro text on a light surface` | pass |
 | C6 | `run unit / ✓ assinatura renders Italianno with data-assinatura` | pass |
 | C7 | `run e2e / ✓ rendered assinatura appears at most once per page` | pass |
-| C8 | `browser captures/home-desktop.running.png` | **diverges** (screens.md) |
+| C8 | `browser captures/home-desktop.running.png` | pass |
 | C9 | `browser captures/home-mobile.running.png` | **diverges** (screens.md) |
 | C10 | `run unit / ✓ button renders primary outline and link variants` | pass |
 | C11 | `run e2e / ✓ rendered every button and link is at least 44px` | pass |
@@ -72,17 +72,17 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/settings.test.ts > settings > falls back to site content when the database fails 3ms
- ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
- ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 2ms
+ ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
+ ✓ tests/design/motion.test.ts > motion > reveal styles only inside the supports block 2ms
+ ✓ tests/design/motion.test.ts > motion > defines the four keyframes 1ms
  ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
 
  Test Files  32 passed (32)
       Tests  54 passed (54)
-   Start at  04:22:47
-   Duration  9.93s (environment 42%, tests 34%, setup 16%, import 6%, transform 2%)
+   Start at  04:27:12
+   Duration  9.98s (environment 43%, tests 33%, setup 16%, import 6%, transform 2%)
 
-Environment  jsdom was created 32 times · 10.90s total, 42% of tracked time
+Environment  jsdom was created 32 times · 11.01s total, 43% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
