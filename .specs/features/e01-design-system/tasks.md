@@ -89,6 +89,17 @@ T24 → T25
 T24 → T26
 ```
 
+### Phase 6: Ajustes da verificação
+
+```
+T29 → T30 → T33
+T29 → T33
+T31 → T33
+T27
+T28
+T32
+```
+
 ---
 
 ## Task Breakdown
@@ -623,6 +634,150 @@ T24 → T26
 
 ---
 
+### Phase 6: Ajustes da verificação · tarefas
+
+**Approved**: 2026-12-10 - user: "ok, siga as recomendações e corrija tudo"
+
+### T27: Pontos do audiograma
+
+**What**: Os pontos usam `var(--color-surface-raised)`; teste renderizado do preenchimento.
+**Where**: `src/components/site/audiograma.tsx`, `e2e/rendered.spec.ts`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C43
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `fix(e01): pontos do audiograma [E1-17/T27]`
+
+---
+
+### T28: Termos proibidos: emoji e Drª
+
+**What**: Mapa de origem por unidade de código e normalização NFKD; varredura de página pega "Drª".
+**Where**: `src/lib/compliance/forbidden-terms.ts`, `e2e/rendered.spec.ts`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C44 e C45; C19 passa a pegar "Drª"
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: full
+**Commit**: `fix(e01): termos proibidos com emoji e Drª [E1-18/T28]`
+
+---
+
+### T29: Seta no botão e pílula Em destaque
+
+**What**: `Button` aceita `arrow`; componente `Destaque`; teste de C10 confere a aparência de cada variante.
+**Where**: `src/components/ui/button.tsx`, `src/components/ui/destaque.tsx`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C49 e C50; C10 reforçado
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit, e2e
+**Gate**: full
+**Commit**: `feat(e01): seta no botão e pílula em destaque [E1-19/T29]`
+
+---
+
+### T30: Cartões de queixa e de serviço
+
+**What**: `CardQueixa` (claro e escuro, número na linha no celular) e `CardServico` (normal, destaque e compacto), como a captura.
+**Where**: `src/components/site/card-queixa.tsx`, `src/components/site/card-servico.tsx`
+**Depends on**: T29
+**Reuses**: `Card`, `Destaque`
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C52, C53 e C54
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit, e2e
+**Gate**: full
+**Commit**: `feat(e01): cartões de queixa e de serviço [E1-20/T30]`
+
+---
+
+### T31: Rodapé como a captura e lendo settings
+
+**What**: Colunas e linha legal da captura no desktop e no celular, linha de teleconsulta e `SiteFooter` que lê `getPublicSettings`.
+**Where**: `src/components/site/footer.tsx`, `src/components/site/site-footer.tsx`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C47, C48 e C51
+- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit, e2e
+**Gate**: full
+**Commit**: `feat(e01): rodapé da captura com settings [E1-21/T31]`
+
+---
+
+### T32: Ouro só pela superfície
+
+**What**: Troca `text-ouro` por `text-accent` nos componentes; teste estático que barra a cor ouro direta.
+**Where**: `src/components/**`, `tests/design/accent.test.ts`
+**Depends on**: None
+**Reuses**: -
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C55
+- [ ] Gate check passes: `pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: quick
+**Commit**: `fix(e01): ouro só pela superfície [E1-22/T32]`
+
+---
+
+### T33: Remontagem do /design-system
+
+**What**: Rótulo curto no celular, novos cartões, link bronze na superfície clara, sem estouro a 320 px com A+, teste de foco que percorre todos os elementos.
+**Where**: `src/app/design-system/page.tsx`, `e2e/rendered.spec.ts`
+**Depends on**: T29, T30, T31
+**Reuses**: componentes de E1
+**Requirement**: DS-07
+
+**Done when**:
+
+- [ ] Cobre C46 e C56; C12 percorre todos os focáveis
+- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:e2e`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: e2e
+**Gate**: build
+**Commit**: `feat(e01): remonta design-system após a verificação [E1-23/T33]`
+
+---
+
 ## Checks
 
 **C1** - O tema define exatamente as 7 cores do Manual com os hex do spec (DS-01, AC 1)
@@ -751,6 +906,49 @@ Proof: run e2e | ✓ rendered header and whatsapp work without javascript
 **C42** - Em 320 px nenhum componente estoura na horizontal (DS-02, edge case 3)
 Proof: run e2e | ✓ rendered no horizontal overflow at 320px
 
+
+**C43** - Os pontos do audiograma são preenchidos com a cor da superfície elevada, nunca preto (DS-07, AC 1)
+Proof: run e2e | ✓ rendered audiograma points are filled with the raised surface
+
+**C44** - Depois de um emoji, `findForbiddenTerms` devolve a posição e o trecho exatos (DS-07, AC 2)
+Proof: run unit | ✓ forbidden terms keeps positions after an emoji
+
+**C45** - "Drª" é reportado como "Dra." (DS-07, AC 3)
+Proof: run unit | ✓ forbidden terms finds Dra with the ordinal indicator
+
+**C46** - Com a fonte em 112,5%, nada estoura a 320 px (DS-07, AC 4)
+Proof: run e2e | ✓ rendered no horizontal overflow at 320px with the larger font
+
+**C47** - O Footer mostra "Teleconsulta para todo o MS" (DS-07, AC 5)
+Proof: run unit | ✓ footer shows the teleconsulta line
+
+**C48** - O Footer público mostra os valores lidos de settings e cai em content/site.ts sem banco (DS-07, AC 6)
+Proof: run unit | ✓ site footer renders the settings it reads
+
+**C49** - Primary e outline aceitam a seta; link sempre a mostra (DS-07, AC 7)
+Proof: run unit | ✓ button shows the arrow on primary and outline when asked
+
+**C50** - "Em destaque" é uma pílula ouro preenchida com texto grafite (DS-07, AC 8)
+Proof: run e2e | ✓ rendered destaque is a filled ouro pill
+
+**C51** - Footer segue a captura no desktop e no celular (DS-07, AC 9)
+Proof: run e2e | ✓ rendered footer follows the capture on desktop and mobile
+
+**C52** - `CardQueixa` mostra número e frase nos tons claro e escuro, com link opcional (DS-07, AC 10)
+Proof: run unit | ✓ card queixa renders number and sentence in both tones
+
+**C53** - No celular, o número do `CardQueixa` fica na linha da frase (DS-07, AC 10)
+Proof: run e2e | ✓ rendered card queixa keeps the number on the sentence line on mobile
+
+**C54** - `CardServico` normal, destaque e compacto como a captura (DS-07, AC 11)
+Proof: run unit | ✓ card servico renders the full featured and compact forms
+
+**C55** - Nenhum componente põe a cor ouro direto no texto (DS-07, AC 12)
+Proof: run unit | ✓ accent no component sets the ouro text colour directly
+
+**C56** - No celular, o botão do herói diz "Agende sua avaliação" em uma linha centralizada (DS-07, AC 13)
+Proof: run e2e | ✓ rendered hero button reads the short label on one centred line on mobile
+
 ---
 
 ## Handoff
@@ -778,13 +976,14 @@ The feature's live state, written as it happens - a compaction gives no warning.
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
+Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6
 
 Phase 1:  T1, T2, T3, T4, T5
 Phase 2:  T6, T7, T8, T9, T10
 Phase 3:  T11, T12, T13, T14, T15, T16, T17, T18, T19, T20
 Phase 4:  T21, T22, T23
 Phase 5:  T24, T25, T26
+Phase 6:  T27, T28, T29, T30, T31, T32, T33
 ```
 
 Execution is strictly sequential - there is no intra-phase parallelism.

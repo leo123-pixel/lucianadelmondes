@@ -156,6 +156,34 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 
 ---
 
+### P1: Ajustes da verificação, round 1 ⭐ MVP
+
+**Approved**: 2026-12-10 - user: "ok, siga as recomendações e corrija tudo"
+
+**User Story**: Como visitante e como Onbind, quero os componentes iguais às capturas da Home e as regras sem as brechas que a verificação achou.
+
+**Why P1**: O Verifier e o sub-agente de telas reprovaram o round 1 (`verification.md`, `screens.md`).
+
+**Acceptance Criteria**:
+
+1. The Audiograma SHALL draw the measured points filled with the raised surface colour, never black.
+2. WHEN the text contains a character outside the Basic Multilingual Plane (an emoji) before a forbidden term THEN `findForbiddenTerms` SHALL return the term's exact position and excerpt in the original text.
+3. The function `findForbiddenTerms` and the rendered-page scan SHALL report "Drª" (with the ordinal indicator) as "Dra.".
+4. WHILE the font scale is 112.5% the system SHALL show no horizontal overflow at 320 px.
+5. The Footer SHALL show "Teleconsulta para todo o MS" in the Atendimento column on desktop.
+6. The Footer on a public page SHALL show the values read from `settings`, and the content of `content/site.ts` when the database fails.
+7. The primary and outline Button SHALL accept an arrow "→" after the label, as the Home hero draws; the link variant SHALL always show it.
+8. The `Destaque` badge SHALL render "Em destaque" as a filled ouro pill with grafite text, as the featured card of the capture draws.
+9. On desktop the Footer SHALL show Navegação with A clínica, Serviços, Blog and Dúvidas, in this order; Atendimento with WhatsApp, e-mail, address and teleconsulta; Redes with Instagram, Fixo and "Representante oficial Beltone" in its own element. Below 768 px the Footer SHALL show the logo, WhatsApp, e-mail, "@lucianacdelmondes", the Beltone line and one legal line ending in "· Política de privacidade" without "©".
+10. The `CardQueixa` SHALL show a number and a sentence, in light and dark tones; the dark tone MAY end in an arrow link. Below 768 px it SHALL put the number on the sentence's line.
+11. The `CardServico` SHALL show a number, a title, a text and an arrow, the featured one with the `Destaque` badge and an arrow link; the compact form SHALL show only the title and an ouro arrow on one line.
+12. No component SHALL set the ouro text colour directly; text in the accent colour SHALL follow the surface (ouro on dark, bronze on light).
+13. Below 640 px the hero primary button SHALL read "Agende sua avaliação", on one centred line.
+
+**Independent Test**: os componentes na página `/design-system`, comparados de novo com as capturas pelo sub-agente de telas (round 2).
+
+---
+
 ## Edge Cases
 
 - IF `settings` cannot be read THEN the Footer SHALL render the values from `content/site.ts`.
@@ -174,6 +202,7 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 | DS-04 | P1: Movimento com respeito ao usuário (RT-08) | Tasks | Pending |
 | DS-05 | P1: Tamanho de fonte ajustável (RT-08) | Tasks | Pending |
 | DS-06 | P1: Lista única de termos proibidos (VT-04, BL-05) | Tasks | Pending |
+| DS-07 | P1: Ajustes da verificação, round 1 | Tasks | Pending |
 
 **Coverage:** 6 total, 0 mapped to tasks, 6 unmapped (tasks.md é escrito após a aprovação deste spec).
 
@@ -187,6 +216,9 @@ Todas as telas do canvas usam a mesma linguagem: grafite com ouro, Cinzel em cai
 | Logo como imagem (quebrada na captura) | Logotipo textual "PLENITUDE · CENTRO AUDITIVO" em Cinzel até a logo oficial chegar | y - AD-019 |
 | Títulos em caixa mista, que a Cinzel mostra em versalete | Títulos em maiúsculas cheias (`text-transform: uppercase`, DS-01 AC 3) | y - AD-020 |
 | Texto bronze `#8C6A2E` puro sobre off-white (4,48:1) | Texto de destaque da superfície clara com 10% de grafite, acima de 4,5:1 | y - AD-021 |
+| Cartões de depoimento e de artigo do blog | Ainda não existem; entram nos épicos que trazem esse conteúdo (E2 depoimentos, E5 blog) | y - AD-022 |
+| No celular, modelos numa fileira com rolagem lateral, só foto e nome | `CardModelo` completo empilhado; a fileira é arranjo da Home (E2) | y - AD-022 |
+| Rodapé mobile sem o bloco Beltone | Linha "Representante oficial Beltone" mantida no mobile (DS-02 AC 10) | y - AD-022 |
 
 ## Sources
 

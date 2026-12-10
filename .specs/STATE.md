@@ -170,6 +170,14 @@
 - **Date**: 2026-12-10
 - **Status**: active
 
+### AD-022 · active
+- **Decision**: Seguir as capturas da Home no botão com seta, na pílula "Em destaque", no rodapé (desktop e mobile), nos cartões de queixa e de serviço e no rótulo curto do botão no celular. Depoimento e artigo do blog ficam para os épicos do conteúdo; a fileira de modelos do celular fica para a Home (E2); o rodapé mobile mantém a linha Beltone (DS-02 AC 10).
+- **Reason**: O round 1 da verificação de E1 achou essas diferenças. Pergunta: seguir as seis recomendações? Respondida pelo usuário em 2026-12-10: "ok, siga as recomendações e corrija tudo".
+- **Trade-off**: Mais variantes de cartão no E1; dois cartões e um arranjo adiados.
+- **Scope**: e01-design-system.
+- **Date**: 2026-12-10
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `.specs/features/e01-design-system` (T1 a T26 commitadas) e `e00-fundacao` (fases 1 a 3)
