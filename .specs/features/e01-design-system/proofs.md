@@ -1,9 +1,9 @@
 # e01-design-system proofs
 
-**HEAD**: aa36b20
+**HEAD**: 9ade9fc
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 58 pass, 1 fail
+**Result**: 62 pass, 1 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -63,6 +63,10 @@
 | C54 | `run unit / ✓ card servico renders the full featured and compact forms` | pass |
 | C55 | `run unit / ✓ accent no component sets the ouro text colour directly` | pass |
 | C56 | `run e2e / ✓ rendered hero button reads the short label on one centred line on mobile` | pass |
+| C57 | `run e2e / ✓ rendered hero arrow shows only from 640px` | pass |
+| C58 | `run e2e / ✓ rendered dark card queixa shows its link only from 768px` | pass |
+| C59 | `run e2e / ✓ rendered featured card servico shows the short text on mobile` | pass |
+| C60 | `run e2e / ✓ rendered audiograma draws the points only from 768px` | pass |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
@@ -72,17 +76,17 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
- ✓ tests/design/motion.test.ts > motion > reveal styles only inside the supports block 2ms
- ✓ tests/design/motion.test.ts > motion > defines the four keyframes 1ms
+ ✓ src/lib/settings.test.ts > settings > falls back to site content when the database fails 7ms
  ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
+ ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
+ ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
 
  Test Files  32 passed (32)
       Tests  54 passed (54)
-   Start at  04:27:12
-   Duration  9.98s (environment 43%, tests 33%, setup 16%, import 6%, transform 2%)
+   Start at  04:39:05
+   Duration  10.74s (environment 43%, tests 33%, setup 16%, import 6%, transform 1%)
 
-Environment  jsdom was created 32 times · 11.01s total, 43% of tracked time
+Environment  jsdom was created 32 times · 12.18s total, 43% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
