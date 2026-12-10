@@ -1,6 +1,6 @@
 # e01-design-system proofs
 
-**HEAD**: e5b45d4
+**HEAD**: d493be1
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 43 pass, 2 fail
@@ -58,17 +58,17 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/content/site.test.ts > site content > holds the PRD data with the CFFa flags off 3ms
- ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 1ms
+ ✓ src/content/site.test.ts > site content > holds the PRD data with the CFFa flags off 4ms
+ ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
  ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
  ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
 
  Test Files  28 passed (28)
       Tests  44 passed (44)
-   Start at  21:01:07
-   Duration  7.57s (environment 41%, tests 35%, setup 16%, import 6%, transform 1%)
+   Start at  03:09:21
+   Duration  20.24s (tests 47%, environment 33%, setup 11%, import 6%, transform 3%)
 
-Environment  jsdom was created 28 times · 8.02s total, 41% of tracked time
+Environment  jsdom was created 28 times · 18.27s total, 33% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -78,19 +78,19 @@ The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths r
 `Run e2e` - exit 0
 
 ```
-  ✓   6 [chromium] › e2e/rendered.spec.ts:59:7 › rendered › headings use Cinzel uppercase weight 400 (510ms)
-  ✓   8 [chromium] › e2e/rendered.spec.ts:105:7 › rendered › no ouro text on a light surface (388ms)
-  ✓   9 [chromium] › e2e/rendered.spec.ts:126:7 › rendered › assinatura appears at most once per page (467ms)
-  ✓  10 [chromium] › e2e/rendered.spec.ts:143:7 › rendered › every button and link is at least 44px (500ms)
-  ✓  11 [chromium] › e2e/rendered.spec.ts:164:7 › rendered › focus ring is visible with 3 to 1 contrast (527ms)
-  ✓  12 [chromium] › e2e/rendered.spec.ts:197:7 › rendered › no page contains Dra (389ms)
-  ✓  13 [chromium] › e2e/rendered.spec.ts:207:7 › rendered › faixa pauses on hover and focus (502ms)
-  ✓  14 [chromium] › e2e/rendered.spec.ts:232:7 › rendered › reduced motion runs no animation (576ms)
-  ✓  15 [chromium] › e2e/rendered.spec.ts:258:7 › rendered › reveal uses the view timeline (405ms)
-  ✓  16 [chromium] › e2e/rendered.spec.ts:279:7 › rendered › font scale is applied before first paint after reload (507ms)
-  ✓  17 [chromium] › e2e/rendered.spec.ts:309:7 › rendered › header and whatsapp work without javascript (567ms)
-  ✓  18 [chromium] › e2e/rendered.spec.ts:337:7 › rendered › no horizontal overflow at 320px (275ms)
-  ✓  19 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (155ms)
+  ✓   7 [chromium] › e2e/rendered.spec.ts:81:7 › rendered › body text is at least 18px (494ms)
+  ✓   8 [chromium] › e2e/rendered.spec.ts:105:7 › rendered › no ouro text on a light surface (414ms)
+  ✓   9 [chromium] › e2e/rendered.spec.ts:126:7 › rendered › assinatura appears at most once per page (529ms)
+  ✓  10 [chromium] › e2e/rendered.spec.ts:143:7 › rendered › every button and link is at least 44px (532ms)
+  ✓  11 [chromium] › e2e/rendered.spec.ts:164:7 › rendered › focus ring is visible with 3 to 1 contrast (588ms)
+  ✓  12 [chromium] › e2e/rendered.spec.ts:197:7 › rendered › no page contains Dra (449ms)
+  ✓  13 [chromium] › e2e/rendered.spec.ts:207:7 › rendered › faixa pauses on hover and focus (649ms)
+  ✓  14 [chromium] › e2e/rendered.spec.ts:232:7 › rendered › reduced motion runs no animation (622ms)
+  ✓  15 [chromium] › e2e/rendered.spec.ts:258:7 › rendered › reveal uses the view timeline (472ms)
+  ✓  16 [chromium] › e2e/rendered.spec.ts:279:7 › rendered › font scale is applied before first paint after reload (581ms)
+  ✓  18 [chromium] › e2e/rendered.spec.ts:337:7 › rendered › no horizontal overflow at 320px (256ms)
+  ✓  17 [chromium] › e2e/rendered.spec.ts:309:7 › rendered › header and whatsapp work without javascript (608ms)
+  ✓  19 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (140ms)
 
-  19 passed (8.8s)
+  19 passed (25.7s)
 ```
