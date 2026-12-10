@@ -15,16 +15,17 @@ export default function NotFound() {
       <Section surface="dark">
         <div className="flex max-w-[44rem] flex-col items-start gap-7">
           <Eyebrow>Erro 404</Eyebrow>
-          <h1 className="m-0 text-h1">Página não encontrada</h1>
+          <h1 className="m-0 text-h1 max-sm:text-[2.25rem]">Página não encontrada</h1>
           <p className="m-0 text-lead text-muted">
             O endereço pode ter mudado ou estar incompleto. Volte para o início ou marque a sua
             avaliação auditiva.
           </p>
-          <div className="flex flex-wrap gap-3.5">
-            <Button href="/agendar" arrow>
-              Agende sua avaliação auditiva
+          <div className="flex w-full flex-wrap gap-3.5">
+            <Button href="/agendar" arrow="sm" className="w-full sm:w-auto">
+              <span className="sm:hidden">Agende sua avaliação</span>
+              <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
             </Button>
-            <Button href="/" variant="outline">
+            <Button href="/" variant="outline" className="w-full sm:w-auto">
               Voltar para o início
             </Button>
           </div>

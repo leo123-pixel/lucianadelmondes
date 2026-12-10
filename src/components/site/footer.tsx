@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { PublicSettings } from "@/content/site";
-import { phoneHref } from "@/content/site";
 import { Logo } from "./logo";
+import { PhoneLink } from "./phone-link";
 
 /** Linha de identificação exigida pelo CFFa em toda página pública (DS-02, AC 7 a 9). */
 export function identificationLine(settings: PublicSettings) {
@@ -93,12 +93,14 @@ export function Footer({ settings }: { settings: PublicSettings }) {
             <a href={`https://instagram.com/${settings.instagram}`} className={linkClass}>
               <span className="hidden md:inline">Instagram&nbsp;</span>@{settings.instagram}
             </a>
-            <a
-              href={phoneHref(settings.phone_landline)}
+            {/* PhoneLink registra phone_click com a linha (PG-13 AC2). */}
+            <PhoneLink
+              phone={settings.phone_landline}
+              line="landline"
               className={`hidden md:inline-flex ${linkLook}`}
             >
               Fixo {settings.phone_landline}
-            </a>
+            </PhoneLink>
             {/* Elemento próprio, longe da logo Plenitude (regra de marca e DS-02, AC 10). */}
             <p data-beltone-block="" className="py-2.5 text-accent">
               Representante oficial Beltone

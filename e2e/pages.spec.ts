@@ -1,4 +1,7 @@
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
+import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
 export const SITE_PAGES = [
@@ -13,6 +16,36 @@ export const SITE_PAGES = [
   "/contato",
   "/privacidade",
 ];
+
+/** Landings deste épico: layout próprio, sem menu nem botão flutuante. */
+export const LANDING_PAGES = ["/lp/avaliacao-auditiva"];
+
+/** Todas as rotas públicas do épico, na varredura de conformidade (PG-13, PG-14). */
+// A página 404 também é do épico (PG-01 AC3).
+const ALL_PAGES = [...SITE_PAGES, ...LANDING_PAGES, "/pagina-que-nao-existe"];
+
+/** Telefone no formato de exibição: (67) 99127-2015, (67) 3301-9858. */
+const PHONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
+
+/**
+ * Primeira pessoa do singular. Fica de fora a voz do visitante, que fala de si mesmo de
+ * propósito: as perguntas do FAQ (summary), os cartões e a faixa de queixas e o botão
+ * "Agendar minha avaliação" da landing (captura landing-avaliacao).
+ */
+const FIRST_PERSON = /\b(eu|me|mim|meu|meus|minha|minhas|comigo)\b/i;
+const VISITOR_VOICE =
+  "[data-founder], summary, [data-card-queixa], [data-faixa-queixas], [data-lp-final]";
+
+/** Texto visível da página, sem o que casa com `exclude`. */
+async function visibleText(page: Page, exclude?: string) {
+  return page.evaluate((selector) => {
+    const clone = document.body.cloneNode(true) as HTMLElement;
+    clone
+      .querySelectorAll(`script, style, template, noscript${selector ? `, ${selector}` : ""}`)
+      .forEach((el) => el.remove());
+    return clone.innerText || clone.textContent || "";
+  }, exclude ?? "");
+}
 
 const IDENTIFICATION =
   "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga";
@@ -56,5 +89,132 @@ test.describe("pages", () => {
     await expect(
       page.getByRole("contentinfo").getByText(IDENTIFICATION, { exact: false }),
     ).toBeVisible();
+  });
+
+  test("every phone is a tel link in international format", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const phones = await page.evaluate((source) => {
+        const pattern = new RegExp(source, "g");
+        const found: Array<{ text: string; href: string | null; footerWhatsapp: boolean }> = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest("script, style, template")) continue;
+          for (const match of node.textContent?.match(pattern) ?? []) {
+            const link = parent.closest("a");
+            found.push({
+              text: match,
+              href: link?.getAttribute("href") ?? null,
+              footerWhatsapp:
+                !!link?.closest("footer") && /^WhatsApp\s/.test(link.textContent ?? ""),
+            });
+          }
+        }
+        return found;
+      }, PHONE.source);
+      expect(phones.length, path).toBeGreaterThan(0);
+      for (const { text, href, footerWhatsapp } of phones) {
+        const digits = text.replace(/\D/g, "");
+        // O link do canal WhatsApp do rodapé mostra o número e leva ao wa.me (E1, DS-02).
+        const expected = footerWhatsapp ? `https://wa.me/55${digits}` : `tel:+55${digits}`;
+        expect(href, `${path} ${text}`).toBe(expected);
+      }
+    }
+  });
+
+  test("no page contains a forbidden term or Dra", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const text = await visibleText(page);
+      const html = await page.content();
+      expect(findForbiddenTerms(text), path).toEqual([]);
+      // Atributos (title, alt, aria-label) e links também contam.
+      const attributes = await page.evaluate(() =>
+        [...document.querySelectorAll("[alt], [title], [aria-label]")]
+          .map((el) =>
+            ["alt", "title", "aria-label"].map((a) => el.getAttribute(a) ?? "").join(" "),
+          )
+          .join(" "),
+      );
+      expect(findForbiddenTerms(attributes), path).toEqual([]);
+      expect(html, path).not.toMatch(/\bDra\b\.?/);
+    }
+  });
+
+  test("every page shows the identification line", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      await expect(page.getByRole("contentinfo").getByText(IDENTIFICATION), path).toBeVisible();
+    }
+  });
+
+  test("italianno appears at most once per page", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const italianno = await page.evaluate(
+        () =>
+          [...document.querySelectorAll("body *")].filter(
+            (el) =>
+              el.checkVisibility() &&
+              /Italianno/.test(getComputedStyle(el).fontFamily) &&
+              [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()),
+          ).length,
+      );
+      expect(italianno, path).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("no first person outside the founder section", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const text = await visibleText(page, VISITOR_VOICE);
+      expect(text.match(FIRST_PERSON)?.[0] ?? null, path).toBeNull();
+    }
+  });
+
+  test("no horizontal overflow at 320px at both font scales", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const scale of ["base", "lg"]) {
+      if (scale === "lg") {
+        await page.addInitScript((key) => localStorage.setItem(key, "lg"), FONT_SCALE_KEY);
+      }
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const result = await page.evaluate(() => ({
+          root: parseFloat(getComputedStyle(document.documentElement).fontSize),
+          width: document.documentElement.clientWidth,
+          scroll: document.documentElement.scrollWidth,
+        }));
+        expect(result.root, `${path} ${scale}`).toBeCloseTo(scale === "lg" ? 18 : 16, 1);
+        expect(result.scroll, `${path} ${scale}`).toBeLessThanOrEqual(result.width);
+      }
+    }
+  });
+
+  test("every page passes axe", async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+          .analyze();
+        const graves = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+        expect(
+          graves.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+          `${path} @${viewport.width}`,
+        ).toEqual([]);
+      }
+    }
   });
 });

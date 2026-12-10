@@ -28,15 +28,18 @@ function Canal({ rotulo, children, id }: { rotulo: string; children: ReactNode; 
 function Canais({ s }: { s: PublicSettings }) {
   return (
     <dl className="m-0 flex flex-col" data-canais="">
-      <Canal rotulo="WhatsApp" id="whatsapp">
-        <a
-          href={whatsappHref(s.whatsapp, DEFAULT_WHATSAPP_MESSAGE)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          {s.phone_mobile}
-        </a>
+      <Canal rotulo="Celular e WhatsApp" id="whatsapp">
+        <span className="flex flex-wrap items-center gap-x-6">
+          <PhoneLink phone={s.phone_mobile} line="mobile" className={linkClass} />
+          <a
+            href={whatsappHref(s.whatsapp, DEFAULT_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            Conversar no WhatsApp
+          </a>
+        </span>
       </Canal>
       <Canal rotulo="Telefone fixo" id="fixo">
         <PhoneLink phone={s.phone_landline} line="landline" className={linkClass} />

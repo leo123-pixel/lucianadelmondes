@@ -7,9 +7,13 @@ test.describe("contato", () => {
   test("contato shows every channel from settings", async ({ page }) => {
     await page.goto("/contato");
     const canais = page.locator("main [data-canais]");
-    await expect(canais.locator('[data-canal="whatsapp"] a')).toHaveAttribute(
+    await expect(canais.getByRole("link", { name: "Conversar no WhatsApp" })).toHaveAttribute(
       "href",
       new RegExp(`^https://wa\\.me/${SITE.whatsapp}\\?text=`),
+    );
+    await expect(canais.getByRole("link", { name: SITE.phone_mobile })).toHaveAttribute(
+      "href",
+      "tel:+5567991272015",
     );
     await expect(canais.getByRole("link", { name: SITE.phone_landline })).toHaveAttribute(
       "href",
