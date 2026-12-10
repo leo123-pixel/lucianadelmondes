@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { HomeBlog } from "@/components/home/blog";
+import { HomeChamadaFinal } from "@/components/home/chamada-final";
 import { HomeComoFunciona } from "@/components/home/como-funciona";
 import { HomeDepoimentos } from "@/components/home/depoimentos";
+import { HomeFaq } from "@/components/home/faq";
 import { HomeFundadora } from "@/components/home/fundadora";
 import { HomeHero } from "@/components/home/hero";
 import { HomeModelos } from "@/components/home/modelos";
@@ -25,6 +27,8 @@ export default function Home() {
       <Suspense fallback={null}>
         <HomeBlog />
       </Suspense>
+      <HomeFaq />
+      <HomeChamadaFinal />
     </>
   );
 }

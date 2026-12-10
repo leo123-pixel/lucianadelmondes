@@ -83,4 +83,36 @@ test.describe("home", () => {
       "/a-clinica",
     );
   });
+
+  test("faq shows the five questions with the first open", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("[data-home-section='faq']");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText("Antes de agendar");
+    const items = section.locator("details");
+    await expect(items.locator("summary")).toHaveText([
+      "Como sei se preciso fazer uma avaliação auditiva?",
+      "Quanto tempo leva o exame?",
+      "Fazer o exame significa que vou precisar de aparelho?",
+      "Zumbido tem relação com perda auditiva?",
+      "Você atende por teleconsulta?",
+    ]);
+    // Só a primeira aberta, com a resposta visível.
+    await expect(items.nth(0)).toHaveAttribute("open", "");
+    for (let i = 1; i < 5; i++) await expect(items.nth(i)).not.toHaveAttribute("open");
+    await expect(section.getByText(/Quem costuma notar primeiro é a família/)).toBeVisible();
+    await expect(section.getByText(/cerca de 40 minutos/)).toBeHidden();
+  });
+
+  test("final call shows escuta precisa with agendar and phone", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("[data-home-section='chamada-final']");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText("Escuta precisa.");
+    await expect(
+      section.getByRole("link", { name: "Agende sua avaliação auditiva" }),
+    ).toHaveAttribute("href", "/agendar");
+    await expect(section.getByRole("link", { name: "(67) 99127-2015" })).toHaveAttribute(
+      "href",
+      "tel:+5567991272015",
+    );
+  });
 });

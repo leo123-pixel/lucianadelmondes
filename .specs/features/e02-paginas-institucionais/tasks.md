@@ -441,9 +441,9 @@ T29
 
 **Done when**:
 
-- [ ] Cobre C17, C18
-- [ ] Gate check passes: `pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C17, C18
+- [x] Gate check passes: `pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: full
