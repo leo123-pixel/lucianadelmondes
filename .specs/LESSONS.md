@@ -56,6 +56,66 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md Audiograma (design)
 - last seen: 2026-12-10T04:45:33Z
 
+### L-008 - Quando o spec aprova uma diferença que acrescenta um elemento a uma tela, crie um critério e um teste para esse elemento na mesma tarefa.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `spec, layouts` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F1 (spec, layouts)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-009 - Uma varredura de conformidade não pode ter exceção que o spec não aprovou; se o design pede outro comportamento, separe os elementos em vez de abrir a regra.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e, compliance` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F2, C59 (e2e, compliance)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-010 - Varreduras de voz ou de termos devem vir de um módulo único com uma frase de teste por forma que precisa falhar, incluindo verbos e maiúsculas.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `compliance` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F3, C21 C64 (compliance)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-011 - Toda exclusão aplicada por um teste, como a voz do visitante, precisa estar escrita no spec antes do teste.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `spec, e2e` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F4, PG-14 AC4 (spec, e2e)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-012 - Um critério sobre uma página é provado na página real, não só no componente com dados de teste.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F5, C26 (e2e)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-013 - Regra de filtragem que o usuário vê roda também no código e o teste inclui linhas que devem ser descartadas.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `data, catalog` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F6, C11 (data, catalog)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-014 - Todo dado de contato exibido lê settings por um único componente; um teste de fonte impede valores fixos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `settings, components` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F7 (settings, components)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-015 - Marcadores de dado pendente saem de um helper compartilhado que mostra o dado real quando ele existe.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `settings, content` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F8 (settings, content)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-016 - Quando uma decisão de conteúdo (mesmo conteúdo em todas as larguras) contradiz uma captura aprovada antes, pergunte ao usuário qual vale antes de implementar.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `spec, footer` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: verification.md F9, AD-025 (spec, footer)
+- last seen: 2026-12-12T17:10:17Z
+
+### L-017 - Tire as imagens de comparação numa janela do tamanho exato da captura desde o round 1 e, se o conteúdo aprovado alongar a página, registre a diferença no spec antes da verificação.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `screens` · harmful: 0
+- features: e02-paginas-institucionais
+- evidence: screens.md round 2 (screens)
+- last seen: 2026-12-12T17:10:17Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

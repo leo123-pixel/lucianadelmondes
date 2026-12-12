@@ -121,3 +121,7 @@ Applied: AD-024 (same content as desktop at every width: six complaints, desktop
 | centred gold button "Agendar minha avaliação" | same | |
 | identification line under a hairline | same | |
 | floating WhatsApp button | same | round 2: the gold round WhatsApp button floats at the right edge (AD-024, RF-01) |
+
+## User decision
+
+Added by the orchestrator after round 2; the verdicts above are the screens sub-agent's and stay as written. On 2026-12-12 the user accepted the rows still marked `differs` (the bottom of home-mobile, a-clinica and servico-avaliacao-auditiva falls outside a window at the capture's size, because the pages carry approved content the captures lack): "sim, aceito, pode fechar a E2" (AD-026).

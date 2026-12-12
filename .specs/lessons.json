@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 8,
+  "next_id": 18,
   "lessons": [
     {
       "id": "L-001",
@@ -130,6 +130,186 @@
       ],
       "created": "2026-12-10T04:45:33Z",
       "last_seen": "2026-12-10T04:45:33Z"
+    },
+    {
+      "id": "L-008",
+      "key": "ac_gap::quando o spec aprova uma diferenca que acrescenta um elemento a uma tela crie um criterio e um teste para esse elemento na mesma tarefa",
+      "text": "Quando o spec aprova uma diferença que acrescenta um elemento a uma tela, crie um critério e um teste para esse elemento na mesma tarefa.",
+      "signal": "ac_gap",
+      "scope": "spec, layouts",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F1 (spec, layouts)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-009",
+      "key": "weak_test::uma varredura de conformidade nao pode ter excecao que o spec nao aprovou se o design pede outro comportamento separe os elementos em vez de abrir a regra",
+      "text": "Uma varredura de conformidade não pode ter exceção que o spec não aprovou; se o design pede outro comportamento, separe os elementos em vez de abrir a regra.",
+      "signal": "weak_test",
+      "scope": "e2e, compliance",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F2, C59 (e2e, compliance)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-010",
+      "key": "weak_test::varreduras de voz ou de termos devem vir de um modulo unico com uma frase de teste por forma que precisa falhar incluindo verbos e maiusculas",
+      "text": "Varreduras de voz ou de termos devem vir de um módulo único com uma frase de teste por forma que precisa falhar, incluindo verbos e maiúsculas.",
+      "signal": "weak_test",
+      "scope": "compliance",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F3, C21 C64 (compliance)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-011",
+      "key": "spec_precision_gap::toda exclusao aplicada por um teste como a voz do visitante precisa estar escrita no spec antes do teste",
+      "text": "Toda exclusão aplicada por um teste, como a voz do visitante, precisa estar escrita no spec antes do teste.",
+      "signal": "spec_precision_gap",
+      "scope": "spec, e2e",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F4, PG-14 AC4 (spec, e2e)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-012",
+      "key": "weak_test::um criterio sobre uma pagina e provado na pagina real nao so no componente com dados de teste",
+      "text": "Um critério sobre uma página é provado na página real, não só no componente com dados de teste.",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F5, C26 (e2e)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-013",
+      "key": "weak_test::regra de filtragem que o usuario ve roda tambem no codigo e o teste inclui linhas que devem ser descartadas",
+      "text": "Regra de filtragem que o usuário vê roda também no código e o teste inclui linhas que devem ser descartadas.",
+      "signal": "weak_test",
+      "scope": "data, catalog",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F6, C11 (data, catalog)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-014",
+      "key": "ac_gap::todo dado de contato exibido le settings por um unico componente um teste de fonte impede valores fixos",
+      "text": "Todo dado de contato exibido lê settings por um único componente; um teste de fonte impede valores fixos.",
+      "signal": "ac_gap",
+      "scope": "settings, components",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F7 (settings, components)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-015",
+      "key": "ac_gap::marcadores de dado pendente saem de um helper compartilhado que mostra o dado real quando ele existe",
+      "text": "Marcadores de dado pendente saem de um helper compartilhado que mostra o dado real quando ele existe.",
+      "signal": "ac_gap",
+      "scope": "settings, content",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F8 (settings, content)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-016",
+      "key": "spec_deviation::quando uma decisao de conteudo mesmo conteudo em todas as larguras contradiz uma captura aprovada antes pergunte ao usuario qual vale antes de implementar",
+      "text": "Quando uma decisão de conteúdo (mesmo conteúdo em todas as larguras) contradiz uma captura aprovada antes, pergunte ao usuário qual vale antes de implementar.",
+      "signal": "spec_deviation",
+      "scope": "spec, footer",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F9, AD-025 (spec, footer)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
+    },
+    {
+      "id": "L-017",
+      "key": "spec_deviation::tire as imagens de comparacao numa janela do tamanho exato da captura desde o round 1 e se o conteudo aprovado alongar a pagina registre a diferenca no spec antes da verificacao",
+      "text": "Tire as imagens de comparação numa janela do tamanho exato da captura desde o round 1 e, se o conteúdo aprovado alongar a página, registre a diferença no spec antes da verificação.",
+      "signal": "spec_deviation",
+      "scope": "screens",
+      "status": "candidate",
+      "features": [
+        "e02-paginas-institucionais"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "screens.md round 2 (screens)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-12T17:10:17Z"
     }
   ]
 }

@@ -202,14 +202,22 @@
 - **Date**: 2026-12-12
 - **Status**: active
 
+### AD-026 · active
+- **Decision**: O E2 fecha com as 7 linhas que o round 2 de telas deixou `differs`: com a janela no tamanho exato da captura, o fim de home-mobile, a-clinica e servico-avaliacao-auditiva fica fora da imagem porque as páginas são mais longas que as capturas (conteúdo aprovado na AD-024 e na AD-025). Nas imagens de página inteira essas partes eram `same`. `validate_verification.py e02-paginas-institucionais` sai 1 só por essas três imagens; o veredito do sub-agente de telas fica como está.
+- **Reason**: Pergunta: "Aceita como efeito do método de captura as partes que ficam fora da imagem nessas três páginas?" Respondida pelo usuário em 2026-12-12: "sim, aceito, pode fechar a E2".
+- **Trade-off**: O gate do E2 não sai 0; a aceitação fica registrada aqui e em screens.md.
+- **Scope**: e02-paginas-institucionais.
+- **Date**: 2026-12-12
+- **Status**: active
+
 ## Handoff
 
-- **Feature**: `.specs/features/e02-paginas-institucionais` (T1 a T29 commitadas e no GitHub); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E2 em verificação, round 2 concluído. Achados F1 a F9 fechados (30c94c4, dd73011); `check_proofs.py` com 67 de 70 provas verdes; as 3 que faltam são imagens.
-- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e o passe de correções da verificação
+- **Feature**: `e02-paginas-institucionais` fechado em 2026-12-12 (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: E2 concluído. Achados F1 a F9 fechados; 67 de 70 provas verdes e as 3 imagens restantes aceitas pelo usuário (AD-026); lições L-008 a L-017 registradas.
+- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: com a resposta do usuário às duas perguntas abaixo, ajustar o que ele decidir, rodar `check_proofs.py` e `validate_verification.py e02-paginas-institucionais` e registrar as lições (uma por achado).
-- **Pending user decisions**: (1) Telas, round 2: com a janela no tamanho exato da captura, o fim de home-mobile, a-clinica e servico-avaliacao-auditiva fica fora da imagem (7 linhas `differs` em screens.md: fundadora, FAQ, chamada final e rodapé no celular; rodapé de A clínica; chamada final e rodapé da Avaliação). As páginas são mais longas pelo conteúdo que a AD-024 aprovou; nas fotos de página inteira essas linhas eram `same`. Aceitar como efeito do método ou mudar algo? (2) F9: respondida em 2026-12-12, AD-025 (rodapé completo também no celular).
+- **Next step**: E3 (aparelhos auditivos): spec com `tlc-spec-driven`, perguntas ao usuário e aprovação antes de implementar.
+- **Pending user decisions**: none
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
