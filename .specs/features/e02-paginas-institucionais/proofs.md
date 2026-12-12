@@ -1,6 +1,6 @@
 # e02-paginas-institucionais proofs
 
-**HEAD**: 3cb61ba
+**HEAD**: 6ae1f67
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 67 pass, 3 fail
@@ -84,12 +84,6 @@
 
 ```
 [WebServer]   hint: null,
-[WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
-[WebServer] }
-[WebServer] catálogo: usando os modelos de exemplo porque o banco falhou {
-[WebServer]   code: 'PGRST205',
-[WebServer]   details: null,
-[WebServer]   hint: null,
 [WebServer]   message: "Could not find the table 'public.hearing_aid_models' in the schema cache"
 [WebServer] }
 [WebServer] blog: seção oculta porque o banco falhou {
@@ -98,20 +92,26 @@
 [WebServer]   hint: null,
 [WebServer]   message: "Could not find the table 'public.posts' in the schema cache"
 [WebServer] }
+[WebServer] settings: usando content/site.ts porque o banco falhou {
+[WebServer]   code: 'PGRST205',
+[WebServer]   details: null,
+[WebServer]   hint: null,
+[WebServer]   message: "Could not find the table 'public.public_settings' in the schema cache"
+[WebServer] }
 ```
 
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
+ ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 2ms
  ✓ src/components/site/com-settings.test.ts > opening hours line > shows the hours from settings, or the marker while they are empty 2ms
 
  Test Files  48 passed (48)
       Tests  122 passed (122)
-   Start at  18:43:04
-   Duration  17.93s (environment 49%, tests 27%, setup 16%, import 6%, transform 1%)
+   Start at  17:11:16
+   Duration  12.54s (environment 47%, tests 28%, setup 17%, import 6%, transform 2%)
 
-Environment  jsdom was created 48 times · 23.15s total, 49% of tracked time
+Environment  jsdom was created 48 times · 15.31s total, 47% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
