@@ -194,6 +194,14 @@
 - **Date**: 2026-12-10
 - **Status**: active
 
+### AD-025 · active
+- **Decision**: O rodapé do celular tem as mesmas informações do desktop (marca e frase, Navegação, WhatsApp e número, e-mail, endereço, teleconsulta, Instagram, telefone fixo, linha Beltone e linha de identificação), numa coluna. Substitui, no rodapé, a parte da AD-022 que seguia o rodapé curto de `home-mobile.png`.
+- **Reason**: Achado F9 da verificação do E2 (Q19 e Q20 contra a captura do celular). Pergunta: "Mantém o rodapé do celular sem o endereço?" Respondida pelo usuário em 2026-12-12: "sem o endereço nao, precisa ter as informações no rodapé".
+- **Trade-off**: O rodapé do celular fica mais longo que o da captura.
+- **Scope**: e01-design-system (Footer), e02-paginas-institucionais.
+- **Date**: 2026-12-12
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `.specs/features/e02-paginas-institucionais` (T1 a T29 commitadas e no GitHub); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
@@ -201,7 +209,7 @@
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e o passe de correções da verificação
 - **In-progress** (file:line): none
 - **Next step**: com a resposta do usuário às duas perguntas abaixo, ajustar o que ele decidir, rodar `check_proofs.py` e `validate_verification.py e02-paginas-institucionais` e registrar as lições (uma por achado).
-- **Pending user decisions**: (1) Telas, round 2: com a janela no tamanho exato da captura, o fim de home-mobile, a-clinica e servico-avaliacao-auditiva fica fora da imagem (7 linhas `differs` em screens.md: fundadora, FAQ, chamada final e rodapé no celular; rodapé de A clínica; chamada final e rodapé da Avaliação). As páginas são mais longas pelo conteúdo que a AD-024 aprovou; nas fotos de página inteira essas linhas eram `same`. Aceitar como efeito do método ou mudar algo? (2) F9: no celular o rodapé segue a AD-022 (sem endereço nem navegação); manter ou mostrar o endereço também no celular?
+- **Pending user decisions**: (1) Telas, round 2: com a janela no tamanho exato da captura, o fim de home-mobile, a-clinica e servico-avaliacao-auditiva fica fora da imagem (7 linhas `differs` em screens.md: fundadora, FAQ, chamada final e rodapé no celular; rodapé de A clínica; chamada final e rodapé da Avaliação). As páginas são mais longas pelo conteúdo que a AD-024 aprovou; nas fotos de página inteira essas linhas eram `same`. Aceitar como efeito do método ou mudar algo? (2) F9: respondida em 2026-12-12, AD-025 (rodapé completo também no celular).
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main

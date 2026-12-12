@@ -348,7 +348,7 @@ O site ainda não tem nenhuma página pública além da raiz provisória. Sem a 
 
 Readings of approved criteria that the Verifier asked to record (E2, round 1). They do not change the criteria.
 
-- PG-01 AC1 (finding F9): "Full" is the footer of E1 at each width: Q20 decides which pages get it (all of the site group, the minimal one only on landings); below 768 px the footer is the short list that AD-022 approved from the binding `home-mobile.png` (WhatsApp with its number, e-mail, Instagram, the Beltone line and the identification line). Reading recorded by verification finding F9; the user is asked whether the address should also show on the phone footer.
+- PG-01 AC1 (finding F9): "Full" is the footer of E1 with the same information at every width: Q20 decides which pages get it (all of the site group, the minimal one only on landings), and below 768 px the full footer shows in one column (AD-025, the user's answer of 2026-12-12: "sem o endereço nao, precisa ter as informações no rodapé").
 - PG-14 AC4 (finding F4): The rule is about the voice of the clinic and of Luciana: the visitor's own voice that other criteria require stays out of the scan (the FAQ questions, the complaint cards and band, the last landing button, the testimonials and the "Quero conhecer" of the model card). The scan looks for pronouns and first-person verb forms (`src/lib/compliance/first-person.ts`).
 
 ---
@@ -372,6 +372,7 @@ Readings of approved criteria that the Verifier asked to record (E2, round 1). T
 | Marco "Hoje" com "[Confirmar se o site cita a Audibel]" | Sem a Audibel | y - AD-024 |
 | Página de avaliação sem perguntas frequentes | 4 perguntas da avaliação antes do convite final | y - AD-024 |
 | Landing sem o botão flutuante do WhatsApp | Botão flutuante presente (RF-01) | y - AD-024 |
+| Rodapé curto no celular (logo, WhatsApp, e-mail, Instagram e linha legal) | Rodapé com as mesmas informações do desktop, numa coluna | y - AD-025 |
 
 ## Sources
 

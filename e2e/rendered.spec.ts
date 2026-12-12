@@ -645,17 +645,29 @@ test.describe("rendered", () => {
       "Política de privacidade · © 2026",
     ]);
 
+    // No celular, as mesmas informações numa coluna (AD-025, decisão do usuário).
     await page.setViewportSize(VIEWPORTS[1]);
     await page.goto("/design-system");
-    await expect(footer.getByRole("navigation", { name: "Rodapé" })).toBeHidden();
-    await expect(footer.getByText("Ouvir bem é voltar ao que importa.")).toBeHidden();
-    // Uma lista curta, sem títulos de coluna.
+    await expect(footer.getByRole("navigation", { name: "Rodapé" })).toBeVisible();
+    await expect(footer.getByText("Ouvir bem é voltar ao que importa.")).toBeVisible();
+    expect(await visibleTexts("footer [data-footer-nav] > *")).toEqual([
+      "NAVEGAÇÃO",
+      "A CLÍNICA",
+      "SERVIÇOS",
+      "BLOG",
+      "DÚVIDAS",
+    ]);
     expect(
       await visibleTexts("footer [data-footer-atendimento] > *, footer [data-footer-redes] > *"),
     ).toEqual([
+      "ATENDIMENTO",
       "WhatsApp (67) 99127-2015",
       "contato@plenitudecentroauditivo.com.br",
-      "@lucianacdelmondes",
+      "Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS",
+      "Teleconsulta para todo o MS",
+      "REDES",
+      "Instagram @lucianacdelmondes",
+      "Fixo (67) 3301-9858",
       "Representante oficial Beltone",
     ]);
     const legal = await visibleTexts("footer [data-legal], footer [data-legal] ~ p");

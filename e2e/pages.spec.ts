@@ -71,15 +71,21 @@ test.describe("pages", () => {
         /^https:\/\/wa\.me\/5567991272015\?text=/,
       );
 
-      // No celular, o rodapé curto do E1 (AD-022, home-mobile.png), como o spec registra.
+      // No celular, as mesmas informações do desktop numa coluna (AD-025).
       await page.setViewportSize({ width: 390, height: 844 });
       await expect(footer.locator("[data-footer-whatsapp]"), `${path} 390`).toHaveText(
         "WhatsApp (67) 99127-2015",
       );
+      for (const column of ["Navegação", "Atendimento", "Redes"]) {
+        await expect(
+          footer.getByText(column, { exact: true }),
+          `${path} 390 ${column}`,
+        ).toBeVisible();
+      }
       for (const texto of [
-        "contato@plenitudecentroauditivo.com.br",
-        "@lucianacdelmondes",
-        "Representante oficial Beltone",
+        "Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS",
+        "Teleconsulta para todo o MS",
+        "Fixo (67) 3301-9858",
         IDENTIFICATION,
       ]) {
         await expect(

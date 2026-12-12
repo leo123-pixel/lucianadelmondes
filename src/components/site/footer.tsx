@@ -11,7 +11,7 @@ export function identificationLine(settings: PublicSettings) {
   return `${settings.clinic_name} · CNPJ ${settings.cnpj} · ${responsible}`;
 }
 
-/** Navegação do rodapé na ordem da captura (só a partir de 768 px). */
+/** Navegação do rodapé na ordem da captura. */
 const FOOTER_NAV = [
   { href: "/a-clinica", label: "A clínica" },
   { href: "/servicos", label: "Serviços" },
@@ -22,24 +22,20 @@ const FOOTER_NAV = [
 /** Atendimento remoto (Q12, respondida em 2026-12-09). */
 export const TELECONSULTA = "Teleconsulta para todo o MS";
 
-/** Aparência do link sem o `display`, para quem precisa esconder o link no celular. */
+/** Aparência do link sem o `display`. */
 const linkLook =
   "min-h-11 items-center text-cinza-nevoa transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text)";
 const linkClass = `inline-flex ${linkLook}`;
 
-/** Título de coluna; no celular o rodapé é uma lista curta, sem títulos. */
+/** Título de coluna, em todas as larguras. */
 function ColumnTitle({ children }: { children: string }) {
-  return (
-    <p className="hidden font-ui text-eyebrow tracking-[0.3em] text-accent uppercase md:block">
-      {children}
-    </p>
-  );
+  return <p className="font-ui text-eyebrow tracking-[0.3em] text-accent uppercase">{children}</p>;
 }
 
 /**
- * Rodapé de toda página pública. Desktop: marca, Navegação, Atendimento e Redes, como a
- * captura. Abaixo de 768 px: logo, WhatsApp, e-mail, Instagram, a linha Beltone e uma
- * linha legal só.
+ * Rodapé de toda página pública: marca, Navegação, Atendimento e Redes, como a captura
+ * do desktop. Abaixo de 768 px, as mesmas informações numa coluna só (decisão do usuário,
+ * AD-025): navegação e endereço em toda página, também no celular.
  */
 export function Footer({ settings }: { settings: PublicSettings }) {
   const address = `${settings.address_street}, ${settings.address_number}, ${settings.address_district}, ${settings.address_city}/${settings.address_state}`;
@@ -50,17 +46,17 @@ export function Footer({ settings }: { settings: PublicSettings }) {
       className="border-t border-ouro/20 bg-(--color-surface-sunken) px-gutter pt-12 pb-24 md:pt-[88px] md:pb-9"
     >
       <div className="mx-auto flex max-w-site flex-col gap-6 md:gap-14">
-        <div className="grid gap-2.5 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-12">
-          <div className="flex flex-col gap-5 pb-3.5 md:pb-0" data-footer-brand="">
+        <div className="grid gap-9 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-12">
+          <div className="flex flex-col gap-5" data-footer-brand="">
             <Logo />
-            <p className="hidden text-[1.1875rem] leading-[1.55] text-cinza-nevoa md:block">
+            <p className="text-[1.1875rem] leading-[1.55] text-cinza-nevoa">
               Ouvir bem é voltar ao que importa.
             </p>
           </div>
 
           <nav
             aria-label="Rodapé"
-            className="hidden flex-col gap-1 font-ui text-nav uppercase md:flex"
+            className="flex flex-col gap-1 font-ui text-nav uppercase"
             data-footer-nav=""
           >
             <ColumnTitle>Navegação</ColumnTitle>
@@ -72,7 +68,7 @@ export function Footer({ settings }: { settings: PublicSettings }) {
           </nav>
 
           <div
-            className="flex flex-col font-ui text-[0.9375rem] text-cinza-nevoa md:gap-1"
+            className="flex flex-col gap-1 font-ui text-[0.9375rem] text-cinza-nevoa"
             data-footer-atendimento=""
           >
             <ColumnTitle>Atendimento</ColumnTitle>
@@ -86,23 +82,19 @@ export function Footer({ settings }: { settings: PublicSettings }) {
             <a href={`mailto:${settings.email}`} className={`${linkClass} break-all`}>
               {settings.email}
             </a>
-            <address className="hidden py-2.5 not-italic md:block">{address}</address>
-            <p className="hidden py-2.5 md:block" data-teleconsulta="">
+            <address className="py-2.5 not-italic">{address}</address>
+            <p className="py-2.5" data-teleconsulta="">
               {TELECONSULTA}
             </p>
           </div>
 
-          <div className="flex flex-col font-ui text-[0.9375rem] md:gap-1" data-footer-redes="">
+          <div className="flex flex-col gap-1 font-ui text-[0.9375rem]" data-footer-redes="">
             <ColumnTitle>Redes</ColumnTitle>
             <a href={`https://instagram.com/${settings.instagram}`} className={linkClass}>
-              <span className="hidden md:inline">Instagram&nbsp;</span>@{settings.instagram}
+              Instagram&nbsp;@{settings.instagram}
             </a>
             {/* PhoneLink registra phone_click com a linha (PG-13 AC2). */}
-            <PhoneLink
-              phone={settings.phone_landline}
-              line="landline"
-              className={`hidden md:inline-flex ${linkLook}`}
-            >
+            <PhoneLink phone={settings.phone_landline} line="landline" className={linkClass}>
               Fixo {settings.phone_landline}
             </PhoneLink>
             {/* Elemento próprio, longe da logo Plenitude (regra de marca e DS-02, AC 10). */}
