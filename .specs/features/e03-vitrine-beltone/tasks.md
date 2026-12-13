@@ -399,9 +399,9 @@ T31
 
 **Done when**:
 
-- [ ] Cobre C27, C28, C30, C32, C33
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C27, C28, C30, C32, C33
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

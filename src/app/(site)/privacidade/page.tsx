@@ -4,9 +4,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-
-/** Data da última revisão do texto (PG-12 AC4). Atualize a cada mudança. */
-const ATUALIZADA_EM = { iso: "2026-12-10", texto: "10 de dezembro de 2026" };
+import { PRIVACIDADE_ATUALIZADA_EM as ATUALIZADA_EM } from "@/content/privacidade";
 
 function Bloco({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) {
   return (
