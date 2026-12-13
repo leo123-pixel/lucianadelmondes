@@ -481,9 +481,9 @@ T31
 
 **Done when**:
 
-- [ ] `filtros.test.tsx`: cada chip aponta para o seu filtro e só o atual tem `aria-current`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `filtros.test.tsx`: cada chip aponta para o seu filtro e só o atual tem `aria-current`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
