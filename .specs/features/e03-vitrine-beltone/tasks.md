@@ -419,9 +419,9 @@ T31
 
 **Done when**:
 
-- [ ] `actions.test.ts`: os campos ocultos chegam a `createLead`; `utm_*` fora da lista é descartado
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `actions.test.ts`: os campos ocultos chegam a `createLead`; `utm_*` fora da lista é descartado
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
