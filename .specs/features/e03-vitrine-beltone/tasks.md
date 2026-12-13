@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/e03-vitrine-beltone/design.md`
-**Status**: Draft
-**Approved**: [escrito quando o usuário aprovar]
+**Status**: Approved
+**Approved**: 2026-12-13 - user: "Está aprovado pode seguir" (resposta à pergunta "Você aprova as tarefas da E3, com Envision, Serene e Rely em destaque e a execução aqui mesmo?", enviada por outra sessão dele com o Allow dele)
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run unit**: `pnpm exec vitest run --reporter=verbose`
@@ -52,7 +52,7 @@ Phases are ordered and run sequentially - each phase completes before the next b
 ### Phase 1: Banco local
 
 ```
-T1 → T2 → T3 → T4 → T5
+T1 → T2 → T3 → T4 → T32 → T33 → T5
 ```
 
 ### Phase 2: Leituras e regras do lead
@@ -187,11 +187,51 @@ T31
 
 ---
 
+### T32: Fotos oficiais Beltone
+
+**What**: Baixar do kit da GN ReSound (AD-028) de 1 a 4 fotos de produto por modelo, converter em WebP sem recolorir e listar a origem de cada uma no manifesto; o teste confere que cada foto do manifesto existe e que cada modelo do seed tem ao menos uma.
+**Where**: `public/beltone/FONTES.md`
+**Depends on**: T4
+**Reuses**: AD-028
+**Requirement**: AP-03
+
+**Done when**:
+
+- [ ] `src/content/beltone-media.test.ts`: cada linha do manifesto aponta para um arquivo existente em `public/beltone/modelos/`, e os 8 slugs têm foto
+- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: unit
+**Gate**: Quick
+**Commit**: `feat(e03): fotos oficiais Beltone do kit do fabricante [E3-10/T32]`
+
+---
+
+### T33: Ficha e fotos no seed
+
+**What**: O seed ganha as linhas de `hearing_aid_media` do manifesto e, das fichas técnicas, estilos, bateria, conexão, grau de perda e os campos dos filtros; o que a ficha não disser fica como marcador.
+**Where**: `supabase/seed.sql`
+**Depends on**: T32
+**Reuses**: fichas técnicas do kit
+**Requirement**: AP-01
+
+**Done when**:
+
+- [ ] `supabase/tests/0005_seed.test.sql`: todo modelo tem ao menos uma foto com `alt` e `source = 'Beltone'`
+- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [ ] Test count: nenhum teste anterior a menos
+
+**Tests**: integration
+**Gate**: DB
+**Commit**: `feat(e03): ficha técnica e fotos oficiais no seed [E3-01/T33]`
+
+---
+
 ### T5: Tipos do banco
 
 **What**: `pnpm db:types` gera os tipos das tabelas novas.
 **Where**: `src/lib/supabase/types.ts`
-**Depends on**: T4
+**Depends on**: T33
 **Reuses**: script `db:types`
 **Requirement**: AP-01
 
@@ -898,7 +938,7 @@ Proof: run e2e | ✓ vitrine filters work without javascript
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** 2026-12-13, com a aprovação: destaques do seed Envision, Serene e Rely; execução inline, sem sub-agentes. Na mesma mensagem: "busca as fotos no site da beltone, e aqui abaixo tem dois drives que você pode usar como referência e pode baixar informações e fotos" (o PDF interativo do Beltone Envision e a pasta de marketing da GN ReSound com pastas por modelo); registrado em AD-028.
 **Dispatched:** none
 **Walked:** none
 
@@ -909,7 +949,7 @@ Proof: run e2e | ✓ vitrine filters work without javascript
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6
 
-Phase 1:  T1, T2, T3, T4, T5
+Phase 1:  T1, T2, T3, T4, T32, T33, T5
 Phase 2:  T6, T7, T8, T9, T10, T11, T12, T13, T14
 Phase 3:  T15, T16, T17, T18, T19, T20
 Phase 4:  T21, T22, T23, T24, T25

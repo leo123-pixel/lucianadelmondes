@@ -228,6 +228,7 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 | "Sem compromisso de compra. A conversa começa pela sua audição." | "Sem compromisso. A conversa começa pela sua audição." | y - AD-027 |
 | Seção "Apps e acessórios" sem link | Link "Ver apps e acessórios" para a página própria | y - AD-027 |
 | Vitrine e página do modelo sem o botão flutuante do WhatsApp | Botão flutuante em ambas; na página do modelo, com a mensagem que cita o modelo (RF-01) | y - AD-027 |
+| Marcadores "[Foto oficial Beltone ...]" e ficha entre colchetes | Fotos oficiais do kit Beltone (GN ReSound) e ficha a partir das fichas técnicas; marcador só onde o kit não diz | y - AD-028 |
 
 ## Sources
 

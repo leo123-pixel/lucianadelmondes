@@ -218,14 +218,22 @@
 - **Date**: 2026-12-13
 - **Status**: active
 
+### AD-028 · active
+- **Decision**: O E3 usa o material oficial Beltone que o usuário entregou: a pasta de marketing da GN ReSound (fabricante da Beltone), com pastas por modelo, imagens de produto e fichas técnicas, e o PDF interativo do Beltone Envision. As fotos de produto vão para `public/beltone/modelos/<slug>/`, sem recolorir, em WebP, com um manifesto `public/beltone/FONTES.md` (arquivo de origem de cada foto), e entram no seed como `hearing_aid_media` com `source = 'Beltone'`. A ficha de cada modelo (estilos, bateria, conexão, grau de perda) e os campos dos filtros vêm das fichas técnicas; o que nenhuma ficha disser continua como marcador. O site da Beltone serve de apoio para modelo sem imagem utilizável no kit. As fotos ficam só nas áreas de produto, nunca junto da logo Plenitude.
+- **Reason**: Resposta do usuário em 2026-12-13, na aprovação das tarefas: "busca as fotos no site da beltone, e aqui abaixo tem dois drives que você pode usar como referência e pode baixar informações e fotos".
+- **Trade-off**: As páginas passam a mostrar fotos onde as capturas desenham marcadores; o "Out of Scope" do spec deixa de valer para fotos e fichas. As imagens vivem em `public/` até o E9 levar a mídia para o Storage.
+- **Scope**: e03-vitrine-beltone.
+- **Date**: 2026-12-13
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e02-paginas-institucionais` fechado em 2026-12-12 (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
 - **Phase / Task**: E2 concluído. Achados F1 a F9 fechados; 67 de 70 provas verdes e as 3 imagens restantes aceitas pelo usuário (AD-026); lições L-008 a L-017 registradas.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: E3 (`e03-vitrine-beltone`): spec aprovado em 2026-12-13 ("Aprovar o spec"); design.md e tasks.md (T1 a T31, C1 a C51) escritos e validados; falta a aprovação das tarefas nas palavras do usuário.
-- **Pending user decisions**: aprovação do tasks.md do E3; execução inline ou com sub-agentes
+- **Next step**: E3 em execução inline (tarefas aprovadas em 2026-12-13); ver `.specs/features/e03-vitrine-beltone/tasks.md`.
+- **Pending user decisions**: none
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
