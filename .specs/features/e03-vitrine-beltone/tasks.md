@@ -521,9 +521,9 @@ T31
 
 **Done when**:
 
-- [ ] `apps-resumo.test.tsx`: os itens recebidos e o link para `/aparelhos-auditivos/apps-e-acessorios`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `apps-resumo.test.tsx`: os itens recebidos e o link para `/aparelhos-auditivos/apps-e-acessorios`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
