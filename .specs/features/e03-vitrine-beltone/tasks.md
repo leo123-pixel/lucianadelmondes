@@ -541,9 +541,9 @@ T31
 
 **Done when**:
 
-- [ ] `como-escolher.test.tsx`: as 4 etapas em ordem, numa lista ordenada
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `como-escolher.test.tsx`: as 4 etapas em ordem, numa lista ordenada
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
