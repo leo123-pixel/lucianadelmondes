@@ -1,0 +1,150 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { LeadState } from "@/lib/leads/create-lead";
+import { LeadForm } from "./lead-form";
+
+const submitLead = vi.fn<(prev: LeadState, formData: FormData) => Promise<LeadState>>();
+vi.mock("@/lib/leads/actions", () => ({
+  submitLead: (prev: LeadState, formData: FormData) => submitLead(prev, formData),
+}));
+
+const SERENE = "6f1c2d3e-4b5a-4c6d-8e7f-001122334455";
+const modelos = [
+  { id: "1a1c2d3e-4b5a-4c6d-8e7f-001122334455", name: "Beltone Envision" },
+  { id: SERENE, name: "Beltone Serene" },
+];
+
+beforeEach(() => {
+  submitLead.mockReset();
+});
+
+describe("lead form", () => {
+  it("asks only for name whatsapp model and consent", () => {
+    const { container } = render(
+      <LeadForm modelos={modelos} source="vitrine" pagePath="/aparelhos-auditivos" />,
+    );
+    // O que o visitante vê e preenche: os quatro campos e o botão.
+    expect(screen.getByRole("textbox", { name: "Nome" })).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "WhatsApp" })).toHaveAttribute("type", "tel");
+    expect(screen.getByRole("combobox", { name: "Aparelho de interesse" })).toBeVisible();
+    expect(
+      screen.getByRole("checkbox", { name: "Li e aceito a política de privacidade" }),
+    ).not.toBeChecked();
+    expect(screen.getByRole("link", { name: "política de privacidade" })).toHaveAttribute(
+      "href",
+      "/privacidade",
+    );
+    expect(screen.getAllByRole("textbox")).toHaveLength(2);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    expect(screen.getAllByRole("combobox")).toHaveLength(1);
+    // Os outros campos do formulário são ocultos ou a armadilha, fora da leitura de tela.
+    const named = [...container.querySelectorAll<HTMLInputElement>("[name]")].map((el) => el.name);
+    expect(named).toEqual([
+      "name",
+      "whatsapp",
+      "model_id",
+      "consent",
+      "website",
+      "source",
+      "page_path",
+    ]);
+    const trap = container.querySelector('[name="website"]');
+    expect(trap?.closest("[aria-hidden='true']")).not.toBeNull();
+    expect(trap).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("comes filled with the page model", () => {
+    render(
+      <LeadForm
+        modelos={modelos}
+        modeloId={SERENE}
+        source="vitrine_modelo"
+        pagePath="/aparelhos-auditivos/beltone-serene"
+      />,
+    );
+    const select = screen.getByRole("combobox", { name: "Aparelho de interesse" });
+    expect(select).toHaveValue(SERENE);
+    expect(select).toHaveDisplayValue("Beltone Serene");
+  });
+
+  it("without a page model starts on ainda nao sei with every model to choose", () => {
+    render(<LeadForm modelos={modelos} source="lp_aparelhos" pagePath="/lp/aparelhos-auditivos" />);
+    const select = screen.getByRole("combobox", { name: "Aparelho de interesse" });
+    expect(select).toHaveDisplayValue("Ainda não sei");
+    expect([...select.querySelectorAll("option")].map((o) => o.textContent)).toEqual([
+      "Ainda não sei",
+      "Beltone Envision",
+      "Beltone Serene",
+    ]);
+  });
+
+  it("sends the hidden source path and utm fields", async () => {
+    submitLead.mockResolvedValue({
+      status: "success",
+      message: "Recebemos seu contato. A Plenitude vai falar com você pelo WhatsApp.",
+    });
+    render(
+      <LeadForm
+        modelos={modelos}
+        modeloId={SERENE}
+        source="vitrine_modelo"
+        pagePath="/aparelhos-auditivos/beltone-serene"
+        utm={{ utm_source: "google", utm_campaign: "aparelhos" }}
+      />,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Nome" }), { target: { value: "Maria" } });
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    await waitFor(() => expect(submitLead).toHaveBeenCalledOnce());
+    const data = submitLead.mock.calls[0]![1];
+    expect(Object.fromEntries(data)).toEqual({
+      name: "Maria",
+      whatsapp: "",
+      model_id: SERENE,
+      website: "",
+      source: "vitrine_modelo",
+      page_path: "/aparelhos-auditivos/beltone-serene",
+      utm_source: "google",
+      utm_campaign: "aparelhos",
+    });
+    expect(
+      await screen.findByText(
+        "Recebemos seu contato. A Plenitude vai falar com você pelo WhatsApp.",
+      ),
+    ).toHaveAttribute("role", "status");
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("shows the field errors and keeps what was typed", async () => {
+    submitLead.mockResolvedValue({
+      status: "invalid",
+      errors: { consent: "Para enviar, aceite a política de privacidade." },
+      values: { name: "Maria", whatsapp: "67999991234", modelId: SERENE, consent: false },
+    });
+    render(<LeadForm modelos={modelos} source="vitrine" pagePath="/aparelhos-auditivos" />);
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    // O formulário remonta com o que voltou: busca o campo de novo a cada tentativa.
+    await waitFor(() =>
+      expect(
+        screen.getByRole("checkbox", { name: /política de privacidade/ }),
+      ).toHaveAccessibleDescription("Atenção: Para enviar, aceite a política de privacidade."),
+    );
+    expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Maria");
+    expect(screen.getByRole("textbox", { name: "WhatsApp" })).toHaveValue("67999991234");
+    expect(screen.getByRole("combobox", { name: "Aparelho de interesse" })).toHaveValue(SERENE);
+  });
+
+  it("shows the send error and keeps what was typed", async () => {
+    submitLead.mockResolvedValue({
+      status: "error",
+      message: "Não conseguimos enviar agora. Tente de novo ou fale conosco pelo WhatsApp.",
+      values: { name: "Maria", whatsapp: "67999991234", modelId: "", consent: true },
+    });
+    render(<LeadForm modelos={modelos} source="vitrine" pagePath="/aparelhos-auditivos" />);
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Não conseguimos enviar agora. Tente de novo ou fale conosco pelo WhatsApp.",
+    );
+    expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Maria");
+    expect(screen.getByRole("checkbox", { name: /política de privacidade/ })).toBeChecked();
+  });
+});
