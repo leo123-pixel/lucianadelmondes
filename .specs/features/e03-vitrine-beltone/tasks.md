@@ -461,9 +461,9 @@ T31
 
 **Done when**:
 
-- [ ] `card-modelo.test.tsx`: "Indicado para: ..." quando houver, nada quando não houver; o marcador com o nome
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `card-modelo.test.tsx`: "Indicado para: ..." quando houver, nada quando não houver; o marcador com o nome
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

@@ -13,15 +13,23 @@ export type CardModeloProps = {
   /** Rótulo curto acima do nome, como "Lançamento" ou "Recarregável". */
   rotulo?: string;
   resumo: string;
-  /** Foto oficial Beltone autorizada. Sem ela, o placeholder. */
+  /** "Indicado para" da vitrine (captura): para quem o modelo costuma fazer sentido. */
+  indicadoPara?: string;
+  /** Foto oficial Beltone do kit autorizado (AD-028). Sem ela, o marcador entre colchetes. */
   foto?: FotoModelo;
 };
 
 /** Cartão da vitrine de aparelhos. O cartão inteiro leva à página do modelo. */
-export function CardModelo({ slug, nome, rotulo, resumo, foto }: CardModeloProps) {
+export function CardModelo({ slug, nome, rotulo, resumo, indicadoPara, foto }: CardModeloProps) {
   return (
     <Card tone="dark" flush goldBorder href={`/aparelhos-auditivos/${slug}`}>
-      <div className="relative flex aspect-4/3 items-center justify-center bg-radial-[90%_90%_at_50%_40%] from-grafite-medio to-grafite p-6 text-center">
+      {/* As fotos do kit têm fundo branco: o painel é branco para não recortar o produto (AD-028). */}
+      <div
+        className={`relative flex aspect-4/3 items-center justify-center p-6 text-center ${
+          foto ? "bg-white" : "bg-radial-[90%_90%_at_50%_40%] from-grafite-medio to-grafite"
+        }`}
+        data-painel-foto={foto ? "branco" : "marcador"}
+      >
         {foto ? (
           <Image
             src={foto.src}
@@ -35,7 +43,7 @@ export function CardModelo({ slug, nome, rotulo, resumo, foto }: CardModeloProps
             data-placeholder=""
             className="font-ui text-eyebrow tracking-[0.12em] text-cinza-nevoa uppercase"
           >
-            [Foto oficial Beltone: {nome}]
+            [Foto oficial {nome}]
           </span>
         )}
       </div>
@@ -47,6 +55,11 @@ export function CardModelo({ slug, nome, rotulo, resumo, foto }: CardModeloProps
         )}
         <h3 className="m-0 text-card-title">{nome}</h3>
         <p className="m-0 text-body-sm text-muted">{resumo}</p>
+        {indicadoPara && (
+          <p className="m-0 font-ui text-[0.9375rem] leading-normal" data-indicado-para="">
+            Indicado para: {indicadoPara}
+          </p>
+        )}
         <span className="font-ui text-ui tracking-[0.2em] text-accent uppercase" data-cta-modelo="">
           Quero conhecer{" "}
           <span

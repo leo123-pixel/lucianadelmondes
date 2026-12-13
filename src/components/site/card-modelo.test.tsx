@@ -16,7 +16,7 @@ describe("card modelo", () => {
     expectTypeOf<CardModeloProps>().not.toHaveProperty("valor");
     // As chaves aceitas são exatamente estas.
     expectTypeOf<keyof CardModeloProps>().toEqualTypeOf<
-      "slug" | "nome" | "rotulo" | "resumo" | "foto"
+      "slug" | "nome" | "rotulo" | "resumo" | "indicadoPara" | "foto"
     >();
     // @ts-expect-error: preço não é uma prop do cartão.
     render(<CardModelo {...envision} preco={4990} />);
@@ -29,6 +29,38 @@ describe("card modelo", () => {
     expect(link).toHaveAttribute("href", "/aparelhos-auditivos/beltone-envision");
     expect(link).toContainElement(screen.getByRole("heading", { name: "Beltone Envision" }));
     expect(link).toHaveTextContent("Lançamento");
-    expect(link).toHaveTextContent("[Foto oficial Beltone: Beltone Envision]");
+    expect(link).toHaveTextContent("[Foto oficial Beltone Envision]");
+  });
+
+  it("shows indicado para when there is one and nothing otherwise", () => {
+    const { container, rerender } = render(
+      <CardModelo {...envision} indicadoPara="Quem quer o que há de mais novo na linha" />,
+    );
+    expect(
+      screen.getByText("Indicado para: Quem quer o que há de mais novo na linha"),
+    ).toBeVisible();
+    rerender(<CardModelo {...envision} />);
+    expect(container).not.toHaveTextContent("Indicado para");
+  });
+
+  it("shows the marker with the model name, or the official photo on a white panel", () => {
+    const { container, rerender } = render(<CardModelo {...envision} />);
+    expect(screen.getByText("[Foto oficial Beltone Envision]")).toBeVisible();
+    expect(container.querySelector("[data-painel-foto]")).toHaveAttribute(
+      "data-painel-foto",
+      "marcador",
+    );
+    rerender(
+      <CardModelo
+        {...envision}
+        foto={{ src: "/beltone/modelos/beltone-envision/01.webp", alt: "Beltone Envision azul" }}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "Beltone Envision azul" })).toBeVisible();
+    expect(container).not.toHaveTextContent("[Foto oficial");
+    expect(container.querySelector("[data-painel-foto]")).toHaveAttribute(
+      "data-painel-foto",
+      "branco",
+    );
   });
 });
