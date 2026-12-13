@@ -379,9 +379,9 @@ T31
 
 **Done when**:
 
-- [ ] `rate-limit.test.ts`: a resposta da função vira permitido ou bloqueado; o primeiro IP de `x-forwarded-for` é usado; a falha do banco bloqueia nada e registra um aviso
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `rate-limit.test.ts`: a resposta da função vira permitido ou bloqueado; o primeiro IP de `x-forwarded-for` é usado; a falha do banco bloqueia nada e registra um aviso
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
