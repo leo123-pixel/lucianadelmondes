@@ -279,9 +279,9 @@ T31
 
 **Done when**:
 
-- [ ] `filters.test.ts`: cada filtro com um modelo que entra e um que fica de fora; valor desconhecido e ausente mostram todos
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `filters.test.ts`: cada filtro com um modelo que entra e um que fica de fora; valor desconhecido e ausente mostram todos
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
