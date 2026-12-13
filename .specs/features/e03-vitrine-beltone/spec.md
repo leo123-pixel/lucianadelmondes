@@ -1,5 +1,7 @@
 # E3 Vitrine Beltone pública Specification
 
+**Approved**: 2026-12-13 - user: "Aprovar o spec"
+
 ## Problem Statement
 
 Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já existem no site e respondem 404. Quem procura aparelho auditivo em Campo Grande não encontra a linha Beltone da clínica, não vê para quem cada modelo costuma ser indicado e não tem como deixar o contato. Este épico monta a vitrine, a página de cada modelo, apps e acessórios, a landing de aparelhos e o formulário de lead, sempre levando à avaliação auditiva ou ao WhatsApp, nunca à venda.
@@ -203,15 +205,15 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AP-01 | P1: Catálogo no banco (VT-01, VT-02, VT-05) | Specify | Pending |
-| AP-02 | P1: Vitrine (VT-01) | Specify | Pending |
-| AP-03 | P1: Página do modelo (RF-01, RF-10) | Specify | Pending |
-| AP-04 | P1: Formulário de lead (RF-10, VT-05) | Specify | Pending |
-| AP-05 | P2: Apps e acessórios (VT-03) | Specify | Pending |
-| AP-06 | P1: Landing de aparelhos (E3-07) | Specify | Pending |
-| AP-07 | P1: Conformidade das páginas do épico (CFFa) | Specify | Pending |
+| AP-01 | P1: Catálogo no banco (VT-01, VT-02, VT-05) | Tasks | Pending |
+| AP-02 | P1: Vitrine (VT-01) | Tasks | Pending |
+| AP-03 | P1: Página do modelo (RF-01, RF-10) | Tasks | Pending |
+| AP-04 | P1: Formulário de lead (RF-10, VT-05) | Tasks | Pending |
+| AP-05 | P2: Apps e acessórios (VT-03) | Tasks | Pending |
+| AP-06 | P1: Landing de aparelhos (E3-07) | Tasks | Pending |
+| AP-07 | P1: Conformidade das páginas do épico (CFFa) | Tasks | Pending |
 
-**Coverage:** 7 total, 0 mapped to tasks (tasks come after approval), 7 unmapped.
+**Coverage:** 7 total, 7 mapped to tasks (T1 a T31, C1 a C51), 0 unmapped.
 
 ---
 

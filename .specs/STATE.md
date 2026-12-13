@@ -224,8 +224,8 @@
 - **Phase / Task**: E2 concluído. Achados F1 a F9 fechados; 67 de 70 provas verdes e as 3 imagens restantes aceitas pelo usuário (AD-026); lições L-008 a L-017 registradas.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: E3 (`e03-vitrine-beltone`): spec com Q26 a Q32 respondidas (AD-027) e `validate_spec` em 0; falta a aprovação do spec nas palavras do usuário, depois tasks.md.
-- **Pending user decisions**: aprovação do spec do E3
+- **Next step**: E3 (`e03-vitrine-beltone`): spec aprovado em 2026-12-13 ("Aprovar o spec"); design.md e tasks.md (T1 a T31, C1 a C51) escritos e validados; falta a aprovação das tarefas nas palavras do usuário.
+- **Pending user decisions**: aprovação do tasks.md do E3; execução inline ou com sub-agentes
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
