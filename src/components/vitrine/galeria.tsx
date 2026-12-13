@@ -19,7 +19,9 @@ export function Galeria({ nome, fotos }: { nome: string; fotos: ModelPhoto[] }) 
       <div
         className={cx(
           "relative flex aspect-square items-center justify-center overflow-hidden rounded-card border border-ouro/25 p-8 text-center",
-          foto ? "bg-white" : "bg-radial-[90%_90%_at_50%_40%] from-grafite-medio to-grafite",
+          foto
+            ? "bg-(--painel-foto-beltone)"
+            : "bg-radial-[90%_90%_at_50%_40%] from-grafite-medio to-grafite",
         )}
       >
         {foto ? (
@@ -51,7 +53,7 @@ export function Galeria({ nome, fotos }: { nome: string; fotos: ModelPhoto[] }) 
                 aria-pressed={i === atual}
                 aria-label={`Ver foto: ${f.alt}`}
                 className={cx(
-                  "relative block aspect-square w-full overflow-hidden rounded-card-sm border bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text)",
+                  "relative block aspect-square w-full overflow-hidden rounded-card-sm border bg-(--painel-foto-beltone) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text)",
                   i === atual ? "border-ouro" : "border-(--color-border) hover:border-ouro/60",
                 )}
               >

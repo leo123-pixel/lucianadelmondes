@@ -93,15 +93,16 @@ values
    '{}', array['moderada', 'severa', 'profunda'], array['retroauricular'],
    array['bluetooth', 'streaming', 'app'], true, false, true, false, 8);
 
+-- Ordem: os três primeiros são os da seção "Apps e acessórios" da captura da vitrine.
 insert into public.apps_accessories (kind, name, slug, description, is_active, sort_order) values
   ('app', 'Beltone HearMax', 'beltone-hearmax',
    'Controle discreto pelo celular e ajuste remoto com a fonoaudióloga.', true, 1),
   ('app', 'Tinnitus Calmer', 'tinnitus-calmer',
    'Sons e exercícios de relaxamento para conviver melhor com o zumbido.', true, 2),
   ('app', 'Beltone HearPlus', 'beltone-hearplus',
-   'Controle pelo celular para os aparelhos das linhas Legend, First e Boost.', true, 3),
+   'Controle pelo celular para os aparelhos das linhas Legend, First e Boost.', true, 4),
   ('accessory', 'Acessórios sem fio', 'acessorios-sem-fio',
-   'Transmissor de TV, microfone remoto e controle.', true, 4);
+   'Transmissor de TV, microfone remoto e controle.', true, 3);
 
 -- Compatibilidade: o HearMax em todos, como dizem as fichas técnicas; o HearPlus no Boost
 -- Ultra e no Boost Max S, como diz o PRD (as fichas citam o HearMax: confirmar com a Beltone).

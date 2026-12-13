@@ -22,7 +22,7 @@ export function ComoEscolher({ id = "como-escolher" }: { id?: string }) {
   return (
     <Section surface="dark" aria-labelledby={id} data-vitrine-section="como-escolher">
       <div className="flex flex-col gap-12">
-        <div className="flex max-w-[45rem] flex-col gap-[18px]">
+        <div className="flex max-w-[50rem] flex-col gap-[18px]">
           <Eyebrow>Como é a escolha</Eyebrow>
           <h2 id={id} className="m-0 text-h2">
             Ninguém escolhe aparelho pela vitrine. Começa pela sua história.

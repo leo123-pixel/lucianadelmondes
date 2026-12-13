@@ -26,7 +26,9 @@ export function CardModelo({ slug, nome, rotulo, resumo, indicadoPara, foto }: C
       {/* As fotos do kit têm fundo branco: o painel é branco para não recortar o produto (AD-028). */}
       <div
         className={`relative flex aspect-4/3 items-center justify-center p-6 text-center ${
-          foto ? "bg-white" : "bg-radial-[90%_90%_at_50%_40%] from-grafite-medio to-grafite"
+          foto
+            ? "bg-(--painel-foto-beltone)"
+            : "bg-radial-[90%_90%_at_50%_40%] from-grafite-medio to-grafite"
         }`}
         data-painel-foto={foto ? "branco" : "marcador"}
       >

@@ -71,6 +71,12 @@
  * Ficam em @layer base para que utilitários (bg-*, text-*) possam sobrescrever.
  */
 @layer base {
+  /* Fundo das fotos oficiais Beltone: o branco do próprio arquivo, não uma cor da marca.
+     Só o painel de produto usa, para que fotos de fundo branco e transparente fiquem iguais (AD-028). */
+  :root {
+    --painel-foto-beltone: #fff;
+  }
+
   :root,
   [data-surface="dark"] {
     --color-accent-text: var(--color-ouro);

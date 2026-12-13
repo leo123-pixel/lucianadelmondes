@@ -6,6 +6,7 @@ import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 const PAGES = [
   "/",
   "/a-clinica",
+  "/aparelhos-auditivos",
   "/servicos",
   "/servicos/avaliacao-auditiva",
   "/servicos/adaptacao-de-aparelho-auditivo",

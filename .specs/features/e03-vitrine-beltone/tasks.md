@@ -665,10 +665,10 @@ T31
 
 **Done when**:
 
-- [ ] Cobre C7, C8, C9, C10, C12, C13, C35, C51 em `e2e/vitrine.spec.ts`
-- [ ] Foto `.specs/features/e03-vitrine-beltone/captures/vitrine.running.png` numa janela de 1440 × 4269
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C7, C8, C9, C10, C12, C13, C35, C51 em `e2e/vitrine.spec.ts`
+- [x] Foto `.specs/features/e03-vitrine-beltone/captures/vitrine.running.png` numa janela de 1440 × 4269
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Build
