@@ -117,9 +117,9 @@ T31
 
 **Done when**:
 
-- [ ] Cobre C1, C2, C3 em `supabase/tests/0002_catalogo.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C2, C3 em `supabase/tests/0002_catalogo.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
