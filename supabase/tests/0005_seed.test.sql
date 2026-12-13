@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(3);
+select plan(4);
 
 -- C5 (AP-01 AC5): os 8 modelos do PRD, ativos, com rótulo, resumo e "Indicado para" da
 -- captura da vitrine, na ordem da captura; e os apps HearMax, Tinnitus Calmer e HearPlus.
@@ -37,6 +37,20 @@ select is(
   (select count(*) from public.apps_accessories where is_active and kind = 'accessory'),
   1::bigint,
   'seed has the wireless accessories item'
+);
+
+-- AP-01, AD-028: todo modelo tem ao menos uma foto oficial, com texto alternativo e a
+-- Beltone como fonte.
+select is(
+  (
+    select count(*) from public.hearing_aid_models m
+    where not exists (
+      select 1 from public.hearing_aid_media h
+      where h.model_id = m.id and length(trim(h.alt)) > 0 and h.source = 'Beltone'
+    )
+  ),
+  0::bigint,
+  'every seed model has an official Beltone photo with alt text'
 );
 
 select * from finish();

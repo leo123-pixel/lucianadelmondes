@@ -217,9 +217,9 @@ T31
 
 **Done when**:
 
-- [ ] `supabase/tests/0005_seed.test.sql`: todo modelo tem ao menos uma foto com `alt` e `source = 'Beltone'`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `supabase/tests/0005_seed.test.sql`: todo modelo tem ao menos uma foto com `alt` e `source = 'Beltone'`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
