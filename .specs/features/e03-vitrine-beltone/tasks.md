@@ -197,9 +197,9 @@ T31
 
 **Done when**:
 
-- [ ] `src/content/beltone-media.test.ts`: cada linha do manifesto aponta para um arquivo existente em `public/beltone/modelos/`, e os 8 slugs têm foto
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `src/content/beltone-media.test.ts`: cada linha do manifesto aponta para um arquivo existente em `public/beltone/modelos/`, e os 8 slugs têm foto
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
