@@ -14,9 +14,20 @@ type WhatsAppButtonProps = {
   message?: string;
 };
 
-/** Botão flutuante em todas as páginas. É um link comum: funciona sem JavaScript. */
+/** Página de um modelo (`/aparelhos-auditivos/<slug>`), fora a de apps e acessórios. */
+export function isModelPath(pathname: string | null | undefined) {
+  const match = /^\/aparelhos-auditivos\/([^/]+)\/?$/.exec(pathname ?? "");
+  return !!match && match[1] !== "apps-e-acessorios";
+}
+
+/**
+ * Botão flutuante em todas as páginas. É um link comum: funciona sem JavaScript. Na página
+ * de um modelo, o do layout não aparece: a página desenha o seu, com a mensagem que cita o
+ * aparelho (AP-03, AC 6). `usePathname` também roda no servidor.
+ */
 export function WhatsAppButton({ phone, message }: WhatsAppButtonProps) {
   const pathname = usePathname();
+  if (message === undefined && isModelPath(pathname)) return null;
   const text = message ?? whatsappMessageFor(pathname);
 
   return (

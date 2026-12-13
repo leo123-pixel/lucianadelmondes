@@ -643,9 +643,9 @@ T31
 
 **Done when**:
 
-- [ ] `whatsapp-button.test.tsx`: some no caminho de um modelo, aparece na vitrine, em apps e acessórios e nas outras páginas, e aparece com `message` explícita
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `whatsapp-button.test.tsx`: some no caminho de um modelo, aparece na vitrine, em apps e acessórios e nas outras páginas, e aparece com `message` explícita
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
