@@ -210,14 +210,22 @@
 - **Date**: 2026-12-12
 - **Status**: active
 
+### AD-027 · active
+- **Decision**: O E3 segue as 7 recomendações do spec. Q26: as tabelas `hearing_aid_models`, `hearing_aid_media`, `apps_accessories`, `model_apps` e `leads` (migrations locais, RLS, no máximo 3 destaques, seed com os 8 modelos do PRD) e o módulo de rate limit e honeypot entram no E3; o E4 faz o resto. Q27: o botão do topo da página do modelo só abre o WhatsApp com o modelo na mensagem; o lead é registrado pelo formulário. Q28: "Sem compromisso. A conversa começa pela sua audição." no lugar de "Sem compromisso de compra. ...". Q29: a landing `/lp/aparelhos-auditivos` usa o layout das landings com título, botões, 3 destaques, 4 etapas, formulário e botão final, textos para a Luciana revisar. Q30: comparador na Etapa 2. Q31: link "Ver apps e acessórios" para a página própria. Q32: WhatsApp flutuante na vitrine e na página do modelo, que não o desenham.
+- **Reason**: Perguntas Q26 a Q32 do spec do E3. Resposta do usuário, recebida em 2026-12-13 por mensagem de outra sessão dele que ele autorizou: "aceita as 7 recomendações da vitrine Beltone. Pode seguir."
+- **Trade-off**: O E3 cria tabelas que o plano punha no E4 e o rate limit do E5; Q28, Q31 e Q32 se afastam das capturas, que continuam valendo no resto.
+- **Scope**: e03-vitrine-beltone.
+- **Date**: 2026-12-13
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e02-paginas-institucionais` fechado em 2026-12-12 (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
 - **Phase / Task**: E2 concluído. Achados F1 a F9 fechados; 67 de 70 provas verdes e as 3 imagens restantes aceitas pelo usuário (AD-026); lições L-008 a L-017 registradas.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: E3 (aparelhos auditivos): spec com `tlc-spec-driven`, perguntas ao usuário e aprovação antes de implementar.
-- **Pending user decisions**: none
+- **Next step**: E3 (`e03-vitrine-beltone`): spec com Q26 a Q32 respondidas (AD-027) e `validate_spec` em 0; falta a aprovação do spec nas palavras do usuário, depois tasks.md.
+- **Pending user decisions**: aprovação do spec do E3
 - **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main

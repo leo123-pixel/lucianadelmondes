@@ -30,13 +30,13 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Q26 · Ordem: a vitrine e o lead precisam das tabelas `hearing_aid_models`, `hearing_aid_media`, `apps_accessories`, `model_apps` e `leads`, que o plano põe no E4, e do rate limit do E5 (E5-08) | Adiantar para o E3 só essas cinco tabelas (migrations locais, RLS, trigger de no máximo 3 destaques, seed com os 8 modelos do PRD) e o módulo de rate limit e honeypot; o E4 faz o resto. Alternativas: fazer o E4 inteiro antes do E3, ou fazer o E3 com um arquivo de conteúdo e deixar o formulário para depois do E4 | Mantém a ordem pedida (E3 antes do E4), entrega o formulário de lead (RF-10, Must) sem retrabalho e não toca o banco remoto | n |
-| Q27 · O botão "Quero conhecer este aparelho" do topo da página do modelo: o PRD diz "WhatsApp com o nome do modelo e registro do lead", mas um clique no WhatsApp não traz nome nem telefone | O botão do topo abre o WhatsApp com uma mensagem que cita o modelo; o lead é registrado só pelo formulário, que tem nome, WhatsApp e aceite | Uma linha de lead sem nome nem contato não serve à clínica, e gravar sem aceite fere a LGPD | n |
-| Q28 · A captura do modelo escreve "Sem compromisso de compra. A conversa começa pela sua audição." | Trocar por "Sem compromisso. A conversa começa pela sua audição." | "Compra" puxa o tom de loja que o CFFa e a voz da marca evitam | n |
-| Q29 · Landing de aparelhos (`/lp/aparelhos-auditivos`) não tem captura | Layout das landings (sem menu, rodapé mínimo, WhatsApp flutuante) com: título e texto, "Agende sua avaliação auditiva" e WhatsApp; os 3 modelos em destaque; as 4 etapas "Como é a escolha"; o formulário de lead com o modelo a escolher; o botão final de avaliação. Textos redigidos para a Luciana revisar (regra de Q25) | Destino de anúncio: as mesmas peças da vitrine, sem saída para o resto do site | n |
-| Q30 · Comparador de até 3 modelos (RF-11, Could) | Fica para a Etapa 2 | É Could, e a ficha de cada modelo ainda é marcador até o kit Beltone chegar | n |
-| Q31 · Apps e acessórios: a captura da vitrine tem uma seção com 3 cartões; as rotas preveem também `/aparelhos-auditivos/apps-e-acessorios` | A seção da vitrine como a captura, com um link "Ver apps e acessórios" para a página própria, que lista todos os itens ativos de `apps_accessories` (HearMax, Tinnitus Calmer, HearPlus e acessórios) com os modelos compatíveis | Atende VT-03 sem pesar a vitrine | n |
-| Q32 · As capturas da vitrine e do modelo não desenham o WhatsApp flutuante; RF-01 (Must) o pede em todas as páginas | Manter o botão flutuante nas duas; na página do modelo, a mensagem cita o modelo | Mesma decisão da landing de avaliação (Q24); RF-01 pede o nome do aparelho na mensagem | n |
+| Q26 · Ordem: a vitrine e o lead precisam das tabelas `hearing_aid_models`, `hearing_aid_media`, `apps_accessories`, `model_apps` e `leads`, que o plano põe no E4, e do rate limit do E5 (E5-08) | Adiantar para o E3 só essas cinco tabelas (migrations locais, RLS, trigger de no máximo 3 destaques, seed com os 8 modelos do PRD) e o módulo de rate limit e honeypot; o E4 faz o resto. Alternativas: fazer o E4 inteiro antes do E3, ou fazer o E3 com um arquivo de conteúdo e deixar o formulário para depois do E4 | Mantém a ordem pedida (E3 antes do E4), entrega o formulário de lead (RF-10, Must) sem retrabalho e não toca o banco remoto | y (AD-027) |
+| Q27 · O botão "Quero conhecer este aparelho" do topo da página do modelo: o PRD diz "WhatsApp com o nome do modelo e registro do lead", mas um clique no WhatsApp não traz nome nem telefone | O botão do topo abre o WhatsApp com uma mensagem que cita o modelo; o lead é registrado só pelo formulário, que tem nome, WhatsApp e aceite | Uma linha de lead sem nome nem contato não serve à clínica, e gravar sem aceite fere a LGPD | y (AD-027) |
+| Q28 · A captura do modelo escreve "Sem compromisso de compra. A conversa começa pela sua audição." | Trocar por "Sem compromisso. A conversa começa pela sua audição." | "Compra" puxa o tom de loja que o CFFa e a voz da marca evitam | y (AD-027) |
+| Q29 · Landing de aparelhos (`/lp/aparelhos-auditivos`) não tem captura | Layout das landings (sem menu, rodapé mínimo, WhatsApp flutuante) com: título e texto, "Agende sua avaliação auditiva" e WhatsApp; os 3 modelos em destaque; as 4 etapas "Como é a escolha"; o formulário de lead com o modelo a escolher; o botão final de avaliação. Textos redigidos para a Luciana revisar (regra de Q25) | Destino de anúncio: as mesmas peças da vitrine, sem saída para o resto do site | y (AD-027) |
+| Q30 · Comparador de até 3 modelos (RF-11, Could) | Fica para a Etapa 2 | É Could, e a ficha de cada modelo ainda é marcador até o kit Beltone chegar | y (AD-027) |
+| Q31 · Apps e acessórios: a captura da vitrine tem uma seção com 3 cartões; as rotas preveem também `/aparelhos-auditivos/apps-e-acessorios` | A seção da vitrine como a captura, com um link "Ver apps e acessórios" para a página própria, que lista todos os itens ativos de `apps_accessories` (HearMax, Tinnitus Calmer, HearPlus e acessórios) com os modelos compatíveis | Atende VT-03 sem pesar a vitrine | y (AD-027) |
+| Q32 · As capturas da vitrine e do modelo não desenham o WhatsApp flutuante; RF-01 (Must) o pede em todas as páginas | Manter o botão flutuante nas duas; na página do modelo, a mensagem cita o modelo | Mesma decisão da landing de avaliação (Q24); RF-01 pede o nome do aparelho na mensagem | y (AD-027) |
 | Filtros da vitrine | Um filtro por vez, no endereço (`?filtro=`), que funciona sem JavaScript: `discretos` (`is_discreet`), `recarregaveis` (`rechargeable`), `conectam-ao-celular` (`connectivity` contém `app` ou `bluetooth`), `perdas-profundas` (`hearing_loss_degrees` contém `profunda`); valor desconhecido mostra todos | Os 4 chips da captura; filtrar no servidor deixa a regra testável | y (padrão técnico) |
 | Ordem dos modelos | `sort_order` crescente, depois nome | VT-02: a clínica ordena a grade | y (padrão técnico) |
 | "Outros aparelhos Beltone" na página do modelo | Até 3 outros modelos ativos: primeiro os destaques, depois `sort_order`, sem o modelo da página | Mostra o que a clínica quer mostrar | y (padrão técnico) |
@@ -45,7 +45,7 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 | Confirmação do lead e mensagem de erro (sem captura) | "Recebemos seu contato. A Plenitude vai falar com você pelo WhatsApp." e "Não conseguimos enviar agora. Tente de novo ou fale conosco pelo WhatsApp." | Voz institucional; sem promessa de resultado | y (regra de Q25) |
 | Larguras sem captura (celular) | Tudo funciona de 320 a 1440 px; no celular a grade vira uma coluna e a ficha vem depois do texto | Só há capturas de desktop | y (padrão técnico) |
 
-**Open questions:** Q26 a Q32, acima, aguardam a resposta do usuário.
+**Open questions:** none - Q26 a Q32 respondidas em 2026-12-13 ("aceita as 7 recomendações da vitrine Beltone. Pode seguir."), registradas em AD-027.
 
 ---
 
@@ -223,9 +223,9 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 | Títulos em caixa mista (versalete) | Títulos em maiúsculas cheias | y - AD-020 |
 | Header sem controle de fonte | Botão "A+" no Header | y - AD-018 |
 | Rodapé compacto (logo e uma linha) | Rodapé completo, com as mesmas informações no celular | y - AD-024, AD-025 |
-| "Sem compromisso de compra. A conversa começa pela sua audição." | "Sem compromisso. A conversa começa pela sua audição." | n - Q28 |
-| Seção "Apps e acessórios" sem link | Link "Ver apps e acessórios" para a página própria | n - Q31 |
-| Vitrine e página do modelo sem o botão flutuante do WhatsApp | Botão flutuante em ambas; na página do modelo, com a mensagem que cita o modelo (RF-01) | n - Q32 |
+| "Sem compromisso de compra. A conversa começa pela sua audição." | "Sem compromisso. A conversa começa pela sua audição." | y - AD-027 |
+| Seção "Apps e acessórios" sem link | Link "Ver apps e acessórios" para a página própria | y - AD-027 |
+| Vitrine e página do modelo sem o botão flutuante do WhatsApp | Botão flutuante em ambas; na página do modelo, com a mensagem que cita o modelo (RF-01) | y - AD-027 |
 
 ## Sources
 
