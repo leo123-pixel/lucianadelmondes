@@ -319,9 +319,9 @@ T31
 
 **Done when**:
 
-- [ ] `apps.test.ts`: item inativo e modelo inativo ficam de fora; falha do banco lança `CatalogUnavailable`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `apps.test.ts`: item inativo e modelo inativo ficam de fora; falha do banco lança `CatalogUnavailable`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
