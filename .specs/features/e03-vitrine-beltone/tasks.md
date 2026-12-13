@@ -359,9 +359,9 @@ T31
 
 **Done when**:
 
-- [ ] `honeypot.test.ts`: campo vazio passa, campo preenchido é robô
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `honeypot.test.ts`: campo vazio passa, campo preenchido é robô
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
