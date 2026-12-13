@@ -237,9 +237,9 @@ T31
 
 **Done when**:
 
-- [ ] `Database["public"]["Tables"]` tem as 6 tabelas novas e nenhuma coluna de preço
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `Database["public"]["Tables"]` tem as 6 tabelas novas e nenhuma coluna de preço
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: none
 **Gate**: Build

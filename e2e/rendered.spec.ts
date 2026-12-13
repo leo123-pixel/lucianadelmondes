@@ -191,6 +191,8 @@ test.describe("rendered", () => {
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport);
       await page.goto("/design-system");
+      // A página chega em partes (streaming): conta só depois que todas chegaram.
+      await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
       // Quantos elementos a página oferece ao Tab: o laço precisa passar por todos.
       const tabbable = await page.evaluate(

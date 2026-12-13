@@ -5,16 +5,126 @@ export type Database = {
   
   "public": {
           Tables: {
-            [_ in never]: never
+            "apps_accessories": {
+                  Row: {
+                    "created_at": string,"description": string,"id": string,"image_alt": string | null,"image_path": string | null,"is_active": boolean,"kind": string,"name": string,"slug": string,"sort_order": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"description": string,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"is_active"?: boolean,"kind": string,"name": string,"slug": string,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"description"?: string,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"is_active"?: boolean,"kind"?: string,"name"?: string,"slug"?: string,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"hearing_aid_media": {
+                  Row: {
+                    "alt": string,"created_at": string,"id": string,"model_id": string,"sort_order": number,"source": string,"storage_path": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alt": string,"created_at"?: string,"id"?: string,"model_id": string,"sort_order"?: number,"source"?: string,"storage_path": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "alt"?: string,"created_at"?: string,"id"?: string,"model_id"?: string,"sort_order"?: number,"source"?: string,"storage_path"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "hearing_aid_media_model_id_fkey"
+      columns: ["model_id"]
+isOneToOne: false
+      referencedRelation: "hearing_aid_models"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"hearing_aid_models": {
+                  Row: {
+                    "colors": (string)[],"connectivity": (string)[],"created_at": string,"description": string | null,"features": (string)[],"hearing_loss_degrees": (string)[],"id": string,"indicated_for": string | null,"is_active": boolean,"is_discreet": boolean,"is_featured": boolean,"label": string | null,"name": string,"rechargeable": boolean,"seo_description": string | null,"seo_title": string | null,"slug": string,"sort_order": number,"styles": (string)[],"summary": string,"technology_level": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "colors"?: (string)[],"connectivity"?: (string)[],"created_at"?: string,"description"?: string | null,"features"?: (string)[],"hearing_loss_degrees"?: (string)[],"id"?: string,"indicated_for"?: string | null,"is_active"?: boolean,"is_discreet"?: boolean,"is_featured"?: boolean,"label"?: string | null,"name": string,"rechargeable"?: boolean,"seo_description"?: string | null,"seo_title"?: string | null,"slug": string,"sort_order"?: number,"styles"?: (string)[],"summary": string,"technology_level"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "colors"?: (string)[],"connectivity"?: (string)[],"created_at"?: string,"description"?: string | null,"features"?: (string)[],"hearing_loss_degrees"?: (string)[],"id"?: string,"indicated_for"?: string | null,"is_active"?: boolean,"is_discreet"?: boolean,"is_featured"?: boolean,"label"?: string | null,"name"?: string,"rechargeable"?: boolean,"seo_description"?: string | null,"seo_title"?: string | null,"slug"?: string,"sort_order"?: number,"styles"?: (string)[],"summary"?: string,"technology_level"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"leads": {
+                  Row: {
+                    "consent_at": string,"consent_version": string,"created_at": string,"id": string,"model_id": string | null,"name": string,"notes": string | null,"page_path": string | null,"source": string,"status": Database["public"]['Enums']["lead_status"],"updated_at": string,"utm": NonNullable<Json>,"whatsapp": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consent_at": string,"consent_version": string,"created_at"?: string,"id"?: string,"model_id"?: string | null,"name": string,"notes"?: string | null,"page_path"?: string | null,"source": string,"status"?: Database["public"]['Enums']["lead_status"],"updated_at"?: string,"utm"?: NonNullable<Json>,"whatsapp": string
+                  }
+                  Update: {
+                    "consent_at"?: string,"consent_version"?: string,"created_at"?: string,"id"?: string,"model_id"?: string | null,"name"?: string,"notes"?: string | null,"page_path"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"updated_at"?: string,"utm"?: NonNullable<Json>,"whatsapp"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "leads_model_id_fkey"
+      columns: ["model_id"]
+isOneToOne: false
+      referencedRelation: "hearing_aid_models"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"model_apps": {
+                  Row: {
+                    "app_accessory_id": string,"created_at": string,"model_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "app_accessory_id": string,"created_at"?: string,"model_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "app_accessory_id"?: string,"created_at"?: string,"model_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "model_apps_app_accessory_id_fkey"
+      columns: ["app_accessory_id"]
+isOneToOne: false
+      referencedRelation: "apps_accessories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "model_apps_model_id_fkey"
+      columns: ["model_id"]
+isOneToOne: false
+      referencedRelation: "hearing_aid_models"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"rate_limits": {
+                  Row: {
+                    "count": number,"created_at": string,"key": string,"updated_at": string,"window_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"created_at"?: string,"key": string,"updated_at"?: string,"window_start": string
+                  }
+                  Update: {
+                    "count"?: number,"created_at"?: string,"key"?: string,"updated_at"?: string,"window_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "hit_rate_limit":
+{ Args: { "p_key": string,"p_max_hits": number,"p_window_seconds": number }; Returns: boolean
+                           }
           }
           Enums: {
-            [_ in never]: never
+            "lead_status": "novo"|"em_contato"|"avaliacao_agendada"|"adaptado"|"perdido"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -130,7 +240,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            
+            "lead_status": ["novo", "em_contato", "avaliacao_agendada", "adaptado", "perdido"]
           }
         }
 } as const
