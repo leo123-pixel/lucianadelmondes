@@ -441,9 +441,9 @@ T31
 
 **Done when**:
 
-- [ ] `field.test.tsx`: rótulo associado, erro anunciado e ligado ao campo, `aria-invalid` com erro
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `field.test.tsx`: rótulo associado, erro anunciado e ligado ao campo, `aria-invalid` com erro
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
