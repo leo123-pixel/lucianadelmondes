@@ -152,7 +152,12 @@ function Hero({ modelo, mensagem }: { modelo: CatalogModel; mensagem: string }) 
               >
                 Agende sua avaliação auditiva
               </Button>
-              <WhatsAppLink message={mensagem} variant="outline" className="w-full sm:w-auto">
+              <WhatsAppLink
+                message={mensagem}
+                variant="outline"
+                className="w-full sm:w-auto"
+                data-voz-visitante=""
+              >
                 Quero conhecer este aparelho
               </WhatsAppLink>
             </div>

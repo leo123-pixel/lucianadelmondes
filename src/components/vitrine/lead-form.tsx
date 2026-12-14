@@ -128,7 +128,8 @@ export function LeadForm({
           {message}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="w-full">
+      {/* O botão fala na voz do visitante ("Quero conhecer", "Enviar meu contato"). */}
+      <Button type="submit" disabled={pending} className="w-full" data-voz-visitante="">
         {submitLabel}
       </Button>
     </form>

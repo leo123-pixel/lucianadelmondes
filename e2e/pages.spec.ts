@@ -16,10 +16,23 @@ export const SITE_PAGES = [
   "/duvidas",
   "/contato",
   "/privacidade",
+  // E3: a vitrine, as páginas dos 8 modelos do seed e a de apps e acessórios.
+  "/aparelhos-auditivos",
+  ...[
+    "beltone-envision",
+    "beltone-commence",
+    "beltone-serene",
+    "beltone-achieve",
+    "beltone-amaze",
+    "beltone-rely",
+    "beltone-boost-ultra",
+    "beltone-boost-max-s",
+  ].map((slug) => `/aparelhos-auditivos/${slug}`),
+  "/aparelhos-auditivos/apps-e-acessorios",
 ];
 
 /** Landings deste épico: layout próprio, sem menu, com o WhatsApp flutuante (Q24). */
-export const LANDING_PAGES = ["/lp/avaliacao-auditiva"];
+export const LANDING_PAGES = ["/lp/avaliacao-auditiva", "/lp/aparelhos-auditivos"];
 
 /** Todas as rotas públicas do épico, na varredura de conformidade (PG-13, PG-14). */
 // A página 404 também é do épico (PG-01 AC3).
@@ -32,10 +45,11 @@ const PHONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
  * Voz do visitante, que fala de si mesmo de propósito e não é a voz da clínica nem da
  * Luciana (leitura de PG-14 AC4 registrada no spec): as perguntas do FAQ (summary), os
  * cartões e a faixa de queixas, o botão final da landing, os depoimentos e o "Quero
- * conhecer" do cartão de modelo. A seção da fundadora é a voz da Luciana.
+ * conhecer" do cartão de modelo, e os botões do visitante na página do modelo e no
+ * formulário de lead ([data-voz-visitante]). A seção da fundadora é a voz da Luciana.
  */
 const VISITOR_VOICE =
-  "[data-founder], summary, [data-card-queixa], [data-faixa-queixas], [data-lp-final], [data-depoimento], [data-cta-modelo]";
+  "[data-founder], summary, [data-card-queixa], [data-faixa-queixas], [data-lp-final], [data-depoimento], [data-cta-modelo], [data-voz-visitante]";
 
 /** Texto visível da página, sem o que casa com `exclude`. */
 async function visibleText(page: Page, exclude?: string) {
