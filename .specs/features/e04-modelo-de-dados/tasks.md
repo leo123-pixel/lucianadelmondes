@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: none - o desenho está em `docs/plan/DATA-MODEL.md`, que o spec cita
-**Status**: Draft
-**Approved**: pendente
+**Status**: Approved
+**Approved**: 2026-12-14 - user: "Leonardo aprova as 15 tarefas do E4, com execução aqui mesmo, uma tarefa por vez, como você recomendou. Pode começar." (mensagem de outra sessão dele, enviada com o Allow dele)
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run e2e**: `pnpm exec playwright test --reporter=list`
@@ -89,9 +89,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C1 a C6 e C51 em `supabase/tests/0006_papeis.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1 a C6 e C51 em `supabase/tests/0006_papeis.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
@@ -537,7 +537,7 @@ Proof: run db | ok anon reads a post published exactly now
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** execução inline, uma tarefa por vez (aprovação de 2026-12-14)
 **Dispatched:** none
 **Walked:** none - o épico não tem tela nova; a página que muda de fonte (rodapé) é provada pelo e2e de C12
 
