@@ -10,7 +10,8 @@ export function MolduraLink({ titulo, children }: { titulo: string; children: Re
           <p className="m-0 font-ui text-eyebrow tracking-[0.34em] text-(--color-eyebrow) uppercase">
             Agendamento online
           </p>
-          <h1 className="m-0 text-[clamp(2.5rem,4.2vw,3.625rem)] leading-[1.08]">{titulo}</h1>
+          {/* "AGENDAMENTO" não quebra: o mínimo menor cabe em 320 px com a fonte maior. */}
+          <h1 className="m-0 text-[clamp(1.75rem,8vw,3.625rem)] leading-[1.08]">{titulo}</h1>
         </div>
         {children}
       </div>

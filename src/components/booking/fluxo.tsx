@@ -276,7 +276,7 @@ export function Fluxo({
   }
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:gap-20">
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:gap-20">
       <div className="flex flex-col gap-10">
         {intro}
         <Passos atual={passo} />

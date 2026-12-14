@@ -19,6 +19,7 @@ const PAGES = [
   "/privacidade",
   "/lp/avaliacao-auditiva",
   "/lp/aparelhos-auditivos",
+  "/agendar",
   "/design-system",
 ];
 const VIEWPORTS = [
@@ -433,7 +434,8 @@ test.describe("rendered", () => {
       // Passa pela página inteira e pelos estados de hover para acordar tudo o que anima.
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.evaluate(() => window.scrollTo(0, 0));
-      const buttons = page.locator("main a[href]");
+      // Só links visíveis: `/agendar` tem o link do aviso sem JavaScript, oculto com JS.
+      const buttons = page.locator("main a[href]:visible");
       if ((await buttons.count()) > 0) await buttons.first().hover();
       const running = await page.evaluate(() =>
         document.getAnimations().map((a) => (a as CSSAnimation).animationName ?? a.id),

@@ -31,12 +31,20 @@ export const SITE_PAGES = [
   "/aparelhos-auditivos/apps-e-acessorios",
 ];
 
-/** Landings deste épico: layout próprio, sem menu, com o WhatsApp flutuante (Q24). */
-export const LANDING_PAGES = ["/lp/avaliacao-auditiva", "/lp/aparelhos-auditivos"];
+/**
+ * Landings deste épico: layout próprio, sem menu, com o WhatsApp flutuante (Q24). O E5
+ * soma `/agendar`, que usa a mesma moldura.
+ */
+export const LANDING_PAGES = ["/lp/avaliacao-auditiva", "/lp/aparelhos-auditivos", "/agendar"];
 
 /** Todas as rotas públicas do épico, na varredura de conformidade (PG-13, PG-14). */
-// A página 404 também é do épico (PG-01 AC3).
-const ALL_PAGES = [...SITE_PAGES, ...LANDING_PAGES, "/pagina-que-nao-existe"];
+// A página 404 também é do épico (PG-01 AC3), e a do link inválido do E5 (BK-06, AC 5).
+const ALL_PAGES = [
+  ...SITE_PAGES,
+  ...LANDING_PAGES,
+  "/pagina-que-nao-existe",
+  "/agendamento/link-invalido",
+];
 
 /** Telefone no formato de exibição: (67) 99127-2015, (67) 3301-9858. */
 const PHONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
