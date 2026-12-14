@@ -477,9 +477,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C25 em `src/components/booking/horario-step.test.tsx`, mais os dias, os horários do dia escolhido e o estado de erro
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C25 em `src/components/booking/horario-step.test.tsx`, mais os dias, os horários do dia escolhido e o estado de erro
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
