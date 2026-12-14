@@ -1,6 +1,6 @@
 # E6 Notificações Specification
 
-**Approved**: (aguarda o usuário)
+**Approved**: 2026-12-14 - user: "Aceitar e aprovar"
 
 ## Problem Statement
 
@@ -33,10 +33,10 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Q41 · E-mail ao paciente que não sai (Resend fora do ar, recusa ou envio ainda não configurado): o E5 diz "Enviamos a confirmação para ..." em todo caso | O agendamento continua valendo e a tela troca a frase por "Não conseguimos enviar o e-mail agora. A clínica confirma o seu horário pelo WhatsApp."; o aviso para a clínica ganha a linha "O e-mail ao paciente não foi enviado." Vale para agendar, reagendar e cancelar. Alternativa: manter a frase do E5 e só registrar a falha no log | Dizer que enviou quando não enviou deixa o paciente sem os links e sem saber; a clínica, avisada, chama pelo WhatsApp | n |
-| Q42 · Quando o lembrete sai: o PRD diz "24 h antes"; o cron da Vercel no plano gratuito roda no máximo uma vez por dia, e as contas ainda não existem (Q4) | Lembrete na véspera: o cron roda todo dia às 10:00 de Campo Grande e manda o lembrete de todo agendamento confirmado do dia seguinte (data de Campo Grande). Funciona em qualquer plano. Alternativa: cron de hora em hora (plano Pro) mandando o lembrete entre 24 e 25 horas antes | Uma regra que o paciente entende ("na véspera") e que não depende do plano; quem agenda depois das 10:00 para o dia seguinte acabou de receber a confirmação | n |
-| Q43 · Aviso à clínica: o plano (E6-06) pede aviso de novo agendamento; reagendar e cancelar pelo link acontecem sem a clínica saber | A clínica recebe aviso dos três: novo agendamento, reagendamento (com o horário antigo e o novo) e cancelamento. Alternativa: só o novo agendamento | A recepção precisa saber que um horário vagou ou mudou para não esperar o paciente na hora antiga | n |
-| Q44 · "Endereço e mapa" e "adicionar à agenda" (PRD, fluxo do paciente, passo 5) | O e-mail presencial traz o endereço e o link "Ver no mapa" (Google Maps pelo endereço, sem chave de API); o `.ics` vai anexado à confirmação e ao reagendamento. Alternativas: imagem de mapa (exige conta e chave de API de mapas) e uma rota de download do `.ics` | Funciona em todo cliente de e-mail sem conta nova; o anexo abre no calendário do celular e do computador | n |
+| Q41 · E-mail ao paciente que não sai (Resend fora do ar, recusa ou envio ainda não configurado): o E5 diz "Enviamos a confirmação para ..." em todo caso | O agendamento continua valendo e a tela troca a frase por "Não conseguimos enviar o e-mail agora. A clínica confirma o seu horário pelo WhatsApp."; o aviso para a clínica ganha a linha "O e-mail ao paciente não foi enviado." Vale para agendar, reagendar e cancelar. Alternativa: manter a frase do E5 e só registrar a falha no log | Dizer que enviou quando não enviou deixa o paciente sem os links e sem saber; a clínica, avisada, chama pelo WhatsApp | y (AD-034) |
+| Q42 · Quando o lembrete sai: o PRD diz "24 h antes"; o cron da Vercel no plano gratuito roda no máximo uma vez por dia, e as contas ainda não existem (Q4) | Lembrete na véspera: o cron roda todo dia às 10:00 de Campo Grande e manda o lembrete de todo agendamento confirmado do dia seguinte (data de Campo Grande). Funciona em qualquer plano. Alternativa: cron de hora em hora (plano Pro) mandando o lembrete entre 24 e 25 horas antes | Uma regra que o paciente entende ("na véspera") e que não depende do plano; quem agenda depois das 10:00 para o dia seguinte acabou de receber a confirmação | y (AD-034) |
+| Q43 · Aviso à clínica: o plano (E6-06) pede aviso de novo agendamento; reagendar e cancelar pelo link acontecem sem a clínica saber | A clínica recebe aviso dos três: novo agendamento, reagendamento (com o horário antigo e o novo) e cancelamento. Alternativa: só o novo agendamento | A recepção precisa saber que um horário vagou ou mudou para não esperar o paciente na hora antiga | y (AD-034) |
+| Q44 · "Endereço e mapa" e "adicionar à agenda" (PRD, fluxo do paciente, passo 5) | O e-mail presencial traz o endereço e o link "Ver no mapa" (Google Maps pelo endereço, sem chave de API); o `.ics` vai anexado à confirmação e ao reagendamento. Alternativas: imagem de mapa (exige conta e chave de API de mapas) e uma rota de download do `.ics` | Funciona em todo cliente de e-mail sem conta nova; o anexo abre no calendário do celular e do computador | y (AD-034) |
 | Textos dos e-mails (sem captura) | Os assuntos e frases dos critérios abaixo, redigidos para a Luciana revisar | Regra de Q25 (AD-024) | y (AD-024) |
 | Envio | Um módulo de envio com duas saídas: a API da Resend quando `RESEND_API_KEY` e `EMAIL_FROM` existem; localmente e nos testes, SMTP para o Mailpit do Supabase local, de onde o e2e lê o e-mail. Sem nenhuma das duas configurada, o envio conta como falha (Q41) | A Resend é a escolha do projeto (AD-001); o Mailpit já roda no Supabase local e deixa o teste ler o e-mail de verdade | y (padrão técnico) |
 | Remetente e resposta | De `EMAIL_FROM` (em produção, um endereço do domínio da clínica); resposta para `settings.email` | O paciente que responde fala com a clínica | y (padrão técnico) |
@@ -50,7 +50,7 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 | Dados pessoais | E-mail ao paciente só com nome, atendimento, modalidade, data e endereço; aviso à clínica com nome, WhatsApp, e-mail, atendimento, origem, UTM e modelo; nenhum dado clínico; o log do servidor guarda tipo de e-mail, id e resultado, nunca nome, e-mail ou WhatsApp | LGPD e AG-08 | y (padrão técnico) |
 | Lead repetido | O aviso de lead sai só quando o lead é gravado; o envio repetido que o E3 trata como duplicado não gera aviso | Mesma regra de duplicidade do E3 | y (padrão técnico) |
 
-**Open questions:** Q41 a Q44, acima, aguardam o usuário.
+**Open questions:** none - Q41 a Q44 respondidas em 2026-12-14 ("Aceitar e aprovar", à pergunta "Aceita as 4 recomendações (Q41 a Q44) e aprova o spec do E6?"), registradas na AD-034.
 
 ---
 
