@@ -335,9 +335,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C49 (unidade) e C50 (unidade) em `src/lib/booking/link.test.ts`, mais assinatura inválida, hash sem linha e `taken` no reagendar
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C49 (unidade) e C50 (unidade) em `src/lib/booking/link.test.ts`, mais assinatura inválida, hash sem linha e `taken` no reagendar
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
