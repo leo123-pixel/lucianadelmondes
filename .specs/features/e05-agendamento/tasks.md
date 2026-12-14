@@ -660,9 +660,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `cancelar.test.tsx`: pede confirmação antes de enviar; mostra o cancelado com o link
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `cancelar.test.tsx`: pede confirmação antes de enviar; mostra o cancelado com o link
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
