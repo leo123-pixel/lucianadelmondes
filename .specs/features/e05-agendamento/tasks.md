@@ -396,10 +396,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `landing-shell.test.tsx`: logo sem link, telefone com e sem rótulo, linha de identificação, política e WhatsApp flutuante
-- [ ] `e2e/landing.spec.ts` continua verde
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `landing-shell.test.tsx`: logo sem link, telefone com e sem rótulo, linha de identificação, política e WhatsApp flutuante
+- [x] `e2e/landing.spec.ts` continua verde
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Full
