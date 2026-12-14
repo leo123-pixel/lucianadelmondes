@@ -449,7 +449,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "cleanup_expired_data":
+            "book_appointment":
+{ Args: { "p_cancel_hash": string,"p_consent_at": string,"p_consent_version": string,"p_email": string,"p_interest_model_id": string,"p_modality": Database["public"]['Enums']["appointment_modality"],"p_name": string,"p_reschedule_hash": string,"p_source": string,"p_starts_at": string,"p_type_id": string,"p_utm": Json,"p_whatsapp": string }; Returns: Json
+                           },
+"cleanup_expired_data":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "hit_rate_limit":

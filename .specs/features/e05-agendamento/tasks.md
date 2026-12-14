@@ -172,11 +172,11 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C28 (banco), C36, C55, C56 (banco) e C61 em `supabase/tests/0018_book_appointment.test.sql`
-- [ ] Cobre C56 (corrida) em `e2e/agenda-db.spec.ts`
-- [ ] `src/lib/supabase/types.ts` regenerado
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test && pnpm exec playwright test e2e/agenda-db.spec.ts`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C28 (banco), C36 e C56 (banco) em `supabase/tests/0018_book_appointment.test.sql`, mais a recusa do tipo interno e de quem não é service role
+- [x] Cobre C56 (corrida) em `e2e/agenda-db.spec.ts`
+- [x] `src/lib/supabase/types.ts` regenerado
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test && pnpm exec playwright test e2e/agenda-db.spec.ts`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
@@ -194,7 +194,7 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C45 (banco), C47 (banco), C49 (banco), C50 (banco) e C51 (banco) em `supabase/tests/0019_link_agendamento.test.sql`
+- [ ] Cobre C45 (banco), C47 (banco), C49 (banco), C50 (banco), C51 (banco), C55 e C61 em `supabase/tests/0019_link_agendamento.test.sql`
 - [ ] `src/lib/supabase/types.ts` regenerado
 - [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
 - [ ] Test count: nenhum teste anterior a menos
