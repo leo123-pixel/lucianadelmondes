@@ -640,9 +640,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `reagendar.test.tsx`: atual, escolha, confirmação e horário tomado
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `reagendar.test.tsx`: atual, escolha, confirmação e horário tomado
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
