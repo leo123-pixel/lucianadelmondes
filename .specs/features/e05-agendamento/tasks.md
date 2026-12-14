@@ -537,9 +537,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C15, C20, C21, C26 e C60 em `src/components/booking/fluxo.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C15, C20, C21, C26 e C60 em `src/components/booking/fluxo.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
