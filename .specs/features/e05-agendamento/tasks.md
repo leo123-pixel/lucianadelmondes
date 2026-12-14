@@ -437,9 +437,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `tipo-step.test.tsx`: tipos em ordem com nome, descrição e duração; escolha por teclado; mensagem sem escolha
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `tipo-step.test.tsx`: tipos em ordem com nome, descrição e duração; escolha por teclado; mensagem sem escolha
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
