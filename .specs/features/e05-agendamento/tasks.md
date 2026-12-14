@@ -948,8 +948,8 @@ Proof: run e2e | ✓ pages every page passes axe
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execução inline, uma tarefa por vez, sem deploy antes do E6 (aprovação de 2026-12-14)
-**Dispatched:** none
-**Walked:** none
+**Dispatched:** Verifier (sub-agente independente) e sub-agente de telas em 2026-12-14 sobre cbc5721, faixa 3b26835..cbc5721
+**Walked:** none - nenhum critério é um passeio; os estados das duas capturas abrem direto pela URL, em 1440 px: `agendar.png` em `/agendar` (passo 1, Atendimento) e `landing.png` em `/lp/avaliacao-auditiva` (cartão "Escolha um horário" no herói)
 
 ---
 
