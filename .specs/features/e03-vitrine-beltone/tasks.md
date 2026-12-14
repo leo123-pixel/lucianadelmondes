@@ -707,9 +707,9 @@ T31
 
 **Done when**:
 
-- [ ] `e2e/modelo.spec.ts`: o 404 de um slug desconhecido mostra o link para a Home e o WhatsApp flutuante
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `e2e/modelo.spec.ts`: o 404 de um slug desconhecido mostra o link para a Home e o WhatsApp flutuante
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

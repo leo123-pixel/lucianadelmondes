@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { DEFAULT_WHATSAPP_MESSAGE } from "../src/content/whatsapp";
 import {
   clearRateLimits,
   deleteLeads,
@@ -64,6 +65,19 @@ test.describe("model page", () => {
     } finally {
       await db.from("hearing_aid_models").delete().eq("slug", slug);
     }
+  });
+
+  test("model page 404 shows the home link and the floating whatsapp", async ({ page }) => {
+    const resposta = await page.goto("/aparelhos-auditivos/modelo-que-nao-existe");
+    expect(resposta?.status()).toBe(404);
+    await expect(page.getByRole("link", { name: "Voltar para o início" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+    const flutuante = page.locator("[data-whatsapp]");
+    await expect(flutuante).toHaveCount(1);
+    await expect(flutuante).toBeVisible();
+    expect(waText(await flutuante.getAttribute("href"))).toBe(DEFAULT_WHATSAPP_MESSAGE);
   });
 
   test("model page shows the indication notice on every active model", async ({ page }) => {
