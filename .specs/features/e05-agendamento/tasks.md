@@ -275,9 +275,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `tokens.test.ts`: token válido devolve o hash; assinatura trocada, token cortado e segredo errado devolvem `null`; dois tokens nunca iguais
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `tokens.test.ts`: token válido devolve o hash; assinatura trocada, token cortado e segredo errado devolvem `null`; dois tokens nunca iguais
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

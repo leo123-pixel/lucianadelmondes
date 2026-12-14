@@ -9,6 +9,7 @@ const valid = {
   NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "publishable-key",
   SUPABASE_SERVICE_ROLE_KEY: "service-role-key",
+  BOOKING_TOKEN_SECRET: "segredo-de-teste-com-pelo-menos-32-caracteres",
 };
 
 describe("env", () => {
@@ -27,6 +28,12 @@ describe("env", () => {
         }
       }
     }
+  });
+
+  it("asks for a booking token secret of at least 32 characters", () => {
+    expect(() =>
+      parseEnv(serverSchema, { ...valid, BOOKING_TOKEN_SECRET: "curto-demais" }),
+    ).toThrow("BOOKING_TOKEN_SECRET");
   });
 
   it("example lists every schema variable without values", () => {

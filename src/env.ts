@@ -14,6 +14,7 @@ export const publicSchema = z.object({
 
 export const serverSchema = publicSchema.extend({
   SUPABASE_SERVICE_ROLE_KEY: required(z.string()),
+  BOOKING_TOKEN_SECRET: required(z.string().min(32)),
   RESEND_API_KEY: optional(z.string()),
   EMAIL_FROM: optional(z.string()),
   CRON_SECRET: optional(z.string().min(32)),
