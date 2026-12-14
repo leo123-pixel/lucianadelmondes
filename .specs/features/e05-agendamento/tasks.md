@@ -215,9 +215,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `timezone.test.ts`: virada das 20:00, processo em `UTC` e em `Asia/Tokyo`, "terça-feira, 14 de janeiro, às 10:00"
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `timezone.test.ts`: virada das 20:00, processo em `UTC` e em `Asia/Tokyo`, "terça-feira, 14 de janeiro, às 10:00"
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
