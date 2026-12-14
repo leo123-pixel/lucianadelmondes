@@ -235,9 +235,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C1 a C8 e C59 em `src/lib/booking/slots.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1 a C8 e C59 em `src/lib/booking/slots.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
