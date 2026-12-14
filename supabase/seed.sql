@@ -150,3 +150,32 @@ from (values
   ('beltone-boost-max-s', 'beltone/modelos/beltone-boost-max-s/03.webp', 'Beltone Boost Max S na cor areia', 3)
 ) as v (slug, storage_path, alt, sort_order)
 join public.hearing_aid_models m on m.slug = v.slug;
+
+-- Categorias do blog (AD-014): as 5 da tela mais "Tecnologia em aparelhos auditivos".
+insert into public.categories (name, slug, sort_order) values
+  ('Perda auditiva', 'perda-auditiva', 1),
+  ('Aparelhos auditivos', 'aparelhos-auditivos', 2),
+  ('Tecnologia em aparelhos auditivos', 'tecnologia-em-aparelhos-auditivos', 3),
+  ('Zumbido', 'zumbido', 4),
+  ('Saúde auditiva no trabalho', 'saude-auditiva-no-trabalho', 5),
+  ('Prevenção e proteção', 'prevencao-e-protecao', 6);
+
+-- Tipos de atendimento (Q33, AD-031). Teleconsulta é modalidade (AD-013), não tipo.
+-- Os 4 com duração aprovada são agendáveis online. Seleção e teste e manutenção e
+-- limpeza ficam só na agenda interna, com duração provisória, até a Luciana confirmar.
+insert into public.appointment_types
+  (name, slug, duration_minutes, allows_presential, allows_teleconsult, bookable_online, sort_order) values
+  ('Avaliação auditiva', 'avaliacao-auditiva', 40, true, true, true, 1),
+  ('Seleção e teste de aparelho', 'selecao-e-teste-de-aparelho', 60, true, false, false, 2),
+  ('Adaptação', 'adaptacao', 60, true, false, true, 3),
+  ('Retorno e ajuste', 'retorno-e-ajuste', 30, true, true, true, 4),
+  ('Manutenção e limpeza', 'manutencao-e-limpeza', 30, true, false, false, 5),
+  ('Tampão', 'tampao', 30, true, false, true, 6);
+
+-- Disponibilidade local (Q34, AD-031): segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00,
+-- no fuso America/Campo_Grande. Só para o E5 ter com o que testar: produção começa sem
+-- regra até a Luciana cadastrar o horário dela.
+insert into public.availability_rules (weekday, start_time, end_time)
+select d, t.inicio, t.fim
+from generate_series(1, 5) d,
+  (values ('08:00'::time, '12:00'::time), ('13:30'::time, '18:00'::time)) t (inicio, fim);

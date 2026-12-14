@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(4);
+select plan(5);
 
 -- C5 (AP-01 AC5): os 8 modelos do PRD, ativos, com rótulo, resumo e "Indicado para" da
 -- captura da vitrine, na ordem da captura; e os apps HearMax, Tinnitus Calmer e HearPlus.
@@ -51,6 +51,33 @@ select is(
   ),
   0::bigint,
   'every seed model has an official Beltone photo with alt text'
+);
+
+-- C45 (DB-08 AC1): categorias da AD-014, tipos de Q33 e regras locais de Q34.
+select is(
+  (select string_agg(slug, ',' order by sort_order) from public.categories)
+  || ' | ' ||
+  (select string_agg(slug || ':' || duration_minutes || ':'
+                     || case when allows_presential then 'p' else '' end
+                     || case when allows_teleconsult then 't' else '' end || ':'
+                     || case when bookable_online then 'online' else 'interno' end,
+                     ',' order by sort_order)
+     from public.appointment_types where is_active)
+  || ' | ' ||
+  (select string_agg(weekday || ' ' || to_char(start_time, 'HH24:MI') || '-'
+                     || to_char(end_time, 'HH24:MI'), ',' order by weekday, start_time)
+     from public.availability_rules)
+  || ' | ' || (select count(*) from public.hearing_aid_models)
+  || ' ' || (select count(*) from public.apps_accessories where kind = 'app'),
+  'perda-auditiva,aparelhos-auditivos,tecnologia-em-aparelhos-auditivos,zumbido,'
+  || 'saude-auditiva-no-trabalho,prevencao-e-protecao'
+  || ' | avaliacao-auditiva:40:pt:online,selecao-e-teste-de-aparelho:60:p:interno,'
+  || 'adaptacao:60:p:online,retorno-e-ajuste:30:pt:online,manutencao-e-limpeza:30:p:interno,'
+  || 'tampao:30:p:online'
+  || ' | 1 08:00-12:00,1 13:30-18:00,2 08:00-12:00,2 13:30-18:00,3 08:00-12:00,3 13:30-18:00,'
+  || '4 08:00-12:00,4 13:30-18:00,5 08:00-12:00,5 13:30-18:00'
+  || ' | 8 3',
+  'seed creates categories appointment types and local rules'
 );
 
 select * from finish();

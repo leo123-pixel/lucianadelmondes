@@ -346,10 +346,10 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C45 em `supabase/tests/0005_seed.test.sql` e C46 na suíte e2e
-- [ ] `pnpm db:types` roda e o build passa
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C45 em `supabase/tests/0005_seed.test.sql` e C46 na suíte e2e
+- [x] `pnpm db:types` roda e o build passa
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: Build
