@@ -17,3 +17,6 @@ export const BOOKING_FIELDS = {
   token: "token",
   honeypot: HONEYPOT_FIELD,
 } as const;
+
+/** Tipo que o cartão da landing de avaliação agenda, sempre presencial (BK-05). */
+export const TIPO_LANDING = "avaliacao-auditiva";

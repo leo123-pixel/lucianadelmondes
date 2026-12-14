@@ -4,7 +4,7 @@ import { type FormEvent, useCallback, useEffect, useRef, useState, useTransition
 import { Button } from "@/components/ui/button";
 import { submitBooking } from "@/lib/booking/actions";
 import type { BookingState, BookingSummary } from "@/lib/booking/book";
-import { BOOKING_FIELDS } from "@/lib/booking/fields";
+import { BOOKING_FIELDS, TIPO_LANDING } from "@/lib/booking/fields";
 import type { FreeDay } from "@/lib/booking/slots";
 import type { BookingFieldErrors, PatientInput } from "@/lib/booking/validate";
 import { UTM_KEYS } from "@/lib/leads/form";
@@ -20,8 +20,6 @@ export const CARTAO_COPY = {
   confirmar: "Confirmar agendamento",
 } as const;
 
-/** Tipo da landing: a avaliação auditiva, sempre presencial no cartão. */
-export const TIPO_LANDING = "avaliacao-auditiva";
 const DIAS_NO_CARTAO = 4;
 const VAZIO: PatientInput = { name: "", whatsapp: "", email: "", consent: false };
 
@@ -126,7 +124,7 @@ export function CartaoLanding({
       ) : (
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className="m-0 font-display text-[1.75rem] leading-tight font-normal text-(--color-text) uppercase">
+            <h2 className="m-0 font-display text-[1.75rem] leading-tight font-normal text-(--color-text) uppercase md:text-[1.625rem]">
               {CARTAO_COPY.titulo}
             </h2>
             <p className="m-0 font-ui text-[0.8125rem] tracking-[0.16em] text-(--color-text-muted) uppercase">

@@ -1,8 +1,24 @@
-import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
+import { CartaoLanding } from "@/components/booking/cartao-landing";
+import type { CargaHorarios } from "@/components/booking/horario-step";
 import { LandingDepoimento } from "@/components/landing/depoimento";
+import { enderecoLinha } from "@/components/site/com-settings";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/content/whatsapp";
+import { TIPO_LANDING } from "@/lib/booking/fields";
+import { getFreeTimes } from "@/lib/booking/free-times";
+import { serviceAgendaReader } from "@/lib/booking/repository";
+import { UTM_KEYS } from "@/lib/leads/form";
+import { getPublicSettings } from "@/lib/settings";
+
+export const instant = false;
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+/** Duração da avaliação quando o tipo não pôde ser lido (a da captura). */
+const DURACAO_PADRAO = 40;
 
 const MOTIVOS = [
   "24 anos de experiência em audiologia",
@@ -23,9 +39,35 @@ const conteudo = "mx-auto w-full max-w-[77.5rem]";
 
 /**
  * Landing da avaliação (PG-11), para o tráfego pago. Só leva ao agendamento, ao telefone
- * e à política de privacidade. O cartão de horário leva a /agendar até o seletor do E5 (Q18).
+ * e à política de privacidade. O cartão agenda a avaliação ali mesmo (BK-05), com os
+ * horários lidos no servidor e origem `landing-avaliacao`.
  */
-export default function LandingAvaliacao() {
+export default async function LandingAvaliacao({ searchParams }: { searchParams: SearchParams }) {
+  await connection();
+  const [query, settings] = await Promise.all([searchParams, getPublicSettings()]);
+  const whatsapp = whatsappHref(settings.whatsapp, DEFAULT_WHATSAPP_MESSAGE);
+
+  let carga: CargaHorarios;
+  let tipoNome = "Avaliação auditiva";
+  let duracao = DURACAO_PADRAO;
+  try {
+    const livres = await getFreeTimes(TIPO_LANDING, { reader: serviceAgendaReader() });
+    carga = { status: "pronto", days: livres.days };
+    if (livres.type) {
+      tipoNome = livres.type.name;
+      duracao = livres.type.durationMinutes;
+    }
+  } catch (error) {
+    console.error("landing: agenda indisponível", error);
+    carga = { status: "erro" };
+  }
+
+  const utm: Record<string, string> = {};
+  for (const key of UTM_KEYS) {
+    const value = query[key];
+    if (typeof value === "string" && value.trim()) utm[key] = value.trim().slice(0, 200);
+  }
+
   return (
     <>
       <section
@@ -73,34 +115,14 @@ export default function LandingAvaliacao() {
               ))}
             </ul>
           </div>
-          <Card tone="featured" flush className="gap-7 p-8 md:p-10">
-            <div data-agendamento="" className="flex flex-col gap-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="m-0 text-[1.75rem] leading-[1.2] md:text-[1.625rem]">
-                  Escolha um horário
-                </h2>
-                <p className="m-0 font-ui text-eyebrow tracking-[0.2em] text-muted uppercase">
-                  Avaliação · 40 min
-                </p>
-              </div>
-              <p className="m-0 text-body text-muted">
-                Veja os dias e horários livres na agenda da clínica e confirme com o seu nome e o
-                seu WhatsApp. Se precisar mudar, você reagenda sozinho pelo link do e-mail.
-              </p>
-              <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full">
-                Escolher dia e horário
-              </Button>
-              <div className="flex flex-col font-ui text-[0.8125rem] leading-relaxed text-muted">
-                <p className="m-0">Seus dados são usados apenas para o agendamento.</p>
-                <Link
-                  href="/privacidade"
-                  className="inline-flex min-h-11 items-center self-start underline underline-offset-4 hover:text-accent"
-                >
-                  Política de privacidade
-                </Link>
-              </div>
-            </div>
-          </Card>
+          <CartaoLanding
+            carga={carga}
+            tipoNome={tipoNome}
+            duracao={duracao}
+            endereco={enderecoLinha(settings)}
+            whatsappHref={whatsapp}
+            utm={utm}
+          />
         </div>
       </section>
 

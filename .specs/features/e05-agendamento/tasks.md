@@ -619,10 +619,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Constrói `.specs/features/e05-agendamento/captures/landing.png`; foto `.specs/features/e05-agendamento/captures/landing.running.png` numa janela de 1440 por 1877
-- [ ] Cobre C38 a C42 em `e2e/landing.spec.ts`
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Constrói `.specs/features/e05-agendamento/captures/landing.png`; foto `.specs/features/e05-agendamento/captures/landing.running.png` numa janela de 1440 por 1877
+- [x] Cobre C38 a C42 em `e2e/landing.spec.ts`
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Build

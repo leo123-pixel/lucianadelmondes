@@ -123,7 +123,8 @@ export function HorarioStep({
                 key={d.date}
                 type="button"
                 aria-pressed={marcado}
-                aria-label={c.label}
+                // O nome começa pelo texto visível (WCAG 2.5.3) e segue com a data por extenso.
+                aria-label={`${c.weekday.toLowerCase()} ${c.day}, ${c.label}`}
                 onClick={() => onDia(d.date)}
                 className={cx(
                   chip,
@@ -134,10 +135,14 @@ export function HorarioStep({
                 <span aria-hidden="true" className="text-[0.75rem] tracking-[0.2em]">
                   {c.weekday}
                 </span>
+                {/* O espaço separa "TER" e "14" no texto visível que o nome acessível repete. */}{" "}
                 <span
                   aria-hidden="true"
                   className={cx(
-                    "font-body text-[1.5rem] leading-none",
+                    // Na grade do cartão da landing, o número vem em Jost, como na captura.
+                    grade
+                      ? "font-ui text-[1.375rem] leading-none"
+                      : "font-body text-[1.5rem] leading-none",
                     marcado ? "text-(--color-accent-text)" : "text-(--color-text)",
                   )}
                 >
@@ -163,7 +168,8 @@ export function HorarioStep({
                   onClick={() => onHorario(t)}
                   className={cx(
                     chip,
-                    "px-5 text-[1.125rem] tracking-[0.08em]",
+                    "px-5 text-[1.125rem]",
+                    !grade && "tracking-[0.08em]",
                     marcado ? horaEscolhida : livre,
                   )}
                 >

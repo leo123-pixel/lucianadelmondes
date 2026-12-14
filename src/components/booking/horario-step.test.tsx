@@ -45,8 +45,8 @@ describe("time step", () => {
     const dias = within(screen.getByRole("group", { name: "Dias com horário livre" })).getAllByRole(
       "button",
     );
-    expect(dias.map((b) => b.textContent)).toEqual(["TER14", "QUA15"]);
-    expect(dias[0]).toHaveAccessibleName("terça-feira, 14 de janeiro");
+    expect(dias.map((b) => b.textContent)).toEqual(["TER 14", "QUA 15"]);
+    expect(dias[0]).toHaveAccessibleName("ter 14, terça-feira, 14 de janeiro");
     expect(dias[0]).toHaveAttribute("aria-pressed", "true");
     const horarios = within(
       screen.getByRole("group", { name: "Horários de terça-feira, 14 de janeiro" }),
@@ -57,7 +57,7 @@ describe("time step", () => {
   it("picking a day shows its times and picking a time selects that instant", async () => {
     const user = userEvent.setup();
     render(<Controlado carga={{ status: "pronto", days: DIAS }} />);
-    await user.click(screen.getByRole("button", { name: "quarta-feira, 15 de janeiro" }));
+    await user.click(screen.getByRole("button", { name: "qua 15, quarta-feira, 15 de janeiro" }));
     const grupo = screen.getByRole("group", { name: "Horários de quarta-feira, 15 de janeiro" });
     const [hora] = within(grupo).getAllByRole("button");
     expect(hora).toHaveTextContent("14:30");

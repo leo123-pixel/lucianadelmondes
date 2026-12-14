@@ -66,7 +66,7 @@ describe("landing card", () => {
       screen.getByRole("heading", { level: 2, name: "Escolha um horário" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Avaliação · 40 min")).toBeInTheDocument();
-    expect(dias().map((b) => b.textContent)).toEqual(["TER14", "QUA15", "QUI16", "SEX17"]);
+    expect(dias().map((b) => b.textContent)).toEqual(["TER 14", "QUA 15", "QUI 16", "SEX 17"]);
     expect(horarios().map((b) => b.textContent)).toEqual(["08:30", "10:00", "14:30"]);
     expect(screen.getByRole("link", { name: /Ver outros dias/ })).toHaveAttribute(
       "href",
@@ -81,7 +81,7 @@ describe("landing card", () => {
   it("picking a day shows that day's times", async () => {
     const user = userEvent.setup();
     montar();
-    await user.click(screen.getByRole("button", { name: "quinta-feira, 16 de janeiro" }));
+    await user.click(screen.getByRole("button", { name: "qui 16, quinta-feira, 16 de janeiro" }));
     expect(
       screen.getByRole("group", { name: "Horários de quinta-feira, 16 de janeiro" }),
     ).toBeInTheDocument();
@@ -177,7 +177,7 @@ describe("landing card", () => {
     await preencher(user);
     await user.click(screen.getByRole("button", { name: "Confirmar agendamento" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(TOMADO));
-    expect(dias().map((b) => b.textContent)).toEqual(["QUA15"]);
+    expect(dias().map((b) => b.textContent)).toEqual(["QUA 15"]);
     expect(horarios().map((b) => b.textContent)).toEqual(["15:00"]);
     expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Maria");
     expect(screen.getByRole("textbox", { name: "E-mail" })).toHaveValue("maria@example.com");

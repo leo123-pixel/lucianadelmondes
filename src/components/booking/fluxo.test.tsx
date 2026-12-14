@@ -191,7 +191,7 @@ describe("booking flow", () => {
     await screen.findByRole("button", { name: "09:00" });
     // Nenhum horário escolhido: só o primeiro dia aparece marcado.
     expect(screen.queryAllByRole("button", { pressed: true }).map((b) => b.textContent)).toEqual([
-      "TER14",
+      "TER 14",
     ]);
     await user.click(continuar());
     expect(atual()).toBe(3);
@@ -270,7 +270,9 @@ describe("booking flow", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Este horário acabou de ser reservado. Escolha outro, por favor.",
     );
-    expect(screen.getByRole("button", { name: "quinta-feira, 16 de janeiro" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "qui 16, quinta-feira, 16 de janeiro" }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "09:00" })).toBeNull();
     await user.click(screen.getByRole("button", { name: "11:00" }));
     await user.click(continuar());

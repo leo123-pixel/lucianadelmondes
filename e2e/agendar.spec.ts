@@ -24,6 +24,9 @@ async function enderecoDaClinica() {
   return `${s.address_street}, ${s.address_number}, ${s.address_district}, ${s.address_city}/${s.address_state}`;
 }
 
+/** A data por extenso no nome de um botão de dia ("ter 15, terça-feira, 15 de dezembro"). */
+const dataDoDia = (nome: string) => nome.slice(nome.indexOf(", ") + 2);
+
 const sortear = <T>(lista: T[]) => lista[Math.floor(Math.random() * lista.length)] as T;
 
 /** Escolhe um dia e um horário ao acaso no passo 3 e devolve o instante e o texto. */
@@ -36,7 +39,7 @@ async function escolherHorario(page: Page) {
   const hora = sortear(await horarios.all());
   const texto = (await hora.textContent()) ?? "";
   await hora.click();
-  return { diaLabel: (await dia.getAttribute("aria-label")) ?? "", hora: texto };
+  return { diaLabel: dataDoDia((await dia.getAttribute("aria-label")) ?? ""), hora: texto };
 }
 
 /** O instante de um horário mostrado, lido na API. */
@@ -149,7 +152,7 @@ test.describe("agendar", () => {
     await page.getByRole("button", { name: "Continuar" }).click();
     const dias = page.getByRole("group", { name: "Dias com horário livre" }).getByRole("button");
     await expect(dias).toHaveCount(corpo.days.length);
-    await expect(dias.first()).toHaveText(/^[A-ZÇ]{3}\d{1,2}$/);
+    await expect(dias.first()).toHaveText(/^[A-ZÇÁ]{3} \d{1,2}$/);
     const horarios = page.getByRole("group", { name: /^Horários de / }).getByRole("button");
     await expect(horarios).toHaveText(primeiro.times.map((t) => formatTime(t)));
   });
@@ -197,8 +200,9 @@ test.describe("agendar", () => {
           .getByRole("group", { name: "Dias com horário livre" })
           .getByRole("button");
         await expect(dias.first()).toBeVisible();
-        const diaLabel = (await sortear(await dias.all()).getAttribute("aria-label")) ?? "";
-        await tabAte(page, diaLabel);
+        const diaNome = (await sortear(await dias.all()).getAttribute("aria-label")) ?? "";
+        const diaLabel = dataDoDia(diaNome);
+        await tabAte(page, diaNome);
         await page.keyboard.press("Enter");
         const horarios = page
           .getByRole("group", { name: `Horários de ${diaLabel}` })
