@@ -295,9 +295,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C29 (unidade) em `src/lib/booking/validate.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C29 (unidade) em `src/lib/booking/validate.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
