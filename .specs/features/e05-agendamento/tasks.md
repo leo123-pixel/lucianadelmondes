@@ -315,9 +315,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C30, C31, C33, C34 (unidade), C35 e C37 em `src/lib/booking/book.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C30, C31, C33, C34 (unidade), C35 e C37 em `src/lib/booking/book.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
