@@ -23,7 +23,10 @@ const DEADLINE_MESSAGE =
 const EXPIRED_MESSAGE = "Este link não vale mais. Fale com a clínica pelo WhatsApp.";
 const INVALID_MESSAGE = "Este link não é válido. Fale com a clínica pelo WhatsApp.";
 
-function row(over: Partial<TokenRow> = {}, appointment: Partial<TokenRow["appointment"]> = {}): TokenRow {
+function row(
+  over: Partial<TokenRow> = {},
+  appointment: Partial<TokenRow["appointment"]> = {},
+): TokenRow {
   return {
     purpose: "reschedule",
     expiresAt: STARTS,
@@ -55,7 +58,14 @@ function setup(tokenRow: TokenRow | null, dbStatus: LinkDbStatus = "ok") {
   const freeTimes = vi.fn(async (_slug: string) => freeDays);
   const onRescheduled = vi.fn(async () => {});
   const onCancelled = vi.fn(async () => {});
-  const deps: LinkDeps = { repo, secret: SECRET, now: () => NOW, freeTimes, onRescheduled, onCancelled };
+  const deps: LinkDeps = {
+    repo,
+    secret: SECRET,
+    now: () => NOW,
+    freeTimes,
+    onRescheduled,
+    onCancelled,
+  };
   return { token, hash, repo, freeTimes, onRescheduled, onCancelled, deps };
 }
 
@@ -133,7 +143,9 @@ describe("booking link", () => {
       const r = setup(row({ purpose, expiresAt: starts }, { startsAt: starts }));
       expect(await readBookingLink(r.token, r.deps)).toEqual({ kind: "deadline", hours: 24 });
       const action =
-        purpose === "cancel" ? await cancelByLink(r.token, r.deps) : await rescheduleByLink(r.token, NEW_START, r.deps);
+        purpose === "cancel"
+          ? await cancelByLink(r.token, r.deps)
+          : await rescheduleByLink(r.token, NEW_START, r.deps);
       expect(action).toEqual({ status: "deadline", message: DEADLINE_MESSAGE });
       expect(r.repo.reschedule).not.toHaveBeenCalled();
       expect(r.repo.cancel).not.toHaveBeenCalled();
@@ -184,7 +196,10 @@ describe("booking link", () => {
     expect(r.repo.reschedule).not.toHaveBeenCalled();
 
     const t = setup(row(), "taken");
-    const fresh: FreeTimes = { type: null, days: [{ date: "2031-03-18", times: ["2031-03-18T13:00:00.000Z"] }] };
+    const fresh: FreeTimes = {
+      type: null,
+      days: [{ date: "2031-03-18", times: ["2031-03-18T13:00:00.000Z"] }],
+    };
     t.freeTimes.mockResolvedValueOnce({
       type: null,
       days: [{ date: "2031-03-17", times: [NEW_START] }],
@@ -201,9 +216,15 @@ describe("booking link", () => {
 
   it("a token of the other purpose does nothing", async () => {
     const r = setup(row({ purpose: "cancel" }));
-    expect(await rescheduleByLink(r.token, NEW_START, r.deps)).toEqual({ status: "invalid", message: INVALID_MESSAGE });
+    expect(await rescheduleByLink(r.token, NEW_START, r.deps)).toEqual({
+      status: "invalid",
+      message: INVALID_MESSAGE,
+    });
     const c = setup(row({ purpose: "reschedule" }));
-    expect(await cancelByLink(c.token, c.deps)).toEqual({ status: "invalid", message: INVALID_MESSAGE });
+    expect(await cancelByLink(c.token, c.deps)).toEqual({
+      status: "invalid",
+      message: INVALID_MESSAGE,
+    });
     expect(r.repo.reschedule).not.toHaveBeenCalled();
     expect(c.repo.cancel).not.toHaveBeenCalled();
   });
@@ -215,14 +236,20 @@ describe("booking link", () => {
     expect(r.onCancelled).toHaveBeenCalledTimes(1);
 
     const used = setup(row({ purpose: "cancel" }), "expired");
-    expect(await cancelByLink(used.token, used.deps)).toEqual({ status: "expired", message: EXPIRED_MESSAGE });
+    expect(await cancelByLink(used.token, used.deps)).toEqual({
+      status: "expired",
+      message: EXPIRED_MESSAGE,
+    });
   });
 
   it("a database failure answers the error", async () => {
     const r = setup(row({ purpose: "cancel" }));
     r.repo.cancel.mockRejectedValueOnce(new Error("timeout"));
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(await cancelByLink(r.token, r.deps)).toEqual({ status: "error", message: BOOKING_COPY.error });
+    expect(await cancelByLink(r.token, r.deps)).toEqual({
+      status: "error",
+      message: BOOKING_COPY.error,
+    });
     const t = setup(row());
     t.repo.tokenByHash.mockRejectedValueOnce(new Error("timeout"));
     expect(await rescheduleByLink(t.token, NEW_START, t.deps)).toEqual({

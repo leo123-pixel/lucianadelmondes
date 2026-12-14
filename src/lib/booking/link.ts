@@ -39,7 +39,12 @@ export type LinkDbStatus = "ok" | "taken" | "invalid" | "expired" | "deadline";
 export type LinkRepository = {
   tokenByHash(hash: string): Promise<TokenRow | null>;
   deadlineHours(): Promise<number>;
-  reschedule(hash: string, startsAt: string, rescheduleHash: string, cancelHash: string): Promise<LinkDbStatus>;
+  reschedule(
+    hash: string,
+    startsAt: string,
+    rescheduleHash: string,
+    cancelHash: string,
+  ): Promise<LinkDbStatus>;
   cancel(hash: string): Promise<LinkDbStatus>;
 };
 
@@ -76,7 +81,11 @@ export async function readBookingLink(token: string, deps: LinkDeps): Promise<Li
   if (!row) return { kind: "invalid" };
 
   const now = (deps.now ?? (() => new Date()))().getTime();
-  if (row.usedAt || new Date(row.expiresAt).getTime() <= now || row.appointment.status === "cancelado") {
+  if (
+    row.usedAt ||
+    new Date(row.expiresAt).getTime() <= now ||
+    row.appointment.status === "cancelado"
+  ) {
     return { kind: "expired" };
   }
   const hours = await deps.repo.deadlineHours();
@@ -94,8 +103,12 @@ function refusal(view: LinkView): LinkActionState {
   return { status: "invalid", message: LINK_COPY.invalid };
 }
 
-async function fromDb(status: Exclude<LinkDbStatus, "ok" | "taken">, deps: LinkDeps): Promise<LinkActionState> {
-  if (status === "deadline") return { status: "deadline", message: deadlineMessage(await deps.repo.deadlineHours()) };
+async function fromDb(
+  status: Exclude<LinkDbStatus, "ok" | "taken">,
+  deps: LinkDeps,
+): Promise<LinkActionState> {
+  if (status === "deadline")
+    return { status: "deadline", message: deadlineMessage(await deps.repo.deadlineHours()) };
   if (status === "expired") return { status: "expired", message: LINK_COPY.expired };
   return { status: "invalid", message: LINK_COPY.invalid };
 }
@@ -106,7 +119,11 @@ const sameInstant = (a: string, b: string) => {
 };
 
 /** Muda o horário pelo link de reagendar; o novo horário tem de estar entre os livres. */
-export async function rescheduleByLink(token: string, startsAt: string, deps: LinkDeps): Promise<LinkActionState> {
+export async function rescheduleByLink(
+  token: string,
+  startsAt: string,
+  deps: LinkDeps,
+): Promise<LinkActionState> {
   try {
     const view = await readBookingLink(token, deps);
     if (view.kind !== "reschedule") return refusal(view);
