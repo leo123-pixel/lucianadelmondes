@@ -17,12 +17,27 @@ export type CardModeloProps = {
   indicadoPara?: string;
   /** Foto oficial Beltone do kit autorizado (AD-028). Sem ela, o marcador entre colchetes. */
   foto?: FotoModelo;
+  /** Na landing, o cartão não leva a outra página (AP-06, AC 4): sem link e sem "Quero conhecer". */
+  comLink?: boolean;
 };
 
 /** Cartão da vitrine de aparelhos. O cartão inteiro leva à página do modelo. */
-export function CardModelo({ slug, nome, rotulo, resumo, indicadoPara, foto }: CardModeloProps) {
+export function CardModelo({
+  slug,
+  nome,
+  rotulo,
+  resumo,
+  indicadoPara,
+  foto,
+  comLink = true,
+}: CardModeloProps) {
   return (
-    <Card tone="dark" flush goldBorder href={`/aparelhos-auditivos/${slug}`}>
+    <Card
+      tone="dark"
+      flush
+      goldBorder
+      {...(comLink ? { href: `/aparelhos-auditivos/${slug}` } : {})}
+    >
       {/* As fotos do kit têm fundo branco: o painel é branco para não recortar o produto (AD-028). */}
       <div
         className={`relative flex aspect-4/3 items-center justify-center p-6 text-center ${
@@ -62,15 +77,20 @@ export function CardModelo({ slug, nome, rotulo, resumo, indicadoPara, foto }: C
             Indicado para: {indicadoPara}
           </p>
         )}
-        <span className="font-ui text-ui tracking-[0.2em] text-accent uppercase" data-cta-modelo="">
-          Quero conhecer{" "}
+        {comLink && (
           <span
-            aria-hidden="true"
-            className="inline-block transition-transform group-hover:translate-x-1"
+            className="font-ui text-ui tracking-[0.2em] text-accent uppercase"
+            data-cta-modelo=""
           >
-            →
+            Quero conhecer{" "}
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform group-hover:translate-x-1"
+            >
+              →
+            </span>
           </span>
-        </span>
+        )}
       </div>
     </Card>
   );

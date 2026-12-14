@@ -16,7 +16,7 @@ describe("card modelo", () => {
     expectTypeOf<CardModeloProps>().not.toHaveProperty("valor");
     // As chaves aceitas são exatamente estas.
     expectTypeOf<keyof CardModeloProps>().toEqualTypeOf<
-      "slug" | "nome" | "rotulo" | "resumo" | "indicadoPara" | "foto"
+      "slug" | "nome" | "rotulo" | "resumo" | "indicadoPara" | "foto" | "comLink"
     >();
     // @ts-expect-error: preço não é uma prop do cartão.
     render(<CardModelo {...envision} preco={4990} />);
@@ -30,6 +30,13 @@ describe("card modelo", () => {
     expect(link).toContainElement(screen.getByRole("heading", { name: "Beltone Envision" }));
     expect(link).toHaveTextContent("Lançamento");
     expect(link).toHaveTextContent("[Foto oficial Beltone Envision]");
+  });
+
+  it("without link renders no link and no quero conhecer", () => {
+    render(<CardModelo {...envision} comLink={false} />);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByText(/Quero conhecer/)).toBeNull();
+    expect(screen.getByRole("heading", { name: "Beltone Envision" })).toBeVisible();
   });
 
   it("shows indicado para when there is one and nothing otherwise", () => {

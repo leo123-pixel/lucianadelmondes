@@ -18,6 +18,7 @@ const PAGES = [
   "/contato",
   "/privacidade",
   "/lp/avaliacao-auditiva",
+  "/lp/aparelhos-auditivos",
   "/design-system",
 ];
 const VIEWPORTS = [

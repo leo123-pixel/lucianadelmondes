@@ -747,9 +747,9 @@ T31
 
 **Done when**:
 
-- [ ] Cobre C38, C40, C41, C42 em `e2e/landing-aparelhos.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C38, C40, C41, C42 em `e2e/landing-aparelhos.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
