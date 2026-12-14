@@ -457,9 +457,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `modalidade-step.test.tsx`: as 2 opções com os textos; escolha por teclado; Voltar
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `modalidade-step.test.tsx`: as 2 opções com os textos; escolha por teclado; Voltar
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
