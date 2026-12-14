@@ -417,9 +417,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `passos.test.tsx`: passo atual com `aria-current="step"`; passos feitos marcados; passo 2 feito quando pulado
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `passos.test.tsx`: passo atual com `aria-current="step"`; passos feitos marcados; passo 2 feito quando pulado
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
