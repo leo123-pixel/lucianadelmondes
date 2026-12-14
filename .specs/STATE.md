@@ -258,6 +258,14 @@
 - **Date**: 2026-12-14
 - **Status**: active
 
+### AD-033 · active
+- **Decision**: O E5 segue as 5 recomendações do spec. Q36: o agendamento feito pelo site nasce `confirmado`. Q37: o cartão da landing de avaliação pede nome, WhatsApp e e-mail e tem a caixa de aceite da política, como o passo 4 de `/agendar`. Q38: a agenda online abre os próximos 30 dias, num campo novo `settings.booking_horizon_days` (padrão 30); o cartão da landing mostra os 4 próximos dias com horário livre e ganha o link "Ver outros dias" para `/agendar?tipo=avaliacao-auditiva`. Q39: a confirmação de teleconsulta diz "Antes do horário, a clínica envia pelo WhatsApp o link da chamada." Q40: os tipos seguem a captura: "Adaptação de aparelho", "Retorno e acompanhamento" e "Tampão sob medida", com as descrições da tela.
+- **Reason**: Perguntas Q36 a Q40 do spec do E5. Resposta do usuário em 2026-12-14, por mensagem de outra sessão dele, autorizada por ele: "Leonardo aceita as 5 recomendações do spec do E5 e aprova o spec. Pode seguir."
+- **Trade-off**: O cartão da landing fica com dois campos a mais que a captura; a clínica não revisa o agendamento antes de ele valer; a promessa do link de teleconsulta vira rotina da clínica.
+- **Scope**: e05-agendamento, e06, e08.
+- **Date**: 2026-12-14
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e04-modelo-de-dados` fechado em 2026-12-14; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)

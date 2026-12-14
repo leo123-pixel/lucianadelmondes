@@ -1,6 +1,6 @@
 # E5 Agendamento público Specification
 
-**Approved**: pendente
+**Approved**: 2026-12-14 - user: "Leonardo aceita as 5 recomendações do spec do E5 e aprova o spec. Pode seguir."
 
 ## Problem Statement
 
@@ -33,11 +33,11 @@ Todo "Agende sua avaliação auditiva" do site leva a `/agendar`, que hoje respo
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Q36 · Status do agendamento feito pelo site: o fluxo termina em "Confirmação", e a tabela tem `pendente` e `confirmado` | Nasce `confirmado`. Alternativa: nascer `pendente` e a clínica confirmar no admin (E8) | Os horários saem da agenda da própria clínica, e a tela promete confirmação na hora; `pendente` deixaria o paciente sem saber se vai | n |
-| Q37 · Dados no cartão da landing: a captura pede só nome e WhatsApp e diz "Ao confirmar, você concorda com a Política de privacidade"; o PRD pede nome, WhatsApp, e-mail e aceite da política, e os links de reagendar e cancelar vão por e-mail | O cartão da landing pede também o e-mail e tem a caixa de aceite, como o passo 4 de `/agendar` e o formulário de lead do E3. Alternativa: seguir a captura, sem e-mail (sem confirmação nem link de reagendar para quem marca pela landing) e com aceite só pelo texto | A própria landing promete "Reagende sozinho, pelo link do e-mail", e a LGPD pede aceite explícito (RF-10) | n |
-| Q38 · Até quando o paciente agenda: nada define quantos dias à frente a agenda abre; o cartão da landing desenha 4 dias | A agenda online abre os próximos 30 dias, num campo novo de `settings` (`booking_horizon_days`, padrão 30) que o admin muda no E8. O cartão da landing mostra os 4 próximos dias com horário livre e ganha o link "Ver outros dias", que leva a `/agendar` com a avaliação escolhida | 30 dias cobre a maioria das marcações sem prender a agenda; sem o link, quem não pode nesses 4 dias sai da landing sem saída | n |
-| Q39 · Teleconsulta: nenhuma fonte diz como o paciente recebe o acesso à chamada | A confirmação de teleconsulta diz "Antes do horário, a clínica envia pelo WhatsApp o link da chamada." | É o canal que a clínica já usa; o texto vai para a revisão da Luciana com os demais | n |
-| Q40 · Nomes e descrições dos tipos: a captura escreve "Adaptação de aparelho", "Retorno e acompanhamento" e "Tampão sob medida", com uma linha de descrição em cada um; o seed do E4 usa os nomes do PRD ("Adaptação", "Retorno e ajuste", "Tampão") e não tem descrição | Seguir a captura: o seed passa a usar os 3 nomes e as 4 descrições da captura ("Conversa, exames e resultado explicado", "Seleção, ajuste e orientação de uso", "Para quem já é paciente", "Natação, EPI ou pós-cirúrgico") | A captura é a tela aprovada; os nomes do PRD continuam valendo no admin para os 2 tipos internos | n |
+| Q36 · Status do agendamento feito pelo site: o fluxo termina em "Confirmação", e a tabela tem `pendente` e `confirmado` | Nasce `confirmado`. Alternativa: nascer `pendente` e a clínica confirmar no admin (E8) | Os horários saem da agenda da própria clínica, e a tela promete confirmação na hora; `pendente` deixaria o paciente sem saber se vai | y (AD-033) |
+| Q37 · Dados no cartão da landing: a captura pede só nome e WhatsApp e diz "Ao confirmar, você concorda com a Política de privacidade"; o PRD pede nome, WhatsApp, e-mail e aceite da política, e os links de reagendar e cancelar vão por e-mail | O cartão da landing pede também o e-mail e tem a caixa de aceite, como o passo 4 de `/agendar` e o formulário de lead do E3. Alternativa: seguir a captura, sem e-mail (sem confirmação nem link de reagendar para quem marca pela landing) e com aceite só pelo texto | A própria landing promete "Reagende sozinho, pelo link do e-mail", e a LGPD pede aceite explícito (RF-10) | y (AD-033) |
+| Q38 · Até quando o paciente agenda: nada define quantos dias à frente a agenda abre; o cartão da landing desenha 4 dias | A agenda online abre os próximos 30 dias, num campo novo de `settings` (`booking_horizon_days`, padrão 30) que o admin muda no E8. O cartão da landing mostra os 4 próximos dias com horário livre e ganha o link "Ver outros dias", que leva a `/agendar` com a avaliação escolhida | 30 dias cobre a maioria das marcações sem prender a agenda; sem o link, quem não pode nesses 4 dias sai da landing sem saída | y (AD-033) |
+| Q39 · Teleconsulta: nenhuma fonte diz como o paciente recebe o acesso à chamada | A confirmação de teleconsulta diz "Antes do horário, a clínica envia pelo WhatsApp o link da chamada." | É o canal que a clínica já usa; o texto vai para a revisão da Luciana com os demais | y (AD-033) |
+| Q40 · Nomes e descrições dos tipos: a captura escreve "Adaptação de aparelho", "Retorno e acompanhamento" e "Tampão sob medida", com uma linha de descrição em cada um; o seed do E4 usa os nomes do PRD ("Adaptação", "Retorno e ajuste", "Tampão") e não tem descrição | Seguir a captura: o seed passa a usar os 3 nomes e as 4 descrições da captura ("Conversa, exames e resultado explicado", "Seleção, ajuste e orientação de uso", "Para quem já é paciente", "Natação, EPI ou pós-cirúrgico") | A captura é a tela aprovada; os nomes do PRD continuam valendo no admin para os 2 tipos internos | y (AD-033) |
 | Fuso e virada de dia | Toda conta de dia, semana e hora usa `America/Campo_Grande`, que não tem horário de verão desde 2019 (UTC-4); "hoje" é a data local de Campo Grande, mesmo quando em UTC já é o dia seguinte | AD-004 | y (AD-004) |
 | Grade de horários | Os horários começam no início de cada faixa da regra e andam de `slot_step_minutes` (30) em 30; um horário só entra se o atendimento inteiro, com a folga do tipo (`duration_minutes + buffer_minutes`), cabe na faixa | Q34 (AD-031) | y (AD-031) |
 | Ocupação de um agendamento | `ends_at` grava o início mais a duração mais a folga do tipo, de modo que a trava do banco (AD-005) já cobre a folga | Uma regra só, no banco e no motor | y (padrão técnico) |
@@ -56,7 +56,7 @@ Todo "Agende sua avaliação auditiva" do site leva a `/agendar`, que hoje respo
 | Textos sem captura (passos 2 a 5, mensagens de erro, páginas do link) | Os textos dos critérios abaixo, redigidos para a Luciana revisar | Regra de Q25 (AD-024) | y (AD-024) |
 | Durações e horário da clínica | Seed local como no E4; em produção a agenda começa sem regra e `/agendar` mostra a mensagem de agenda sem horários até a Luciana cadastrar o horário dela | Q34 (AD-031) | y (AD-031) |
 
-**Open questions:** Q36 a Q40 acima, aguardando o usuário.
+**Open questions:** none - Q36 a Q40 respondidas em 2026-12-14 ("Leonardo aceita as 5 recomendações do spec do E5 e aprova o spec. Pode seguir."), registradas em AD-033.
 
 ---
 
