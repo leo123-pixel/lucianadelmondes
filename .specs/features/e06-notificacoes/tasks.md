@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/e06-notificacoes/design.md`
-**Status**: Draft
-**Approved**: pending
+**Status**: Approved
+**Approved**: 2026-12-14 - user: "Aprovar design e tarefas" (resposta a "Aprova o design (abordagem A), as 20 tarefas e as 2 mudanças de texto do spec?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run unit**: `pnpm exec vitest run --reporter=verbose`
@@ -702,7 +702,7 @@ Proof: run e2e | ✓ emails lead sent twice leaves one clinic notice
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:** design abordagem A, as 20 tarefas e as 2 mudanças de texto do spec aprovados em 2026-12-14 ("Aprovar design e tarefas", AD-035)
 **Dispatched:** none
 **Walked:** none - nenhuma tela do E6 tem captura; os e-mails são lidos no Mailpit pelo e2e
 

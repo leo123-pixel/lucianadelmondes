@@ -38,7 +38,7 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 | Q43 · Aviso à clínica: o plano (E6-06) pede aviso de novo agendamento; reagendar e cancelar pelo link acontecem sem a clínica saber | A clínica recebe aviso dos três: novo agendamento, reagendamento (com o horário antigo e o novo) e cancelamento. Alternativa: só o novo agendamento | A recepção precisa saber que um horário vagou ou mudou para não esperar o paciente na hora antiga | y (AD-034) |
 | Q44 · "Endereço e mapa" e "adicionar à agenda" (PRD, fluxo do paciente, passo 5) | O e-mail presencial traz o endereço e o link "Ver no mapa" (Google Maps pelo endereço, sem chave de API); o `.ics` vai anexado à confirmação e ao reagendamento. Alternativas: imagem de mapa (exige conta e chave de API de mapas) e uma rota de download do `.ics` | Funciona em todo cliente de e-mail sem conta nova; o anexo abre no calendário do celular e do computador | y (AD-034) |
 | Textos dos e-mails (sem captura) | Os assuntos e frases dos critérios abaixo, redigidos para a Luciana revisar | Regra de Q25 (AD-024) | y (AD-024) |
-| Envio | Um módulo de envio com duas saídas: a API da Resend quando `RESEND_API_KEY` e `EMAIL_FROM` existem; localmente e nos testes, SMTP para o Mailpit do Supabase local, de onde o e2e lê o e-mail. Sem nenhuma das duas configurada, o envio conta como falha (Q41) | A Resend é a escolha do projeto (AD-001); o Mailpit já roda no Supabase local e deixa o teste ler o e-mail de verdade | y (padrão técnico) |
+| Envio | Um módulo de envio com duas saídas: a API da Resend quando `RESEND_API_KEY` e `EMAIL_FROM` existem; localmente e nos testes, a API HTTP de envio do Mailpit do Supabase local (era SMTP; mudado no design, AD-035), de onde o e2e lê o e-mail. Sem nenhuma das duas configurada, o envio conta como falha (Q41) | A Resend é a escolha do projeto (AD-001); o Mailpit já roda no Supabase local e deixa o teste ler o e-mail de verdade | y (padrão técnico) |
 | Remetente e resposta | De `EMAIL_FROM` (em produção, um endereço do domínio da clínica); resposta para `settings.email` | O paciente que responde fala com a clínica | y (padrão técnico) |
 | Quando cada e-mail sai | Na mesma ação do servidor que gravou, depois de o banco confirmar, porque só ela tem os tokens em texto; a falha do envio não desfaz a gravação | O banco guarda só o hash dos tokens (E5) | y (padrão técnico) |
 | Formato | Cada e-mail tem uma versão HTML e uma em texto puro, `lang="pt-BR"`, texto de leitura com 18 px, contraste AA, ouro nunca como texto sobre fundo claro; títulos em serifada caixa alta com fonte de reserva, porque Cinzel não carrega em todo cliente | Regras da marca e de acessibilidade do projeto, levadas ao e-mail | y (padrão técnico) |
@@ -50,7 +50,7 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 | Dados pessoais | E-mail ao paciente só com nome, atendimento, modalidade, data e endereço; aviso à clínica com nome, WhatsApp, e-mail, atendimento, origem, UTM e modelo; nenhum dado clínico; o log do servidor guarda tipo de e-mail, id e resultado, nunca nome, e-mail ou WhatsApp | LGPD e AG-08 | y (padrão técnico) |
 | Lead repetido | O aviso de lead sai só quando o lead é gravado; o envio repetido que o E3 trata como duplicado não gera aviso | Mesma regra de duplicidade do E3 | y (padrão técnico) |
 
-**Open questions:** none - Q41 a Q44 respondidas em 2026-12-14 ("Aceitar e aprovar", à pergunta "Aceita as 4 recomendações (Q41 a Q44) e aprova o spec do E6?"), registradas na AD-034.
+**Open questions:** none - Q41 a Q44 respondidas em 2026-12-14 ("Aceitar e aprovar", à pergunta "Aceita as 4 recomendações (Q41 a Q44) e aprova o spec do E6?"), registradas na AD-034. Duas mudanças de texto vindas do design (NT-01 AC 2 e o assunto do lead sem modelo em NT-05 AC 4) aprovadas em 2026-12-14 ("Aprovar design e tarefas"), registradas na AD-035.
 
 ---
 
@@ -65,7 +65,7 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 **Acceptance Criteria**:
 
 1. WHEN `RESEND_API_KEY` and `EMAIL_FROM` are set THEN the sending module SHALL send through the Resend API.
-2. WHILE running in development or tests without `RESEND_API_KEY` the sending module SHALL send by SMTP to the local Mailpit.
+2. WHILE running in development or tests without `RESEND_API_KEY` the sending module SHALL send through the local Mailpit send API (`MAILPIT_URL`).
 3. Every e-mail SHALL have an HTML part with `lang="pt-BR"` and a plain-text part with the same information.
 4. Every e-mail to a patient SHALL show the text logotype "PLENITUDE" and "CENTRO AUDITIVO", and end with the clinic address, the WhatsApp (67) 99127-2015 as a link, the landline as a link and the line "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga", all read from `settings`.
 5. Every e-mail SHALL be sent from `EMAIL_FROM` with reply-to `settings.email`.
@@ -144,7 +144,7 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 1. WHEN a booking from the site is saved THEN the system SHALL send one e-mail to `settings.notification_email` with the subject "Novo agendamento: <type name>, <long date and time>" and the patient's name, WhatsApp and e-mail, the modality, the source, the UTM values and the interest model name when there is one.
 2. WHEN a reschedule by link succeeds THEN the system SHALL send one e-mail to `settings.notification_email` with the subject "Agendamento remarcado: <type name>, <new long date and time>", the old and the new date and time, and the patient's name and WhatsApp (Q43).
 3. WHEN a cancel by link succeeds THEN the system SHALL send one e-mail to `settings.notification_email` with the subject "Agendamento cancelado pelo paciente: <type name>, <long date and time>" and the patient's name and WhatsApp (Q43).
-4. WHEN a lead is saved THEN the system SHALL send one e-mail to `settings.notification_email` with the subject "Novo interesse: <model name>" and the name, the WhatsApp, the model, the page it came from, the UTM values and the date and time in Campo Grande.
+4. WHEN a lead is saved THEN the system SHALL send one e-mail to `settings.notification_email` with the subject "Novo interesse: <model name>" ("Novo interesse: sem modelo escolhido" when the lead has no model) and the name, the WhatsApp, the model, the page it came from, the UTM values and the date and time in Campo Grande.
 5. IF the patient's e-mail of that event was not sent THEN the clinic notice SHALL say "O e-mail ao paciente não foi enviado." (Q41).
 6. IF the clinic notice is not sent THEN the booking, change or lead SHALL stay saved and the visitor SHALL see the same screen as when it is sent.
 7. The subject of a clinic notice SHALL contain no name, e-mail or WhatsApp.

@@ -1,7 +1,7 @@
 # E6 Notificações Design
 
 **Spec**: `.specs/features/e06-notificacoes/spec.md` (aprovado em 2026-12-14)
-**Status**: Draft
+**Status**: Approved (abordagem A, 2026-12-14, AD-035)
 **Decisões**: AD-001 (Resend), AD-004 (fuso), AD-006 (settings com reserva em `content/site.ts`), AD-019 (logotipo textual), AD-024 (textos para a Luciana revisar), AD-034 (Q41 a Q44).
 **Lições confirmadas**: L-012 (critério de página provado na página real), L-013, L-017, L-018.
 
@@ -170,8 +170,8 @@ Nenhum tipo que vai ao navegador ganha dado do paciente além do e-mail que ele 
 
 | Concern | Location (file:line) | Impact | Mitigation |
 | --- | --- | --- | --- |
-| O spec diz "SMTP para o Mailpit" (NT-01 AC 2); o design usa a API HTTP de envio do Mailpit | `spec.md:68` | O critério escrito não bate com o envio | Precisa da sua aprovação: o texto do AC 2 passa a "SHALL send through the local Mailpit send API". A API HTTP dispensa uma biblioteca SMTP (nodemailer) que não iria a produção |
-| Lead sem modelo ("Ainda não sei"): o spec só define "Novo interesse: <model name>" | `spec.md:147`, `src/components/vitrine/lead-form.tsx:86` | Assunto sem nome de modelo | Proposta: "Novo interesse: sem modelo escolhido" (texto para a Luciana revisar, AD-024); precisa da sua aprovação |
+| O spec diz "SMTP para o Mailpit" (NT-01 AC 2); o design usa a API HTTP de envio do Mailpit | `spec.md:68` | O critério escrito não bate com o envio | Aprovado em 2026-12-14 (AD-035): o texto do AC 2 passa a "SHALL send through the local Mailpit send API". A API HTTP dispensa uma biblioteca SMTP (nodemailer) que não iria a produção |
+| Lead sem modelo ("Ainda não sei"): o spec só define "Novo interesse: <model name>" | `spec.md:147`, `src/components/vitrine/lead-form.tsx:86` | Assunto sem nome de modelo | Proposta: "Novo interesse: sem modelo escolhido" (texto para a Luciana revisar, AD-024); aprovado em 2026-12-14 (AD-035) |
 | `@react-email/render` usa `react-dom/server`, que o Next recusa em import estático no App Router | `src/lib/email/render.ts` | Build quebrado | T4 roda `pnpm build` com o `render` chamado de uma Server Action; o `render` 2.x importa `react-dom/server` de forma dinâmica, como o teste da rota temporária provou funcionar |
 | e2e em paralelo lendo a mesma caixa do Mailpit | `e2e/mailpit.ts` | Um teste lê o e-mail de outro ou apaga o dele | Busca por destinatário único por teste (e-mail aleatório) e, nos avisos da clínica, pelo nome único do paciente; nenhum teste apaga a caixa inteira, só as mensagens que achou |
 | O cron manda lembrete de todo agendamento de amanhã, inclusive os de outros testes | `e2e/lembretes.spec.ts` | Um teste de agendamento pode receber um lembrete a mais | Os testes de e-mail filtram pelo assunto; o e2e do lembrete confere só os seus agendamentos e o `reminder_sent_at` deles, não o total |
