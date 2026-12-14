@@ -1,9 +1,9 @@
 # e05-agendamento proofs
 
-**HEAD**: cbc5721
+**HEAD**: 84fc12a
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 81 pass, 2 fail
+**Result**: 89 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 | C11 | `run db / ok anon reads no agenda table but appointment types` | pass |
 | C12 | `run unit / ✓ booking free times throws agenda unavailable when the database fails` | pass |
 | C12 | `run unit / ✓ horarios route answers 503 when the agenda is unavailable` | pass |
-| C13 | `browser captures/agendar.running.png` | **not judged** (screens.md) |
+| C13 | `browser captures/agendar.running.png` | pass |
 | C13 | `run e2e / ✓ agendar lists the online types with description and duration in order` | pass |
 | C14 | `run e2e / ✓ agendar tipo param selects that type on step 1` | pass |
 | C15 | `run unit / ✓ booking flow keeps step 1 and asks for a type` | pass |
@@ -36,8 +36,10 @@
 | C24 | `run e2e / ✓ agendar teleconsulta confirmation says the clinic sends the call link` | pass |
 | C25 | `run unit / ✓ time step says there is no free time with the whatsapp link` | pass |
 | C26 | `run unit / ✓ booking flow shows the load error and tentar de novo fetches again` | pass |
-| C27 | `run e2e / ✓ agendar every control has a 44 px target` | pass |
+| C27 | `run e2e / ✓ agendar every control has a 44 px target at 390` | pass |
+| C27 | `run e2e / ✓ agendar every control has a 44 px target at 1440` | pass |
 | C28 | `run db / ok book_appointment saves patient appointment and two tokens` | pass |
+| C28 | `run db / ok book_appointment ends at start plus duration plus buffer` | pass |
 | C28 | `run e2e / ✓ agendar saves the booking with source utm and consent` | pass |
 | C29 | `run unit / ✓ booking validate gives a message for each wrong field` | pass |
 | C29 | `run e2e / ✓ agendar invalid data saves nothing and keeps what was typed` | pass |
@@ -48,9 +50,11 @@
 | C34 | `run unit / ✓ book modality the type does not allow saves nothing` | pass |
 | C34 | `run db / ok appointment with a modality the type does not allow is rejected` | pass |
 | C35 | `run unit / ✓ book saves the active model from the slug and null otherwise` | pass |
+| C35 | `run e2e / ✓ agendar saves the active model from modelo and null for an inactive or unknown one` | pass |
 | C36 | `run db / ok book_appointment reuses the patient with the same whatsapp` | pass |
 | C37 | `run unit / ✓ book database failure answers the error and keeps the data` | pass |
-| C38 | `browser captures/landing.running.png` | **not judged** (screens.md) |
+| C37 | `run unit / ✓ booking flow an error or invalid answer keeps the data on step 4` | pass |
+| C38 | `browser captures/landing.running.png` | pass |
 | C38 | `run e2e / ✓ landing card shows the next four days with free times` | pass |
 | C39 | `run e2e / ✓ landing card picking a day shows that day's times` | pass |
 | C40 | `run e2e / ✓ landing card asks name whatsapp email and consent` | pass |
@@ -59,6 +63,7 @@
 | C43 | `run unit / ✓ landing card without free times shows the whatsapp message and no form` | pass |
 | C44 | `run e2e / ✓ link reschedule shows the appointment and free times` | pass |
 | C45 | `run db / ok reschedule moves the appointment and swaps both tokens` | pass |
+| C45 | `run db / ok reschedule ends at start plus duration plus buffer` | pass |
 | C45 | `run e2e / ✓ link reschedule moves the appointment and swaps the tokens` | pass |
 | C46 | `run e2e / ✓ link cancel shows the appointment and the cancel button` | pass |
 | C47 | `run db / ok cancel sets cancelado and marks the token used` | pass |
@@ -72,6 +77,7 @@
 | C50 | `run e2e / ✓ link under 24 hours offers no action` | pass |
 | C51 | `run db / ok reschedule to a taken time keeps the old time` | pass |
 | C51 | `run e2e / ✓ link reschedule to a taken time keeps the old time` | pass |
+| C51 | `run unit / ✓ reschedule a taken time keeps the old one and shows the warning with the new times` | pass |
 | C52 | `run e2e / ✓ link pages are noindex and show no patient data` | pass |
 | C53 | `run db / ok settings booking_horizon_days defaults to 30 and must be positive` | pass |
 | C54 | `run db / ok appointment with a modality the type does not allow is rejected` | pass |
@@ -116,21 +122,21 @@ proxy: não deu para conferir o link Error: fora do ar
 `Run e2e` - exit 0
 
 ```
-  ✓  126 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (230ms)
-  ✓  127 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (278ms)
-  ✓  128 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (285ms)
-  ✓  129 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (290ms)
-  ✓  130 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (466ms)
-  ✓  131 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (305ms)
-  ✓  133 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (440ms)
-  ✓  134 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (323ms)
-  ✓  132 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (1.0s)
-  ✓  136 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (452ms)
-  ✓  137 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (384ms)
-  ✓  135 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.1s)
-  ✓  138 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (538ms)
+  ✓  128 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (287ms)
+  ✓  129 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (283ms)
+  ✓  130 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (322ms)
+  ✓  131 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (278ms)
+  ✓  132 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (412ms)
+  ✓  133 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (308ms)
+  ✓  135 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (394ms)
+  ✓  136 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (262ms)
+  ✓  134 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (821ms)
+  ✓  138 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (461ms)
+  ✓  139 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (408ms)
+  ✓  137 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.1s)
+  ✓  140 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (289ms)
 
-  138 passed (1.3m)
+  140 passed (1.5m)
 ```
 
 `Run db` - exit 0
