@@ -128,9 +128,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] `pnpm db:types` roda e o arquivo traz `profiles`, `settings` e `public_settings`
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `pnpm db:types` roda e o arquivo traz `profiles`, `settings` e `public_settings`
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: none
 **Gate**: Build

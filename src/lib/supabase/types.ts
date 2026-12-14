@@ -99,6 +99,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"full_name": string,"mfa_required": boolean,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"full_name": string,"mfa_required"?: boolean,"role": Database["public"]['Enums']["app_role"],"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"full_name"?: string,"mfa_required"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"rate_limits": {
                   Row: {
                     "count": number,"created_at": string,"key": string,"updated_at": string,"window_start": string
@@ -113,10 +127,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"settings": {
+                  Row: {
+                    "address_city": string,"address_district": string,"address_number": string,"address_state": string,"address_street": string,"address_zip": string,"booking_min_notice_hours": number,"clinic_name": string,"cnpj": string,"created_at": string,"crfa": string | null,"email": string,"geo_lat": number | null,"geo_lng": number | null,"id": number,"instagram": string,"notification_email": string,"opening_hours": NonNullable<Json>,"phone_landline": string,"phone_mobile": string,"reschedule_deadline_hours": number,"responsible_name": string,"responsible_title": string,"show_crfa": boolean,"show_specialist_title": boolean,"slot_step_minutes": number,"tagline": string,"updated_at": string,"whatsapp": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address_city"?: string,"address_district"?: string,"address_number"?: string,"address_state"?: string,"address_street"?: string,"address_zip"?: string,"booking_min_notice_hours"?: number,"clinic_name"?: string,"cnpj"?: string,"created_at"?: string,"crfa"?: string | null,"email"?: string,"geo_lat"?: number | null,"geo_lng"?: number | null,"id"?: number,"instagram"?: string,"notification_email"?: string,"opening_hours"?: NonNullable<Json>,"phone_landline"?: string,"phone_mobile"?: string,"reschedule_deadline_hours"?: number,"responsible_name"?: string,"responsible_title"?: string,"show_crfa"?: boolean,"show_specialist_title"?: boolean,"slot_step_minutes"?: number,"tagline"?: string,"updated_at"?: string,"whatsapp"?: string
+                  }
+                  Update: {
+                    "address_city"?: string,"address_district"?: string,"address_number"?: string,"address_state"?: string,"address_street"?: string,"address_zip"?: string,"booking_min_notice_hours"?: number,"clinic_name"?: string,"cnpj"?: string,"created_at"?: string,"crfa"?: string | null,"email"?: string,"geo_lat"?: number | null,"geo_lng"?: number | null,"id"?: number,"instagram"?: string,"notification_email"?: string,"opening_hours"?: NonNullable<Json>,"phone_landline"?: string,"phone_mobile"?: string,"reschedule_deadline_hours"?: number,"responsible_name"?: string,"responsible_title"?: string,"show_crfa"?: boolean,"show_specialist_title"?: boolean,"slot_step_minutes"?: number,"tagline"?: string,"updated_at"?: string,"whatsapp"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "public_settings": {
+                  Row: {
+                    "address_city": string,"address_district": string,"address_number": string,"address_state": string,"address_street": string,"address_zip": string,"clinic_name": string,"cnpj": string,"crfa": string | null,"email": string,"instagram": string,"opening_hours": NonNullable<Json>,"phone_landline": string,"phone_mobile": string,"responsible_name": string,"responsible_title": string,"show_crfa": boolean,"show_specialist_title": boolean,"tagline": string,"whatsapp": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "address_city"?: string | null,"address_district"?: string | null,"address_number"?: string | null,"address_state"?: string | null,"address_street"?: string | null,"address_zip"?: string | null,"clinic_name"?: string | null,"cnpj"?: string | null,"crfa"?: never,"email"?: string | null,"instagram"?: string | null,"opening_hours"?: Json | null,"phone_landline"?: string | null,"phone_mobile"?: string | null,"responsible_name"?: string | null,"responsible_title"?: string | null,"show_crfa"?: boolean | null,"show_specialist_title"?: boolean | null,"tagline"?: string | null,"whatsapp"?: string | null
+                         }
+                        Update: {
+                           "address_city"?: string | null,"address_district"?: string | null,"address_number"?: string | null,"address_state"?: string | null,"address_street"?: string | null,"address_zip"?: string | null,"clinic_name"?: string | null,"cnpj"?: string | null,"crfa"?: never,"email"?: string | null,"instagram"?: string | null,"opening_hours"?: Json | null,"phone_landline"?: string | null,"phone_mobile"?: string | null,"responsible_name"?: string | null,"responsible_title"?: string | null,"show_crfa"?: boolean | null,"show_specialist_title"?: boolean | null,"tagline"?: string | null,"whatsapp"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "hit_rate_limit":
@@ -124,10 +166,16 @@ isOneToOne: false
                            },
 "insert_lead_unless_recent":
 { Args: { "p_consent_at": string,"p_consent_version": string,"p_model_id": string,"p_name": string,"p_page_path": string,"p_source": string,"p_utm": Json,"p_whatsapp": string }; Returns: boolean
+                           },
+"is_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"is_staff":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            }
           }
           Enums: {
-            "lead_status": "novo"|"em_contato"|"avaliacao_agendada"|"adaptado"|"perdido"
+            "app_role": "admin"|"recepcao","lead_status": "novo"|"em_contato"|"avaliacao_agendada"|"adaptado"|"perdido"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -243,7 +291,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "lead_status": ["novo", "em_contato", "avaliacao_agendada", "adaptado", "perdido"]
+            "app_role": ["admin", "recepcao"],"lead_status": ["novo", "em_contato", "avaliacao_agendada", "adaptado", "perdido"]
           }
         }
 } as const
