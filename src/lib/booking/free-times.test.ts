@@ -23,9 +23,9 @@ const avaliacao: BookableType = {
 const config = (type: BookableType | null = avaliacao): AgendaConfig => ({
   type,
   settings: { slotStepMinutes: 30, minNoticeHours: 0, horizonDays: 2 },
-  // Terça, 08:00 a 09:00 em Campo Grande.
+  // Terça, 08:00 a 10:00 em Campo Grande.
   rules: [
-    { weekday: 2, startTime: "08:00:00", endTime: "09:00:00", validFrom: null, validTo: null },
+    { weekday: 2, startTime: "08:00:00", endTime: "10:00:00", validFrom: null, validTo: null },
   ],
 });
 
@@ -54,11 +54,14 @@ describe("booking free times", () => {
           whatsapp: "67999990000",
         },
       ],
-    } as AgendaBusy;
+    } as unknown as AgendaBusy;
     const r = reader(config(), busy);
     const result = await getFreeTimes("avaliacao-auditiva", { reader: r, now });
 
-    expect(result.days).toEqual([{ date: "2025-01-14", times: ["2025-01-14T12:30:00.000Z"] }]);
+    // 08:00 (12:00Z) está ocupado; 08:30 encosta no fim do agendamento e 09:00 está livre.
+    expect(result.days).toEqual([
+      { date: "2025-01-14", times: ["2025-01-14T12:30:00.000Z", "2025-01-14T13:00:00.000Z"] },
+    ]);
     for (const day of result.days) expect(Object.keys(day).sort()).toEqual(["date", "times"]);
     const json = JSON.stringify(result.days);
     expect(json).not.toMatch(/Maria|67999990000|agendamento-123|confirmado/);
