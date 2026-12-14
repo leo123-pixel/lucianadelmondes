@@ -168,9 +168,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C19 a C23, C25 e C52 em `supabase/tests/0008_blog.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C19 a C23, C25 e C52 em `supabase/tests/0008_blog.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
