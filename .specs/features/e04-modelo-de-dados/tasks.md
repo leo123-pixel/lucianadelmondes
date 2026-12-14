@@ -188,9 +188,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C24 em `supabase/tests/0009_storage_media.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C24 em `supabase/tests/0009_storage_media.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
