@@ -1,13 +1,13 @@
 # Modelo de dados · Supabase Postgres
 
-**Status**: rascunho para aprovação (2026-12-09). Vira migrations na E4.
+**Status**: aplicado nas migrations `0001` a `0016` (E3 e E4), atualizado em 2026-12-14 com a AD-029 e a AD-031.
 
 Convenções:
 
-- Chave primária `id uuid default gen_random_uuid()`; `created_at` e `updated_at timestamptz` em toda tabela (trigger de `updated_at`).
+- Chave primária `id uuid default gen_random_uuid()`; `created_at` e `updated_at timestamptz` em toda tabela (trigger de `updated_at`). Exceções: `settings` (`id smallint = 1`), `audit_log` (`id bigint identity`, só `created_at`), `profiles` (`user_id`), `rate_limits` (`key`, `window_start`) e as tabelas de ligação (pk composta); `booking_tokens` só tem `created_at`.
 - Todo instante em `timestamptz` (UTC no banco). Regras de agenda são calculadas em `America/Campo_Grande` (AD-004).
 - RLS habilitada em todas as tabelas, sem exceção. Sem política, ninguém acessa.
-- Escritas do público (agendamento, lead) passam por Server Actions com o cliente service role, depois de validação, honeypot e rate limit. O papel `anon` não tem política de insert em nenhuma tabela.
+- Escritas do público (agendamento, lead) passam por Server Actions com o cliente service role, depois de validação, honeypot e rate limit. O papel `anon` não tem política de insert, update ou delete em nenhuma tabela.
 - `hearing_aid_models` não tem coluna de preço, nem qualquer coluna de condição comercial (AD-002).
 
 ## Papéis
@@ -32,13 +32,13 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 `user_id uuid pk → auth.users`, `full_name text`, `role app_role not null` (`admin` | `recepcao`), `mfa_required bool default false`.
 
 **settings** · linha única (`id = 1`, check)
-`clinic_name`, `cnpj`, `responsible_name`, `responsible_title` (padrão "Fonoaudióloga"), `crfa text null`, `show_crfa bool default false`, `show_specialist_title bool default false`, `phone_mobile`, `phone_landline`, `whatsapp`, `email`, `notification_email`, `address_street`, `address_number`, `address_district`, `address_city`, `address_state`, `address_zip`, `geo_lat numeric`, `geo_lng numeric`, `opening_hours jsonb`, `instagram`, `tagline` ("Ouça a vida em plenitude."), `booking_min_notice_hours int`, `reschedule_deadline_hours int`, `slot_step_minutes int`.
+`clinic_name`, `cnpj`, `responsible_name`, `responsible_title` (padrão "Fonoaudióloga"), `crfa text null`, `show_crfa bool default false`, `show_specialist_title bool default false`, `phone_mobile`, `phone_landline`, `whatsapp`, `email`, `notification_email`, `address_street`, `address_number`, `address_district`, `address_city`, `address_state`, `address_zip`, `geo_lat numeric`, `geo_lng numeric`, `opening_hours jsonb`, `instagram`, `tagline` ("Ouça a vida em plenitude."), `booking_min_notice_hours int` (padrão 12), `reschedule_deadline_hours int` (padrão 24), `slot_step_minutes int` (padrão 30), editáveis no admin (Q34, AD-031). `notification_email` recebe os avisos de agendamento e lead.
 
-**audit_log** · append-only
-`actor_id uuid null`, `action text`, `entity text`, `entity_id uuid`, `diff jsonb`, `ip inet null`, `created_at`. Preenchida por trigger nas tabelas do admin.
+**audit_log** · append-only (AD-031, Q35)
+`actor_id uuid null` (`auth.uid()`; nulo para o service role), `action text` (`insert` | `update` | `delete`), `entity text` (nome da tabela), `entity_id text` (texto porque `settings` usa id `smallint`), `diff jsonb`, `ip inet null`, `created_at`. O trigger `write_audit_log` grava uma linha por alteração em `settings`, `posts`, `hearing_aid_models`, `testimonials`, `availability_rules`, `blocks`, `appointment_types`, `patients`, `appointments` e `leads`. Em `patients`, `appointments` e `leads` o `diff` guarda só os nomes dos campos (`{"columns": [...]}`: os preenchidos no insert, os alterados no update, nenhum no delete), nunca os valores; nas demais, a linha antes e depois (`{"before": ..., "after": ...}`). Nenhuma sessão grava, altera ou apaga direto: o insert é só do trigger, o update é recusado até para a dona e o delete é só da limpeza diária, que apaga linhas com mais de 12 meses.
 
-**rate_limits** · contadores de janela fixa (AD-008)
-`key text` (ex.: `login:<ip>`), `window_start timestamptz`, `count int`, pk (`key`, `window_start`). Limpeza diária.
+**rate_limits** · contadores de janela deslizante (AD-008, refinada pela AD-029)
+`key text` (ex.: `login:<ip>`), `window_start timestamptz`, `count int`, pk (`key`, `window_start`). `hit_rate_limit(key, janela, limite)` soma um toque numa fatia de 1/60 da janela (1 minuto numa janela de 1 hora) e conta as fatias que começaram dentro da última janela; só o service role a executa. A limpeza diária apaga linhas com mais de 1 dia.
 
 ### Blog
 
@@ -64,13 +64,13 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 **model_apps** `model_id`, `app_accessory_id`, pk composta. Compatibilidade.
 
-**leads** `name`, `whatsapp`, `model_id → hearing_aid_models null`, `source text` (`form_modelo`, `lp_aparelhos`, ...), `utm jsonb`, `page_path`, `consent_at timestamptz not null`, `consent_version text`, `status lead_status` (`novo` | `em_contato` | `avaliacao_agendada` | `adaptado` | `perdido`), `notes text`.
+**leads** `name`, `whatsapp`, `model_id → hearing_aid_models null`, `source text` (`form_modelo`, `lp_aparelhos`, ...), `utm jsonb`, `page_path`, `consent_at timestamptz not null`, `consent_version text`, `status lead_status` (`novo` | `em_contato` | `avaliacao_agendada` | `adaptado` | `perdido`), `notes text`. O formulário grava pela função `insert_lead_unless_recent`, que trava por WhatsApp e modelo, confere as últimas 24 horas e insere na mesma transação; só o service role a executa (AD-029).
 
 ### Agenda
 
-**appointment_types** `name`, `slug unique`, `description`, `duration_minutes`, `buffer_minutes default 0`, `allows_presential bool`, `allows_teleconsult bool`, `bookable_online bool`, `is_active`, `sort_order`, `color`. Seed com os 7 tipos do PRD.
+**appointment_types** `name`, `slug unique`, `description`, `duration_minutes`, `buffer_minutes default 0`, `allows_presential bool`, `allows_teleconsult bool`, `bookable_online bool`, `is_active`, `sort_order`, `color`. Check: pelo menos uma modalidade. Seed com os 6 tipos de Q33 (AD-031; teleconsulta é modalidade, AD-013): avaliação auditiva (40 min), adaptação (60), retorno e ajuste (30) e tampão (30) agendáveis online; seleção e teste de aparelho (60) e manutenção e limpeza (30) só na agenda interna até a Luciana confirmar as durações. Teleconsulta só em avaliação auditiva e retorno e ajuste.
 
-**availability_rules** `weekday smallint` (0 a 6), `start_time time`, `end_time time`, `valid_from date null`, `valid_to date null`. Intervalos são a ausência de regra (ex.: 08:00 a 12:00 e 13:30 a 18:00).
+**availability_rules** `weekday smallint` (0 a 6), `start_time time`, `end_time time`, `valid_from date null`, `valid_to date null`. Check `end_time > start_time`. Intervalos são a ausência de regra (ex.: 08:00 a 12:00 e 13:30 a 18:00). O seed local cria segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00 (Q34); produção começa sem regra até a Luciana cadastrar o horário dela.
 
 **blocks** `starts_at`, `ends_at`, `reason text`, `created_by → profiles`. Check `ends_at > starts_at`.
 
@@ -78,7 +78,7 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 **patients** `name`, `whatsapp`, `email`, `consent_at not null`, `consent_version`, `anonymized_at null`. Sem nenhum dado clínico (AG-08).
 
-**appointments** `patient_id → patients`, `type_id → appointment_types`, `modality` (`presencial` | `teleconsulta`), `starts_at`, `ends_at`, `status appointment_status` (`pendente` | `confirmado` | `realizado` | `faltou` | `cancelado`), `interest_model_id → hearing_aid_models null`, `source text`, `utm jsonb`, `reminder_sent_at null`, `google_event_id null`, `created_by → profiles null`. Constraint de exclusão (extensão `btree_gist`): nenhum par de agendamentos com status diferente de `cancelado` pode ter `tstzrange(starts_at, ends_at)` sobreposto (AD-005).
+**appointments** `patient_id → patients`, `type_id → appointment_types`, `modality` (`presencial` | `teleconsulta`), `starts_at`, `ends_at`, `status appointment_status` (`pendente` | `confirmado` | `realizado` | `faltou` | `cancelado`), `interest_model_id → hearing_aid_models null`, `source text`, `utm jsonb`, `reminder_sent_at null`, `google_event_id null`, `created_by → profiles null`. Check `ends_at > starts_at`. Constraint de exclusão (GiST): nenhum par de agendamentos com status diferente de `cancelado` pode ter `tstzrange(starts_at, ends_at, '[)')` sobreposto; horários encostados são aceitos (AD-005).
 
 **booking_tokens** `appointment_id → appointments`, `purpose` (`reschedule` | `cancel`), `token_hash text unique`, `expires_at`, `used_at null`. O token em si é assinado (HMAC) e só o hash fica no banco.
 
@@ -105,6 +105,8 @@ erDiagram
   appointment_types ||--o{ appointments : tipo
   hearing_aid_models ||--o{ appointments : interesse
   appointments ||--o{ booking_tokens : links
+  profiles ||--o{ blocks : cria
+  profiles ||--o{ appointments : cria
 ```
 
 ## Matriz RLS
@@ -119,7 +121,7 @@ L = select, I = insert, U = update, D = delete. "-" = nenhum acesso. Linhas vira
 | rate_limits | - | - | - |
 | categories, tags | L | L | LIUD |
 | posts | L se `status = 'published'` e `published_at <= now()` | L publicados | LIUD |
-| post_tags, post_models | L do post publicado | L | LIUD |
+| post_tags, post_models | L do post publicado | L do post publicado | LIUD |
 | media | L | L | LIUD |
 | hearing_aid_models | L se `is_active` | L | LIUD |
 | hearing_aid_media, model_apps | L do modelo ativo | L | LIUD |
@@ -137,6 +139,33 @@ L = select, I = insert, U = update, D = delete. "-" = nenhum acesso. Linhas vira
 `public_settings` é uma view `security_invoker = false` que expõe só os campos públicos de `settings` (nome, CNPJ, responsável, telefones, endereço, horário, Instagram, assinatura e o CRFa apenas se `show_crfa`).
 
 Slots livres nunca expõem agendamentos: o motor roda no servidor com service role e devolve só horários.
+
+O teste `supabase/tests/0016_matriz_rls.test.sql` percorre esta matriz célula por célula, nas sessões anônima, recepção e admin.
+
+## Limpeza diária
+
+O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e chama `cleanup_expired_data()`, que apaga `rate_limits` com mais de 1 dia, `booking_tokens` vencidos há mais de 30 dias e `audit_log` com mais de 12 meses. Nenhuma sessão do site executa a função.
+
+## Migrations
+
+| Migration | Cria ou muda |
+| --- | --- |
+| `0001_extensions` | `btree_gist` |
+| `0002_catalogo` | `hearing_aid_models`, `hearing_aid_media`, `apps_accessories`, `model_apps`, `set_updated_at`, limite de 3 destaques |
+| `0003_leads` | `leads` |
+| `0004_rate_limits` | `rate_limits`, `hit_rate_limit` |
+| `0005_rate_limit_janela_deslizante` | `hit_rate_limit` de janela deslizante (AD-029) |
+| `0006_lead_sem_duplicidade` | `insert_lead_unless_recent` (AD-029) |
+| `0007_papeis` | `app_role`, `profiles`, `is_staff()`, `is_admin()` |
+| `0008_settings` | `settings`, view `public_settings` |
+| `0009_blog` | `categories`, `tags`, `media`, `posts`, `post_tags`, `post_models` |
+| `0010_storage_media` | bucket `media` e suas políticas |
+| `0011_depoimentos` | `testimonials` |
+| `0012_agenda_regras` | `appointment_types`, `availability_rules`, `blocks`, `external_busy` |
+| `0013_agenda_agendamentos` | `patients`, `appointments`, `booking_tokens` |
+| `0014_catalogo_equipe` | políticas da equipe no catálogo e nos leads (AD-016, AD-027) |
+| `0015_audit_log` | `audit_log` e os triggers de registro |
+| `0016_limpeza` | `cleanup_expired_data()` e o job diário |
 
 ## Fora do modelo
 

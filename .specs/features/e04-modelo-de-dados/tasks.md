@@ -366,8 +366,8 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] O texto bate com as migrations 0002 a 0016
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] O texto bate com as migrations 0002 a 0016
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
 
 **Tests**: none
 **Gate**: Build
