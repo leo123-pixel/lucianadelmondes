@@ -248,8 +248,8 @@
 - **Phase / Task**: E3 concluído. Achados F1 a F6 fechados em 0e90bf0; 61 de 63 provas verdes e as 2 imagens restantes aceitas pelo usuário (AD-030); lições L-018 a L-022 registradas, L-012 e L-017 confirmadas.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: spec do E4 (banco de dados completo), carregando as lições confirmadas.
-- **Pending user decisions**: none
+- **Next step**: E4 em Specify: rascunho em `.specs/features/e04-modelo-de-dados/spec.md`, aguardando Q33 a Q35 e a aprovação do usuário.
+- **Pending user decisions**: Q33 (tipos de atendimento), Q34 (regras da agenda), Q35 (dado pessoal no audit_log)
 - **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
