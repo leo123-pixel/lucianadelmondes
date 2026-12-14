@@ -268,12 +268,12 @@
 
 ## Handoff
 
-- **Feature**: `e04-modelo-de-dados` fechado em 2026-12-14; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E4 concluído. 15 tarefas, migrations 0007 a 0017. Verificador independente: 5 achados, 4 corrigidos em ea5c7b5 e 1 resolvido pela AD-032; 55 de 55 provas verdes; lições L-023 a L-026 registradas.
+- **Feature**: `e05-agendamento` em Tasks; `e04-modelo-de-dados` fechado em 2026-12-14; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: E5 spec aprovado (AD-033); design.md e tasks.md (30 tarefas, C1 a C65) escritos e esperando a aprovação do usuário. Nada implementado.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: spec do E5 (agenda online: motor de horários, agendamento, autoatendimento). Levar ao E5 a regra de que teleconsulta só vale nos tipos com `allows_teleconsult` (observação do Verificador do E4, hoje só no cadastro dos tipos).
-- **Pending user decisions**: none
+- **Next step**: com a aprovação das tarefas escrita no tasks.md, rodar `validate_tasks.py e05-agendamento --execute` e começar pelo T1.
+- **Pending user decisions**: aprovação do design (abordagem A) e das 30 tarefas do E5; execução inline ou por sub-agentes
 - **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing, durações de seleção e teste e de manutenção, horário de atendimento (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main

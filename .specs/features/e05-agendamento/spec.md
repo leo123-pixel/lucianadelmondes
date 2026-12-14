@@ -224,15 +224,15 @@ Todo "Agende sua avaliação auditiva" do site leva a `/agendar`, que hoje respo
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| BK-01 | P1: Motor de horários | Tasks | Pending |
-| BK-02 | P1: Horários livres sem dado de ninguém | Tasks | Pending |
-| BK-03 | P1: Fluxo de 5 passos em /agendar | Tasks | Pending |
-| BK-04 | P1: Gravação segura do agendamento | Tasks | Pending |
-| BK-05 | P1: Horário direto na landing de avaliação | Tasks | Pending |
-| BK-06 | P1: Reagendar e cancelar pelo link | Tasks | Pending |
-| BK-07 | P1: Agenda no banco para o site | Tasks | Pending |
+| BK-01 | P1: Motor de horários | Tasks (T5, T6, T7) | Pending |
+| BK-02 | P1: Horários livres sem dado de ninguém | Tasks (T1, T7, T12) | Pending |
+| BK-03 | P1: Fluxo de 5 passos em /agendar | Tasks (T14 a T23, T29) | Pending |
+| BK-04 | P1: Gravação segura do agendamento | Tasks (T3, T9, T10, T13, T22) | Pending |
+| BK-05 | P1: Horário direto na landing de avaliação | Tasks (T24, T25) | Pending |
+| BK-06 | P1: Reagendar e cancelar pelo link | Tasks (T4, T8, T11, T26 a T28) | Pending |
+| BK-07 | P1: Agenda no banco para o site | Tasks (T1 a T4) | Pending |
 
-**Coverage:** 7 total, 0 mapped to tasks, 7 unmapped ⚠️ (tasks depois da aprovação)
+**Coverage:** 7 total, 7 mapped to tasks, 0 unmapped
 
 ---
 
