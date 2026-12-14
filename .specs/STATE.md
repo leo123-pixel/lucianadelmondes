@@ -250,6 +250,14 @@
 - **Date**: 2026-12-14
 - **Status**: active
 
+### AD-032 · active
+- **Decision**: Na matriz RLS, a recepção lê as ligações de post (`post_tags`, `post_models`) só dos posts publicados, como lê os próprios posts. A matriz do `docs/plan/DATA-MODEL.md` passa de `L` para `L do post publicado` nessa célula.
+- **Reason**: Achado 5 do Verificador do E4: a célula foi mudada no diff sem decisão registrada; a matriz antiga dava à recepção as ligações de rascunhos que ela não vê. Resposta do usuário em 2026-12-14, por mensagem de outra sessão dele, autorizada por ele: "Leonardo aceita: a recepção vê as categorias e os modelos ligados só aos artigos publicados do blog. Pode registrar como decisão e fechar o E4."
+- **Trade-off**: A recepção não vê as tags e os modelos de um rascunho; quem edita rascunho é o admin.
+- **Scope**: e04-modelo-de-dados, e10, e11.
+- **Date**: 2026-12-14
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e03-vitrine-beltone` fechado em 2026-12-14 (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
