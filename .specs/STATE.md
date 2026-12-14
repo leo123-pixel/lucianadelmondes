@@ -242,14 +242,22 @@
 - **Date**: 2026-12-14
 - **Status**: active
 
+### AD-031 · active
+- **Decision**: O E4 segue as 3 recomendações do spec. Q33: 6 tipos de atendimento; avaliação auditiva (40 min), adaptação (60), retorno e ajuste (30) e tampão (30) agendáveis online; seleção e teste de aparelho (60) e manutenção e limpeza (30) só na agenda interna até a Luciana confirmar as durações; teleconsulta só em avaliação auditiva e retorno e ajuste. Q34: em `settings`, antecedência mínima de 12 h, reagendar ou cancelar até 24 h antes e horários a cada 30 min; produção começa sem regra de disponibilidade; o seed local usa segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00. Q35: `audit_log` guarda só os nomes dos campos alterados em `patients`, `appointments` e `leads`, o antes e depois nas demais tabelas auditadas, e apaga linhas com mais de 12 meses.
+- **Reason**: Perguntas Q33 a Q35 do spec do E4. Resposta do usuário em 2026-12-14, por mensagem de outra sessão dele, à pergunta "Posso passar que você aceita as 3 e aprova o plano?": "Aceitar as 3".
+- **Trade-off**: Duas durações são provisórias; a agenda de produção não oferece horário até a Luciana cadastrar o dela; o log de dado pessoal não mostra os valores antigos.
+- **Scope**: e04-modelo-de-dados.
+- **Date**: 2026-12-14
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e03-vitrine-beltone` fechado em 2026-12-14 (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
 - **Phase / Task**: E3 concluído. Achados F1 a F6 fechados em 0e90bf0; 61 de 63 provas verdes e as 2 imagens restantes aceitas pelo usuário (AD-030); lições L-018 a L-022 registradas, L-012 e L-017 confirmadas.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: E4 em Specify: rascunho em `.specs/features/e04-modelo-de-dados/spec.md`, aguardando Q33 a Q35 e a aprovação do usuário.
-- **Pending user decisions**: Q33 (tipos de atendimento), Q34 (regras da agenda), Q35 (dado pessoal no audit_log)
+- **Next step**: E4 em Tasks: spec aprovado em 2026-12-14 (AD-031); tarefas em `.specs/features/e04-modelo-de-dados/tasks.md` aguardando aprovação.
+- **Pending user decisions**: aprovação das tarefas do E4
 - **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main

@@ -1,6 +1,6 @@
 # E4 Modelo de dados Specification
 
-**Approved**: pendente
+**Approved**: 2026-12-14 - user: "Aceitar as 3" (resposta, por mensagem de outra sessão dele, a "Posso passar que você aceita as 3 e aprova o plano?")
 
 ## Problem Statement
 
@@ -33,9 +33,9 @@ O E3 criou só as tabelas da vitrine e dos leads. O resto do site depende de tab
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Q33 · Tipos de atendimento: o PRD lista 7, e a AD-013 diz que teleconsulta é modalidade, não tipo. Sobram 6 tipos, e só 4 têm duração aprovada (avaliação auditiva 40 min, adaptação 60 min, retorno e ajuste 30 min, tampão 30 min). Faltam "Seleção e teste de aparelho" e "Manutenção e limpeza" | Criar os 6 tipos. Os 4 da AD-013 ficam agendáveis online. Seleção e teste (60 min) e manutenção e limpeza (30 min) entram só para a agenda interna, não agendáveis online, até a Luciana confirmar as durações. Teleconsulta permitida só em avaliação auditiva e retorno e ajuste | Segue a AD-013 sem inventar o que aparece ao paciente; as duas durações provisórias só valem dentro do admin | n |
-| Q34 · Regras da agenda: horário de atendimento, antecedência mínima, prazo para reagendar ou cancelar e intervalo entre horários são pendências da cliente (PRD, "Regras da agenda") | Em `settings`: antecedência mínima de 12 h, reagendar ou cancelar até 24 h antes, horários a cada 30 min, todos editáveis no admin depois. O seed local (só no `pnpm db:reset`, nunca em produção) cria segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00, para o E5 ter com o que testar. Em produção a agenda começa sem regra (nenhum horário livre) até a Luciana cadastrar a dela | Valores comuns em clínica, trocáveis sem código; nenhum horário falso chega ao paciente | n |
-| Q35 · `audit_log` guarda o "antes e depois" de cada alteração do admin. Em pacientes, agendamentos e leads isso copiaria nome, WhatsApp e e-mail para o log, e o dado sobreviveria a um pedido de exclusão (LGPD) | Nessas três tabelas o log guarda quem, quando, a ação e os nomes dos campos alterados, sem os valores. Nas demais (settings, posts, modelos, depoimentos, regras da agenda), o antes e depois completo. O log é apagado após 12 meses | Rastreia quem mudou o quê sem duplicar dado pessoal | n |
+| Q33 · Tipos de atendimento: o PRD lista 7, e a AD-013 diz que teleconsulta é modalidade, não tipo. Sobram 6 tipos, e só 4 têm duração aprovada (avaliação auditiva 40 min, adaptação 60 min, retorno e ajuste 30 min, tampão 30 min). Faltam "Seleção e teste de aparelho" e "Manutenção e limpeza" | Criar os 6 tipos. Os 4 da AD-013 ficam agendáveis online. Seleção e teste (60 min) e manutenção e limpeza (30 min) entram só para a agenda interna, não agendáveis online, até a Luciana confirmar as durações. Teleconsulta permitida só em avaliação auditiva e retorno e ajuste | Segue a AD-013 sem inventar o que aparece ao paciente; as duas durações provisórias só valem dentro do admin | y (AD-031) |
+| Q34 · Regras da agenda: horário de atendimento, antecedência mínima, prazo para reagendar ou cancelar e intervalo entre horários são pendências da cliente (PRD, "Regras da agenda") | Em `settings`: antecedência mínima de 12 h, reagendar ou cancelar até 24 h antes, horários a cada 30 min, todos editáveis no admin depois. O seed local (só no `pnpm db:reset`, nunca em produção) cria segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00, para o E5 ter com o que testar. Em produção a agenda começa sem regra (nenhum horário livre) até a Luciana cadastrar a dela | Valores comuns em clínica, trocáveis sem código; nenhum horário falso chega ao paciente | y (AD-031) |
+| Q35 · `audit_log` guarda o "antes e depois" de cada alteração do admin. Em pacientes, agendamentos e leads isso copiaria nome, WhatsApp e e-mail para o log, e o dado sobreviveria a um pedido de exclusão (LGPD) | Nessas três tabelas o log guarda quem, quando, a ação e os nomes dos campos alterados, sem os valores. Nas demais (settings, posts, modelos, depoimentos, regras da agenda), o antes e depois completo. O log é apagado após 12 meses | Rastreia quem mudou o quê sem duplicar dado pessoal | y (AD-031) |
 | Escopo do E4 sobre o E3 | As 5 tabelas do E3 ficam como estão e ganham as políticas de recepção e admin da matriz; `leads` ganha leitura e alteração para a recepção (AD-016) | O E3 só fez a parte do anônimo (AD-027) | y (AD-027) |
 | Rate limit | Janela deslizante de 60 minutos (AD-029); `DATA-MODEL.md` é corrigido, porque ainda diz "janela fixa" (AD-008) | Decisão do usuário de 2026-12-14 | y (AD-029) |
 | Linha de `settings` em produção | A migration cria a linha única com os dados de `src/content/site.ts` (já aprovados no E2) e `notification_email` igual ao e-mail da clínica; `geo_lat` e `geo_lng` vazios | Sem a linha, o rodapé cairia no fallback para sempre; os dados já estão no site | y (padrão técnico) |
@@ -45,7 +45,7 @@ O E3 criou só as tabelas da vitrine e dos leads. O resto do site depende de tab
 | Bucket `media` | Leitura pública; só o admin envia, troca ou apaga | DATA-MODEL.md (matriz) | y (padrão técnico) |
 | Busca do blog | Coluna `search` gerada em `posts` com a configuração `portuguese` sobre título, resumo e texto | DATA-MODEL.md | y (padrão técnico) |
 
-**Open questions:** Q33, Q34 e Q35 aguardam o usuário.
+**Open questions:** none - Q33 a Q35 respondidas em 2026-12-14 ("Aceitar as 3"), registradas em AD-031.
 
 ---
 
