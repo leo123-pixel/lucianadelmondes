@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { formatTime } from "../src/lib/booking/timezone";
+import { formatLongDateTime, formatTime } from "../src/lib/booking/timezone";
 import { serviceClient, testIp, testWhatsapp } from "./db";
 
 const LP = "/lp/avaliacao-auditiva";
@@ -160,9 +160,10 @@ test.describe("landing", () => {
       const titulo = cartao.getByRole("heading", { level: 2, name: "Agendamento confirmado" });
       await expect(titulo).toBeVisible();
       await expect(titulo).toBeFocused();
-      await expect(cartao).toContainText("landing@teste.local");
 
       const db = serviceClient();
+      const { data: s } = await db.from("public_settings").select("*").single();
+      const endereco = `${s?.address_street}, ${s?.address_number}, ${s?.address_district}, ${s?.address_city}/${s?.address_state}`;
       const { data: paciente } = await db
         .from("patients")
         .select("id")
@@ -170,10 +171,18 @@ test.describe("landing", () => {
         .single();
       const { data: agendamentos } = await db
         .from("appointments")
-        .select("source, modality, status, utm, appointment_types(slug)")
+        .select("starts_at, source, modality, status, utm, appointment_types(slug)")
         .eq("patient_id", paciente?.id ?? "");
       expect(agendamentos).toHaveLength(1);
       const a = agendamentos?.[0];
+      const confirmacao = cartao.locator('[data-agendamento="confirmado"]');
+      await expect(confirmacao).toContainText("Avaliação auditiva");
+      await expect(confirmacao).toContainText("Presencial");
+      await expect(confirmacao).toContainText(formatLongDateTime(a?.starts_at ?? ""));
+      await expect(confirmacao).toContainText(endereco);
+      await expect(confirmacao).toContainText(
+        "Enviamos a confirmação para landing@teste.local, com os links para reagendar ou cancelar.",
+      );
       expect(a?.source).toBe("landing-avaliacao");
       expect(a?.modality).toBe("presencial");
       expect(a?.status).toBe("confirmado");

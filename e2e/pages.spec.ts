@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { bookWithLinks, serviceClient, testIp, testWhatsapp } from "./db";
 import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findFirstPerson } from "../src/lib/compliance/first-person";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
@@ -46,6 +47,86 @@ const ALL_PAGES = [
   "/agendamento/link-invalido",
 ];
 
+/**
+ * Vistas do E5 que só existem com estado: as 4 páginas do link (reagendar e cancelar com
+ * token válido, link vencido e link a menos de 24 horas) e os passos 2 a 5 de `/agendar`.
+ * Os links nascem no `beforeAll` de cada worker; o passo 5 grava um agendamento de verdade.
+ */
+type Vista = string | { nome: string; abrir: (page: Page) => Promise<void> };
+
+const HORA = 60 * 60_000;
+const linksDoWorker: Record<string, string> = {};
+const whatsappsDoWorker: string[] = [];
+
+async function irAoPasso(page: Page, passo: 2 | 3 | 4 | 5) {
+  await page.goto("/agendar?tipo=avaliacao-auditiva");
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Como prefere ser atendido?" }),
+  ).toBeFocused();
+  if (passo === 2) return;
+  await page.getByRole("radio", { name: /Presencial/ }).check();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  const dias = page.getByRole("group", { name: "Dias com horário livre" }).getByRole("button");
+  await expect(dias.first()).toBeVisible();
+  if (passo === 3) return;
+  await page
+    .getByRole("group", { name: /^Horários de / })
+    .getByRole("button")
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Seus dados" })).toBeFocused();
+  if (passo === 4) return;
+  const whatsapp = testWhatsapp();
+  whatsappsDoWorker.push(whatsapp);
+  await page.getByRole("textbox", { name: "Nome" }).fill("Paciente Varredura");
+  await page.getByRole("textbox", { name: "WhatsApp" }).fill(whatsapp);
+  await page.getByRole("textbox", { name: "E-mail" }).fill("varredura@teste.local");
+  await page.getByRole("checkbox", { name: "Li e aceito a Política de privacidade" }).check();
+  await page.getByRole("button", { name: "Confirmar agendamento" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Agendamento confirmado" }),
+  ).toBeFocused();
+}
+
+const VISTAS_DA_AGENDA: Vista[] = [
+  ...([2, 3, 4, 5] as const).map((passo) => ({
+    nome: `/agendar passo ${passo}`,
+    abrir: (page: Page) => irAoPasso(page, passo),
+  })),
+  ...Object.entries({
+    reagendar: "Mudar o horário",
+    cancelar: "Cancelar o agendamento",
+    vencido: "Este link não vale mais.",
+    prazo: "Faltam menos de 24 horas para o seu horário.",
+  }).map(([qual, marca]) => ({
+    nome: `/agendamento (${qual})`,
+    abrir: async (page: Page) => {
+      const resposta = await page.goto(`/agendamento/${linksDoWorker[qual]}`);
+      expect(resposta?.status(), qual).toBe(200);
+      await expect(page.getByText(marca).first(), qual).toBeVisible();
+    },
+  })),
+];
+
+/** As páginas e as vistas da varredura de termos, de 320 px e do axe (C63, C64, C65). */
+const VISTAS: Vista[] = [...ALL_PAGES, ...VISTAS_DA_AGENDA];
+
+const nomeDa = (v: Vista) => (typeof v === "string" ? v : v.nome);
+const abrirVista = async (page: Page, v: Vista) =>
+  typeof v === "string" ? void (await page.goto(v)) : v.abrir(page);
+
+async function limparAgenda(whatsapps: string[]) {
+  const db = serviceClient();
+  const { data } = await db.from("patients").select("id").in("whatsapp", whatsapps);
+  const ids = (data ?? []).map((p) => p.id);
+  if (ids.length) {
+    await db.from("appointments").delete().in("patient_id", ids);
+    await db.from("patients").delete().in("id", ids);
+  }
+}
+
 /** Telefone no formato de exibição: (67) 99127-2015, (67) 3301-9858. */
 const PHONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
 
@@ -74,6 +155,54 @@ const IDENTIFICATION =
   "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga";
 
 test.describe("pages", () => {
+  test.use({ extraHTTPHeaders: { "x-forwarded-for": testIp() } });
+
+  test.beforeAll(async ({ playwright }, info) => {
+    const api = await playwright.request.newContext({ baseURL: info.project.use.baseURL });
+    const resposta = await api.get("/api/horarios?tipo=avaliacao-auditiva");
+    const { days } = (await resposta.json()) as { days: { times: string[] }[] };
+    await api.dispose();
+    const limite = Date.now() + 26 * HORA;
+    const livres = days.flatMap((d) => d.times).filter((t) => new Date(t).getTime() > limite);
+    const agendar = () => {
+      const whatsapp = testWhatsapp();
+      whatsappsDoWorker.push(whatsapp);
+      return bookWithLinks({
+        typeSlug: "avaliacao-auditiva",
+        modality: "presencial",
+        instantes: livres,
+        whatsapp,
+      });
+    };
+    const db = serviceClient();
+    const valido = await agendar();
+    linksDoWorker.reagendar = valido.rescheduleToken;
+    linksDoWorker.cancelar = valido.cancelToken;
+    const vencido = await agendar();
+    await db.from("appointments").update({ status: "cancelado" }).eq("id", vencido.appointmentId);
+    linksDoWorker.vencido = vencido.rescheduleToken;
+    const prazo = await agendar();
+    // Entre 2 e 12 horas daqui, num minuto livre: outro worker pode ter pegado o mesmo.
+    for (let tentativa = 0; ; tentativa++) {
+      const minutos = 120 + Math.floor(Math.random() * 600);
+      const inicio = new Date(Math.ceil((Date.now() + minutos * 60_000) / 60_000) * 60_000);
+      const { error } = await db
+        .from("appointments")
+        .update({
+          starts_at: inicio.toISOString(),
+          ends_at: new Date(inicio.getTime() + 40 * 60_000).toISOString(),
+        })
+        .eq("id", prazo.appointmentId);
+      if (!error) break;
+      if (tentativa === 20) throw error;
+    }
+    linksDoWorker.prazo = prazo.rescheduleToken;
+  });
+
+  test.afterAll(async () => {
+    await limparAgenda(whatsappsDoWorker.splice(0));
+  });
+
   test("site pages render header footer and whatsapp", async ({ page }) => {
     // Toda página pública responde 200 (DB-08 AC2): a 404 também tem cabeçalho e rodapé.
     for (const path of LANDING_PAGES) {
@@ -172,8 +301,10 @@ test.describe("pages", () => {
   });
 
   test("no page contains a forbidden term or Dra", async ({ page }) => {
-    for (const path of ALL_PAGES) {
-      await page.goto(path);
+    test.setTimeout(120_000);
+    for (const vista of VISTAS) {
+      const path = nomeDa(vista);
+      await abrirVista(page, vista);
       const text = await visibleText(page);
       const html = await page.content();
       expect(findForbiddenTerms(text), path).toEqual([]);
@@ -223,14 +354,16 @@ test.describe("pages", () => {
   });
 
   test("no horizontal overflow at 320px at both font scales", async ({ page }) => {
+    test.setTimeout(120_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 320, height: 800 });
     for (const scale of ["base", "lg"]) {
       if (scale === "lg") {
         await page.addInitScript((key) => localStorage.setItem(key, "lg"), FONT_SCALE_KEY);
       }
-      for (const path of ALL_PAGES) {
-        await page.goto(path);
+      for (const vista of VISTAS) {
+        const path = nomeDa(vista);
+        await abrirVista(page, vista);
         await page.evaluate(() => document.fonts.ready);
         const result = await page.evaluate(() => ({
           root: parseFloat(getComputedStyle(document.documentElement).fontSize),
@@ -244,15 +377,16 @@ test.describe("pages", () => {
   });
 
   test("every page passes axe", async ({ page }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(240_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const viewport of [
       { width: 1440, height: 900 },
       { width: 390, height: 844 },
     ]) {
       await page.setViewportSize(viewport);
-      for (const path of ALL_PAGES) {
-        await page.goto(path);
+      for (const vista of VISTAS) {
+        const path = nomeDa(vista);
+        await abrirVista(page, vista);
         await page.evaluate(() => document.fonts.ready);
         const { violations } = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

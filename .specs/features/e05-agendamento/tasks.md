@@ -813,10 +813,12 @@ Proof: run unit | ✓ time step says there is no free time with the whatsapp lin
 Proof: run unit | ✓ booking flow shows the load error and tentar de novo fetches again
 
 **C27** - Todo controle do fluxo tem alvo de pelo menos 44 por 44 px (BK-03, AC 15)
-Proof: run e2e | ✓ agendar every control has a 44 px target
+Proof: run e2e | ✓ agendar every control has a 44 px target at 390
+Proof: run e2e | ✓ agendar every control has a 44 px target at 1440
 
 **C28** - Um agendamento válido grava paciente, agendamento (tipo, modalidade, início, fim, `confirmado`, origem `agendar`, UTM, `consent_at`) e um token de cada finalidade, numa transação (BK-04, AC 1)
 Proof: run db | ok book_appointment saves patient appointment and two tokens
+Proof: run db | ok book_appointment ends at start plus duration plus buffer
 Proof: run e2e | ✓ agendar saves the booking with source utm and consent
 
 **C29** - Nome, WhatsApp, e-mail ou aceite inválido não grava nada e mostra a mensagem de cada campo ao lado dele, com o que foi digitado (BK-04, AC 2)
@@ -841,12 +843,14 @@ Proof: run db | ok appointment with a modality the type does not allow is reject
 
 **C35** - `?modelo=<slug>` de modelo ativo vai para `interest_model_id`; slug desconhecido ou inativo grava null (BK-04, AC 8)
 Proof: run unit | ✓ book saves the active model from the slug and null otherwise
+Proof: run e2e | ✓ agendar saves the active model from modelo and null for an inactive or unknown one
 
 **C36** - O mesmo WhatsApp reaproveita o paciente e atualiza nome, e-mail, `consent_at` e `consent_version` (BK-04, AC 9)
 Proof: run db | ok book_appointment reuses the patient with the same whatsapp
 
 **C37** - Outra falha ao gravar não grava nada e diz "Não conseguimos concluir agora. Tente de novo ou fale com a clínica pelo WhatsApp.", com os dados (BK-04, AC 10)
 Proof: run unit | ✓ book database failure answers the error and keeps the data
+Proof: run unit | ✓ booking flow an error or invalid answer keeps the data on step 4
 
 **C38** - O cartão da landing mostra "Escolha um horário" e "Avaliação · 40 min" como em `captures/landing.png`, os 4 próximos dias com horário presencial de avaliação e os horários do dia escolhido (BK-05, AC 1)
 Proof: browser captures/landing.running.png
@@ -872,6 +876,7 @@ Proof: run e2e | ✓ link reschedule shows the appointment and free times
 
 **C45** - "Confirmar novo horário" muda o horário, invalida os 2 tokens antigos, cria novos e mostra "Horário alterado" com a data nova (BK-06, AC 2)
 Proof: run db | ok reschedule moves the appointment and swaps both tokens
+Proof: run db | ok reschedule ends at start plus duration plus buffer
 Proof: run e2e | ✓ link reschedule moves the appointment and swaps the tokens
 
 **C46** - Token de cancelar válido mostra o agendamento e "Cancelar agendamento" (BK-06, AC 3)
@@ -897,6 +902,7 @@ Proof: run e2e | ✓ link under 24 hours offers no action
 **C51** - Novo horário tomado no meio do caminho mantém o horário antigo e mostra a mensagem de horário tomado com os horários novos (BK-06, AC 8)
 Proof: run db | ok reschedule to a taken time keeps the old time
 Proof: run e2e | ✓ link reschedule to a taken time keeps the old time
+Proof: run unit | ✓ reschedule a taken time keeps the old one and shows the warning with the new times
 
 **C52** - As páginas do link têm `noindex` e não mostram nome, WhatsApp ou e-mail do paciente (BK-06, AC 9)
 Proof: run e2e | ✓ link pages are noindex and show no patient data
@@ -949,7 +955,7 @@ The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execução inline, uma tarefa por vez, sem deploy antes do E6 (aprovação de 2026-12-14)
 **Dispatched:** Verifier (sub-agente independente) e sub-agente de telas em 2026-12-14 sobre cbc5721, faixa 3b26835..cbc5721
-**Walked:** none - nenhum critério é um passeio; os estados das duas capturas abrem direto pela URL, em 1440 px: `agendar.png` em `/agendar` (passo 1, Atendimento) e `landing.png` em `/lp/avaliacao-auditiva` (cartão "Escolha um horário" no herói)
+**Walked:** none - nenhum critério é um passeio. Os estados das capturas, em 1440 px: `agendar.png` é o passo 1 com "Avaliação auditiva" escolhida, aberto em `/agendar?tipo=avaliacao-auditiva` (BK-03 AC 2, C14); `landing.png` é o cartão "Escolha um horário" de `/lp/avaliacao-auditiva` com o primeiro dia e um horário escolhidos (um clique no horário)
 
 ---
 

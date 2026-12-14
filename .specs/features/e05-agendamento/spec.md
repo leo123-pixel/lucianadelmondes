@@ -243,6 +243,9 @@ Todo "Agende sua avaliação auditiva" do site leva a `/agendar`, que hoje respo
 | Logo como imagem | Logotipo textual até a logo oficial chegar | y - AD-019 |
 | Títulos em caixa mista (versalete) | Títulos em maiúsculas cheias | y - AD-020 |
 | Landing sem botão flutuante de WhatsApp | Botão flutuante de WhatsApp em `/agendar` e na landing | y - AD-024 |
+| Cartão da landing só com Nome e WhatsApp e a frase "Ao confirmar, você concorda com a Política de privacidade. Seus dados são usados apenas para o agendamento." | Cartão com Nome, WhatsApp, E-mail e a caixa "Li e aceito a Política de privacidade", sem a frase (Q37) | y - AD-033 |
+| Cartão da landing sem link para outros dias | Link "Ver outros dias" para `/agendar?tipo=avaliacao-auditiva` (Q38) | y - AD-033 |
+| Fechamento escuro da landing com o depoimento "[Depoimento autorizado por escrito de paciente]" e "[PRIMEIRO NOME] · [CIDADE]" | O depoimento só aparece quando há um autorizado no banco; sem ele, o fechamento mostra só o botão | y - AD-024 |
 
 ## Sources
 

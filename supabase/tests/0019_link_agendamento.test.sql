@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(10);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a6', 'admin19@teste.local');
@@ -49,6 +49,29 @@ select ok(
          from public.booking_tokens where appointment_id = current_setting('teste.a')::uuid)
       = 'c-a:true:false,c-a2:false:true,r-a:true:false,r-a2:false:true',
   'reschedule moves the appointment and swaps both tokens'
+);
+
+-- C45 (BK-06 AC 2), o fim: o novo ends_at inclui a folga do tipo (30 min + 15 de folga).
+insert into public.appointment_types
+  (name, slug, duration_minutes, buffer_minutes, allows_presential, bookable_online, sort_order)
+values ('Tipo com folga', 'teste-folga', 30, 15, true, true, 99);
+select set_config('teste.folga', (public.book_appointment(
+  (select id from public.appointment_types where slug = 'teste-folga'), 'presencial',
+  pg_temp.dia(12, 0), 'Paciente Folga', '67999190009', 'folga@teste.local', now(), 'v-teste',
+  null, 'agendar', '{}'::jsonb, 'r-folga', 'c-folga') ->> 'appointment_id'), true);
+
+set local role service_role;
+select set_config('teste.reagenda_folga',
+  public.reschedule_appointment('r-folga', pg_temp.dia(12, 3), 'r-folga2', 'c-folga2')::text, true);
+reset role;
+
+select ok(
+  pg_temp.status(current_setting('teste.reagenda_folga')::jsonb) = 'ok'
+  and exists (select 1 from public.appointments
+               where id = current_setting('teste.folga')::uuid
+                 and starts_at = pg_temp.dia(12, 3)
+                 and ends_at = pg_temp.dia(12, 3) + interval '45 minutes'),
+  'reschedule ends at start plus duration plus buffer'
 );
 
 -- C61 (edge case de duas abas): o token antigo, já usado, não reagenda de novo.

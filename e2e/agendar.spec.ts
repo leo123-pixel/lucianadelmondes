@@ -84,6 +84,74 @@ async function tabAte(page: Page, nome: string | RegExp) {
   throw new Error(`o Tab não chegou a ${String(nome)}`);
 }
 
+/** Marca um atendimento de adaptação (só presencial) pelo fluxo, a partir de `caminho`. */
+async function agendarAdaptacao(page: Page, caminho: string, whatsapp: string) {
+  await page.goto(caminho);
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await escolherHorario(page);
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await preencher(page, whatsapp);
+  await page.getByRole("button", { name: "Confirmar agendamento" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Agendamento confirmado" }),
+  ).toBeVisible();
+}
+
+async function modeloDoAgendamento(whatsapp: string) {
+  const db = serviceClient();
+  const { data: paciente } = await db
+    .from("patients")
+    .select("id")
+    .eq("whatsapp", whatsapp)
+    .single();
+  const { data } = await db
+    .from("appointments")
+    .select("interest_model_id")
+    .eq("patient_id", paciente?.id ?? "")
+    .single();
+  return data?.interest_model_id;
+}
+
+test.describe("agendar modelo", () => {
+  test.use({ extraHTTPHeaders: { "x-forwarded-for": testIp() } });
+
+  test("agendar saves the active model from modelo and null for an inactive or unknown one", async ({
+    page,
+  }) => {
+    const db = serviceClient();
+    const { data: ativo } = await db
+      .from("hearing_aid_models")
+      .select("id, slug")
+      .eq("is_active", true)
+      .order("sort_order")
+      .limit(1)
+      .single();
+    expect(ativo?.id).toBeTruthy();
+    // Um modelo inativo só deste teste: desligar um do seed mexeria nos testes em paralelo.
+    const inativo = `e2e-inativo-${Date.now()}`;
+    const { error } = await db
+      .from("hearing_aid_models")
+      .insert({ name: "Modelo inativo E2E", slug: inativo, summary: "Teste", is_active: false });
+    if (error) throw error;
+    const [comAtivo, comInativo, comDesconhecido] = [
+      testWhatsapp(),
+      testWhatsapp(),
+      testWhatsapp(),
+    ];
+    try {
+      await agendarAdaptacao(page, `/agendar?tipo=adaptacao&modelo=${ativo?.slug}`, comAtivo);
+      await agendarAdaptacao(page, `/agendar?tipo=adaptacao&modelo=${inativo}`, comInativo);
+      await agendarAdaptacao(page, "/agendar?tipo=adaptacao&modelo=nao-existe", comDesconhecido);
+      expect(await modeloDoAgendamento(comAtivo)).toBe(ativo?.id);
+      expect(await modeloDoAgendamento(comInativo)).toBeNull();
+      expect(await modeloDoAgendamento(comDesconhecido)).toBeNull();
+    } finally {
+      await limpar([comAtivo, comInativo, comDesconhecido]);
+      await db.from("hearing_aid_models").delete().eq("slug", inativo);
+    }
+  });
+});
+
 test.describe("agendar", () => {
   test.use({ extraHTTPHeaders: { "x-forwarded-for": testIp() } });
 
@@ -268,34 +336,68 @@ test.describe("agendar", () => {
     }
   });
 
-  test("agendar every control has a 44 px target", async ({ page }) => {
-    const pequenos = async () =>
-      page.evaluate(() => {
-        const cartao = document
-          .querySelector("[data-titulo-passo]")
-          ?.closest("div.rounded-\\[28px\\]");
-        if (!cartao) return ["sem cartão"];
-        const alvos = cartao.querySelectorAll<HTMLElement>(
-          'button, a[href], input:not([type="hidden"]):not([tabindex="-1"])',
-        );
-        return [...alvos]
-          .filter((el) => {
-            const r = el.getBoundingClientRect();
-            return r.width > 0 && (r.width < 44 || r.height < 44);
-          })
-          .map((el) => el.outerHTML.slice(0, 80));
-      });
-    await page.goto("/agendar?tipo=avaliacao-auditiva");
-    expect(await pequenos()).toEqual([]);
-    await page.getByRole("button", { name: "Continuar" }).click();
-    expect(await pequenos()).toEqual([]);
-    await page.getByRole("radio", { name: /Presencial/ }).check();
-    await page.getByRole("button", { name: "Continuar" }).click();
-    await escolherHorario(page);
-    expect(await pequenos()).toEqual([]);
-    await page.getByRole("button", { name: "Continuar" }).click();
-    expect(await pequenos()).toEqual([]);
-  });
+  for (const largura of [390, 1440]) {
+    test(`agendar every control has a 44 px target at ${largura}`, async ({ page }) => {
+      const pequenos = async () =>
+        page.evaluate(() => {
+          const cartao = document
+            .querySelector("[data-titulo-passo]")
+            ?.closest("div.rounded-\\[28px\\]");
+          if (!cartao) return ["sem cartão"];
+          const alvos = cartao.querySelectorAll<HTMLElement>(
+            'button, a[href], input:not([type="hidden"]):not([tabindex="-1"])',
+          );
+          return [...alvos]
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && (r.width < 44 || r.height < 44);
+            })
+            .map((el) => el.outerHTML.slice(0, 80));
+        });
+      const whatsapp = testWhatsapp();
+      await page.setViewportSize({ width: largura, height: 1000 });
+      try {
+        // Passos 1 a 5 e o aviso de passo sem escolha.
+        await page.goto("/agendar?tipo=avaliacao-auditiva");
+        expect(await pequenos()).toEqual([]);
+        await page.getByRole("button", { name: "Continuar" }).click();
+        expect(await pequenos()).toEqual([]);
+        await page.getByRole("radio", { name: /Presencial/ }).check();
+        await page.getByRole("button", { name: "Continuar" }).click();
+        await escolherHorario(page);
+        expect(await pequenos()).toEqual([]);
+        await page.getByRole("button", { name: "Continuar" }).click();
+        expect(await pequenos()).toEqual([]);
+        await page.getByRole("button", { name: "Confirmar agendamento" }).click();
+        await expect(page.locator('[aria-invalid="true"]').first()).toBeVisible();
+        expect(await pequenos()).toEqual([]);
+        await preencher(page, whatsapp);
+        await page.getByRole("button", { name: "Confirmar agendamento" }).click();
+        await expect(
+          page.getByRole("heading", { level: 2, name: "Agendamento confirmado" }),
+        ).toBeVisible();
+        expect(await pequenos()).toEqual([]);
+
+        // Passo 3 com a busca dos horários em erro e sem horário livre.
+        for (const { resposta, tentar } of [
+          { resposta: { status: 503, body: "{}" }, tentar: 1 },
+          { resposta: { status: 200, body: '{"days":[]}' }, tentar: 0 },
+        ]) {
+          await page.route(/\/api\/horarios/, (route) =>
+            route.fulfill({ ...resposta, contentType: "application/json" }),
+          );
+          await page.goto("/agendar?tipo=adaptacao");
+          await page.getByRole("button", { name: "Continuar" }).click();
+          await expect(page.getByRole("link", { name: "Falar no WhatsApp" })).toBeVisible();
+          await expect(page.getByRole("button", { name: "Tentar de novo" })).toHaveCount(tentar);
+          expect(await pequenos()).toEqual([]);
+          await page.unroute(/\/api\/horarios/);
+        }
+      } finally {
+        await limpar([whatsapp]);
+      }
+    });
+  }
 
   test("agendar saves the booking with source utm and consent", async ({ page }) => {
     const whatsapp = testWhatsapp();
@@ -328,7 +430,16 @@ test.describe("agendar", () => {
       expect(agendamentos).toHaveLength(1);
       const a = agendamentos?.[0];
       expect(new Date(a?.starts_at ?? "").toISOString()).toBe(instante);
-      expect(new Date(a?.ends_at ?? "").getTime()).toBeGreaterThan(new Date(instante).getTime());
+      const { data: tipo } = await db
+        .from("appointment_types")
+        .select("duration_minutes, buffer_minutes")
+        .eq("slug", "adaptacao")
+        .single();
+      const minutos = (tipo?.duration_minutes ?? 0) + (tipo?.buffer_minutes ?? 0);
+      expect(minutos).toBeGreaterThan(0);
+      expect(new Date(a?.ends_at ?? "").toISOString()).toBe(
+        new Date(new Date(instante).getTime() + minutos * 60_000).toISOString(),
+      );
       expect(a?.status).toBe("confirmado");
       expect(a?.modality).toBe("presencial");
       expect(a?.source).toBe("agendar");
