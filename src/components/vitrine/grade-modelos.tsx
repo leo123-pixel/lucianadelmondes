@@ -24,7 +24,7 @@ type GradeModelosProps =
 function Saidas() {
   return (
     <div className="flex flex-wrap gap-4">
-      <Button href="/agendar?tipo=avaliacao">Agende sua avaliação auditiva</Button>
+      <Button href="/agendar?tipo=avaliacao-auditiva">Agende sua avaliação auditiva</Button>
       <WhatsAppLink message={DEFAULT_WHATSAPP_MESSAGE} variant="outline">
         Falar no WhatsApp
       </WhatsAppLink>

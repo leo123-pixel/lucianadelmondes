@@ -111,7 +111,7 @@ export default async function AppsEAcessorios() {
         )}
       </Section>
       <ServicoChamada titulo="Venha conhecer os aparelhos de perto" arco={false}>
-        <Button href="/agendar?tipo=avaliacao" className="w-full sm:w-auto">
+        <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
           Agende sua avaliação auditiva
         </Button>
       </ServicoChamada>

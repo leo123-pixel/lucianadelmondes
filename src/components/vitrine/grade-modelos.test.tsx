@@ -22,7 +22,7 @@ const rely = catalogModel({ slug: "beltone-rely", name: "Beltone Rely" });
 function exits() {
   expect(screen.getByRole("link", { name: /Agende sua avaliação auditiva/ })).toHaveAttribute(
     "href",
-    "/agendar?tipo=avaliacao",
+    "/agendar?tipo=avaliacao-auditiva",
   );
   expect(screen.getByRole("link", { name: /Falar no WhatsApp/ })).toHaveAttribute(
     "href",

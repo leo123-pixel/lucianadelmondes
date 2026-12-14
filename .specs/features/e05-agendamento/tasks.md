@@ -578,10 +578,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `grep -rn "tipo=avaliacao\b" src e2e` só acha `tipo=avaliacao-auditiva`
-- [ ] Os testes de link de `e2e/` e `src/` apontam para o slug novo e um e2e abre o link da página do modelo com o tipo escolhido
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `grep -rn "tipo=avaliacao\b" src e2e` só acha `tipo=avaliacao-auditiva`
+- [x] Os testes de link de `e2e/` e `src/` apontam para o slug novo e um e2e abre o link da página do modelo com o tipo escolhido
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

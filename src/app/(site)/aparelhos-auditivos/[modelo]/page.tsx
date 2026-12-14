@@ -170,7 +170,7 @@ function Hero({ modelo, mensagem }: { modelo: CatalogModel; mensagem: string }) 
             </p>
             <div className="flex w-full flex-col items-start gap-3.5">
               <Button
-                href={`/agendar?tipo=avaliacao&modelo=${encodeURIComponent(modelo.slug)}`}
+                href={`/agendar?tipo=avaliacao-auditiva&modelo=${encodeURIComponent(modelo.slug)}`}
                 className="w-full sm:w-auto"
               >
                 Agende sua avaliação auditiva

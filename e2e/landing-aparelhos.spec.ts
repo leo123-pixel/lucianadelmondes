@@ -72,7 +72,7 @@ test.describe("landing aparelhos", () => {
     await page.goto(LP);
     const ultimo = page.locator("main").locator("a[href], button").last();
     await expect(ultimo).toHaveText("Agende sua avaliação auditiva");
-    await expect(ultimo).toHaveAttribute("href", "/agendar?tipo=avaliacao");
+    await expect(ultimo).toHaveAttribute("href", "/agendar?tipo=avaliacao-auditiva");
   });
 
   test.describe("lead", () => {

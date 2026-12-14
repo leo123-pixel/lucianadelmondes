@@ -127,7 +127,7 @@ test.describe("vitrine", () => {
     const ultima = main.locator(":scope > *").last();
     const botao = ultima.getByRole("link", { name: "Agende sua avaliação auditiva" });
     await expect(botao).toBeVisible();
-    await expect(botao).toHaveAttribute("href", "/agendar?tipo=avaliacao");
+    await expect(botao).toHaveAttribute("href", "/agendar?tipo=avaliacao-auditiva");
   });
 
   test("vitrine hero keeps the beltone seal on the button line", async ({ page }) => {

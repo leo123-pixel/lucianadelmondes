@@ -50,7 +50,7 @@ test.describe("avaliacao", () => {
     const chamada = page.locator("main [data-servico-chamada]");
     await expect(chamada.getByRole("link", { name: "Escolher dia e horário" })).toHaveAttribute(
       "href",
-      "/agendar?tipo=avaliacao",
+      "/agendar?tipo=avaliacao-auditiva",
     );
   });
 

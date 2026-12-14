@@ -137,7 +137,7 @@ export default function AvaliacaoAuditiva() {
       </Section>
 
       <ServicoChamada titulo="Vamos entender juntos o que está acontecendo">
-        <Button href="/agendar?tipo=avaliacao" className="w-full sm:w-auto">
+        <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
           Escolher dia e horário
         </Button>
       </ServicoChamada>

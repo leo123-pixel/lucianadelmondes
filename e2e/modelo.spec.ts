@@ -96,7 +96,17 @@ test.describe("model page", () => {
     const botao = page
       .locator('[aria-labelledby="modelo-titulo"]')
       .getByRole("link", { name: "Agende sua avaliação auditiva" });
-    await expect(botao).toHaveAttribute("href", `/agendar?tipo=avaliacao&modelo=${SLUG}`);
+    await expect(botao).toHaveAttribute("href", `/agendar?tipo=avaliacao-auditiva&modelo=${SLUG}`);
+  });
+
+  test("model page scheduling link opens agendar with the evaluation chosen", async ({ page }) => {
+    await page.goto(`/aparelhos-auditivos/${SLUG}`);
+    await page
+      .locator('[aria-labelledby="modelo-titulo"]')
+      .getByRole("link", { name: "Agende sua avaliação auditiva" })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`/agendar\\?tipo=avaliacao-auditiva&modelo=${SLUG}$`));
+    await expect(page.getByRole("radio", { name: /Avaliação auditiva/ })).toBeChecked();
   });
 
   test("model page quero conhecer opens whatsapp with the model name", async ({ page }) => {

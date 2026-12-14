@@ -76,7 +76,7 @@ export default async function LandingAparelhos({ searchParams }: { searchParams:
             e o modelo certo é escolhido a partir da sua avaliação auditiva.
           </p>
           <div className="flex w-full flex-wrap gap-3.5">
-            <Button href="/agendar?tipo=avaliacao" className="w-full sm:w-auto">
+            <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
               Agende sua avaliação auditiva
             </Button>
             <WhatsAppLink
@@ -155,7 +155,7 @@ export default async function LandingAparelhos({ searchParams }: { searchParams:
       >
         <div className={`${conteudo} flex flex-col items-center gap-7`}>
           <h2 className="m-0 text-h2">Venha conhecer os aparelhos de perto</h2>
-          <Button href="/agendar?tipo=avaliacao" className="w-full sm:w-auto">
+          <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
             Agende sua avaliação auditiva
           </Button>
         </div>

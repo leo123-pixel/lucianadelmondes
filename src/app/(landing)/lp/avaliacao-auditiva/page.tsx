@@ -87,7 +87,7 @@ export default function LandingAvaliacao() {
                 Veja os dias e horários livres na agenda da clínica e confirme com o seu nome e o
                 seu WhatsApp. Se precisar mudar, você reagenda sozinho pelo link do e-mail.
               </p>
-              <Button href="/agendar?tipo=avaliacao" className="w-full">
+              <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full">
                 Escolher dia e horário
               </Button>
               <div className="flex flex-col font-ui text-[0.8125rem] leading-relaxed text-muted">
@@ -140,7 +140,11 @@ export default function LandingAvaliacao() {
           <Suspense fallback={null}>
             <LandingDepoimento />
           </Suspense>
-          <Button href="/agendar?tipo=avaliacao" className="w-full sm:w-auto" data-lp-final="">
+          <Button
+            href="/agendar?tipo=avaliacao-auditiva"
+            className="w-full sm:w-auto"
+            data-lp-final=""
+          >
             Agendar minha avaliação
           </Button>
         </div>

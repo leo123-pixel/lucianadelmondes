@@ -47,6 +47,6 @@ test.describe("apps page", () => {
     const ultima = page.locator("main > *").last();
     const botao = ultima.getByRole("link", { name: "Agende sua avaliação auditiva" });
     await expect(botao).toBeVisible();
-    await expect(botao).toHaveAttribute("href", "/agendar?tipo=avaliacao");
+    await expect(botao).toHaveAttribute("href", "/agendar?tipo=avaliacao-auditiva");
   });
 });

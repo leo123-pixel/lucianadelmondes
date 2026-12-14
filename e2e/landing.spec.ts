@@ -32,7 +32,7 @@ test.describe("landing", () => {
     await expect(cartao).toContainText("Avaliação · 40 min");
     await expect(cartao.getByRole("link", { name: "Escolher dia e horário" })).toHaveAttribute(
       "href",
-      "/agendar?tipo=avaliacao",
+      "/agendar?tipo=avaliacao-auditiva",
     );
   });
 
@@ -62,6 +62,6 @@ test.describe("landing", () => {
   test("landing last button reads agendar minha avaliação", async ({ page }) => {
     const ultimo = page.locator("main a").last();
     await expect(ultimo).toHaveText("Agendar minha avaliação");
-    await expect(ultimo).toHaveAttribute("href", "/agendar?tipo=avaliacao");
+    await expect(ultimo).toHaveAttribute("href", "/agendar?tipo=avaliacao-auditiva");
   });
 });
