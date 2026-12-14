@@ -5,12 +5,14 @@
 
 Rodada 1: fotos tiradas por um sub-agente no app em `http://localhost:3100`, Chromium via Playwright, janela de 1440 px de largura (altura da captura, escala 1x), página inteira, depois de `networkidle` e `document.fonts.ready`, abrindo `/agendar` e `/lp/avaliacao-auditiva` sem clique.
 
-Rodada 2: outro sub-agente refez as duas fotos (as duas telas tinham linha `differs`) no mesmo app, Chromium via Playwright, janela do tamanho de cada captura (`agendar` 1440 x 1200, `landing` 1440 x 1877), escala 1x, página inteira, depois de `networkidle` e `document.fonts.ready`. Os estados seguem a linha `**Walked:**` atual: `agendar` aberto em `/agendar?tipo=avaliacao-auditiva`, sem clique; `landing` aberto em `/lp/avaliacao-auditiva` com um clique no horário "10:00" do primeiro dia. Só as linhas `differs` da rodada 1 foram reabertas, julgadas com o `## Differences from the source` atual; as linhas `same` ficaram como estavam.
+Rodada 2: outro sub-agente refez as duas fotos (as duas telas tinham linha `differs`) no mesmo app, Chromium via Playwright, escala 1x, depois de `networkidle` e `document.fonts.ready`. `agendar`: janela 1440 x 1200, página inteira (a página cabe na janela), aberto em `/agendar?tipo=avaliacao-auditiva`, sem clique. `landing`: refeita a pedido do gate numa janela 1440 x 1877 sem página inteira, só o que cabe na janela (foto de 1440 x 1877), aberto em `/lp/avaliacao-auditiva` com um clique no primeiro horário do primeiro dia ("08:00" de TER 15). Só as linhas `differs` da rodada 1 foram reabertas, julgadas com o `## Differences from the source` atual; as linhas `same` ficaram como estavam.
+
+Nota da rodada 2 sobre `landing`: a página tem 2143 px e a janela 1877 px. Na foto da janela, o botão "AGENDAR MINHA AVALIAÇÃO" (1860 a 1914 px) sai cortado na borda de baixo e o rodapé ("Plenitude Centro Auditivo · CNPJ ...") fica inteiro fora da janela, o que verify-screens.md conta como `render` (scrolled off the window). As linhas que nomeiam esses elementos (seção escura: botão; rodapé; render) e o arranjo da página foram `same` na rodada 1 e, pela regra da segunda rodada, ficaram como estavam, então não entram no veredito. A causa é o herói cerca de 400 px mais alto que na captura (ver a linha do herói).
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
 | `captures/agendar.running.png` | `captures/agendar.png` | matches | rodada 2: a linha reaberta passou a `same` |
-| `captures/landing.running.png` | `captures/landing.png` | matches | rodada 2: as 6 linhas reabertas passaram a `same` |
+| `captures/landing.running.png` | `captures/landing.png` | matches | rodada 2: as 6 linhas reabertas passaram a `same`; a foto na janela corta o botão do fechamento e deixa o rodapé fora da janela, em linhas `same` da rodada 1 que não foram reabertas (ver nota abaixo) |
 
 ### `captures/agendar.running.png`
 
@@ -57,8 +59,8 @@ Rodada 2: outro sub-agente refez as duas fotos (as duas telas tinham linha `diff
 | cartão: 4 botões de dia numa linha, com dia da semana abreviado e número | same | TER 15, QUA 16, QUI 17, SEX 18 (datas seguem o dia da foto) |
 | cartão: primeiro dia selecionado (borda ouro, número em ouro, fundo mais quente) | same | |
 | cartão: horários em botões numa grade de 3 colunas | same | 15 horários em 5 linhas de 3 (horários livres seguem o dia da foto) |
-| marca de estado: um horário selecionado ("10:00" com fundo ouro cheio) | same | rodada 2: "10:00" com fundo ouro cheio depois do clique, demais com contorno |
-| cartão: link "VER OUTROS DIAS →" sob os horários | same | rodada 2: em ouro com seta sob os horários; listado em `## Differences from the source` (Q38, AD-033) |
+| marca de estado: um horário selecionado ("10:00" com fundo ouro cheio) | same | rodada 2: "08:00" (primeiro horário do primeiro dia) com fundo ouro cheio depois do clique, demais com contorno; nota: a captura marca "10:00", o segundo dos três horários livres dela (os horários seguem o dia da foto) |
+| cartão: link "VER OUTROS DIAS →" sob os horários | same | rodada 2: em ouro com seta sob os horários, dentro da janela; listado em `## Differences from the source` (Q38, AD-033) |
 | cartão: campo "NOME" com rótulo em versal e placeholder "Como prefere ser chamado" | same | |
 | cartão: campo "WHATSAPP" com placeholder "(67) 9 0000-0000" | same | |
 | cartão: campo "E-MAIL" | same | rodada 2: sob o WhatsApp, sem placeholder; listado em `## Differences from the source` (Q37, AD-033) |
@@ -67,7 +69,7 @@ Rodada 2: outro sub-agente refez as duas fotos (as duas telas tinham linha `diff
 | cartão: frase sob o botão "Ao confirmar, você concorda com a Política de privacidade. Seus dados são usados apenas para o agendamento." | same | rodada 2: a frase não aparece, nada sob o botão; a ausência está listada em `## Differences from the source` (Q37, AD-033) |
 | seção clara: 4 cartões numa linha, "I Conversa / Sua história orienta o cuidado.", "II Exames / Audiometria e complementares, em cabine.", "III Resultado / Explicado na hora, em palavras simples.", "IV Próximos passos / Decididos juntos, sem pressa." | same | títulos em maiúsculas cheias (aprovado, AD-020) |
 | seção clara: quarto cartão escuro, três primeiros brancos com borda | same | |
-| seção escura: aspas ouro, depoimento em itálico "[Depoimento autorizado por escrito de paciente]" e linha "[PRIMEIRO NOME] · [CIDADE]" | same | rodada 2: a seção só tem o botão, sem depoimento autorizado no banco; listado em `## Differences from the source` (AD-024) |
+| seção escura: aspas ouro, depoimento em itálico "[Depoimento autorizado por escrito de paciente]" e linha "[PRIMEIRO NOME] · [CIDADE]" | same | rodada 2: aspas, depoimento e assinatura não aparecem no trecho da seção que cabe na janela (de 1740 px até a borda), sem depoimento autorizado no banco; a ausência está listada em `## Differences from the source` (AD-024) |
 | seção escura: botão "AGENDAR MINHA AVALIAÇÃO" em pílula ouro centralizado | same | |
 | rodapé: linha divisória e "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga · Política de privacidade" centralizada | same | |
 | botão flutuante de WhatsApp | same | presente (aprovado, AD-024) |
