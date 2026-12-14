@@ -153,7 +153,10 @@ test.describe("agendar modelo", () => {
 });
 
 test.describe("agendar", () => {
-  test.use({ extraHTTPHeaders: { "x-forwarded-for": testIp() } });
+  // Um IP por teste: o limite de 5 envios por hora conta por IP, e o worker roda vários.
+  test.beforeEach(async ({ page }) => {
+    await page.setExtraHTTPHeaders({ "x-forwarded-for": testIp() });
+  });
 
   test("agendar lists the online types with description and duration in order", async ({
     page,
@@ -213,16 +216,23 @@ test.describe("agendar", () => {
   });
 
   test("agendar step 3 shows free days and campo grande times", async ({ page }) => {
-    const corpo = (await (await page.request.get("/api/horarios?tipo=adaptacao")).json()) as Dias;
-    const primeiro = corpo.days[0];
-    if (!primeiro) throw new Error("sem horário livre na agenda local");
-    await page.goto("/agendar?tipo=adaptacao");
-    await page.getByRole("button", { name: "Continuar" }).click();
-    const dias = page.getByRole("group", { name: "Dias com horário livre" }).getByRole("button");
-    await expect(dias).toHaveCount(corpo.days.length);
-    await expect(dias.first()).toHaveText(/^[A-ZÇÁ]{3} \d{1,2}$/);
-    const horarios = page.getByRole("group", { name: /^Horários de / }).getByRole("button");
-    await expect(horarios).toHaveText(primeiro.times.map((t) => formatTime(t)));
+    // Outro teste pode marcar um horário entre a leitura da API e a da tela: lê as duas de novo.
+    await expect(async () => {
+      const resposta = await page.request.get("/api/horarios?tipo=adaptacao");
+      const corpo = (await resposta.json()) as Dias;
+      const primeiro = corpo.days[0];
+      if (!primeiro) throw new Error("sem horário livre na agenda local");
+      await page.goto("/agendar?tipo=adaptacao");
+      await page.getByRole("button", { name: "Continuar" }).click();
+      const dias = page.getByRole("group", { name: "Dias com horário livre" }).getByRole("button");
+      await expect(dias).toHaveCount(corpo.days.length, { timeout: 3000 });
+      await expect(dias.first()).toHaveText(/^[A-ZÇÁ]{3} \d{1,2}$/);
+      const horarios = page.getByRole("group", { name: /^Horários de / }).getByRole("button");
+      await expect(horarios).toHaveText(
+        primeiro.times.map((t) => formatTime(t)),
+        { timeout: 3000 },
+      );
+    }).toPass({ timeout: 45_000 });
   });
 
   test("agendar step 4 asks name whatsapp email and consent linking privacidade", async ({

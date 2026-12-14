@@ -70,11 +70,14 @@ async function irAoPasso(page: Page, passo: 2 | 3 | 4 | 5) {
   const dias = page.getByRole("group", { name: "Dias com horário livre" }).getByRole("button");
   await expect(dias.first()).toBeVisible();
   if (passo === 3) return;
-  await page
+  // O último dia livre e um horário ao acaso: o primeiro dia é o que outros testes leem.
+  await dias.last().click();
+  await expect(dias.last()).toHaveAttribute("aria-pressed", "true");
+  const horarios = await page
     .getByRole("group", { name: /^Horários de / })
     .getByRole("button")
-    .first()
-    .click();
+    .all();
+  await horarios[Math.floor(Math.random() * horarios.length)]!.click();
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Seus dados" })).toBeFocused();
   if (passo === 4) return;
