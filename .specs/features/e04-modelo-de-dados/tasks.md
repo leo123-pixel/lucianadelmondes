@@ -538,7 +538,7 @@ Proof: run db | ok anon reads a post published exactly now
 ## Handoff
 
 **Settled mid-build:** execução inline, uma tarefa por vez (aprovação de 2026-12-14)
-**Dispatched:** none
+**Dispatched:** Verifier (sub-agente independente) em 2026-12-14 sobre 267142f, faixa ffd7785..267142f; sem sub-agente de telas (nenhum critério cita captura)
 **Walked:** none - o épico não tem tela nova; a página que muda de fonte (rodapé) é provada pelo e2e de C12
 
 ---
