@@ -327,9 +327,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C40, C41 e C44 em `supabase/tests/0016_matriz_rls.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C40, C41 e C44 em `supabase/tests/0016_matriz_rls.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
