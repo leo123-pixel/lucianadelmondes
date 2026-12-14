@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(5);
+select plan(6);
 
 -- C5 (AP-01 AC5): os 8 modelos do PRD, ativos, com rótulo, resumo e "Indicado para" da
 -- captura da vitrine, na ordem da captura; e os apps HearMax, Tinnitus Calmer e HearPlus.
@@ -78,6 +78,20 @@ select is(
   || '4 08:00-12:00,4 13:30-18:00,5 08:00-12:00,5 13:30-18:00'
   || ' | 8 3',
   'seed creates categories appointment types and local rules'
+);
+
+-- C57 (BK-07 AC 5, Q40): os tipos online levam os nomes e as descrições da captura de
+-- /agendar; os 2 tipos internos mantêm o nome do PRD.
+select is(
+  (select string_agg(slug || '=' || name || '/' || coalesce(description, '-'), ' ; ' order by sort_order)
+     from public.appointment_types where is_active),
+  'avaliacao-auditiva=Avaliação auditiva/Conversa, exames e resultado explicado ; '
+  || 'selecao-e-teste-de-aparelho=Seleção e teste de aparelho/- ; '
+  || 'adaptacao=Adaptação de aparelho/Seleção, ajuste e orientação de uso ; '
+  || 'retorno-e-ajuste=Retorno e acompanhamento/Para quem já é paciente ; '
+  || 'manutencao-e-limpeza=Manutenção e limpeza/- ; '
+  || 'tampao=Tampão sob medida/Natação, EPI ou pós-cirúrgico',
+  'seed types carry the q40 names and descriptions'
 );
 
 select * from finish();

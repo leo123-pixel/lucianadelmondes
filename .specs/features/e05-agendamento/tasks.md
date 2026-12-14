@@ -152,9 +152,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C57 em `supabase/tests/0005_seed.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C57 em `supabase/tests/0005_seed.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
