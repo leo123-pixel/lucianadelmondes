@@ -497,9 +497,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `dados-step.test.tsx`: os 3 campos e a caixa; link da política; erro ao lado de cada campo; valores mantidos
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `dados-step.test.tsx`: os 3 campos e a caixa; link da política; erro ao lado de cada campo; valores mantidos
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

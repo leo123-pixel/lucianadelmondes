@@ -1,21 +1,9 @@
 import { UTM_KEYS } from "@/lib/leads/form";
-import { HONEYPOT_FIELD, isBot } from "@/lib/security/honeypot";
+import { isBot } from "@/lib/security/honeypot";
 import { BOOKING_SOURCES, type BookingInput, type BookingSource } from "./book";
+import { BOOKING_FIELDS } from "./fields";
 
-/** Nomes dos campos dos formulários de agendamento, reagendamento e cancelamento. */
-export const BOOKING_FIELDS = {
-  type: "tipo",
-  modality: "modalidade",
-  startsAt: "inicio",
-  name: "name",
-  whatsapp: "whatsapp",
-  email: "email",
-  consent: "consent",
-  model: "modelo",
-  source: "source",
-  token: "token",
-  honeypot: HONEYPOT_FIELD,
-} as const;
+export { BOOKING_FIELDS };
 
 export const text = (formData: FormData, key: string) => {
   const value = formData.get(key);
