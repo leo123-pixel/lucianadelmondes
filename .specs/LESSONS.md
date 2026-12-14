@@ -144,6 +144,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F6 (RF-01, Q32) (pages)
 - last seen: 2026-12-14T10:46:12Z
 
+### L-023 - Um teste e2e de que a página abre confere o status da resposta, porque a página de não encontrado usa o mesmo layout.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e04-modelo-de-dados
+- evidence: e2e/pages.spec.ts:69 (C46) (e2e)
+- last seen: 2026-12-14T13:12:32Z
+
+### L-024 - Uma view que expõe parte de uma tabela é testada pela lista exata de colunas e pelos valores, não só pela ausência de algumas colunas privadas.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `db` · harmful: 0
+- features: e04-modelo-de-dados
+- evidence: supabase/tests/0007_settings.test.sql (C9) (db)
+- last seen: 2026-12-14T13:12:32Z
+
+### L-025 - Uma regra de trigger é testada em cada ramo (insert, update e delete), não só no update.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `db` · harmful: 0
+- features: e04-modelo-de-dados
+- evidence: supabase/tests/0014_audit_log.test.sql (C14) (db)
+- last seen: 2026-12-14T13:12:32Z
+
+### L-026 - Um check de texto obrigatório recusa qualquer valor feito só de espaço em branco, inclusive tab, quebra de linha e espaço não separável.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `db` · harmful: 0
+- features: e04-modelo-de-dados
+- evidence: supabase/migrations/0009_blog.sql media_alt_check (C23) (db)
+- last seen: 2026-12-14T13:12:32Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

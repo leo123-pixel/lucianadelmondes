@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 23,
+  "next_id": 27,
   "lessons": [
     {
       "id": "L-001",
@@ -404,6 +404,78 @@
       ],
       "created": "2026-12-14T10:46:12Z",
       "last_seen": "2026-12-14T10:46:12Z"
+    },
+    {
+      "id": "L-023",
+      "key": "weak_test::um teste e2e de que a pagina abre confere o status da resposta porque a pagina de nao encontrado usa o mesmo layout",
+      "text": "Um teste e2e de que a página abre confere o status da resposta, porque a página de não encontrado usa o mesmo layout.",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e04-modelo-de-dados"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "e2e/pages.spec.ts:69 (C46) (e2e)"
+      ],
+      "created": "2026-12-14T13:12:32Z",
+      "last_seen": "2026-12-14T13:12:32Z"
+    },
+    {
+      "id": "L-024",
+      "key": "weak_test::uma view que expoe parte de uma tabela e testada pela lista exata de colunas e pelos valores nao so pela ausencia de algumas colunas privadas",
+      "text": "Uma view que expõe parte de uma tabela é testada pela lista exata de colunas e pelos valores, não só pela ausência de algumas colunas privadas.",
+      "signal": "weak_test",
+      "scope": "db",
+      "status": "candidate",
+      "features": [
+        "e04-modelo-de-dados"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "supabase/tests/0007_settings.test.sql (C9) (db)"
+      ],
+      "created": "2026-12-14T13:12:32Z",
+      "last_seen": "2026-12-14T13:12:32Z"
+    },
+    {
+      "id": "L-025",
+      "key": "weak_test::uma regra de trigger e testada em cada ramo insert update e delete nao so no update",
+      "text": "Uma regra de trigger é testada em cada ramo (insert, update e delete), não só no update.",
+      "signal": "weak_test",
+      "scope": "db",
+      "status": "candidate",
+      "features": [
+        "e04-modelo-de-dados"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "supabase/tests/0014_audit_log.test.sql (C14) (db)"
+      ],
+      "created": "2026-12-14T13:12:32Z",
+      "last_seen": "2026-12-14T13:12:32Z"
+    },
+    {
+      "id": "L-026",
+      "key": "ac_gap::um check de texto obrigatorio recusa qualquer valor feito so de espaco em branco inclusive tab quebra de linha e espaco nao separavel",
+      "text": "Um check de texto obrigatório recusa qualquer valor feito só de espaço em branco, inclusive tab, quebra de linha e espaço não separável.",
+      "signal": "ac_gap",
+      "scope": "db",
+      "status": "candidate",
+      "features": [
+        "e04-modelo-de-dados"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "supabase/migrations/0009_blog.sql media_alt_check (C23) (db)"
+      ],
+      "created": "2026-12-14T13:12:32Z",
+      "last_seen": "2026-12-14T13:12:32Z"
     }
   ]
 }

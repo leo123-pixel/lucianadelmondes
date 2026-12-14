@@ -260,12 +260,12 @@
 
 ## Handoff
 
-- **Feature**: `e03-vitrine-beltone` fechado em 2026-12-14 (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E3 concluído. Achados F1 a F6 fechados em 0e90bf0; 61 de 63 provas verdes e as 2 imagens restantes aceitas pelo usuário (AD-030); lições L-018 a L-022 registradas, L-012 e L-017 confirmadas.
-- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31 e as correções da verificação
+- **Feature**: `e04-modelo-de-dados` fechado em 2026-12-14; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: E4 concluído. 15 tarefas, migrations 0007 a 0017. Verificador independente: 5 achados, 4 corrigidos em ea5c7b5 e 1 resolvido pela AD-032; 55 de 55 provas verdes; lições L-023 a L-026 registradas.
+- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: E4 em Tasks: spec aprovado em 2026-12-14 (AD-031); tarefas em `.specs/features/e04-modelo-de-dados/tasks.md` aguardando aprovação.
-- **Pending user decisions**: aprovação das tarefas do E4
-- **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
+- **Next step**: spec do E5 (agenda online: motor de horários, agendamento, autoatendimento). Levar ao E5 a regra de que teleconsulta só vale nos tipos com `allows_teleconsult` (observação do Verificador do E4, hoje só no cadastro dos tipos).
+- **Pending user decisions**: none
+- **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing, durações de seleção e teste e de manutenção, horário de atendimento (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main
