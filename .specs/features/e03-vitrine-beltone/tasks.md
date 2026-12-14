@@ -939,7 +939,7 @@ Proof: run e2e | ✓ vitrine filters work without javascript
 ## Handoff
 
 **Settled mid-build:** 2026-12-13, com a aprovação: destaques do seed Envision, Serene e Rely; execução inline, sem sub-agentes. Na mesma mensagem: "busca as fotos no site da beltone, e aqui abaixo tem dois drives que você pode usar como referência e pode baixar informações e fotos" (o PDF interativo do Beltone Envision e a pasta de marketing da GN ReSound com pastas por modelo); registrado em AD-028.
-**Dispatched:** none
+**Dispatched:** 2026-12-14 - Verifier e sub-agente de telas, round 1, sobre 7e11330 (diff d301b4a..7e11330)
 **Walked:** none
 
 ---
