@@ -130,6 +130,24 @@ test.describe("vitrine", () => {
     await expect(botao).toHaveAttribute("href", "/agendar?tipo=avaliacao");
   });
 
+  test("vitrine hero keeps the beltone seal on the button line", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/aparelhos-auditivos");
+    const hero = page.locator("main > section").first();
+    const agende = await hero
+      .getByRole("link", { name: "Agende sua avaliação auditiva" })
+      .boundingBox();
+    const selo = await hero.locator("[data-selo-beltone]").boundingBox();
+    expect(agende && selo).toBeTruthy();
+    if (!agende || !selo) return;
+    // Na mesma linha: o selo começa à direita do botão e o centro vertical dele cai dentro do botão.
+    expect(selo.x).toBeGreaterThan(agende.x + agende.width);
+    const centro = selo.y + selo.height / 2;
+    expect(centro).toBeGreaterThan(agende.y);
+    expect(centro).toBeLessThan(agende.y + agende.height);
+    await expect(hero.getByRole("img", { name: "Beltone" })).toBeVisible();
+  });
+
   test("vitrine apps section links to apps e acessorios", async ({ page }) => {
     await page.goto("/aparelhos-auditivos");
     const secao = page.locator('[data-vitrine-section="apps"]');

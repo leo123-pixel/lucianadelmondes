@@ -234,6 +234,14 @@
 - **Date**: 2026-12-14
 - **Status**: active
 
+### AD-030 · active
+- **Decision**: O E3 fecha com as 3 linhas que o round 2 de telas deixou `differs`: a vitrine e a página do modelo são mais altas que as capturas (cerca de 290 px e 200 px, pelo conteúdo aprovado na AD-020, AD-024, AD-025 e AD-027 e pelo aviso da vitrine em duas linhas), e as amostras de cor do modelo são círculos vazios com "[cores conforme ficha Beltone]" até a Luciana mandar as cores. O selo Beltone do hero da vitrine volta para a linha dos botões, com a legenda sob o logo. `validate_verification.py e03-vitrine-beltone` sai 1 só por essas duas imagens; o veredito do sub-agente de telas fica como está.
+- **Reason**: Recomendação apresentada ao usuário em 2026-12-14. Resposta dele por mensagem de outra sessão sua, enviada com o Allow dele: "Leonardo aceita sua recomendação para fechar o E3: coloque a logo Beltone na mesma linha dos botões e registre as alturas das páginas e as bolinhas de cor vazias como diferenças aceitas até a Luciana mandar as cores. Depois pode fechar o E3 e começar o E4."
+- **Trade-off**: O gate do E3 não sai 0; a aceitação fica registrada aqui, em spec.md e em screens.md. As cores voltam a ser pendência da cliente.
+- **Scope**: e03-vitrine-beltone.
+- **Date**: 2026-12-14
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e02-paginas-institucionais` fechado em 2026-12-12 (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)

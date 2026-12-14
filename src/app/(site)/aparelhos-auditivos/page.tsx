@@ -64,7 +64,7 @@ function Hero() {
             >
               Falar no WhatsApp
             </WhatsAppLink>
-            <SeloBeltone className="self-center" />
+            <SeloBeltone empilhado className="self-center" />
           </div>
         </div>
         {/* Quadro da foto da captura, com o arco ouro: decorativo até a arte oficial. */}

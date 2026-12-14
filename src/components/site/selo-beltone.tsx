@@ -8,6 +8,8 @@ type SeloBeltoneProps = {
   artwork?: Artwork;
   /** A superfície onde o selo fica: o logo branco no escuro, o azul no claro. */
   tom?: "escuro" | "claro";
+  /** Legenda sob o logo, para o selo caber na linha dos botões (hero da vitrine). */
+  empilhado?: boolean;
   className?: string;
 };
 
@@ -21,7 +23,12 @@ const LOGOS = {
  * Selo "Representante oficial Beltone": o logo oficial e a legenda, num bloco próprio,
  * sem recolorir a arte nem encostar na logo Plenitude (regra de marca).
  */
-export function SeloBeltone({ artwork, tom = "escuro", className }: SeloBeltoneProps) {
+export function SeloBeltone({
+  artwork,
+  tom = "escuro",
+  empilhado = false,
+  className,
+}: SeloBeltoneProps) {
   if (artwork) {
     return (
       <Image
@@ -39,7 +46,11 @@ export function SeloBeltone({ artwork, tom = "escuro", className }: SeloBeltoneP
   return (
     <span
       data-selo-beltone=""
-      className={cx("inline-flex items-center gap-3 self-start", className)}
+      className={cx(
+        "inline-flex self-start",
+        empilhado ? "flex-col items-start gap-2" : "items-center gap-3",
+        className,
+      )}
     >
       <Image
         src={logo.src}
@@ -48,7 +59,12 @@ export function SeloBeltone({ artwork, tom = "escuro", className }: SeloBeltoneP
         height={logo.height}
         className="h-6 w-auto"
       />
-      <span className="font-ui text-eyebrow tracking-[0.2em] text-(--color-text) uppercase">
+      <span
+        className={cx(
+          "font-ui text-eyebrow text-(--color-text) uppercase",
+          empilhado ? "tracking-[0.12em]" : "tracking-[0.2em]",
+        )}
+      >
         Representante oficial
       </span>
     </span>

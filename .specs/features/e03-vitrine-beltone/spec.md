@@ -230,7 +230,9 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 | Vitrine e página do modelo sem o botão flutuante do WhatsApp | Botão flutuante em ambas; na página do modelo, com a mensagem que cita o modelo (RF-01) | y - AD-027 |
 | Marcadores "[Foto oficial Beltone ...]" e ficha entre colchetes | Fotos oficiais do kit Beltone (GN ReSound) e ficha a partir das fichas técnicas; marcador só onde o kit não diz | y - AD-028 |
 | "Outros aparelhos Beltone": Envision, Amaze e Rely | Os destaques do seed menos o modelo aberto, completados pela ordem (no Serene: Envision, Rely e Commence) | y - AP-03 AC 9, aprovado em 2026-12-13; destaques do seed (AD-028) |
-| Marcador "[Selo oficial Beltone]" ao lado de "Representante oficial" | Logo oficial Beltone (PNG da página de logos da Beltone, sem alteração): branco sobre o escuro, azul CMYK294 sobre o claro | y - AD-029 |
+| Marcador "[Selo oficial Beltone]" ao lado de "Representante oficial" | Logo oficial Beltone (PNG da página de logos da Beltone, sem alteração): branco sobre o escuro, azul CMYK294 sobre o claro; no hero da vitrine, a legenda fica sob o logo para o selo caber na linha dos botões | y - AD-029, AD-030 |
+| Amostras de cor preenchidas (bege, cinza, grafite) na página do modelo | Três círculos vazios de contorno tracejado e "[cores conforme ficha Beltone]", até a Luciana mandar as cores de cada modelo | y - AD-030 |
+| Vitrine e página do modelo cabem em 1440 × 4269 e 1440 × 3485, rodapé incluído | Páginas mais altas (cerca de 290 px e 200 px), pelo conteúdo aprovado (maiúsculas, rodapé completo, link de apps) e pelo aviso da vitrine em duas linhas; numa janela do tamanho da captura, o fim do rodapé fica fora | y - AD-030 |
 
 ## Sources
 

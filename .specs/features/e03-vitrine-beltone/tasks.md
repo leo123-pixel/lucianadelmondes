@@ -801,6 +801,7 @@ Proof: run unit | ✓ catalog models lists active models by sort order then name
 
 **C7** - A vitrine a 1440 px como `captures/vitrine.png` (AP-02, AC 1)
 Proof: browser captures/vitrine.running.png
+Proof: run e2e | ✓ vitrine hero keeps the beltone seal on the button line
 
 **C8** - Um cartão por modelo ativo, na ordem do catálogo, cada um com link para `/aparelhos-auditivos/<slug>` (AP-02, AC 2)
 Proof: run e2e | ✓ vitrine shows one card per active model linking to its page
