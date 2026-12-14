@@ -720,8 +720,8 @@ T29 → T30
 
 **Done when**:
 
-- [ ] As 3 funções, o trigger, a coluna e as rotas descritos como estão no código
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] As 3 funções, o trigger, a coluna e as rotas descritos como estão no código
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
 
 **Tests**: none
 **Gate**: Build

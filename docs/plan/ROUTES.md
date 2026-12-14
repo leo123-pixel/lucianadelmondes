@@ -6,10 +6,11 @@ Server Components por padrão. Client Components só onde há interação (menu 
 
 ```
 src/
-├── middleware.ts                      # protege /admin, X-Robots-Tag noindex no /admin
+├── proxy.ts                           # 404 de modelo inativo e de link de agendamento inválido;
+│                                      # protege /admin e põe X-Robots-Tag noindex nele (E7)
 ├── app/
 │   ├── layout.tsx                     # html lang="pt-BR", fontes, banner de consentimento
-│   ├── not-found.tsx                  # 404 com CTA
+│   ├── not-found.tsx                  # 404 com CTA; o do link inválido quando o proxy o marca
 │   ├── sitemap.ts                     # páginas, modelos ativos, posts publicados
 │   ├── robots.ts                      # disallow /admin
 │   ├── opengraph-image.tsx
@@ -34,8 +35,6 @@ src/
 │   │   │   ├── page.tsx                               # ?categoria=&q=&pagina=
 │   │   │   └── [slug]/page.tsx
 │   │   ├── contato/page.tsx
-│   │   ├── agendar/page.tsx                           # fluxo de 5 passos (?tipo=&modelo=)
-│   │   ├── agendamento/[token]/page.tsx               # reagendar ou cancelar pelo link do e-mail
 │   │   └── privacidade/page.tsx
 │   │
 │   ├── (landing)/                     # sem menu, rodapé mínimo com identificação CFFa
@@ -43,6 +42,13 @@ src/
 │   │   └── lp/
 │   │       ├── avaliacao-auditiva/page.tsx
 │   │       └── aparelhos-auditivos/page.tsx
+│   │
+│   ├── (agenda)/                      # moldura das landings, com "Prefere conversar?" antes do telefone
+│   │   ├── layout.tsx
+│   │   ├── agendar/page.tsx                           # fluxo de 5 passos (?tipo=&modelo=&utm_*)
+│   │   └── agendamento/[token]/
+│   │       ├── page.tsx                               # reagendar ou cancelar pelo link do e-mail; noindex
+│   │       └── not-found.tsx                          # "Este link não é válido…"
 │   │
 │   ├── design-system/page.tsx         # só fora de produção (404 em produção)
 │   │
@@ -75,6 +81,8 @@ src/
 │   │       └── configuracoes/page.tsx                 # só admin
 │   │
 │   └── api/
+│       ├── horarios/route.ts          # GET ?tipo=: 200 { days } só com datas e inícios, ou 503;
+│       │                              # sempre Cache-Control: no-store
 │       ├── cron/lembretes/route.ts    # Vercel Cron, protegido por CRON_SECRET
 │       ├── agendamento/[token]/ics/route.ts
 │       └── google/callback/route.ts   # OAuth do Google Agenda, Etapa 2
@@ -89,6 +97,8 @@ src/
 │   └── security/                      # rate limit, honeypot, tokens assinados
 └── emails/                            # templates
 ```
+
+`/agendar` e `/agendamento/[token]` ficam no grupo `(agenda)` (E5): sem menu, com o rodapé de identificação e o WhatsApp flutuante. O link de agendamento com assinatura errada ou sem token no banco responde 404 porque o `proxy.ts` confere o token antes de a página começar a responder e o reescreve para um caminho sem rota, com o cabeçalho que o `not-found.tsx` da raiz lê para mostrar o aviso do link.
 
 Redirect em `next.config`: `/avaliacao-auditiva` → `/lp/avaliacao-auditiva` (301).
 

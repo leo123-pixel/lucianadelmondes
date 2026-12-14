@@ -32,7 +32,7 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 `user_id uuid pk → auth.users`, `full_name text`, `role app_role not null` (`admin` | `recepcao`), `mfa_required bool default false`.
 
 **settings** · linha única (`id = 1`, check)
-`clinic_name`, `cnpj`, `responsible_name`, `responsible_title` (padrão "Fonoaudióloga"), `crfa text null`, `show_crfa bool default false`, `show_specialist_title bool default false`, `phone_mobile`, `phone_landline`, `whatsapp`, `email`, `notification_email`, `address_street`, `address_number`, `address_district`, `address_city`, `address_state`, `address_zip`, `geo_lat numeric`, `geo_lng numeric`, `opening_hours jsonb`, `instagram`, `tagline` ("Ouça a vida em plenitude."), `booking_min_notice_hours int` (padrão 12), `reschedule_deadline_hours int` (padrão 24), `slot_step_minutes int` (padrão 30), editáveis no admin (Q34, AD-031). `notification_email` recebe os avisos de agendamento e lead.
+`clinic_name`, `cnpj`, `responsible_name`, `responsible_title` (padrão "Fonoaudióloga"), `crfa text null`, `show_crfa bool default false`, `show_specialist_title bool default false`, `phone_mobile`, `phone_landline`, `whatsapp`, `email`, `notification_email`, `address_street`, `address_number`, `address_district`, `address_city`, `address_state`, `address_zip`, `geo_lat numeric`, `geo_lng numeric`, `opening_hours jsonb`, `instagram`, `tagline` ("Ouça a vida em plenitude."), `booking_min_notice_hours int` (padrão 12), `reschedule_deadline_hours int` (padrão 24), `slot_step_minutes int` (padrão 30), editáveis no admin (Q34, AD-031), e `booking_horizon_days int` (padrão 30, check `> 0`): quantos dias à frente a agenda online abre, contando hoje no fuso de Campo Grande (Q38, AD-033). `notification_email` recebe os avisos de agendamento e lead.
 
 **audit_log** · append-only (AD-031, Q35)
 `actor_id uuid null` (`auth.uid()`; nulo para o service role), `action text` (`insert` | `update` | `delete`), `entity text` (nome da tabela), `entity_id text` (texto porque `settings` usa id `smallint`), `diff jsonb`, `ip inet null`, `created_at`. O trigger `write_audit_log` grava uma linha por alteração em `settings`, `posts`, `hearing_aid_models`, `testimonials`, `availability_rules`, `blocks`, `appointment_types`, `patients`, `appointments` e `leads`. Em `patients`, `appointments` e `leads` o `diff` guarda só os nomes dos campos (`{"columns": [...]}`: os preenchidos no insert, os alterados no update, nenhum no delete), nunca os valores; nas demais, a linha antes e depois (`{"before": ..., "after": ...}`). Nenhuma sessão grava, altera ou apaga direto: o insert é só do trigger, o update é recusado até para a dona e o delete é só da limpeza diária, que apaga linhas com mais de 12 meses.
@@ -68,7 +68,7 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 ### Agenda
 
-**appointment_types** `name`, `slug unique`, `description`, `duration_minutes`, `buffer_minutes default 0`, `allows_presential bool`, `allows_teleconsult bool`, `bookable_online bool`, `is_active`, `sort_order`, `color`. Check: pelo menos uma modalidade. Seed com os 6 tipos de Q33 (AD-031; teleconsulta é modalidade, AD-013): avaliação auditiva (40 min), adaptação (60), retorno e ajuste (30) e tampão (30) agendáveis online; seleção e teste de aparelho (60) e manutenção e limpeza (30) só na agenda interna até a Luciana confirmar as durações. Teleconsulta só em avaliação auditiva e retorno e ajuste.
+**appointment_types** `name`, `slug unique`, `description`, `duration_minutes`, `buffer_minutes default 0`, `allows_presential bool`, `allows_teleconsult bool`, `bookable_online bool`, `is_active`, `sort_order`, `color`. Check: pelo menos uma modalidade. Seed com os 6 tipos de Q33 (AD-031; teleconsulta é modalidade, AD-013), com os nomes e as descrições de Q40 (AD-033): "Avaliação auditiva" (`avaliacao-auditiva`, 40 min, "Conversa, exames e resultado explicado"), "Adaptação de aparelho" (`adaptacao`, 60, "Seleção, ajuste e orientação de uso"), "Retorno e acompanhamento" (`retorno-e-ajuste`, 30, "Para quem já é paciente") e "Tampão sob medida" (`tampao`, 30, "Natação, EPI ou pós-cirúrgico") agendáveis online; "Seleção e teste de aparelho" (60) e "Manutenção e limpeza" (30), sem descrição, só na agenda interna até a Luciana confirmar as durações. Teleconsulta só em avaliação auditiva e retorno e acompanhamento.
 
 **availability_rules** `weekday smallint` (0 a 6), `start_time time`, `end_time time`, `valid_from date null`, `valid_to date null`. Check `end_time > start_time`. Intervalos são a ausência de regra (ex.: 08:00 a 12:00 e 13:30 a 18:00). O seed local cria segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00 (Q34); produção começa sem regra até a Luciana cadastrar o horário dela.
 
@@ -78,13 +78,21 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 **patients** `name`, `whatsapp`, `email`, `consent_at not null`, `consent_version`, `anonymized_at null`. Sem nenhum dado clínico (AG-08).
 
-**appointments** `patient_id → patients`, `type_id → appointment_types`, `modality` (`presencial` | `teleconsulta`), `starts_at`, `ends_at`, `status appointment_status` (`pendente` | `confirmado` | `realizado` | `faltou` | `cancelado`), `interest_model_id → hearing_aid_models null`, `source text`, `utm jsonb`, `reminder_sent_at null`, `google_event_id null`, `created_by → profiles null`. Check `ends_at > starts_at`. Constraint de exclusão (GiST): nenhum par de agendamentos com status diferente de `cancelado` pode ter `tstzrange(starts_at, ends_at, '[)')` sobreposto; horários encostados são aceitos (AD-005).
+**appointments** `patient_id → patients`, `type_id → appointment_types`, `modality` (`presencial` | `teleconsulta`), `starts_at`, `ends_at`, `status appointment_status` (`pendente` | `confirmado` | `realizado` | `faltou` | `cancelado`), `interest_model_id → hearing_aid_models null`, `source text`, `utm jsonb`, `reminder_sent_at null`, `google_event_id null`, `created_by → profiles null`. Check `ends_at > starts_at`. Constraint de exclusão (GiST): nenhum par de agendamentos com status diferente de `cancelado` pode ter `tstzrange(starts_at, ends_at, '[)')` sobreposto; horários encostados são aceitos (AD-005). O trigger `appointments_check_modality` (antes de insert e de update de `type_id` ou `modality`, função `check_appointment_modality()`, security definer) recusa com `check_violation` a teleconsulta num tipo sem `allows_teleconsult` e o presencial num tipo sem `allows_presential`, para qualquer sessão (BK-07, AC 2).
 
-**booking_tokens** `appointment_id → appointments`, `purpose` (`reschedule` | `cancel`), `token_hash text unique`, `expires_at`, `used_at null`. O token em si é assinado (HMAC) e só o hash fica no banco.
+**booking_tokens** `appointment_id → appointments`, `purpose` (`reschedule` | `cancel`), `token_hash text unique`, `expires_at`, `used_at null`. O token em si é um valor aleatório com a sua assinatura HMAC-SHA256 (`BOOKING_TOKEN_SECRET`), e só o SHA-256 do token inteiro fica no banco. Cada agendamento feito pelo site nasce com um token de cada finalidade, que vale até o início do atendimento (`expires_at = starts_at`).
 
 ### Depoimentos
 
 **testimonials** `first_name`, `city`, `text`, `authorization_on_file bool not null`, `authorization_date date not null`, `authorization_ref text`, `is_visible bool default false`, `sort_order`. Check `authorization_on_file = true`.
+
+### Funções da agenda pública
+
+As três rodam com `security invoker` e só o `service_role` as executa (`revoke` de `public`, `anon` e `authenticated`); o site as chama pelas Server Actions, depois de conferir o horário no motor de slots. Todas devolvem `jsonb` com `status`.
+
+- **`book_appointment(p_type_id, p_modality, p_starts_at, p_name, p_whatsapp, p_email, p_consent_at, p_consent_version, p_interest_model_id, p_source, p_utm, p_reschedule_hash, p_cancel_hash)`** (0019): numa transação, reaproveita o paciente do mesmo WhatsApp (trava consultiva por WhatsApp; atualiza nome, e-mail e aceite) ou cria um, grava o agendamento `confirmado` com `ends_at = starts_at + duration_minutes + buffer_minutes` e os 2 tokens. Tipo inativo ou fora do online levanta `check_violation`. Se a trava de exclusão recusar o horário, nada fica gravado, nem o paciente, e a resposta é `{"status": "taken"}`; senão, `{"status": "ok", "appointment_id", "ends_at"}`.
+- **`reschedule_appointment(p_token_hash, p_starts_at, p_reschedule_hash, p_cancel_hash)`** (0020): trava o token de reagendar e o agendamento (`for update`). Responde `invalid` sem token com esse hash e essa finalidade; `expired` com o token usado, vencido ou o agendamento cancelado; `deadline` a menos de `settings.reschedule_deadline_hours` do início; `taken` se o novo horário colide (nada muda). No `ok`, move o agendamento, marca os 2 tokens antigos como usados e grava 2 novos, que valem até o novo início.
+- **`cancel_appointment(p_token_hash)`** (0020): as mesmas checagens com o token de cancelar; no `ok`, deixa o agendamento `cancelado` e marca como usados os tokens dele que ainda valiam.
 
 ## Relações
 
@@ -166,6 +174,10 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0014_catalogo_equipe` | políticas da equipe no catálogo e nos leads (AD-016, AD-027) |
 | `0015_audit_log` | `audit_log` e os triggers de registro |
 | `0016_limpeza` | `cleanup_expired_data()` e o job diário |
+| `0017_texto_nao_vazio` | checks de texto obrigatório com ao menos um caractere visível (`media`, `hearing_aid_media`, `apps_accessories`, `testimonials`) |
+| `0018_agenda_publica` | `settings.booking_horizon_days`, `check_appointment_modality()` e o trigger `appointments_check_modality` |
+| `0019_book_appointment` | `book_appointment` |
+| `0020_link_agendamento` | `reschedule_appointment` e `cancel_appointment` |
 
 ## Fora do modelo
 
