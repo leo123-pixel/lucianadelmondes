@@ -32,7 +32,8 @@ export function Opcao({ name, value, checked, onSelect, titulo, detalhe, lateral
         value={value}
         checked={checked}
         onChange={() => onSelect(value)}
-        className="sr-only"
+        // Invisível e por cima do cartão: clique, toque e alvo de 44 px são o próprio rádio.
+        className="absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none rounded-[14px] opacity-0"
       />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="font-body text-[1.625rem] leading-tight text-(--color-text)">

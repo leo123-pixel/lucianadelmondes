@@ -225,3 +225,34 @@ export function serviceLinkRepository(): LinkRepository {
     },
   };
 }
+
+/** Um tipo de atendimento como o passo 1 o mostra. */
+export type OnlineType = {
+  slug: string;
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  allowsPresential: boolean;
+  allowsTeleconsult: boolean;
+};
+
+/** Os tipos ativos e online, em `sort_order` e depois pelo nome (BK-03, AC 1). */
+export async function listOnlineTypes(): Promise<OnlineType[]> {
+  const { data, error } = await createServiceClient()
+    .from("appointment_types")
+    .select("slug, name, description, duration_minutes, allows_presential, allows_teleconsult")
+    .eq("is_active", true)
+    .eq("bookable_online", true)
+    .order("sort_order")
+    .order("name")
+    .abortSignal(timeout());
+  if (error) throw error;
+  return data.map((t) => ({
+    slug: t.slug,
+    name: t.name,
+    description: t.description,
+    durationMinutes: t.duration_minutes,
+    allowsPresential: t.allows_presential,
+    allowsTeleconsult: t.allows_teleconsult,
+  }));
+}

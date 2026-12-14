@@ -557,10 +557,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Constrói `.specs/features/e05-agendamento/captures/agendar.png`; foto `.specs/features/e05-agendamento/captures/agendar.running.png` numa janela de 1440 por 1200
-- [ ] Cobre C13, C14, C16 a C19, C22 a C24, C27, C28 (página), C29 (página), C32, C58 e C62 em `e2e/agendar.spec.ts`
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Constrói `.specs/features/e05-agendamento/captures/agendar.png`; foto `.specs/features/e05-agendamento/captures/agendar.running.png` numa janela de 1440 por 1200
+- [x] Cobre C13, C14, C16 a C19, C22 a C24, C27, C28 (página), C29 (página), C32, C58 e C62 em `e2e/agendar.spec.ts`
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Build
