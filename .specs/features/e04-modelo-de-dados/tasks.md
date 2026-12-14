@@ -148,9 +148,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C12 em `e2e/settings.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C12 em `e2e/settings.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

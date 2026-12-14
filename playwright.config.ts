@@ -13,7 +13,21 @@ export default defineConfig({
     baseURL,
     trace: "off",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+      testIgnore: /settings\.spec\.ts/,
+    },
+    // Testes que alteram a linha única de settings rodam depois de todos os outros, para
+    // não trocar dados da clínica que as demais páginas conferem em paralelo.
+    {
+      name: "settings",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /settings\.spec\.ts/,
+      dependencies: ["chromium"],
+    },
+  ],
   webServer: {
     command: `pnpm build && pnpm start --port ${port}`,
     url: baseURL,
