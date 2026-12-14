@@ -194,10 +194,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C45 (banco), C47 (banco), C49 (banco), C50 (banco), C51 (banco), C55 e C61 em `supabase/tests/0019_link_agendamento.test.sql`
-- [ ] `src/lib/supabase/types.ts` regenerado
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C45 (banco), C47 (banco), C49 (banco), C50 (banco), C51 (banco), C55 e C61 em `supabase/tests/0019_link_agendamento.test.sql`
+- [x] `src/lib/supabase/types.ts` regenerado
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
