@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 27,
+  "next_id": 35,
   "lessons": [
     {
       "id": "L-001",
@@ -229,17 +229,19 @@
       "text": "Regra de filtragem que o usuário vê roda também no código e o teste inclui linhas que devem ser descartadas.",
       "signal": "weak_test",
       "scope": "data, catalog",
-      "status": "candidate",
+      "status": "confirmed",
       "features": [
-        "e02-paginas-institucionais"
+        "e02-paginas-institucionais",
+        "e05-agendamento"
       ],
-      "recurrence": 1,
+      "recurrence": 2,
       "harmful": 0,
       "evidence": [
-        "verification.md F6, C11 (data, catalog)"
+        "verification.md F6, C11 (data, catalog)",
+        "C35; src/lib/booking/repository.ts:122 (data, catalog)"
       ],
       "created": "2026-12-12T17:10:17Z",
-      "last_seen": "2026-12-12T17:10:17Z"
+      "last_seen": "2026-12-14T21:35:46Z"
     },
     {
       "id": "L-014",
@@ -321,17 +323,19 @@
       "text": "O que a tela mostra num erro é provado no teste do formulário renderizado, não no estado que a ação devolve.",
       "signal": "weak_test",
       "scope": "forms",
-      "status": "candidate",
+      "status": "confirmed",
       "features": [
-        "e03-vitrine-beltone"
+        "e03-vitrine-beltone",
+        "e05-agendamento"
       ],
-      "recurrence": 1,
+      "recurrence": 2,
       "harmful": 0,
       "evidence": [
-        "verification.md F2 (C28, C29, C33) (forms)"
+        "verification.md F2 (C28, C29, C33) (forms)",
+        "C37; src/lib/booking/book.test.ts (forms)"
       ],
       "created": "2026-12-14T10:46:12Z",
-      "last_seen": "2026-12-14T10:46:12Z"
+      "last_seen": "2026-12-14T21:35:46Z"
     },
     {
       "id": "L-019",
@@ -476,6 +480,150 @@
       ],
       "created": "2026-12-14T13:12:32Z",
       "last_seen": "2026-12-14T13:12:32Z"
+    },
+    {
+      "id": "L-027",
+      "key": "spec_deviation::uma captura que desenha um estado depois de uma escolha diz na linha walked como chegar a ele e o criterio diz se a tela abre com essa escolha feita",
+      "text": "Uma captura que desenha um estado depois de uma escolha diz na linha Walked como chegar a ele, e o critério diz se a tela abre com essa escolha feita.",
+      "signal": "spec_deviation",
+      "scope": "screens, spec",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 1; captures/agendar.png (screens, spec)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-028",
+      "key": "spec_deviation::toda decisao aprovada que muda o que uma captura desenha entra em differences from the source na hora em que e aprovada",
+      "text": "Toda decisão aprovada que muda o que uma captura desenha entra em Differences from the source na hora em que é aprovada.",
+      "signal": "spec_deviation",
+      "scope": "spec, screens",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 2; captures/landing.png (spec, screens)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-029",
+      "key": "weak_test::um calculo com parcela opcional como a folga e testado com a parcela diferente de zero",
+      "text": "Um cálculo com parcela opcional, como a folga, é testado com a parcela diferente de zero.",
+      "signal": "weak_test",
+      "scope": "db",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C28, C45; supabase/tests/0018_book_appointment.test.sql (db)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-030",
+      "key": "weak_test::um teste de atualizacao envia valores diferentes dos gravados e assere os novos",
+      "text": "Um teste de atualização envia valores diferentes dos gravados e assere os novos.",
+      "signal": "weak_test",
+      "scope": "db",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C36; supabase/tests/0018_book_appointment.test.sql (db)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-031",
+      "key": "weak_test::um e2e de confirmacao assere cada dado que o criterio manda mostrar nao so o titulo",
+      "text": "Um e2e de confirmação assere cada dado que o critério manda mostrar, não só o título.",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C42; e2e/landing.spec.ts (e2e)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-032",
+      "key": "weak_test::uma regra de toda a tela como o alvo de 44 px e medida em cada passo e estado e nas duas larguras",
+      "text": "Uma regra de toda a tela, como o alvo de 44 px, é medida em cada passo e estado e nas duas larguras.",
+      "signal": "weak_test",
+      "scope": "e2e, a11y",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C27; e2e/agendar.spec.ts (e2e, a11y)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-033",
+      "key": "weak_test::a varredura de conformidade inclui as vistas que so existem com estado como passos de um fluxo e paginas de link",
+      "text": "A varredura de conformidade inclui as vistas que só existem com estado, como passos de um fluxo e páginas de link.",
+      "signal": "weak_test",
+      "scope": "e2e, compliance",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C63, C64, C65; e2e/pages.spec.ts (e2e, compliance)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-034",
+      "key": "gate_fail::testes e2e que gravam usam um ip por teste e nao comparam duas leituras de uma agenda que outros testes mudam em paralelo",
+      "text": "Testes e2e que gravam usam um IP por teste e não comparam duas leituras de uma agenda que outros testes mudam em paralelo.",
+      "signal": "gate_fail",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e05-agendamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "proofs.md at 08ca46e: C18, C32 (e2e)"
+      ],
+      "created": "2026-12-14T21:35:46Z",
+      "last_seen": "2026-12-14T21:35:46Z"
     }
   ]
 }

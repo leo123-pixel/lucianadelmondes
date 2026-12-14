@@ -268,12 +268,13 @@
 
 ## Handoff
 
-- **Feature**: `e05-agendamento` em Tasks; `e04-modelo-de-dados` fechado em 2026-12-14; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E5 spec aprovado (AD-033); design.md e tasks.md (30 tarefas, C1 a C65) escritos e esperando a aprovação do usuário. Nada implementado.
-- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15 e as correções da verificação
+- **Feature**: `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: E5 concluído (T1 a T30 e as correções da verificação). Nada em andamento.
+- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15; E5 T1 a T30, com as correções dos 9 achados do Verifier e das 7 linhas da rodada 1 de telas
 - **In-progress** (file:line): none
-- **Next step**: com a aprovação das tarefas escrita no tasks.md, rodar `validate_tasks.py e05-agendamento --execute` e começar pelo T1.
-- **Pending user decisions**: aprovação do design (abordagem A) e das 30 tarefas do E5; execução inline ou por sub-agentes
-- **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing, durações de seleção e teste e de manutenção, horário de atendimento (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
+- **Next step**: E6, na ordem da Etapa 1 (E6, E11, E13, E14 e o mínimo de E7, E8 e E9), começando pelo spec. Sem deploy antes do E6.
+- **Pending user decisions**: (1) os botões "Agendar avaliação" do cabeçalho e de várias páginas levam a `/agendar` sem parâmetro, que abre sem tipo escolhido; a captura de `/agendar` desenha a avaliação já escolhida. Levar esses botões a `/agendar?tipo=avaliacao-auditiva` ou abrir `/agendar` com a avaliação escolhida seria critério novo (achado 1 do Verifier do E5). (2) Revisão pelo Leonardo dos textos do E5 sem fonte aprovada: "Escolha como prefere ser atendido para continuar.", "Escolha um horário para continuar.", "Seu agendamento", "Novo dia e horário", "Quer mesmo cancelar este agendamento?", "Manter agendamento", "Agendar outro horário", "Mudar o horário", "Cancelar o agendamento".
+- **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing, durações de seleção e teste e de manutenção, horário de atendimento (Luciana); contas da Onbind e autorização para a fase 4 do E0; `BOOKING_TOKEN_SECRET` de produção só com deploy autorizado. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
+- **Notes**: na foto de 1440x1877 da landing, o botão do fechamento sai cortado e o rodapé fica fora da janela, porque o cartão aprovado em Q37 e Q38 deixa a página uns 270 px mais longa que a captura (registrado em `screens.md`, fora do inventário).
 - **Uncommitted files**: none
 - **Branch**: main
