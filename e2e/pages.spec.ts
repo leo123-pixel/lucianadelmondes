@@ -67,8 +67,14 @@ const IDENTIFICATION =
 
 test.describe("pages", () => {
   test("site pages render header footer and whatsapp", async ({ page }) => {
+    // Toda página pública responde 200 (DB-08 AC2): a 404 também tem cabeçalho e rodapé.
+    for (const path of LANDING_PAGES) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+    }
     for (const path of SITE_PAGES) {
-      await page.goto(path);
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
       const header = page.getByRole("banner");
       await expect(header, path).toBeVisible();
       await expect(header.getByRole("link", { name: "Agendar avaliação" }), path).toBeVisible();

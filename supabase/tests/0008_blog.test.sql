@@ -129,17 +129,32 @@ begin
   exception when check_violation then
     perform set_config('teste.alt_vazio', 'recusado', true);
   end;
+  -- Só espaço em branco também é vazio: espaço, tab, quebra de linha, não separável.
+  perform set_config('teste.alt_espacos', '', true);
+  for i in 1..4 loop
+    begin
+      insert into public.media (storage_path, alt)
+      values ('teste/espacos-' || i || '.webp',
+              (array['   ', E'\t', E'\n', chr(160) || ' '])[i]);
+      perform set_config('teste.alt_espacos',
+        current_setting('teste.alt_espacos') || 'aceito,', true);
+    exception when check_violation then
+      perform set_config('teste.alt_espacos',
+        current_setting('teste.alt_espacos') || 'recusado,', true);
+    end;
+  end loop;
   begin
-    insert into public.media (storage_path, alt) values ('teste/espacos.webp', '   ');
-    perform set_config('teste.alt_espacos', 'aceito', true);
+    insert into public.media (storage_path, alt) values ('teste/ok.webp', ' Aparelho ');
+    perform set_config('teste.alt_ok', 'aceito', true);
   exception when check_violation then
-    perform set_config('teste.alt_espacos', 'recusado', true);
+    perform set_config('teste.alt_ok', 'recusado', true);
   end;
 end;
 $$;
 select ok(
   current_setting('teste.alt_vazio') = 'recusado'
-  and current_setting('teste.alt_espacos') = 'recusado',
+  and current_setting('teste.alt_espacos') = 'recusado,recusado,recusado,recusado,'
+  and current_setting('teste.alt_ok') = 'aceito',
   'media with empty alt is rejected'
 );
 

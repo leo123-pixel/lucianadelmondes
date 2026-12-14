@@ -50,7 +50,14 @@ update public.settings set crfa = '6-1234';
 set local role anon;
 select set_config('teste.crfa_desligado', coalesce((select crfa from public.public_settings), 'null'), true);
 select set_config('teste.cnpj_anon', (select cnpj from public.public_settings), true);
+select set_config('teste.linha_anon', (select to_jsonb(p)::text from public.public_settings p), true);
 reset role;
+-- O que o anônimo lê é a linha de settings sem os campos internos, com crfa nulo.
+select set_config('teste.linha_esperada', (
+  select ((to_jsonb(s) - array['id', 'notification_email', 'booking_min_notice_hours',
+            'reschedule_deadline_hours', 'slot_step_minutes', 'geo_lat', 'geo_lng',
+            'created_at', 'updated_at']) || '{"crfa": null}'::jsonb)::text
+  from public.settings s where id = 1), true);
 update public.settings set show_crfa = true;
 set local role anon;
 select set_config('teste.crfa_ligado', coalesce((select crfa from public.public_settings), 'null'), true);
@@ -59,12 +66,16 @@ select ok(
   current_setting('teste.crfa_desligado') = 'null'
   and current_setting('teste.crfa_ligado') = '6-1234'
   and current_setting('teste.cnpj_anon') = '66.299.768/0001-16'
-  and not exists (
-    select 1 from information_schema.columns
-    where table_schema = 'public' and table_name = 'public_settings'
-      and column_name in ('notification_email', 'booking_min_notice_hours',
-                          'reschedule_deadline_hours', 'slot_step_minutes')
-  ),
+  and current_setting('teste.linha_anon')::jsonb = current_setting('teste.linha_esperada')::jsonb
+  -- Exatamente os 20 campos de PublicSettings (src/content/site.ts), nem um a mais.
+  and (select array_agg(column_name::text order by column_name)
+         from information_schema.columns
+        where table_schema = 'public' and table_name = 'public_settings')
+      = array['address_city', 'address_district', 'address_number', 'address_state',
+              'address_street', 'address_zip', 'clinic_name', 'cnpj', 'crfa', 'email',
+              'instagram', 'opening_hours', 'phone_landline', 'phone_mobile',
+              'responsible_name', 'responsible_title', 'show_crfa', 'show_specialist_title',
+              'tagline', 'whatsapp'],
   'anon reads public_settings with crfa only when show_crfa'
 );
 
