@@ -1,6 +1,6 @@
 # e04-modelo-de-dados proofs
 
-**HEAD**: 267142f
+**HEAD**: 78b9191
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 55 pass, 0 fail
@@ -88,19 +88,19 @@ psql:/home/user/plenitude-centro-auditivo/supabase/tests/0016_matriz_rls.test.sq
 `Run e2e` - exit 0
 
 ```
-  ✓   95 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (283ms)
-  ✓   94 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (287ms)
-  ✓   97 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (334ms)
-  ✓   96 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (403ms)
-  ✓   99 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (320ms)
-  ✓   98 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (514ms)
-  ✓  100 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (505ms)
-  ✓  102 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (425ms)
-  ✓  101 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (1.0s)
-  ✓  104 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (561ms)
-  ✓  105 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (412ms)
+  ✓   94 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (252ms)
+  ✓   95 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (291ms)
+  ✓   96 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (367ms)
+  ✓   97 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (339ms)
+  ✓   99 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (280ms)
+  ✓   98 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (519ms)
+  ✓  100 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (425ms)
+  ✓  102 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (365ms)
+  ✓  101 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (962ms)
+  ✓  104 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (537ms)
+  ✓  105 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (398ms)
   ✓  103 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.3s)
-  ✓  106 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (385ms)
+  ✓  106 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (525ms)
 
   106 passed (1.3m)
 ```
