@@ -208,9 +208,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C37 a C39 em `supabase/tests/0010_depoimentos.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C37 a C39 em `supabase/tests/0010_depoimentos.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
