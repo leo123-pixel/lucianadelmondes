@@ -7,6 +7,7 @@ const PAGES = [
   "/",
   "/a-clinica",
   "/aparelhos-auditivos",
+  "/aparelhos-auditivos/beltone-serene",
   "/servicos",
   "/servicos/avaliacao-auditiva",
   "/servicos/adaptacao-de-aparelho-auditivo",

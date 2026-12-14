@@ -686,10 +686,10 @@ T31
 
 **Done when**:
 
-- [ ] Cobre C15, C16, C17, C18, C19, C20, C21, C31, C34 em `e2e/modelo.spec.ts`
-- [ ] Foto `.specs/features/e03-vitrine-beltone/captures/modelo.running.png` numa janela de 1440 × 3485
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C15, C16, C17, C18, C19, C20, C21, C31, C34 em `e2e/modelo.spec.ts`
+- [x] Foto `.specs/features/e03-vitrine-beltone/captures/modelo.running.png` numa janela de 1440 × 3485
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Build

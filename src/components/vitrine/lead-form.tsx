@@ -94,7 +94,10 @@ export function LeadForm({
         label={
           <>
             Li e aceito a{" "}
-            <Link href="/privacidade" className="text-accent underline underline-offset-4">
+            <Link
+              href="/privacidade"
+              className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+            >
               política de privacidade
             </Link>
           </>
@@ -105,7 +108,13 @@ export function LeadForm({
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Não preencha
-          <input type="text" name={LEAD_FIELDS.honeypot} tabIndex={-1} autoComplete="off" />
+          <input
+            type="text"
+            name={LEAD_FIELDS.honeypot}
+            tabIndex={-1}
+            autoComplete="off"
+            className="size-11"
+          />
         </label>
       </div>
       <input type="hidden" name={LEAD_FIELDS.source} value={source} />

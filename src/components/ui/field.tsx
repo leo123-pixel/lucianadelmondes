@@ -101,16 +101,27 @@ export function CheckboxField({ label, name, error, ...input }: CheckboxFieldPro
   const errorId = `${id}-erro`;
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex min-h-11 items-center gap-3">
-        <input
-          {...input}
-          id={id}
-          name={name}
-          type="checkbox"
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
-          className="size-6 shrink-0 accent-ouro outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--color-accent-text)"
-        />
+      <div className="flex min-h-11 items-center gap-2">
+        {/* A caixa vista tem 24 px; a área de toque é o input inteiro, com 44 px. */}
+        <span className="relative -ml-2.5 flex size-11 shrink-0 items-center justify-center">
+          <input
+            {...input}
+            id={id}
+            name={name}
+            type="checkbox"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? errorId : undefined}
+            className="peer absolute inset-0 m-0 size-11 cursor-pointer appearance-none"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none flex size-6 items-center justify-center rounded-[4px] border-2 border-(--color-accent-text) text-grafite peer-checked:bg-(--color-accent-text) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--color-accent-text) [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7.5 5.5 11 12 3.5" stroke="currentColor" strokeWidth="2.2" />
+            </svg>
+          </span>
+        </span>
         <label htmlFor={id} className="font-ui text-[1rem] text-(--color-text)">
           {label}
         </label>

@@ -27,3 +27,8 @@ export function whatsappMessageFor(pathname: string | null | undefined) {
 export function whatsappHref(phone: string, message: string) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
+
+/** Mensagem da página do modelo e do "Quero conhecer este aparelho" (AP-03, AC 5 e 6). */
+export function modelWhatsappMessage(modelName: string) {
+  return `Olá! Vim pelo site da Plenitude Centro Auditivo e gostaria de conhecer o aparelho ${modelName}.`;
+}

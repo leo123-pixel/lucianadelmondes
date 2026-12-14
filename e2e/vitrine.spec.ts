@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { env } from "./db";
 
 /**
  * Vitrine Beltone (AP-02, AP-05). O esperado vem do banco local, pela mesma API pública que
@@ -12,13 +13,6 @@ type Modelo = {
   connectivity: string[];
   hearing_loss_degrees: string[];
 };
-
-function env(name: string): string {
-  if (!process.env[name]) process.loadEnvFile(".env.local");
-  const value = process.env[name];
-  if (!value) throw new Error(`${name} ausente em .env.local`);
-  return value;
-}
 
 async function modelosAtivos(): Promise<Modelo[]> {
   const url = new URL("/rest/v1/hearing_aid_models", env("NEXT_PUBLIC_SUPABASE_URL"));

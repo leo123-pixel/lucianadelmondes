@@ -1,0 +1,26 @@
+import { type NextRequest, NextResponse } from "next/server";
+import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
+
+/**
+ * Página de modelo com slug inativo ou desconhecido: a resposta sai com o status 404 e o
+ * conteúdo do 404 do site (AP-03, AC 2). A página só decide depois de começar a
+ * responder, quando o status já é 200; por isso a conferência fica aqui.
+ */
+export async function proxy(request: NextRequest) {
+  const slug = request.nextUrl.pathname.split("/")[2] ?? "";
+  if (slug === "apps-e-acessorios") return NextResponse.next();
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return NextResponse.next();
+
+  const status = await modelSlugStatus(slug, restSlugLookup(url, key));
+  if (status !== "inexistente") return NextResponse.next();
+  // Um caminho que nenhuma rota atende: o Next responde 404 com o `not-found` do site,
+  // e o endereço do navegador continua o do modelo.
+  return NextResponse.rewrite(new URL("/aparelhos-auditivos/_/modelo-nao-encontrado", request.url));
+}
+
+export const config = {
+  matcher: "/aparelhos-auditivos/:modelo",
+};
