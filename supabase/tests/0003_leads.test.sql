@@ -27,7 +27,9 @@ select ok(
   not has_table_privilege('anon', 'public.leads', 'SELECT')
   and not has_table_privilege('anon', 'public.leads', 'INSERT')
   and (select relrowsecurity from pg_class where oid = 'public.leads'::regclass)
-  and (select count(*) from pg_policies where schemaname = 'public' and tablename = 'leads') = 0,
+  -- As políticas da equipe chegam no E4 (AD-027); nenhuma alcança o anônimo.
+  and (select count(*) from pg_policies where schemaname = 'public' and tablename = 'leads'
+        and (roles && array['anon', 'public']::name[])) = 0,
   'anon can neither read nor insert leads'
 );
 

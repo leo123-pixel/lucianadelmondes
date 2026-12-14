@@ -268,9 +268,9 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Cobre C42, C43 e C50 em `supabase/tests/0013_catalogo_equipe.test.sql`
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C42, C43 e C50 em `supabase/tests/0013_catalogo_equipe.test.sql`
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
