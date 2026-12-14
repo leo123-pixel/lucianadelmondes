@@ -1,7 +1,7 @@
 # E5 Agendamento público Design
 
 **Spec**: `.specs/features/e05-agendamento/spec.md` (aprovado em 2026-12-14)
-**Status**: Draft
+**Status**: Approved (abordagem A, 2026-12-14)
 **Decisões**: AD-004 (fuso), AD-005 (trava no banco), AD-008 e AD-029 (rate limit), AD-013 (tipos), AD-017 (`external_busy`), AD-024 (landing), AD-027 (honeypot), AD-031 (settings e seed), AD-033 (Q36 a Q40).
 **Lições confirmadas**: L-012 (critério de página provado na página real), L-017 (foto na janela do tamanho da captura desde o round 1).
 

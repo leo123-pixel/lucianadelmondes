@@ -55,7 +55,7 @@ reset role;
 -- O que o anônimo lê é a linha de settings sem os campos internos, com crfa nulo.
 select set_config('teste.linha_esperada', (
   select ((to_jsonb(s) - array['id', 'notification_email', 'booking_min_notice_hours',
-            'reschedule_deadline_hours', 'slot_step_minutes', 'geo_lat', 'geo_lng',
+            'reschedule_deadline_hours', 'slot_step_minutes', 'booking_horizon_days', 'geo_lat', 'geo_lng',
             'created_at', 'updated_at']) || '{"crfa": null}'::jsonb)::text
   from public.settings s where id = 1), true);
 update public.settings set show_crfa = true;

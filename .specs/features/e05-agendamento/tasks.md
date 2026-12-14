@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/e05-agendamento/design.md`
-**Status**: Draft
-**Approved**: pending
+**Status**: Approved
+**Approved**: 2026-12-14 - user: "Leonardo aprovou o design da E5 (caminho A, commit 3b26835) e as 30 tarefas da agenda online, para serem feitas uma por vez nesta sessão. Nada de deploy antes da E6, como você indicou. Pode começar a implementação." (mensagem de outra sessão dele, enviada com o Allow dele)
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run unit**: `pnpm exec vitest run --reporter=verbose`
@@ -131,10 +131,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C11, C34 (banco), C53 e C54 em `supabase/tests/0017_agenda_publica.test.sql`
-- [ ] `src/lib/supabase/types.ts` regenerado
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C11, C34 (banco), C53 e C54 em `supabase/tests/0017_agenda_publica.test.sql`
+- [x] `src/lib/supabase/types.ts` regenerado
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
@@ -947,7 +947,7 @@ Proof: run e2e | ✓ pages every page passes axe
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:** execução inline, uma tarefa por vez, sem deploy antes do E6 (aprovação de 2026-12-14)
 **Dispatched:** none
 **Walked:** none
 
