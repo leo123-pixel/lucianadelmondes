@@ -81,7 +81,7 @@ export default function AdaptacaoDeAparelho() {
             </Button>
           </div>
           <div className="reveal flex flex-col items-start gap-6 border-t border-surface pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16">
-            <SeloBeltone />
+            <SeloBeltone tom="claro" />
             <p className="m-0 max-w-[32rem] text-body" data-aviso-indicacao="">
               {AVISO_INDICACAO}
             </p>

@@ -10,6 +10,13 @@ export const FORBIDDEN_TERMS = [
   { term: "gratuito", pattern: /\bgratuitos?\b/g },
   { term: "gratuita", pattern: /\bgratuitas?\b/g },
   { term: "R$", pattern: /(?<![a-z0-9])r\$/g },
+  // Preço por extenso, em outra moeda, em centavos ou em parcelas (AP-07, AC 1).
+  { term: "preço", pattern: /\bprecos?\b/g },
+  { term: "valor em reais", pattern: /\d[\d.,]*\s*reais\b/g },
+  { term: "moeda", pattern: /(?<![a-z0-9])(?:us\$|u\$s|€|£)/g },
+  { term: "centavos", pattern: /(?<![\d.,])\d{1,3}(?:\.\d{3})*,\d{2}(?![\d,])/g },
+  { term: "juros", pattern: /\bjuros\b/g },
+  { term: "Nx", pattern: /\b\d{1,2}\s?x(?=\s+(?:de\s+)?\d)/g },
   // Prefixo: parcela, parcelas, parcelamento, parcelado.
   { term: "parcel", pattern: /\bparcel[a-z]*/g },
   { term: "desconto", pattern: /\bdescontos?\b/g },

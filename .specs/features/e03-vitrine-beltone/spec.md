@@ -229,6 +229,8 @@ Os links "Aparelhos auditivos", "Ver todos os aparelhos" e "Quero conhecer" já 
 | Seção "Apps e acessórios" sem link | Link "Ver apps e acessórios" para a página própria | y - AD-027 |
 | Vitrine e página do modelo sem o botão flutuante do WhatsApp | Botão flutuante em ambas; na página do modelo, com a mensagem que cita o modelo (RF-01) | y - AD-027 |
 | Marcadores "[Foto oficial Beltone ...]" e ficha entre colchetes | Fotos oficiais do kit Beltone (GN ReSound) e ficha a partir das fichas técnicas; marcador só onde o kit não diz | y - AD-028 |
+| "Outros aparelhos Beltone": Envision, Amaze e Rely | Os destaques do seed menos o modelo aberto, completados pela ordem (no Serene: Envision, Rely e Commence) | y - AP-03 AC 9, aprovado em 2026-12-13; destaques do seed (AD-028) |
+| Marcador "[Selo oficial Beltone]" ao lado de "Representante oficial" | Logo oficial Beltone (PNG da página de logos da Beltone, sem alteração): branco sobre o escuro, azul CMYK294 sobre o claro | y - AD-029 |
 
 ## Sources
 

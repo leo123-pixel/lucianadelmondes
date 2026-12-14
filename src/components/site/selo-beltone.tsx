@@ -4,16 +4,24 @@ import { cx } from "@/lib/cx";
 type Artwork = { src: string; alt: string; width: number; height: number };
 
 type SeloBeltoneProps = {
-  /** Arte oficial do distribuidor (docs/beltone/, C-04). Sem ela, o placeholder. */
+  /** Selo do distribuidor, se um dia vier (C-04). Sem ele, o logo oficial Beltone. */
   artwork?: Artwork;
+  /** A superfície onde o selo fica: o logo branco no escuro, o azul no claro. */
+  tom?: "escuro" | "claro";
   className?: string;
 };
 
+/** Logo oficial da página de logos da Beltone, sem alteração (public/beltone/FONTES.md). */
+const LOGOS = {
+  escuro: { src: "/beltone/logo/beltone-branco.png", width: 1928, height: 357 },
+  claro: { src: "/beltone/logo/beltone-azul.png", width: 1928, height: 357 },
+} as const;
+
 /**
- * Selo "Representante oficial Beltone". Fica sempre num bloco próprio, sem recolorir a
- * arte nem encostar na logo Plenitude (regra de marca).
+ * Selo "Representante oficial Beltone": o logo oficial e a legenda, num bloco próprio,
+ * sem recolorir a arte nem encostar na logo Plenitude (regra de marca).
  */
-export function SeloBeltone({ artwork, className }: SeloBeltoneProps) {
+export function SeloBeltone({ artwork, tom = "escuro", className }: SeloBeltoneProps) {
   if (artwork) {
     return (
       <Image
@@ -27,16 +35,22 @@ export function SeloBeltone({ artwork, className }: SeloBeltoneProps) {
     );
   }
 
+  const logo = LOGOS[tom];
   return (
     <span
       data-selo-beltone=""
-      data-placeholder=""
-      className={cx(
-        "inline-flex items-center self-start rounded-pill border border-ouro/50 px-4 py-2.5 font-ui text-eyebrow tracking-[0.2em] text-(--color-text) uppercase",
-        className,
-      )}
+      className={cx("inline-flex items-center gap-3 self-start", className)}
     >
-      [Selo oficial Beltone]
+      <Image
+        src={logo.src}
+        alt="Beltone"
+        width={logo.width}
+        height={logo.height}
+        className="h-6 w-auto"
+      />
+      <span className="font-ui text-eyebrow tracking-[0.2em] text-(--color-text) uppercase">
+        Representante oficial
+      </span>
     </span>
   );
 }

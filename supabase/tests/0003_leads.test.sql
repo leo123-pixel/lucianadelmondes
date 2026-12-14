@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(4);
+select plan(7);
 
 insert into public.leads (name, whatsapp, source, consent_at, consent_version)
 values ('Maria', '67991234567', 'form_modelo', now(), 'v1');
@@ -35,6 +35,26 @@ select is(
   (select status::text from public.leads where name = 'Maria'),
   'novo',
   'a new lead starts with status novo'
+);
+
+-- AP-04 AC 8: o mesmo WhatsApp com o mesmo modelo em 24 h grava uma linha só.
+select ok(
+  public.insert_lead_unless_recent('Ana', '67981112222', null, 'vitrine', '/aparelhos-auditivos',
+    '{}'::jsonb, now(), 'v1')
+  and not public.insert_lead_unless_recent('Ana', '67981112222', null, 'vitrine',
+    '/aparelhos-auditivos', '{}'::jsonb, now(), 'v1'),
+  'insert_lead_unless_recent keeps one lead for the same whatsapp and model within a day'
+);
+select is(
+  (select count(*)::int from public.leads where whatsapp = '67981112222'),
+  1,
+  'only one row was written'
+);
+select ok(
+  not has_function_privilege('anon',
+    'public.insert_lead_unless_recent(text, text, uuid, text, text, jsonb, timestamptz, text)',
+    'EXECUTE'),
+  'anon cannot run insert_lead_unless_recent'
 );
 
 select * from finish();

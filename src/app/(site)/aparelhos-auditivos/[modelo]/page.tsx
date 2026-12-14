@@ -13,7 +13,7 @@ import { GradeModelos } from "@/components/vitrine/grade-modelos";
 import { LeadForm } from "@/components/vitrine/lead-form";
 import { OutrosModelos } from "@/components/vitrine/outros-modelos";
 import { AVISO_INDICACAO, MODELO_COPY } from "@/content/vitrine";
-import { modelWhatsappMessage } from "@/content/whatsapp";
+import { DEFAULT_WHATSAPP_MESSAGE, modelWhatsappMessage } from "@/content/whatsapp";
 import { type AppWithModels, listActiveAppsWithModels } from "@/lib/catalog/apps";
 import { type CatalogModel, listActiveModels } from "@/lib/catalog/models";
 import { otherModels } from "@/lib/catalog/selection";
@@ -72,17 +72,23 @@ function utmDe(query: Record<string, string | string[] | undefined>) {
   return utm;
 }
 
-/** Banco fora do ar: o mesmo estado da vitrine, com as saídas de avaliação e WhatsApp. */
-function Indisponivel() {
+/**
+ * Banco fora do ar: o mesmo estado da vitrine, com as saídas de avaliação e WhatsApp, e o
+ * WhatsApp flutuante com a mensagem padrão (o do layout some nos caminhos de modelo).
+ */
+function Indisponivel({ phone }: { phone: string }) {
   return (
-    <Section surface="dark" aria-labelledby="modelo-titulo">
-      <div className="flex flex-col gap-8">
-        <h1 id="modelo-titulo" className="m-0 text-h2">
-          Aparelhos auditivos Beltone
-        </h1>
-        <GradeModelos indisponivel />
-      </div>
-    </Section>
+    <>
+      <Section surface="dark" aria-labelledby="modelo-titulo">
+        <div className="flex flex-col gap-8">
+          <h1 id="modelo-titulo" className="m-0 text-h2">
+            Aparelhos auditivos Beltone
+          </h1>
+          <GradeModelos indisponivel />
+        </div>
+      </Section>
+      <WhatsAppButton phone={phone} message={DEFAULT_WHATSAPP_MESSAGE} />
+    </>
   );
 }
 
@@ -123,7 +129,7 @@ function Hero({ modelo, mensagem }: { modelo: CatalogModel; mensagem: string }) 
             >
               {modelo.name}
             </h1>
-            <p className="m-0 text-lead text-muted">{modelo.summary}</p>
+            <p className="m-0 text-lead text-muted">{modelo.description ?? modelo.summary}</p>
             {modelo.features.length > 0 && (
               <ul className="m-0 flex list-none flex-col gap-2 p-0" data-recursos="">
                 {modelo.features.map((recurso) => (
@@ -134,11 +140,28 @@ function Hero({ modelo, mensagem }: { modelo: CatalogModel; mensagem: string }) 
                 ))}
               </ul>
             )}
-            <p className="m-0 font-ui text-[0.9375rem] tracking-[0.04em] text-muted" data-cores="">
-              {modelo.colors.length > 0
-                ? `Cores: ${modelo.colors.join(", ")}`
-                : MODELO_COPY.coresMarcador}
-            </p>
+            {modelo.colors.length > 0 ? (
+              <p
+                className="m-0 font-ui text-[0.9375rem] tracking-[0.04em] text-muted"
+                data-cores=""
+              >
+                Cores: {modelo.colors.join(", ")}
+              </p>
+            ) : (
+              // Sem as cores na ficha: as amostras da captura ficam vazias, com o marcador.
+              <div className="flex items-center gap-3" data-cores="">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    aria-hidden="true"
+                    className="size-7 rounded-full border border-dashed border-cinza-nevoa/60"
+                  />
+                ))}
+                <span className="font-ui text-[0.9375rem] tracking-[0.04em] text-muted">
+                  {MODELO_COPY.coresMarcador}
+                </span>
+              </div>
+            )}
             <p
               className="m-0 rounded-card-sm border border-ouro/40 bg-ouro/10 px-5 py-4 text-body"
               data-aviso-indicacao=""
@@ -177,9 +200,8 @@ function ParaQuem({ modelo, apps }: { modelo: CatalogModel; apps: string[] }) {
           <h2 id="modelo-indicado" className="m-0 text-h2 text-accent">
             {modelo.indicatedFor ?? MODELO_COPY.indicadoMarcador}
           </h2>
-          <p className="m-0 text-body text-muted">
-            {modelo.description ?? MODELO_COPY.textoMarcador}
-          </p>
+          {/* O texto educativo de cada modelo ainda vem da fonoaudióloga (captura modelo.png). */}
+          <p className="m-0 text-body text-muted">{MODELO_COPY.textoMarcador}</p>
         </div>
         <Ficha modelo={modelo} apps={apps} />
       </div>
@@ -229,7 +251,7 @@ export default async function Modelo({
   searchParams: SearchParams;
 }) {
   const [{ modelo: slug }, query, modelos] = await Promise.all([params, searchParams, catalogo()]);
-  if (!modelos) return <Indisponivel />;
+  if (!modelos) return <Indisponivel phone={(await getPublicSettings()).whatsapp} />;
 
   const modelo = modelos.find((m) => m.slug === slug);
   if (!modelo) notFound();

@@ -121,6 +121,9 @@ isOneToOne: false
           Functions: {
             "hit_rate_limit":
 { Args: { "p_key": string,"p_max_hits": number,"p_window_seconds": number }; Returns: boolean
+                           },
+"insert_lead_unless_recent":
+{ Args: { "p_consent_at": string,"p_consent_version": string,"p_model_id": string,"p_name": string,"p_page_path": string,"p_source": string,"p_utm": Json,"p_whatsapp": string }; Returns: boolean
                            }
           }
           Enums: {

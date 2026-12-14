@@ -8,6 +8,12 @@ const CASES: Array<[string, string, string]> = [
   ["gratuita", "Consulta gratuita hoje.", "gratuita"],
   ["teste grátis", "Faça um teste grátis do aparelho.", "teste grátis"],
   ["R$", "A partir de R$ 99.", "R$"],
+  ["preço", "Consulte o preço na clínica.", "preço"],
+  ["valor em reais", "Sai por 3.990 reais.", "3.990 reais"],
+  ["moeda", "Custa US$ 2.000 lá fora.", "US$"],
+  ["centavos", "A partir de 4.500,00 na clínica.", "4.500,00"],
+  ["juros", "Pagamento sem juros.", "juros"],
+  ["Nx", "Leve em 10x de 299.", "10x"],
   ["parcel", "Parcelamento em dez vezes.", "Parcelamento"],
   ["desconto", "Ganhe desconto na adaptação.", "desconto"],
   ["promoção", "Aproveite a promoção de março.", "promoção"],
@@ -63,7 +69,7 @@ describe("forbidden terms", () => {
   it("skips allowed phrases", () => {
     expect(findForbiddenTerms("Trabalhamos pela promoção da saúde auditiva.")).toEqual([]);
     expect(findForbiddenTerms("PROMOÇÃO DE SAÚDE na escola")).toEqual([]);
-    const mixed = "Promoção da saúde, não promoção de preço.";
+    const mixed = "Promoção da saúde, não promoção de março.";
     expect(findForbiddenTerms(mixed)).toEqual([
       {
         term: "promoção",
@@ -79,6 +85,12 @@ describe("forbidden terms", () => {
     expect(
       findForbiddenTerms(
         "Agende sua avaliação auditiva. Vamos compreender juntos a sua audição com Luciana Delmondes, Fonoaudióloga. Drama e dragão não contam.",
+      ),
+    ).toEqual([]);
+    // Números e palavras comuns que não são preço.
+    expect(
+      findForbiddenTerms(
+        "24 anos de experiência, 40 minutos de avaliação, proteção IP68, histórias reais, valorize sua audição, 2x mais claro, CNPJ 66.299.768/0001-16, (67) 99127-2015.",
       ),
     ).toEqual([]);
   });

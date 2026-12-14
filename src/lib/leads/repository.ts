@@ -18,10 +18,21 @@ export function serviceLeadRepository(): LeadRepository {
       if (error) throw error;
       return (data ?? []).length > 0;
     },
+    // A checagem acima é o caminho rápido; a função do banco repete a checagem e grava sob
+    // uma trava por WhatsApp e modelo, para envios simultâneos não gravarem duas linhas.
     async insert(row) {
       const { error } = await supabase
-        .from("leads")
-        .insert(row)
+        .rpc("insert_lead_unless_recent", {
+          p_name: row.name,
+          p_whatsapp: row.whatsapp,
+          // O tipo gerado não marca o parâmetro como anulável; a função aceita null.
+          p_model_id: row.model_id as string,
+          p_source: row.source,
+          p_page_path: row.page_path as string,
+          p_utm: row.utm,
+          p_consent_at: row.consent_at,
+          p_consent_version: row.consent_version,
+        })
         .abortSignal(AbortSignal.timeout(3000));
       if (error) throw error;
     },

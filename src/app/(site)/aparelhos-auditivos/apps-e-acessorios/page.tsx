@@ -110,7 +110,7 @@ export default async function AppsEAcessorios() {
           </ul>
         )}
       </Section>
-      <ServicoChamada titulo="Venha conhecer os aparelhos de perto">
+      <ServicoChamada titulo="Venha conhecer os aparelhos de perto" arco={false}>
         <Button href="/agendar?tipo=avaliacao" className="w-full sm:w-auto">
           Agende sua avaliação auditiva
         </Button>

@@ -31,3 +31,12 @@ O teste `src/content/beltone-media.test.ts` lê a tabela abaixo: cada linha prec
 | beltone-boost-max-s | `modelos/beltone-boost-max-s/01.webp` | Beltone Boost Max S na cor preta                                              | `2. Beltone Boost Max S/Imagens/Produto/BT_BMS_Color_Deep_black.png (pasta ligada ao PDF interativo)` |
 | beltone-boost-max-s | `modelos/beltone-boost-max-s/02.webp` | Beltone Boost Max S na cor grafite                                            | `2. Beltone Boost Max S/Imagens/Produto/BT_BMS_Color_Graphite.png (pasta ligada ao PDF interativo)`   |
 | beltone-boost-max-s | `modelos/beltone-boost-max-s/03.webp` | Beltone Boost Max S na cor areia                                              | `2. Beltone Boost Max S/Imagens/Produto/BT_BMS_Color_Sand.png (pasta ligada ao PDF interativo)`       |
+
+## Logo Beltone
+
+Da página oficial de logos da Beltone (https://www.beltone.com/en-us/media-center/digital-media-kit-downloads/beltone-logos), baixados em 2026-12-14. As regras da página: só para produtos e serviços Beltone, sem alterar a imagem e com crédito à Beltone. Só a margem transparente em volta foi cortada; o desenho e as cores ficam como no arquivo. As versões "Hearing Care Foundation" não são usadas: são da fundação da Beltone, não um selo de representante.
+
+| Arquivo                   | Uso                       | Origem                     |
+| ------------------------- | ------------------------- | -------------------------- |
+| `logo/beltone-branco.png` | Selo em superfície escura | `beltone_logo_white.png`   |
+| `logo/beltone-azul.png`   | Selo em superfície clara  | `beltone_logo_cmyk294.png` |

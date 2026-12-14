@@ -36,6 +36,7 @@ export function CardModelo({
       tone="dark"
       flush
       goldBorder
+      className="w-full"
       {...(comLink ? { href: `/aparelhos-auditivos/${slug}` } : {})}
     >
       {/* As fotos do kit têm fundo branco: o painel é branco para não recortar o produto (AD-028). */}
@@ -64,7 +65,7 @@ export function CardModelo({
           </span>
         )}
       </div>
-      <div className="flex flex-col gap-3 p-8">
+      <div className="flex flex-1 flex-col gap-3 p-8">
         {rotulo && (
           <span className="font-ui text-eyebrow tracking-[0.24em] text-accent uppercase">
             {rotulo}
@@ -79,7 +80,7 @@ export function CardModelo({
         )}
         {comLink && (
           <span
-            className="font-ui text-ui tracking-[0.2em] text-accent uppercase"
+            className="mt-auto pt-2 font-ui text-ui tracking-[0.2em] text-accent uppercase"
             data-cta-modelo=""
           >
             Quero conhecer{" "}

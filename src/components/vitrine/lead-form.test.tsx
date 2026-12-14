@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { LeadState } from "@/lib/leads/create-lead";
+import { LEAD_MESSAGES, validateLead } from "@/lib/leads/validate";
 import { LeadForm } from "./lead-form";
 
 const submitLead = vi.fn<(prev: LeadState, formData: FormData) => Promise<LeadState>>();
@@ -131,6 +132,38 @@ describe("lead form", () => {
     expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Maria");
     expect(screen.getByRole("textbox", { name: "WhatsApp" })).toHaveValue("67999991234");
     expect(screen.getByRole("combobox", { name: "Aparelho de interesse" })).toHaveValue(SERENE);
+  });
+
+  it("shows the name and whatsapp errors next to each field and keeps what was typed", async () => {
+    // O estado vem da validação de verdade: o formulário mostra o que ela devolve.
+    submitLead.mockImplementation(async (_prev, formData) => {
+      const name = String(formData.get("name") ?? "");
+      const whatsapp = String(formData.get("whatsapp") ?? "");
+      const result = validateLead({ name, whatsapp, consent: true });
+      if (result.ok) throw new Error("a validação deveria recusar");
+      return {
+        status: "invalid",
+        errors: result.errors,
+        values: { name, whatsapp, modelId: "", consent: true },
+      };
+    });
+    render(<LeadForm modelos={modelos} source="vitrine" pagePath="/aparelhos-auditivos" />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Nome" }), { target: { value: "M" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "WhatsApp" }), {
+      target: { value: "(20) 99999-1234" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "Nome" })).toHaveAccessibleDescription(
+        `Atenção: ${LEAD_MESSAGES.name}`,
+      ),
+    );
+    const whatsapp = screen.getByRole("textbox", { name: "WhatsApp" });
+    expect(whatsapp).toHaveAccessibleDescription(`Atenção: ${LEAD_MESSAGES.whatsapp}`);
+    expect(whatsapp).toHaveAttribute("aria-invalid", "true");
+    expect(whatsapp).toHaveValue("(20) 99999-1234");
+    expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("M");
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("shows the send error and keeps what was typed", async () => {

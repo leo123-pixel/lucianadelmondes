@@ -226,6 +226,14 @@
 - **Date**: 2026-12-13
 - **Status**: active
 
+### AD-029 · active
+- **Decision**: Três ajustes do E3, vindos da verificação e do usuário. (1) O limite de envios de lead é de janela deslizante: `hit_rate_limit` guarda contagens em fatias de um minuto e soma as da última janela, de modo que "mais de 5 em 1 hora" vale também na virada da hora cheia (refina AD-008; migration `0005`). (2) O lead é gravado pela função `insert_lead_unless_recent`, que trava por WhatsApp e modelo (`pg_advisory_xact_lock`), confere as últimas 24 horas e insere na mesma transação; só o service role a executa (migration `0006`). (3) O selo "Representante oficial" usa a logo oficial Beltone, baixada da página de logos da Beltone (https://www.beltone.com/en-us/media-center/digital-media-kit-downloads/beltone-logos), sem alteração além do corte da margem transparente: a versão branca sobre fundo escuro e a azul CMYK294 sobre fundo claro; as versões HCF (Hearing Care Foundation) ficam de fora. O logotipo da Plenitude continua textual (AD-019).
+- **Reason**: (1) e (2) fecham os achados F3 e F4 do Verificador e cumprem o texto de AP-04 AC 7 e AC 8 como aprovado. (3) Mensagem de outra sessão do usuário, autorizada por ele, em 2026-12-14: a página oficial tem 5 versões em PNG e as regras são usar só para produtos e serviços Beltone, sem alterar a imagem e com crédito à Beltone; o logo da Plenitude continua pendente com a Luciana.
+- **Trade-off**: A tabela `rate_limits` guarda até 60 linhas por chave e hora no lugar de uma. O insert do lead passa a depender de uma função no banco.
+- **Scope**: e03-vitrine-beltone.
+- **Date**: 2026-12-14
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e02-paginas-institucionais` fechado em 2026-12-12 (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)

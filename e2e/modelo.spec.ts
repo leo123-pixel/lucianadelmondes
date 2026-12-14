@@ -167,6 +167,45 @@ test.describe("lead form", () => {
     });
   });
 
+  test("lead form keeps one lead when the same whatsapp sends at the same time", async ({
+    browser,
+  }) => {
+    const whatsapp = testWhatsapp();
+    usados.push(whatsapp);
+    const ip = testIp();
+    try {
+      const paginas = await Promise.all(
+        Array.from({ length: 4 }, async () => {
+          const contexto = await browser.newContext({
+            javaScriptEnabled: false,
+            extraHTTPHeaders: { "x-forwarded-for": ip },
+          });
+          const pagina = await contexto.newPage();
+          await pagina.goto(`/aparelhos-auditivos/${SLUG}`);
+          const form = pagina.locator('[data-lead="formulario"]');
+          await form.getByLabel("Nome").fill("Teste Simultâneo");
+          await form.getByLabel("WhatsApp").fill(whatsapp);
+          await form.getByRole("checkbox").check();
+          return pagina;
+        }),
+      );
+      // Os quatro envios saem juntos; cada um recebe a mesma confirmação.
+      await Promise.all(
+        paginas.map((p) =>
+          p
+            .locator('[data-lead="formulario"]')
+            .getByRole("button", { name: "Quero conhecer este aparelho" })
+            .click(),
+        ),
+      );
+      for (const p of paginas) await expect(p.getByText(CONFIRMACAO)).toBeVisible();
+      expect(await leadsByWhatsapp(whatsapp)).toHaveLength(1);
+      await Promise.all(paginas.map((p) => p.context().close()));
+    } finally {
+      await clearRateLimits(`lead:${ip}`);
+    }
+  });
+
   test.describe("without javascript", () => {
     test.use({ javaScriptEnabled: false, extraHTTPHeaders: { "x-forwarded-for": ipSemScript } });
 

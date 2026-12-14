@@ -822,6 +822,7 @@ Proof: run e2e | ✓ vitrine ends with the scheduling button
 
 **C14** - Banco indisponível: "Não conseguimos carregar os aparelhos agora." com os botões de avaliação e WhatsApp (AP-02, AC 8)
 Proof: run unit | ✓ vitrine grid shows the unavailable message with scheduling and whatsapp buttons
+Proof: run unit | ✓ catalog unavailable vitrine page shows the unavailable message with scheduling and whatsapp
 
 **C15** - A página do modelo a 1440 px como `captures/modelo.png` (AP-03, AC 1)
 Proof: browser captures/modelo.running.png
@@ -864,21 +865,27 @@ Proof: run unit | ✓ create lead saves every field with status novo and confirm
 
 **C28** - Sem aceite, nada é salvo e aparece "Para enviar, aceite a política de privacidade." (AP-04, AC 4)
 Proof: run unit | ✓ create lead without consent saves nothing and asks for it
+Proof: run unit | ✓ lead form shows the field errors and keeps what was typed
 
 **C29** - Nome fora de 2 a 80 caracteres ou WhatsApp sem 10 ou 11 dígitos com DDD válido é recusado com o erro no campo (AP-04, AC 5)
 Proof: run unit | ✓ lead validation rejects bad names and whatsapp numbers by field
+Proof: run unit | ✓ lead form shows the name and whatsapp errors next to each field and keeps what was typed
 
 **C30** - Honeypot preenchido: nada é salvo e a confirmação é a mesma (AP-04, AC 6)
 Proof: run unit | ✓ create lead with the honeypot filled saves nothing and confirms
 
 **C31** - O sexto envio do mesmo IP em 1 hora não salva e mostra "Muitas tentativas. Tente de novo mais tarde ou fale conosco pelo WhatsApp." (AP-04, AC 7)
 Proof: run e2e | ✓ lead form refuses the sixth send within an hour
+Proof: run db | ok hits from the last hour count across the turn of the hour
 
 **C32** - O mesmo WhatsApp com o mesmo modelo em 24 h mantém um lead e mostra a confirmação (AP-04, AC 8)
 Proof: run unit | ✓ create lead keeps one lead for the same whatsapp and model within a day
+Proof: run db | ok insert_lead_unless_recent keeps one lead for the same whatsapp and model within a day
+Proof: run e2e | ✓ lead form keeps one lead when the same whatsapp sends at the same time
 
 **C33** - Falha ao salvar mantém o que foi digitado e mostra a mensagem de erro de envio (AP-04, AC 9)
 Proof: run unit | ✓ create lead keeps the typed values when saving fails
+Proof: run unit | ✓ lead form shows the send error and keeps what was typed
 
 **C34** - O formulário salva o lead sem JavaScript (AP-04, AC 10)
 Proof: run e2e | ✓ lead form saves a lead without javascript
@@ -909,6 +916,7 @@ Proof: run e2e | ✓ landing aparelhos last button goes to agendar
 
 **C43** - Nenhuma página do épico tem termo proibido, "Dra." ou preço (AP-07, AC 1)
 Proof: run e2e | ✓ pages no page contains a forbidden term or Dra
+Proof: run unit | ✓ forbidden terms finds every listed term
 
 **C44** - Toda página do épico mostra a linha de identificação (AP-07, AC 2)
 Proof: run e2e | ✓ pages every page shows the identification line
