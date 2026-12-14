@@ -1,6 +1,8 @@
 import "server-only";
 import { createServiceClient } from "@/lib/supabase/service";
+import type { BookingRepository } from "./book";
 import type { AgendaReader, BookableType } from "./free-times";
+import type { LinkDbStatus, LinkRepository, TokenRow } from "./link";
 
 const TIMEOUT_MS = 3000;
 const timeout = () => AbortSignal.timeout(TIMEOUT_MS);
@@ -104,6 +106,122 @@ export function serviceAgendaReader(): AgendaReader {
         appointments: appointments.data.map((r) => ({ ...range(r), status: r.status })),
         externalBusy: external.data.map(range),
       };
+    },
+  };
+}
+
+/** Grava pelo `book_appointment` (só o service role executa); o modelo de interesse tem de estar ativo. */
+export function serviceBookingRepository(): BookingRepository {
+  const supabase = createServiceClient();
+  return {
+    async activeModelId(slug) {
+      const { data, error } = await supabase
+        .from("hearing_aid_models")
+        .select("id")
+        .eq("slug", slug)
+        .eq("is_active", true)
+        .abortSignal(timeout())
+        .maybeSingle();
+      if (error) throw error;
+      return data?.id ?? null;
+    },
+    async book(row) {
+      const { data, error } = await supabase
+        .rpc("book_appointment", {
+          p_type_id: row.typeId,
+          p_modality: row.modality,
+          p_starts_at: row.startsAt,
+          p_name: row.name,
+          p_whatsapp: row.whatsapp,
+          p_email: row.email,
+          p_consent_at: row.consentAt,
+          p_consent_version: row.consentVersion,
+          // O tipo gerado não marca o parâmetro como anulável; a função aceita null.
+          p_interest_model_id: row.interestModelId as string,
+          p_source: row.source,
+          p_utm: row.utm,
+          p_reschedule_hash: row.rescheduleHash,
+          p_cancel_hash: row.cancelHash,
+        })
+        .abortSignal(timeout());
+      if (error) throw error;
+      const result = data as { status: string; appointment_id?: string };
+      if (result.status === "taken") return { status: "taken" };
+      if (result.status === "ok" && result.appointment_id) {
+        return { status: "ok", appointmentId: result.appointment_id };
+      }
+      throw new Error(`book_appointment respondeu ${result.status}`);
+    },
+  };
+}
+
+const LINK_STATUSES: readonly LinkDbStatus[] = ["ok", "taken", "invalid", "expired", "deadline"];
+
+function linkStatus(data: unknown): LinkDbStatus {
+  const status = (data as { status?: string } | null)?.status;
+  if (status && (LINK_STATUSES as readonly string[]).includes(status))
+    return status as LinkDbStatus;
+  throw new Error(`função do link respondeu ${String(status)}`);
+}
+
+/** O link lê o token pelo hash e muda o agendamento pelas funções do banco (BK-06). */
+export function serviceLinkRepository(): LinkRepository {
+  const supabase = createServiceClient();
+  return {
+    async tokenByHash(hash) {
+      const { data, error } = await supabase
+        .from("booking_tokens")
+        .select(
+          "purpose, expires_at, used_at, appointments!inner(status, modality, starts_at, appointment_types!inner(slug, name))",
+        )
+        .eq("token_hash", hash)
+        .abortSignal(timeout())
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) return null;
+      const a = data.appointments;
+      const row: TokenRow = {
+        purpose: data.purpose === "cancel" ? "cancel" : "reschedule",
+        expiresAt: data.expires_at,
+        usedAt: data.used_at,
+        appointment: {
+          status: a.status,
+          modality: a.modality,
+          startsAt: a.starts_at,
+          typeSlug: a.appointment_types.slug,
+          typeName: a.appointment_types.name,
+        },
+      };
+      return row;
+    },
+    async deadlineHours() {
+      const { data, error } = await supabase
+        .from("settings")
+        .select("reschedule_deadline_hours")
+        .eq("id", 1)
+        .abortSignal(timeout())
+        .single();
+      if (error) throw error;
+      return data.reschedule_deadline_hours;
+    },
+    async reschedule(hash, startsAt, rescheduleHash, cancelHash) {
+      const { data, error } = await supabase
+        .rpc("reschedule_appointment", {
+          p_token_hash: hash,
+          p_starts_at: startsAt,
+          p_reschedule_hash: rescheduleHash,
+          p_cancel_hash: cancelHash,
+        })
+        .abortSignal(timeout());
+      if (error) throw error;
+      return linkStatus(data);
+    },
+    async cancel(hash) {
+      const { data, error } = await supabase
+        .rpc("cancel_appointment", { p_token_hash: hash })
+        .abortSignal(timeout());
+      if (error) throw error;
+      return linkStatus(data);
     },
   };
 }

@@ -376,9 +376,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `actions.test.ts`: campos e UTM chegam ao domínio; `utm_*` fora da lista é descartado; o IP vem dos cabeçalhos; origem fora da lista vira `agendar`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `actions.test.ts`: campos e UTM chegam ao domínio; `utm_*` fora da lista é descartado; o IP vem dos cabeçalhos; origem fora da lista vira `agendar`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
