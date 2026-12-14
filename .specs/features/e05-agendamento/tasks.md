@@ -517,9 +517,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] `confirmacao.test.tsx`: textos do presencial com endereço e da teleconsulta sem endereço
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `confirmacao.test.tsx`: textos do presencial com endereço e da teleconsulta sem endereço
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
