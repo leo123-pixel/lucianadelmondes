@@ -954,7 +954,7 @@ Proof: run e2e | ✓ pages every page passes axe
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execução inline, uma tarefa por vez, sem deploy antes do E6 (aprovação de 2026-12-14)
-**Dispatched:** Verifier (sub-agente independente) e sub-agente de telas em 2026-12-14 sobre cbc5721, faixa 3b26835..cbc5721
+**Dispatched:** Verifier (sub-agente independente) e sub-agente de telas em 2026-12-14 sobre cbc5721, faixa 3b26835..cbc5721; sub-agente de telas, rodada 2, em 2026-12-14 sobre 0587970 (só as linhas `differs`)
 **Walked:** none - nenhum critério é um passeio. Os estados das capturas, em 1440 px: `agendar.png` é o passo 1 com "Avaliação auditiva" escolhida, aberto em `/agendar?tipo=avaliacao-auditiva` (BK-03 AC 2, C14); `landing.png` é o cartão "Escolha um horário" de `/lp/avaliacao-auditiva` com o primeiro dia e um horário escolhidos (um clique no horário)
 
 ---
