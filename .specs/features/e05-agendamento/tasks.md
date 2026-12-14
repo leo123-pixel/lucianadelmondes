@@ -680,9 +680,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C44 a C52 em `e2e/link.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C44 a C52 em `e2e/link.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

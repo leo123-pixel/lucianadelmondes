@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { LINK_INVALIDO_HEADER, linkTokenStatus, restTokenLookup } from "@/lib/booking/link-exists";
 import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
 
 /**
@@ -7,6 +8,7 @@ import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
  * responder, quando o status já é 200; por isso a conferência fica aqui.
  */
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/agendamento/")) return linkProxy(request);
   const slug = request.nextUrl.pathname.split("/")[2] ?? "";
   if (slug === "apps-e-acessorios") return NextResponse.next();
 
@@ -21,6 +23,33 @@ export async function proxy(request: NextRequest) {
   return NextResponse.rewrite(new URL("/aparelhos-auditivos/_/modelo-nao-encontrado", request.url));
 }
 
+/**
+ * Link de reagendar ou cancelar com assinatura errada ou sem linha no banco: a resposta
+ * sai com o status 404 e o aviso de link inválido (BK-06, AC 5).
+ */
+async function linkProxy(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const secret = process.env.BOOKING_TOKEN_SECRET;
+  if (!url || !serviceKey || !secret) return NextResponse.next();
+
+  let token = "";
+  try {
+    token = decodeURIComponent(request.nextUrl.pathname.split("/")[2] ?? "");
+  } catch {
+    // Um `%` malformado não é token nenhum.
+  }
+  const status = await linkTokenStatus(token, secret, restTokenLookup(url, serviceKey));
+  if (status !== "inexistente") return NextResponse.next();
+  // Um caminho que nenhuma rota atende: o Next responde 404, e o `not-found` da raiz
+  // mostra o aviso do link pelo cabeçalho. O endereço do navegador continua o do link.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(LINK_INVALIDO_HEADER, "1");
+  return NextResponse.rewrite(new URL("/agendamento/_/link-invalido", request.url), {
+    request: { headers: requestHeaders },
+  });
+}
+
 export const config = {
-  matcher: "/aparelhos-auditivos/:modelo",
+  matcher: ["/aparelhos-auditivos/:modelo", "/agendamento/:token"],
 };
