@@ -42,6 +42,7 @@ export function DadosStep({
         label="Nome"
         name={BOOKING_FIELDS.name}
         autoComplete="name"
+        placeholder="Como prefere ser chamado"
         required
         value={valores.name}
         onChange={(e) => mudar("name", e.target.value)}
@@ -53,6 +54,7 @@ export function DadosStep({
         type="tel"
         inputMode="tel"
         autoComplete="tel-national"
+        placeholder="(67) 9 0000-0000"
         required
         value={valores.whatsapp}
         onChange={(e) => mudar("whatsapp", e.target.value)}

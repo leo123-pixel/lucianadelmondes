@@ -599,9 +599,9 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C43 em `src/components/booking/cartao-landing.test.tsx`, mais os 4 dias e a troca de dia
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C43 em `src/components/booking/cartao-landing.test.tsx`, mais os 4 dias e a troca de dia
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

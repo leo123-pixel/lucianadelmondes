@@ -38,8 +38,10 @@ type HorarioStepProps = {
   aviso?: string | null;
   /** Quantos dias mostrar; a landing mostra 4. */
   maxDias?: number;
-  /** Título do passo; a landing e o reagendar usam o seu. */
-  titulo?: ReactNode;
+  /** Título do passo; o reagendar usa o seu e a landing nenhum (`null`), com o cabeçalho do cartão. */
+  titulo?: ReactNode | null;
+  /** Dias e horários em grade de colunas iguais, como no cartão da landing. */
+  grade?: boolean;
   /** Botões do pé, como Voltar e Continuar. */
   acoes?: ReactNode;
 };
@@ -47,6 +49,7 @@ type HorarioStepProps = {
 const chip =
   "flex min-h-11 min-w-11 flex-col items-center justify-center rounded-[14px] border font-ui transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent-text)";
 const escolhido = "border-(--color-accent-text) bg-(--color-surface-featured) text-(--color-text)";
+const horaEscolhida = "border-ouro bg-ouro text-grafite";
 const livre =
   "border-(--color-border) text-(--color-text-muted) hover:border-(--color-accent-text)/60";
 
@@ -65,6 +68,7 @@ export function HorarioStep({
   aviso,
   maxDias,
   titulo = HORARIO_COPY.titulo,
+  grade = false,
   acoes,
 }: HorarioStepProps) {
   const id = useId();
@@ -106,7 +110,11 @@ export function HorarioStep({
     const rotuloDia = atual ? formatDayChip(atual.date).label : "";
     corpo = (
       <div className="flex flex-col gap-6">
-        <div role="group" aria-label={HORARIO_COPY.dias} className="flex flex-wrap gap-3">
+        <div
+          role="group"
+          aria-label={HORARIO_COPY.dias}
+          className={grade ? "grid grid-cols-4 gap-2.5 sm:gap-3" : "flex flex-wrap gap-3"}
+        >
           {dias.map((d) => {
             const c = formatDayChip(d.date);
             const marcado = d.date === atual?.date;
@@ -117,14 +125,21 @@ export function HorarioStep({
                 aria-pressed={marcado}
                 aria-label={c.label}
                 onClick={() => onDia(d.date)}
-                className={cx(chip, "w-[4.25rem] py-2", marcado ? escolhido : livre)}
+                className={cx(
+                  chip,
+                  grade ? "py-3" : "w-[4.25rem] py-2",
+                  marcado ? escolhido : livre,
+                )}
               >
                 <span aria-hidden="true" className="text-[0.75rem] tracking-[0.2em]">
                   {c.weekday}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="font-body text-[1.5rem] leading-none text-(--color-text)"
+                  className={cx(
+                    "font-body text-[1.5rem] leading-none",
+                    marcado ? "text-(--color-accent-text)" : "text-(--color-text)",
+                  )}
                 >
                   {c.day}
                 </span>
@@ -136,7 +151,7 @@ export function HorarioStep({
           <div
             role="group"
             aria-label={`Horários de ${rotuloDia}`}
-            className="flex flex-wrap gap-3"
+            className={grade ? "grid grid-cols-3 gap-2.5 sm:gap-3" : "flex flex-wrap gap-3"}
           >
             {atual.times.map((t) => {
               const marcado = t === horario;
@@ -149,7 +164,7 @@ export function HorarioStep({
                   className={cx(
                     chip,
                     "px-5 text-[1.125rem] tracking-[0.08em]",
-                    marcado ? escolhido : livre,
+                    marcado ? horaEscolhida : livre,
                   )}
                 >
                   {formatTime(t)}
@@ -164,7 +179,7 @@ export function HorarioStep({
 
   return (
     <div className="flex flex-col gap-6">
-      <TituloPasso id={`${id}-titulo`}>{titulo}</TituloPasso>
+      {titulo !== null && <TituloPasso id={`${id}-titulo`}>{titulo}</TituloPasso>}
       {aviso && <AvisoPasso>{aviso}</AvisoPasso>}
       <div aria-live="polite" aria-busy={carga.status === "carregando"}>
         {corpo}
