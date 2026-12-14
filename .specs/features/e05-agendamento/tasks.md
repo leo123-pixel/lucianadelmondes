@@ -355,10 +355,10 @@ T29 → T30
 
 **Done when**:
 
-- [ ] Cobre C12 (rota) em `src/app/api/horarios/route.test.ts`
-- [ ] Cobre C10 (página) em `e2e/horarios.spec.ts`: resposta só com datas e instantes, sem o nome de um paciente gravado no banco
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C12 (rota) em `src/app/api/horarios/route.test.ts`
+- [x] Cobre C10 (página) em `e2e/horarios.spec.ts`: resposta só com datas e instantes, sem o nome de um paciente gravado no banco
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

@@ -7,6 +7,10 @@ import {
   computeFreeTimes,
 } from "./slots";
 
+/** O que o site diz quando a agenda não pôde ser lida (BK-03, AC 14). */
+export const AGENDA_UNAVAILABLE_MESSAGE =
+  "Não conseguimos carregar os horários agora. Tente de novo ou fale com a clínica pelo WhatsApp.";
+
 /** A leitura da agenda falhou: a tela mostra o erro com "Tentar de novo", nunca "sem horário". */
 export class AgendaUnavailable extends Error {
   constructor(cause?: unknown) {
