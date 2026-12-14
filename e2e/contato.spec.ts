@@ -52,6 +52,8 @@ test.describe("contato", () => {
     // O Google não precisa responder: basta o embed ser pedido para o endereço certo.
     await page.route(/google\./, (route) => route.fulfill({ status: 200, body: "<html></html>" }));
     await page.goto("/contato");
+    // O botão só carrega o mapa depois da hidratação: clicar antes não faz nada.
+    await page.waitForLoadState("networkidle");
     await page.getByRole("button", { name: "Carregar mapa" }).click();
     const mapa = page.locator("main [data-mapa] iframe");
     await expect(mapa).toHaveCount(1);
