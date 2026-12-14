@@ -1,9 +1,9 @@
 # e03-vitrine-beltone proofs
 
-**HEAD**: 380fe44
+**HEAD**: 6dbdd04
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 60 pass, 2 fail
+**Result**: 61 pass, 2 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -14,6 +14,7 @@
 | C5 | `run db / ok seed creates the eight PRD models and the three apps` | pass |
 | C6 | `run unit / ✓ catalog models lists active models by sort order then name` | pass |
 | C7 | `browser captures/vitrine.running.png` | **diverges** (screens.md) |
+| C7 | `run e2e / ✓ vitrine hero keeps the beltone seal on the button line` | pass |
 | C8 | `run e2e / ✓ vitrine shows one card per active model linking to its page` | pass |
 | C9 | `run e2e / ✓ vitrine each chip filters the grid and marks itself current` | pass |
 | C10 | `run e2e / ✓ vitrine todos shows every active model` | pass |
@@ -81,7 +82,7 @@ ok 3 - seed has the wireless accessories item
 ok 4 - every seed model has an official Beltone photo with alt text
 ok
 All tests successful.
-Files=5, Tests=27,  0 wallclock secs ( 0.04 usr  0.01 sys +  0.05 cusr  0.02 csys =  0.12 CPU)
+Files=5, Tests=27,  0 wallclock secs ( 0.03 usr  0.01 sys +  0.04 cusr  0.01 csys =  0.09 CPU)
 Result: PASS
 No profile file at /root/.supabase/profile; using the default profile.
 Target: local stack (127.0.0.1:54322)
@@ -95,15 +96,15 @@ psql:/home/user/plenitude-centro-auditivo/supabase/tests/0005_seed.test.sql:2: N
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/design-system.test.ts > design-system flag > is off in production unless the flag is set 2ms
- ✓ src/lib/design-system.test.ts > design-system flag > is on in development unless the flag turns it off 0ms
+ ✓ src/lib/analytics/track.test.ts > track > pushes the event and its params to the dataLayer 3ms
+ ✓ src/components/site/com-settings.test.ts > opening hours line > shows the hours from settings, or the marker while they are empty 2ms
 
  Test Files  69 passed (69)
       Tests  196 passed (196)
-   Start at  05:04:04
-   Duration  30.10s (environment 45%, tests 27%, setup 15%, import 8%, transform 4%)
+   Start at  10:43:48
+   Duration  24.28s (environment 51%, tests 25%, setup 17%, import 6%, transform 1%)
 
-Environment  jsdom was created 69 times · 35.81s total, 45% of tracked time
+Environment  jsdom was created 69 times · 32.57s total, 51% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 

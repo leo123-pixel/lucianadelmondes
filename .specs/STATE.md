@@ -244,12 +244,12 @@
 
 ## Handoff
 
-- **Feature**: `e02-paginas-institucionais` fechado em 2026-12-12 (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E2 concluído. Achados F1 a F9 fechados; 67 de 70 provas verdes e as 3 imagens restantes aceitas pelo usuário (AD-026); lições L-008 a L-017 registradas.
-- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29 e as correções da verificação
+- **Feature**: `e03-vitrine-beltone` fechado em 2026-12-14 (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
+- **Phase / Task**: E3 concluído. Achados F1 a F6 fechados em 0e90bf0; 61 de 63 provas verdes e as 2 imagens restantes aceitas pelo usuário (AD-030); lições L-018 a L-022 registradas, L-012 e L-017 confirmadas.
+- **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31 e as correções da verificação
 - **In-progress** (file:line): none
-- **Next step**: E3 em execução inline (tarefas aprovadas em 2026-12-13); ver `.specs/features/e03-vitrine-beltone/tasks.md`.
+- **Next step**: spec do E4 (banco de dados completo), carregando as lições confirmadas.
 - **Pending user decisions**: none
-- **Blockers**: arquivos de marca, Beltone e briefing (Q2); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
+- **Blockers**: logo da Plenitude, cores dos modelos, modelos que a clínica trabalha, app HearPlus ou HearMax, revisão dos textos da landing (Luciana); contas da Onbind e autorização para a fase 4 do E0. O repositório remoto existe: `leo123-pixel/lucianadelmondes` (push autorizado pelo usuário em 2026-12-10).
 - **Uncommitted files**: none
 - **Branch**: main

@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 18,
+  "next_id": 23,
   "lessons": [
     {
       "id": "L-001",
@@ -209,17 +209,19 @@
       "text": "Um critério sobre uma página é provado na página real, não só no componente com dados de teste.",
       "signal": "weak_test",
       "scope": "e2e",
-      "status": "candidate",
+      "status": "confirmed",
       "features": [
-        "e02-paginas-institucionais"
+        "e02-paginas-institucionais",
+        "e03-vitrine-beltone"
       ],
-      "recurrence": 1,
+      "recurrence": 2,
       "harmful": 0,
       "evidence": [
-        "verification.md F5, C26 (e2e)"
+        "verification.md F5, C26 (e2e)",
+        "verification.md F1 (C14) (e2e)"
       ],
       "created": "2026-12-12T17:10:17Z",
-      "last_seen": "2026-12-12T17:10:17Z"
+      "last_seen": "2026-12-14T10:46:12Z"
     },
     {
       "id": "L-013",
@@ -299,17 +301,109 @@
       "text": "Tire as imagens de comparação numa janela do tamanho exato da captura desde o round 1 e, se o conteúdo aprovado alongar a página, registre a diferença no spec antes da verificação.",
       "signal": "spec_deviation",
       "scope": "screens",
+      "status": "confirmed",
+      "features": [
+        "e02-paginas-institucionais",
+        "e03-vitrine-beltone"
+      ],
+      "recurrence": 2,
+      "harmful": 0,
+      "evidence": [
+        "screens.md round 2 (screens)",
+        "screens.md round 2 (alturas) (screens)"
+      ],
+      "created": "2026-12-12T17:10:17Z",
+      "last_seen": "2026-12-14T10:46:12Z"
+    },
+    {
+      "id": "L-018",
+      "key": "weak_test::o que a tela mostra num erro e provado no teste do formulario renderizado nao no estado que a acao devolve",
+      "text": "O que a tela mostra num erro é provado no teste do formulário renderizado, não no estado que a ação devolve.",
+      "signal": "weak_test",
+      "scope": "forms",
       "status": "candidate",
       "features": [
-        "e02-paginas-institucionais"
+        "e03-vitrine-beltone"
       ],
       "recurrence": 1,
       "harmful": 0,
       "evidence": [
-        "screens.md round 2 (screens)"
+        "verification.md F2 (C28, C29, C33) (forms)"
       ],
-      "created": "2026-12-12T17:10:17Z",
-      "last_seen": "2026-12-12T17:10:17Z"
+      "created": "2026-12-14T10:46:12Z",
+      "last_seen": "2026-12-14T10:46:12Z"
+    },
+    {
+      "id": "L-019",
+      "key": "ac_gap::limite por janela de tempo conta qualquer intervalo da duracao pedida e o teste inclui toques na virada da janela",
+      "text": "Limite por janela de tempo conta qualquer intervalo da duração pedida, e o teste inclui toques na virada da janela.",
+      "signal": "ac_gap",
+      "scope": "rate-limit, db",
+      "status": "candidate",
+      "features": [
+        "e03-vitrine-beltone"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F3 (C31) (rate-limit, db)"
+      ],
+      "created": "2026-12-14T10:46:12Z",
+      "last_seen": "2026-12-14T10:46:12Z"
+    },
+    {
+      "id": "L-020",
+      "key": "ac_gap::checagem de duplicidade e insert rodam na mesma transacao com trava no banco e o teste dispara envios em paralelo",
+      "text": "Checagem de duplicidade e insert rodam na mesma transação com trava no banco, e o teste dispara envios em paralelo.",
+      "signal": "ac_gap",
+      "scope": "db, leads",
+      "status": "candidate",
+      "features": [
+        "e03-vitrine-beltone"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F4 (AP-04 AC 8) (db, leads)"
+      ],
+      "created": "2026-12-14T10:46:12Z",
+      "last_seen": "2026-12-14T10:46:12Z"
+    },
+    {
+      "id": "L-021",
+      "key": "weak_test::cada termo proibido e detectado em todas as suas formas escritas com uma frase de teste por forma",
+      "text": "Cada termo proibido é detectado em todas as suas formas escritas, com uma frase de teste por forma.",
+      "signal": "weak_test",
+      "scope": "compliance",
+      "status": "candidate",
+      "features": [
+        "e03-vitrine-beltone"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F5 (C43) (compliance)"
+      ],
+      "created": "2026-12-14T10:46:12Z",
+      "last_seen": "2026-12-14T10:46:12Z"
+    },
+    {
+      "id": "L-022",
+      "key": "ac_gap::o estado de erro de uma pagina mantem os elementos fixos que a pagina promete com teste nesse estado",
+      "text": "O estado de erro de uma página mantém os elementos fixos que a página promete, com teste nesse estado.",
+      "signal": "ac_gap",
+      "scope": "pages",
+      "status": "candidate",
+      "features": [
+        "e03-vitrine-beltone"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F6 (RF-01, Q32) (pages)"
+      ],
+      "created": "2026-12-14T10:46:12Z",
+      "last_seen": "2026-12-14T10:46:12Z"
     }
   ]
 }

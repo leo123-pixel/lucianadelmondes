@@ -8,7 +8,17 @@
 
 Corroborated across multiple features. Safe to apply as guidance.
 
-_none_
+### L-012 - Um critério sobre uma página é provado na página real, não só no componente com dados de teste.
+- signal: `weak_test` · recurrence: 2 feature(s) · scope: `e2e` · harmful: 0
+- features: e02-paginas-institucionais, e03-vitrine-beltone
+- evidence: verification.md F5, C26 (e2e) (+1 more)
+- last seen: 2026-12-14T10:46:12Z
+
+### L-017 - Tire as imagens de comparação numa janela do tamanho exato da captura desde o round 1 e, se o conteúdo aprovado alongar a página, registre a diferença no spec antes da verificação.
+- signal: `spec_deviation` · recurrence: 2 feature(s) · scope: `screens` · harmful: 0
+- features: e02-paginas-institucionais, e03-vitrine-beltone
+- evidence: screens.md round 2 (screens) (+1 more)
+- last seen: 2026-12-14T10:46:12Z
 
 ## Candidates (under observation - do NOT load as guidance yet)
 
@@ -80,12 +90,6 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F4, PG-14 AC4 (spec, e2e)
 - last seen: 2026-12-12T17:10:17Z
 
-### L-012 - Um critério sobre uma página é provado na página real, não só no componente com dados de teste.
-- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
-- features: e02-paginas-institucionais
-- evidence: verification.md F5, C26 (e2e)
-- last seen: 2026-12-12T17:10:17Z
-
 ### L-013 - Regra de filtragem que o usuário vê roda também no código e o teste inclui linhas que devem ser descartadas.
 - signal: `weak_test` · recurrence: 1 feature(s) · scope: `data, catalog` · harmful: 0
 - features: e02-paginas-institucionais
@@ -110,11 +114,35 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F9, AD-025 (spec, footer)
 - last seen: 2026-12-12T17:10:17Z
 
-### L-017 - Tire as imagens de comparação numa janela do tamanho exato da captura desde o round 1 e, se o conteúdo aprovado alongar a página, registre a diferença no spec antes da verificação.
-- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `screens` · harmful: 0
-- features: e02-paginas-institucionais
-- evidence: screens.md round 2 (screens)
-- last seen: 2026-12-12T17:10:17Z
+### L-018 - O que a tela mostra num erro é provado no teste do formulário renderizado, não no estado que a ação devolve.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `forms` · harmful: 0
+- features: e03-vitrine-beltone
+- evidence: verification.md F2 (C28, C29, C33) (forms)
+- last seen: 2026-12-14T10:46:12Z
+
+### L-019 - Limite por janela de tempo conta qualquer intervalo da duração pedida, e o teste inclui toques na virada da janela.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `rate-limit, db` · harmful: 0
+- features: e03-vitrine-beltone
+- evidence: verification.md F3 (C31) (rate-limit, db)
+- last seen: 2026-12-14T10:46:12Z
+
+### L-020 - Checagem de duplicidade e insert rodam na mesma transação com trava no banco, e o teste dispara envios em paralelo.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `db, leads` · harmful: 0
+- features: e03-vitrine-beltone
+- evidence: verification.md F4 (AP-04 AC 8) (db, leads)
+- last seen: 2026-12-14T10:46:12Z
+
+### L-021 - Cada termo proibido é detectado em todas as suas formas escritas, com uma frase de teste por forma.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `compliance` · harmful: 0
+- features: e03-vitrine-beltone
+- evidence: verification.md F5 (C43) (compliance)
+- last seen: 2026-12-14T10:46:12Z
+
+### L-022 - O estado de erro de uma página mantém os elementos fixos que a página promete, com teste nesse estado.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `pages` · harmful: 0
+- features: e03-vitrine-beltone
+- evidence: verification.md F6 (RF-01, Q32) (pages)
+- last seen: 2026-12-14T10:46:12Z
 
 ## Quarantined (failed when applied - ignore)
 
