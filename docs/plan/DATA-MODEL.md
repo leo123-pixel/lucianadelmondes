@@ -64,7 +64,7 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 **model_apps** `model_id`, `app_accessory_id`, pk composta. Compatibilidade.
 
-**leads** `name`, `whatsapp`, `model_id → hearing_aid_models null`, `source text` (`form_modelo`, `lp_aparelhos`, ...), `utm jsonb`, `page_path`, `consent_at timestamptz not null`, `consent_version text`, `status lead_status` (`novo` | `em_contato` | `avaliacao_agendada` | `adaptado` | `perdido`), `notes text`. O formulário grava pela função `insert_lead_unless_recent`, que trava por WhatsApp e modelo, confere as últimas 24 horas e insere na mesma transação; só o service role a executa (AD-029).
+**leads** `name`, `whatsapp`, `model_id → hearing_aid_models null`, `source text` (`form_modelo`, `lp_aparelhos`, ...), `utm jsonb`, `page_path`, `consent_at timestamptz not null`, `consent_version text`, `status lead_status` (`novo` | `em_contato` | `avaliacao_agendada` | `adaptado` | `perdido`), `notes text`. O formulário grava pela função `insert_lead` (E6), que trava por WhatsApp e modelo, confere as últimas 24 horas, insere na mesma transação e devolve o id do lead e o nome do modelo para o aviso à clínica; `insert_lead_unless_recent` chama `insert_lead` e devolve só se gravou. Só o service role executa as duas (AD-029).
 
 ### Agenda
 
@@ -187,6 +187,7 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0019_book_appointment` | `book_appointment` |
 | `0020_link_agendamento` | `reschedule_appointment` e `cancel_appointment` |
 | `0021_notificacoes` | `reschedule_appointment` que zera o lembrete e devolve `sequence`, `claim_reminders`, `release_reminder` |
+| `0022_lead_aviso` | `insert_lead`, que devolve o id do lead e o nome do modelo; `insert_lead_unless_recent` passa a chamá-la |
 
 ## Fora do modelo
 

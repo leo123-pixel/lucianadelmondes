@@ -250,7 +250,7 @@ export async function notifyCancelled(
 export async function notifyLead(event: LeadNotice, deps: NotifyDeps): Promise<void> {
   const settings = await loadSettings(deps);
   if (!settings) return;
-  await deliver(deps, "aviso-lead", event.createdAt, async () =>
+  await deliver(deps, "aviso-lead", event.leadId, async () =>
     mail(settings.notification_email, await avisoLead(event, settings), settings),
   );
 }

@@ -307,6 +307,10 @@ describe("booking link", () => {
       );
       expect(r.onRescheduled).not.toHaveBeenCalled();
       expect(r.onCancelled).not.toHaveBeenCalled();
+      expect(c.onRescheduled).not.toHaveBeenCalled();
+      // Só o token de cancelar válido cancela e avisa; os recusados não avisam.
+      if (tokenRow?.purpose === "cancel") expect(c.onCancelled).toHaveBeenCalledTimes(1);
+      else expect(c.onCancelled).not.toHaveBeenCalled();
     }
     // Um horário que não está livre também não avisa.
     const notFree = setup(row());

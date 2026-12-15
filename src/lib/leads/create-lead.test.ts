@@ -33,9 +33,11 @@ function memoryRepo() {
         ),
       insert: async (row: LeadRow) => {
         rows.push({ ...row, created_at: clock });
-        return true;
+        return {
+          leadId: `lead-${rows.length}`,
+          modelName: row.model_id ? (MODEL_NAMES[row.model_id] ?? null) : null,
+        };
       },
-      modelName: async (id: string) => MODEL_NAMES[id] ?? null,
     },
   };
 }
@@ -175,7 +177,6 @@ describe("create lead", () => {
         insert: async () => {
           throw new Error("connection refused");
         },
-        modelName: async () => null,
       },
       rateLimit: allow,
       now: db.now,
@@ -200,6 +201,7 @@ describe("leads create lead", () => {
     expect(onCreated).toHaveBeenCalledTimes(1);
     expect(rowsAtNotice).toEqual([1]);
     expect(onCreated.mock.calls[0][0]).toEqual({
+      leadId: "lead-1",
       name: "Maria Aparecida",
       whatsapp: "67999991234",
       modelName: "Beltone Serene",
@@ -242,8 +244,7 @@ describe("leads create lead", () => {
     const state = await createLead(input(), {
       repo: {
         existsSince: async () => false,
-        insert: async () => false,
-        modelName: async () => null,
+        insert: async () => null,
       },
       rateLimit: allow,
       now: db.now,
@@ -267,22 +268,24 @@ describe("leads create lead", () => {
     });
     expect(state).toEqual({ status: "success", message: CONFIRMATION });
     expect(db.rows).toHaveLength(1);
+  });
 
-    // O nome do modelo que não é lido também não muda a resposta, e o aviso sai sem ele.
-    const semNome = memoryRepo();
+  it("names the model saved with the lead and never sem modelo for a chosen model", async () => {
+    // O nome vem da mesma chamada que grava (insert_lead): não há segunda leitura que possa
+    // falhar e transformar um modelo escolhido em "sem modelo escolhido".
     const onCreated = vi.fn(async (_event: LeadEvent) => {});
-    const outra = await createLead(input(), {
-      repo: {
-        ...semNome.repo,
-        modelName: async () => {
-          throw new Error("timeout");
-        },
-      },
-      rateLimit: allow,
-      now: semNome.now,
-      onCreated,
+    const repo = {
+      existsSince: async () => false,
+      insert: vi.fn(async (row: LeadRow) => ({
+        leadId: "b7d1c2e3-0000-4000-8000-000000000001",
+        modelName: row.model_id === SERENE ? "Beltone Serene" : null,
+      })),
+    };
+    await createLead(input(), { repo, rateLimit: allow, onCreated });
+    expect(repo.insert.mock.calls[0][0].model_id).toBe(SERENE);
+    expect(onCreated.mock.calls[0][0]).toMatchObject({
+      leadId: "b7d1c2e3-0000-4000-8000-000000000001",
+      modelName: "Beltone Serene",
     });
-    expect(outra).toEqual({ status: "success", message: CONFIRMATION });
-    expect(onCreated.mock.calls[0][0].modelName).toBeNull();
   });
 });

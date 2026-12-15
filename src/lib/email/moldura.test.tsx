@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SITE, type PublicSettings } from "@/content/site";
 import { LinkTexto, Moldura, Paragrafo, Titulo } from "./moldura";
 import { renderEmail } from "./render";
+import { todosOsEmails } from "./test-emails";
 import { auditStyles, visibleText } from "./test-utils";
 
 const LINE =
@@ -96,5 +97,24 @@ describe("email moldura", () => {
     expect(pairs.map((pair) => pair.color)).not.toContain("rgb(214, 169, 76)");
     // Títulos e links no bronze de texto, que passa o AA sobre o off-white.
     expect(pairs.map((pair) => pair.color)).toContain("rgb(128, 98, 45)");
+    // A mesma regra vale para cada e-mail real, nas duas modalidades.
+    const emails = await todosOsEmails();
+    expect(emails.length).toBeGreaterThanOrEqual(13);
+    for (const [nome, real] of emails) {
+      const audit = auditStyles(real.html);
+      expect(audit.fontSizes.length, nome).toBeGreaterThan(0);
+      for (const size of audit.fontSizes) expect(size, nome).toBeGreaterThanOrEqual(18);
+      expect(audit.pairs.length, nome).toBeGreaterThan(0);
+      for (const pair of audit.pairs) {
+        expect(
+          pair.ratio,
+          `${nome}: ${pair.color} sobre ${pair.background}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(
+        audit.pairs.map((pair) => pair.color),
+        nome,
+      ).not.toContain("rgb(214, 169, 76)");
+    }
   });
 });

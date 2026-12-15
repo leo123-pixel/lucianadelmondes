@@ -43,14 +43,17 @@ export type LeadRow = {
 export type LeadRepository = {
   /** Já existe lead desse WhatsApp com esse modelo (ou sem modelo, se `null`) desde `since`? */
   existsSince(whatsapp: string, modelId: string | null, since: Date): Promise<boolean>;
-  /** Grava; `false` quando o banco achou um lead igual em 24 h e não gravou. */
-  insert(row: LeadRow): Promise<boolean>;
-  /** Nome do modelo pelo id, para o aviso à clínica. */
-  modelName(id: string): Promise<string | null>;
+  /**
+   * Grava e devolve o id do lead e o nome do modelo, lidos na mesma chamada; `null` quando o
+   * banco achou um lead igual em 24 h e não gravou.
+   */
+  insert(row: LeadRow): Promise<{ leadId: string; modelName: string | null } | null>;
 };
 
 /** O que o E6 recebe para avisar a clínica de um lead gravado (NT-05 AC 4). */
 export type LeadEvent = {
+  /** Id do lead gravado, para o log do aviso (NT-01 AC 8). */
+  leadId: string;
   name: string;
   whatsapp: string;
   modelName: string | null;
@@ -100,10 +103,11 @@ export async function createLead(input: LeadInput, deps: LeadDeps): Promise<Lead
   const modelId = UUID.test(values.modelId.trim()) ? values.modelId.trim().toLowerCase() : null;
   const { name, whatsapp } = validation.data;
 
+  let saved: Awaited<ReturnType<LeadRepository["insert"]>>;
   try {
     const since = new Date(now.getTime() - DUPLICATE_WINDOW_MS);
     if (await deps.repo.existsSince(whatsapp, modelId, since)) return success();
-    const inserted = await deps.repo.insert({
+    saved = await deps.repo.insert({
       name,
       whatsapp,
       model_id: modelId,
@@ -114,7 +118,7 @@ export async function createLead(input: LeadInput, deps: LeadDeps): Promise<Lead
       consent_version: PRIVACIDADE_ATUALIZADA_EM.iso,
       status: "novo",
     });
-    if (!inserted) return success();
+    if (!saved) return success();
   } catch (error) {
     console.error("lead: não foi possível salvar", error);
     return { status: "error", message: LEAD_COPY.error, values };
@@ -122,16 +126,11 @@ export async function createLead(input: LeadInput, deps: LeadDeps): Promise<Lead
 
   if (deps.onCreated) {
     try {
-      const modelName = modelId
-        ? await deps.repo.modelName(modelId).catch((error) => {
-            console.warn("lead: nome do modelo não lido", error);
-            return null;
-          })
-        : null;
       await deps.onCreated({
+        leadId: saved.leadId,
         name,
         whatsapp,
-        modelName,
+        modelName: saved.modelName,
         source: input.source,
         pagePath: input.pagePath,
         utm: input.utm,

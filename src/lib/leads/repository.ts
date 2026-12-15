@@ -19,10 +19,11 @@ export function serviceLeadRepository(): LeadRepository {
       return (data ?? []).length > 0;
     },
     // A checagem acima é o caminho rápido; a função do banco repete a checagem e grava sob
-    // uma trava por WhatsApp e modelo, para envios simultâneos não gravarem duas linhas.
+    // uma trava por WhatsApp e modelo, para envios simultâneos não gravarem duas linhas. Ela
+    // devolve também o id do lead e o nome do modelo, para o aviso à clínica (E6).
     async insert(row) {
       const { data, error } = await supabase
-        .rpc("insert_lead_unless_recent", {
+        .rpc("insert_lead", {
           p_name: row.name,
           p_whatsapp: row.whatsapp,
           // O tipo gerado não marca o parâmetro como anulável; a função aceita null.
@@ -35,17 +36,9 @@ export function serviceLeadRepository(): LeadRepository {
         })
         .abortSignal(AbortSignal.timeout(3000));
       if (error) throw error;
-      return data === true;
-    },
-    async modelName(id) {
-      const { data, error } = await supabase
-        .from("hearing_aid_models")
-        .select("name")
-        .eq("id", id)
-        .abortSignal(AbortSignal.timeout(3000))
-        .maybeSingle();
-      if (error) throw error;
-      return data?.name ?? null;
+      const result = data as { inserted?: boolean; lead_id?: string; model_name?: string | null };
+      if (!result?.inserted || !result.lead_id) return null;
+      return { leadId: result.lead_id, modelName: result.model_name ?? null };
     },
   };
 }

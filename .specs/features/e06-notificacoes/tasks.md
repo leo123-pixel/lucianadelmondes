@@ -559,9 +559,11 @@ Proof: run unit | ✓ email moldura uses 18 px reading text AA contrast and no o
 **C8** - Recusa do provedor, exceção de rede e nenhum provedor configurado devolvem `{ ok: false }` sem lançar; o log tem o tipo, o id e a falha, e não tem o nome, o e-mail nem o WhatsApp (NT-01, AC 8)
 Proof: run unit | ✓ email mailer returns a failure without throwing when the provider fails or is missing
 Proof: run unit | ✓ email log records kind id and result without personal data
+Proof: run unit | ✓ notifications notify logs each send with the kind and the id and without personal data
 
 **C9** - Um nome com `<b>`, `>` e `&` aparece escapado no HTML (`&lt;b&gt;`) e como texto no texto puro (NT-01, AC 9; edge case do nome)
 Proof: run unit | ✓ email paciente escapes the patient name in the html
+Proof: run unit | ✓ email clinica escapes the typed name e-mail and utm in the html
 
 **C10** - Um agendamento às 10:00 de Campo Grande gera `DTSTART:...T140000Z` e `DTEND` com o fim em UTC (NT-02, AC 1)
 Proof: run unit | ✓ email ics writes start and end in UTC
@@ -636,6 +638,8 @@ Proof: run e2e | ✓ emails cancel by link sends the clinic notice
 
 **C29** - Um lead gravado deixa o aviso "Novo interesse: <modelo>" com nome, WhatsApp, modelo, página, UTM e data e hora de Campo Grande; sem modelo, "Novo interesse: sem modelo escolhido" (NT-05, AC 4)
 Proof: run unit | ✓ email clinica lead notice has name whatsapp model page utm and time
+Proof: run unit | ✓ leads create lead names the model saved with the lead and never sem modelo for a chosen model
+Proof: run db | ok insert_lead returns the name of the chosen model
 Proof: run e2e | ✓ emails lead from the model page sends the clinic notice
 
 **C30** - Quando o e-mail ao paciente falha, o aviso da clínica tem "O e-mail ao paciente não foi enviado."; quando sai, não tem (NT-05, AC 5)

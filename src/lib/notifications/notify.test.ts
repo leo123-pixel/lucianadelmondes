@@ -65,6 +65,7 @@ const CANCELLED: CancelledNotice = {
 };
 
 const LEAD: LeadNotice = {
+  leadId: "b7d1c2e3-0000-4000-8000-0000000000aa",
   name: "João Pedro Souza",
   whatsapp: "67998887766",
   modelName: "Beltone Imagine",
@@ -275,6 +276,7 @@ describe("notifications notify", () => {
   it("logs each send with the kind and the id and without personal data", async () => {
     const { mailer } = fakeMailer(failFor(PATIENT));
     await notifyBooked(BOOKED, deps(mailer));
+    await notifyLead(LEAD, deps(mailer));
 
     const lines = [
       ...vi.mocked(console.info).mock.calls,
@@ -284,9 +286,13 @@ describe("notifications notify", () => {
       expect.arrayContaining([
         `[email] confirmacao ${BOOKED.appointmentId} falhou: validation_error`,
         `[email] aviso-agendamento ${BOOKED.appointmentId} ok`,
+        // O aviso de lead é registrado com o id do lead gravado.
+        `[email] aviso-lead ${LEAD.leadId} ok`,
       ]),
     );
     for (const line of lines) {
+      expect(line).not.toContain("João");
+      expect(line).not.toContain("67998887766");
       expect(line).not.toContain("Maria");
       expect(line).not.toContain(PATIENT);
       expect(line).not.toContain("67991234567");

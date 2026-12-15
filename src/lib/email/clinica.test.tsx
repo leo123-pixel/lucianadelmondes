@@ -182,4 +182,30 @@ describe("email clinica", () => {
       expect(subject).not.toMatch(/\d{8,}/);
     }
   });
+
+  it("escapes the typed name e-mail and utm in the html", async () => {
+    const typed = "<b>Ana&Bia>";
+    const utm = { utm_source: "<script>x</script>", utm_campaign: "a&b" };
+    const notices = [
+      await avisoAgendamento(
+        { ...AGENDAMENTO, name: typed, email: "ana&bia@teste.local", utm },
+        SITE,
+      ),
+      await avisoReagendamento({ ...REAGENDAMENTO, name: typed }, SITE),
+      await avisoCancelamento({ ...CANCELAMENTO, name: typed }, SITE),
+      await avisoLead({ ...LEAD, name: typed, utm }, SITE),
+    ];
+    for (const { html } of notices) {
+      expect(html).toContain("&lt;b&gt;Ana&amp;Bia&gt;");
+      expect(html).not.toContain("<b>Ana");
+      expect(visibleText(html)).toContain(typed);
+    }
+    for (const html of [notices[0].html, notices[3].html]) {
+      expect(html).not.toContain("<script>");
+      expect(html).toContain("&lt;script&gt;x&lt;/script&gt;");
+      expect(visibleText(html)).toContain("<script>x</script>");
+    }
+    expect(notices[0].html).toContain("ana&amp;bia@teste.local");
+    expect(visibleText(notices[0].html)).toContain("ana&bia@teste.local");
+  });
 });

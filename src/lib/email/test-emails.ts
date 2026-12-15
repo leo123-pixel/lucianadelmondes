@@ -1,0 +1,89 @@
+import { SITE } from "@/content/site";
+import type { Modality } from "@/lib/booking/book";
+import { avisoAgendamento, avisoCancelamento, avisoLead, avisoReagendamento } from "./clinica";
+import {
+  cancelamentoEmail,
+  confirmacaoEmail,
+  type EmailPronto,
+  lembreteEmail,
+  reagendamentoEmail,
+} from "./paciente";
+
+/**
+ * Os e-mails reais do E6 com dados de teste, para os testes que valem para todos eles:
+ * termos proibidos (NT-01 AC 6) e estilos de leitura (NT-01 AC 7).
+ */
+
+const MODALIDADES: Modality[] = ["presencial", "teleconsulta"];
+
+const BASE = {
+  name: "Maria da Silva",
+  typeName: "Avaliação auditiva",
+  startsAt: "2026-12-15T14:00:00.000Z",
+  siteUrl: "https://plenitudecentroauditivo.com.br",
+  rescheduleToken: "tok-r",
+  cancelToken: "tok-c",
+  deadlineHours: 24,
+};
+
+/** Cada e-mail, nas duas modalidades quando a modalidade muda o conteúdo. */
+export async function todosOsEmails(): Promise<Array<[string, EmailPronto]>> {
+  const emails: Array<[string, EmailPronto]> = [];
+  for (const modality of MODALIDADES) {
+    emails.push([`confirmação ${modality}`, await confirmacaoEmail({ ...BASE, modality }, SITE)]);
+    emails.push([
+      `reagendamento ${modality}`,
+      await reagendamentoEmail(
+        { ...BASE, modality, previousStartsAt: "2026-12-14T13:00:00.000Z" },
+        SITE,
+      ),
+    ]);
+    emails.push([`cancelamento ${modality}`, await cancelamentoEmail({ ...BASE, modality }, SITE)]);
+    emails.push([`lembrete ${modality}`, await lembreteEmail({ ...BASE, modality }, SITE)]);
+    emails.push([
+      `aviso de agendamento ${modality}`,
+      await avisoAgendamento(
+        {
+          ...BASE,
+          modality,
+          whatsapp: "67991234567",
+          email: "maria@teste.local",
+          source: "agendar",
+          utm: { utm_source: "google" },
+          interestModelName: "Beltone Serene",
+          patientEmailSent: false,
+        },
+        SITE,
+      ),
+    ]);
+  }
+  const contato = { name: BASE.name, whatsapp: "67991234567", patientEmailSent: false };
+  emails.push([
+    "aviso de reagendamento",
+    await avisoReagendamento(
+      {
+        ...contato,
+        typeName: BASE.typeName,
+        previousStartsAt: BASE.startsAt,
+        startsAt: BASE.startsAt,
+      },
+      SITE,
+    ),
+  ]);
+  emails.push([
+    "aviso de cancelamento",
+    await avisoCancelamento({ ...contato, typeName: BASE.typeName, startsAt: BASE.startsAt }, SITE),
+  ]);
+  const lead = {
+    name: BASE.name,
+    whatsapp: "67991234567",
+    modelName: "Beltone Imagine",
+    source: "modelo",
+    pagePath: "/aparelhos-auditivos/beltone-imagine",
+    utm: {},
+    createdAt: BASE.startsAt,
+  };
+  emails.push(["aviso de lead", await avisoLead(lead, SITE)]);
+  emails.push(["aviso de lead sem modelo", await avisoLead({ ...lead, modelName: null }, SITE)]);
+  return emails;
+}
