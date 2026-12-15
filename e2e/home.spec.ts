@@ -122,6 +122,8 @@ test.describe("home", () => {
     async function content(width: number) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
+      // A seção de blog chega por streaming (Suspense): espera os artigos do seed.
+      await expect(page.locator("[data-home-section='blog']")).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       return page.evaluate(() => {
         const visible = (sel: string) =>
@@ -149,6 +151,7 @@ test.describe("home", () => {
       "como-funciona",
       "modelos",
       "fundadora",
+      "blog",
       "faq",
       "chamada-final",
     ]);

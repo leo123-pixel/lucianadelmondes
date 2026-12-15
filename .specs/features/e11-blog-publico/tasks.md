@@ -184,11 +184,11 @@ T31 → T32
 
 **Done when**:
 
-- [ ] pgTAP: 7 artigos publicados com os títulos, categorias, minutos e `cover_title` da captura; o mais recente é "5 sinais de que você não está ouvindo bem"; nenhum na categoria "Tecnologia em aparelhos auditivos"
-- [ ] `pnpm db:types` rodado; `list_published_posts` e `cover_title` aparecem nos tipos
-- [ ] e2e da Home passa com a seção de blog visível (`pnpm exec playwright test e2e/home.spec.ts`)
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] pgTAP: 7 artigos publicados com os títulos, categorias, minutos e `cover_title` da captura; o mais recente é "5 sinais de que você não está ouvindo bem"; nenhum na categoria "Tecnologia em aparelhos auditivos"
+- [x] `pnpm db:types` rodado; `list_published_posts` e `cover_title` aparecem nos tipos
+- [x] e2e da Home passa com a seção de blog visível (`pnpm exec playwright test e2e/home.spec.ts`)
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration (pgTAP)
 **Gate**: DB

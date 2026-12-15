@@ -3,6 +3,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(9);
 
+-- Só as linhas deste teste: o seed local também tem artigos (E11, Q50).
+delete from public.posts;
+
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a3', 'admin3@teste.local'),
   ('00000000-0000-0000-0000-0000000000b3', 'recepcao3@teste.local');

@@ -335,14 +335,14 @@ isOneToOne: false
                   ]
                 },"posts": {
                   Row: {
-                    "author_name": string,"category_id": string | null,"content_html": string | null,"content_json": Json | null,"cover_media_id": string | null,"created_at": string,"ethics_checklist": NonNullable<Json>,"excerpt": string | null,"id": string,"published_at": string | null,"reading_minutes": number | null,"search": unknown,"seo_description": string | null,"seo_title": string | null,"slug": string,"sources": NonNullable<Json>,"status": Database["public"]['Enums']["post_status"],"title": string,"updated_at": string
+                    "author_name": string,"category_id": string | null,"content_html": string | null,"content_json": Json | null,"cover_media_id": string | null,"cover_title": string | null,"created_at": string,"ethics_checklist": NonNullable<Json>,"excerpt": string | null,"id": string,"published_at": string | null,"reading_minutes": number | null,"search": unknown,"seo_description": string | null,"seo_title": string | null,"slug": string,"sources": NonNullable<Json>,"status": Database["public"]['Enums']["post_status"],"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "author_name"?: string,"category_id"?: string | null,"content_html"?: string | null,"content_json"?: Json | null,"cover_media_id"?: string | null,"created_at"?: string,"ethics_checklist"?: NonNullable<Json>,"excerpt"?: string | null,"id"?: string,"published_at"?: string | null,"reading_minutes"?: number | null,"search"?: never,"seo_description"?: string | null,"seo_title"?: string | null,"slug": string,"sources"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["post_status"],"title": string,"updated_at"?: string
+                    "author_name"?: string,"category_id"?: string | null,"content_html"?: string | null,"content_json"?: Json | null,"cover_media_id"?: string | null,"cover_title"?: string | null,"created_at"?: string,"ethics_checklist"?: NonNullable<Json>,"excerpt"?: string | null,"id"?: string,"published_at"?: string | null,"reading_minutes"?: number | null,"search"?: never,"seo_description"?: string | null,"seo_title"?: string | null,"slug": string,"sources"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["post_status"],"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "author_name"?: string,"category_id"?: string | null,"content_html"?: string | null,"content_json"?: Json | null,"cover_media_id"?: string | null,"created_at"?: string,"ethics_checklist"?: NonNullable<Json>,"excerpt"?: string | null,"id"?: string,"published_at"?: string | null,"reading_minutes"?: number | null,"search"?: never,"seo_description"?: string | null,"seo_title"?: string | null,"slug"?: string,"sources"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["post_status"],"title"?: string,"updated_at"?: string
+                    "author_name"?: string,"category_id"?: string | null,"content_html"?: string | null,"content_json"?: Json | null,"cover_media_id"?: string | null,"cover_title"?: string | null,"created_at"?: string,"ethics_checklist"?: NonNullable<Json>,"excerpt"?: string | null,"id"?: string,"published_at"?: string | null,"reading_minutes"?: number | null,"search"?: never,"seo_description"?: string | null,"seo_title"?: string | null,"slug"?: string,"sources"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["post_status"],"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -477,6 +477,11 @@ isOneToOne: false
                            },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"list_published_posts":
+{ Args: { "p_category": string,"p_limit": number,"p_offset": number,"p_query": string }; Returns: {
+              "category_id": string,"category_name": string,"category_slug": string,"cover_alt": string,"cover_path": string,"cover_title": string,"excerpt": string,"id": string,"published_at": string,"reading_minutes": number,"slug": string,"title": string,"total": number
+            }[]
                            },
 "release_reminder":
 { Args: { "p_claimed_at": string,"p_id": string }; Returns: boolean

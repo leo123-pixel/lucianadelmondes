@@ -179,3 +179,50 @@ insert into public.availability_rules (weekday, start_time, end_time)
 select d, t.inicio, t.fim
 from generate_series(1, 5) d,
   (values ('08:00'::time, '12:00'::time), ('13:30'::time, '18:00'::time)) t (inicio, fim);
+
+-- Artigos de exemplo do blog (Q50, AD-036): os 7 de captures/blog.png, publicados, do mais
+-- novo (o destaque) ao mais antigo, com título, resumo, categoria, minutos e frase da capa
+-- da captura. O cartão "Exames" da captura vai para "Perda auditiva" (AD-014). O texto de
+-- "5 sinais" é o de captures/artigo.png; os outros são marcadores. O E14 troca pelos reais.
+insert into public.posts
+  (title, slug, excerpt, cover_title, content_html, category_id, sources, status, published_at, reading_minutes)
+select v.title, v.slug, v.excerpt, v.cover_title, v.content_html, c.id,
+  '["[Referências científicas citadas no artigo, conforme o Código de Ética da Fonoaudiologia]"]'::jsonb,
+  'published', v.published_at::timestamptz, v.reading_minutes
+from (values
+  ('5 sinais de que você não está ouvindo bem', '5-sinais-de-que-voce-nao-esta-ouvindo-bem',
+   'Quase ninguém percebe a própria perda auditiva. Ela é gradual e silenciosa, e quem nota primeiro costuma ser a família.',
+   null,
+   '<p>Pedir para repetir várias vezes ao dia não é falta de atenção. Costuma ser audição. Se você se reconhecer em dois ou mais destes sinais, vale investigar.</p>'
+   || '<h2>1. Você pede para repetirem</h2>'
+   || '<p>[Texto do artigo escrito ou aprovado pela Luciana. Parágrafos curtos, linha de 60 a 75 caracteres, sem jargão.]</p>'
+   || '<h2>2. A TV está sempre mais alta</h2>'
+   || '<p>Se as pessoas em casa reclamam do volume e, para você, está normal, pode ser sinal de que os sons agudos já estão comprometidos.</p>'
+   || '<figure><figcaption>Fig. 01 · Audiograma ilustrativo · queda nas frequências agudas</figcaption></figure>'
+   || '<h2>3. Ambientes cheios cansam</h2>'
+   || '<p>[Texto do artigo.]</p>'
+   || '<h2>4. O zumbido aparece com frequência</h2>'
+   || '<p>[Texto do artigo.]</p>'
+   || '<h2>5. Você fala mais alto sem perceber</h2>'
+   || '<p>Não significa que você precisa de aparelho. Significa que vale entender o que está acontecendo, e isso começa com uma audiometria.</p>',
+   'perda-auditiva', '2026-11-28 12:00:00+00', 5),
+  ('Como ler um audiograma sem precisar de tradução', 'como-ler-um-audiograma-sem-precisar-de-traducao',
+   'Frequências, decibéis e o que a curva diz sobre a sua rotina.', 'O que o seu audiograma diz',
+   '<p>[Texto do artigo.]</p>', 'perda-auditiva', '2026-11-25 12:00:00+00', 6),
+  ('PAIR: irreversível e totalmente evitável', 'pair-irreversivel-e-totalmente-evitavel',
+   'O que a empresa ganha com um programa de conservação auditiva.', 'Ouvir bem é trabalhar seguro',
+   '<p>[Texto do artigo.]</p>', 'saude-auditiva-no-trabalho', '2026-11-21 12:00:00+00', 7),
+  ('Aparelho auditivo deixa a pessoa dependente?', 'aparelho-auditivo-deixa-a-pessoa-dependente',
+   'O que acontece de verdade no cérebro durante a adaptação.', 'Mito ou verdade',
+   '<p>[Texto do artigo.]</p>', 'aparelhos-auditivos', '2026-11-18 12:00:00+00', 4),
+  ('Zumbido no ouvido: quando investigar', 'zumbido-no-ouvido-quando-investigar',
+   'Situações em que vale procurar uma avaliação.', 'Zumbido',
+   '<p>[Texto do artigo.]</p>', 'zumbido', '2026-11-14 12:00:00+00', 5),
+  ('Por que ouvir não é o mesmo que entender', 'por-que-ouvir-nao-e-o-mesmo-que-entender',
+   'A diferença entre volume e clareza da fala.', 'Escuto, mas não entendo',
+   '<p>[Texto do artigo.]</p>', 'perda-auditiva', '2026-11-11 12:00:00+00', 5),
+  ('Tampão sob medida: quando faz diferença', 'tampao-sob-medida-quando-faz-diferenca',
+   'Natação, EPI e pós-cirúrgico.', 'Natação e ouvidos',
+   '<p>[Texto do artigo.]</p>', 'prevencao-e-protecao', '2026-11-07 12:00:00+00', 3)
+) as v (title, slug, excerpt, cover_title, content_html, category_slug, published_at, reading_minutes)
+join public.categories c on c.slug = v.category_slug;
