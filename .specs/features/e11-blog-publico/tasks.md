@@ -574,9 +574,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `fontes-artigo.test.tsx`: fonte com URL vira link, sem URL fica texto; lista vazia não renderiza nada
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `fontes-artigo.test.tsx`: fonte com URL vira link, sem URL fica texto; lista vazia não renderiza nada
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
