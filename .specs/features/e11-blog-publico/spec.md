@@ -1,6 +1,6 @@
 # E11 Blog público Specification
 
-**Approved**: pendente
+**Approved**: 2026-12-15 - user: "Aprovar o spec"
 
 ## Problem Statement
 
