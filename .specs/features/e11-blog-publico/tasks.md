@@ -631,9 +631,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `compartilhar-artigo.test.tsx`: link `https://wa.me/?text=` com título e endereço codificados; o botão copia o endereço para a área de transferência e anuncia "Link copiado" numa região `aria-live`; falha anuncia "Não foi possível copiar o link."; nomes acessíveis dos dois controles
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `compartilhar-artigo.test.tsx`: link `https://wa.me/?text=` com título e endereço codificados; o botão copia o endereço para a área de transferência e anuncia "Link copiado" numa região `aria-live`; falha anuncia "Não foi possível copiar o link."; nomes acessíveis dos dois controles
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
