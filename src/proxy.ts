@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { statusDaListagem } from "@/lib/blog/existe";
+import { statusDaListagem, statusDoArtigo } from "@/lib/blog/existe";
 import { LINK_INVALIDO_HEADER, linkTokenStatus, restTokenLookup } from "@/lib/booking/link-exists";
 import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
 
@@ -10,7 +10,9 @@ import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
  */
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/agendamento/")) return linkProxy(request);
-  if (request.nextUrl.pathname === "/blog") return blogProxy(request);
+  if (request.nextUrl.pathname === "/blog" || request.nextUrl.pathname.startsWith("/blog/")) {
+    return blogProxy(request);
+  }
   const slug = request.nextUrl.pathname.split("/")[2] ?? "";
   if (slug === "apps-e-acessorios") return NextResponse.next();
 
@@ -53,18 +55,24 @@ async function linkProxy(request: NextRequest) {
 }
 
 /**
- * Página da listagem do blog além da última: a resposta sai com o status 404 e o conteúdo
- * do 404 do site (BP-02, AC 11).
+ * Página da listagem do blog além da última, ou artigo que não está publicado: a resposta
+ * sai com o status 404 e o conteúdo do 404 do site (BP-02, AC 11; BP-04, AC 2).
  * SPEC_DEVIATION: o design decide o 404 só com `notFound()` na página.
  * Reason: a página começa a responder com 200 antes de decidir, como a do modelo; o
  * `notFound()` continua na página, para quando o proxy não consegue conferir.
  */
 async function blogProxy(request: NextRequest) {
-  const status = await statusDaListagem(request.nextUrl.searchParams);
+  const slug = request.nextUrl.pathname.split("/")[2];
+  // Arquivos de `public/blog` (as figuras dos artigos) passam direto.
+  if (slug?.includes(".")) return NextResponse.next();
+  const status =
+    slug === undefined
+      ? await statusDaListagem(request.nextUrl.searchParams)
+      : await statusDoArtigo(slug);
   if (status !== "inexistente") return NextResponse.next();
   return NextResponse.rewrite(new URL("/blog/_/pagina-nao-encontrada", request.url));
 }
 
 export const config = {
-  matcher: ["/aparelhos-auditivos/:modelo", "/agendamento/:token", "/blog"],
+  matcher: ["/aparelhos-auditivos/:modelo", "/agendamento/:token", "/blog", "/blog/:slug"],
 };

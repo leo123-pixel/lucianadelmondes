@@ -132,6 +132,8 @@ export type PostDeTeste = {
   published_at: string | null;
   reading_minutes?: number | null;
   sources?: unknown[];
+  seo_title?: string | null;
+  seo_description?: string | null;
 };
 
 /** Insere artigos de teste e devolve os ids, na ordem dada. */
@@ -163,6 +165,8 @@ export async function insertTestPosts(posts: PostDeTeste[]): Promise<string[]> {
         published_at: p.published_at,
         reading_minutes: p.reading_minutes ?? null,
         sources: (p.sources ?? []) as never,
+        seo_title: p.seo_title ?? null,
+        seo_description: p.seo_description ?? null,
       })),
     )
     .select("id, slug");

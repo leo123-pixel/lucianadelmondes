@@ -712,11 +712,11 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `artigo-indisponivel.test.tsx`: banco falhando mostra "Não conseguimos carregar este artigo agora." com as duas saídas
-- [ ] `e2e/artigo.spec.ts`: textos da captura; 404 para rascunho, agendado, futuro e slug inexistente; título, descrição e canônico; um JSON-LD BlogPosting; "Continue lendo" com a mesma categoria primeiro; só o modelo ativo citado; "Compartilhar no WhatsApp" e "Copiar link" funcionando; "Blog" marcado no menu
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Builds `.specs/features/e11-blog-publico/captures/artigo.png`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `artigo-indisponivel.test.tsx`: banco falhando mostra "Não conseguimos carregar este artigo agora." com as duas saídas
+- [x] `e2e/artigo.spec.ts`: textos da captura; 404 para rascunho, agendado, futuro e slug inexistente; título, descrição e canônico; um JSON-LD BlogPosting; "Continue lendo" com a mesma categoria primeiro; só o modelo ativo citado; "Compartilhar no WhatsApp" e "Copiar link" funcionando; "Blog" marcado no menu
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Builds `.specs/features/e11-blog-publico/captures/artigo.png`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Build

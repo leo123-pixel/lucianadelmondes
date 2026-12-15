@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { statusDaListagem } from "./existe";
-import type { BlogRepository, PostLinha } from "./repository";
+import { statusDaListagem, statusDoArtigo } from "./existe";
+import type { BlogRepository, PostCompleto, PostLinha } from "./repository";
 
 const NOW = new Date("2026-12-15T12:00:00Z");
 
@@ -61,5 +61,59 @@ describe("blog existe", () => {
     const r = repo(15);
     r.listar.mockRejectedValue(new Error("fora do ar"));
     expect(await statusDaListagem(new URLSearchParams("pagina=2"), r, NOW)).toBe("desconhecido");
+  });
+});
+
+function post(status: string, published_at: string | null): PostCompleto {
+  return {
+    ...linha(1),
+    status,
+    published_at,
+    content_html: "<p>Texto.</p>",
+    author_name: "Luciana Delmondes",
+    sources: [],
+    seo_title: null,
+    seo_description: null,
+    updated_at: "2026-11-01T12:00:00Z",
+    modelos: [],
+  };
+}
+
+/** Repositório que devolve o post dado para qualquer slug, como o banco devolveria. */
+function comPost(p: PostCompleto | null): BlogRepository & { porSlug: ReturnType<typeof vi.fn> } {
+  return { ...repo(0), porSlug: vi.fn(async () => p) };
+}
+
+describe("blog existe artigo", () => {
+  it("answers existe only for a published post whose time has come", async () => {
+    const passado = "2026-11-28T12:00:00Z";
+    const futuro = "2026-12-16T12:00:00Z";
+    expect(await statusDoArtigo("a", comPost(post("published", passado)), NOW)).toBe("existe");
+    // Mesmo que o banco devolva: rascunho, agendado, sem data e data futura não existem.
+    for (const p of [
+      post("draft", passado),
+      post("scheduled", futuro),
+      post("scheduled", passado),
+      post("published", futuro),
+      post("published", null),
+      null,
+    ]) {
+      expect(await statusDoArtigo("a", comPost(p), NOW)).toBe("inexistente");
+    }
+  });
+
+  it("answers inexistente without asking the database for a malformed slug", async () => {
+    const r = comPost(post("published", "2026-11-28T12:00:00Z"));
+    for (const slug of ["", "Artigo", "a--b", "-a", "a b", "a%20b"]) {
+      expect(await statusDoArtigo(slug, r, NOW), slug).toBe("inexistente");
+    }
+    expect(r.porSlug).not.toHaveBeenCalled();
+  });
+
+  it("answers desconhecido when the database fails, so the page decides", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const r = comPost(null);
+    r.porSlug.mockRejectedValue(new Error("fora do ar"));
+    expect(await statusDoArtigo("5-sinais", r, NOW)).toBe("desconhecido");
   });
 });
