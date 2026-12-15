@@ -516,9 +516,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `cabecalho-artigo.test.tsx`: breadcrumb "Blog / <categoria>" com os dois links; sem categoria, só "Blog"; título, resumo, "Luciana Delmondes", "Fonoaudióloga", data por extenso, "5 min de leitura"; nunca "Dra."
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `cabecalho-artigo.test.tsx`: breadcrumb "Blog / <categoria>" com os dois links; sem categoria, só "Blog"; título, resumo, "Luciana Delmondes", "Fonoaudióloga", data por extenso, "5 min de leitura"; nunca "Dra."
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

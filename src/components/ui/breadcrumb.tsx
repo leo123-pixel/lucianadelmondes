@@ -6,13 +6,16 @@ export type BreadcrumbLevel = { label: string; href: string };
 
 /**
  * Trilha de navegação (PG-04 AC2): cada nível anterior é um link; o último é a página
- * atual, com `aria-current="page"`.
+ * atual, com `aria-current="page"`. Com `currentLast={false}` a página atual fica fora da
+ * trilha e todos os níveis são links, como no artigo do blog ("Blog / <categoria>").
  */
 export function Breadcrumb({
   levels,
+  currentLast = true,
   className,
 }: {
   levels: BreadcrumbLevel[];
+  currentLast?: boolean;
   className?: string;
 }) {
   return (
@@ -23,7 +26,7 @@ export function Breadcrumb({
           return (
             <Fragment key={level.href}>
               <li>
-                {last ? (
+                {last && currentLast ? (
                   <span aria-current="page">{level.label}</span>
                 ) : (
                   <Link
