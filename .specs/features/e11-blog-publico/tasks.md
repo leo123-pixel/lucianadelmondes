@@ -476,9 +476,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `paginacao-blog.test.tsx`: 3 páginas dão 3 links com `pagina`, `categoria` e `q`; a atual com `aria-current="page"`; uma página não renderiza nada; alvos de 44 px (classes)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `paginacao-blog.test.tsx`: 3 páginas dão 3 links com `pagina`, `categoria` e `q`; a atual com `aria-current="page"`; uma página não renderiza nada; alvos de 44 px (classes)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
