@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/e11-blog-publico/design.md`
-**Status**: Draft
-**Approved**: pendente
+**Status**: Approved
+**Approved**: 2026-12-15 - user: "Aprovar design e tarefas" (resposta a "Aprova o design (abordagem A) e as 32 tarefas do E11?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run unit**: `pnpm exec vitest run --reporter=verbose`
@@ -971,7 +971,7 @@ Proof: run e2e | ✓ artigo marks blog as the current page in the menu
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:** 2026-12-15, aprovação do design (abordagem A) e das 32 tarefas ("Aprovar design e tarefas"); registrada em AD-037.
 **Dispatched:** none
 **Walked:** none
 

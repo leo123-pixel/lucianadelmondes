@@ -1,7 +1,7 @@
 # E11 Blog público Design
 
 **Spec**: `.specs/features/e11-blog-publico/spec.md`
-**Status**: Draft (abordagem A recomendada, aguardando aprovação)
+**Status**: Approved (abordagem A, 2026-12-15, AD-037)
 
 ---
 

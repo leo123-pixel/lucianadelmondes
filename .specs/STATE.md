@@ -290,10 +290,18 @@
 - **Date**: 2026-12-15
 - **Status**: active
 
+### AD-037 · active
+- **Decision**: O E11 segue o design na abordagem A: a função `public.list_published_posts` (migration `0024_blog_listagem`) faz filtro, busca, ordem por relevância, paginação e contagem numa chamada, com a configuração de busca `public.pt_unaccent` (migration `0023_blog_busca`, `unaccent` mais radicais do português); o código repete o filtro de publicado e faz o destaque, as páginas, os relacionados e o tempo de leitura em funções puras; o HTML dos artigos é limpo de novo na exibição com `sanitize-html` (dependência nova); as páginas do blog leem o banco na requisição, como a vitrine; 32 tarefas.
+- **Reason**: Pergunta: "Aprova o design (abordagem A) e as 32 tarefas do E11?" Resposta do usuário em 2026-12-15: "Aprovar design e tarefas".
+- **Trade-off**: Uma função SQL a manter junto com o código; a coluna gerada `search` é refeita.
+- **Scope**: e11-blog-publico.
+- **Date**: 2026-12-15
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E11: spec aprovado em 2026-12-15 ("Aprovar o spec"); design (abordagem A recomendada) e 32 tarefas em rascunho, aguardando aprovação.
+- **Phase / Task**: E11: spec, design (AD-037) e 32 tarefas aprovados em 2026-12-15; execução ainda não começou.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15; E5 T1 a T30, com as correções dos 9 achados do Verifier e das 7 linhas da rodada 1 de telas; E6 T1 a T20, com as correções dos 5 achados do Verifier (migration 0022 `insert_lead`)
 - **In-progress** (file:line): none
 - **Next step**: próximo épico da Etapa 1: E11, E13 e E14, mais o mínimo do E7, do E8 e do E9, na ordem do pedido. Antes do primeiro deploy (E14): conta da Resend com domínio verificado (E0-13), `RESEND_API_KEY`, `EMAIL_FROM` e `CRON_SECRET` de produção, sem `MAILPIT_URL` em produção.
