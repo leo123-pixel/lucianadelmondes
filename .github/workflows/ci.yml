@@ -70,6 +70,9 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
             echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
             echo "BOOKING_TOKEN_SECRET=$(openssl rand -hex 32)"
+            echo "MAILPIT_URL=$MAILPIT_URL"
+            echo "EMAIL_FROM=Plenitude Centro Auditivo <nao-responda@plenitudecentroauditivo.com.br>"
+            echo "CRON_SECRET=$(openssl rand -hex 32)"
           } > .env.local
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4

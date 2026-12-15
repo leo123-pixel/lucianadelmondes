@@ -36,6 +36,17 @@ describe("env", () => {
     ).toThrow("BOOKING_TOKEN_SECRET");
   });
 
+  it("takes MAILPIT_URL as optional and refuses one that is not a URL", () => {
+    expect(parseEnv(serverSchema, valid).MAILPIT_URL).toBeUndefined();
+    expect(parseEnv(serverSchema, { ...valid, MAILPIT_URL: "" }).MAILPIT_URL).toBeUndefined();
+    expect(
+      parseEnv(serverSchema, { ...valid, MAILPIT_URL: "http://127.0.0.1:54324" }).MAILPIT_URL,
+    ).toBe("http://127.0.0.1:54324");
+    expect(() => parseEnv(serverSchema, { ...valid, MAILPIT_URL: "mailpit local" })).toThrow(
+      "MAILPIT_URL",
+    );
+  });
+
   it("example lists every schema variable without values", () => {
     const lines = readFileSync(path.resolve(__dirname, "../.env.example"), "utf8").split("\n");
     const entries = lines

@@ -17,6 +17,7 @@ export const serverSchema = publicSchema.extend({
   BOOKING_TOKEN_SECRET: required(z.string().min(32)),
   RESEND_API_KEY: optional(z.string()),
   EMAIL_FROM: optional(z.string()),
+  MAILPIT_URL: optional(z.url()),
   CRON_SECRET: optional(z.string().min(32)),
   ENABLE_DESIGN_SYSTEM: z.preprocess(
     blankToUndefined,

@@ -157,10 +157,10 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C1, C2 (unidade), C5 (remetente) e C8 em `src/lib/email/mailer.test.ts` e `src/lib/email/log.test.ts`, com o `fetch` global trocado (nenhuma chamada de rede)
-- [ ] `src/env.test.ts` cobre `MAILPIT_URL` opcional e inválido
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C2 (unidade), C5 (remetente) e C8 em `src/lib/email/mailer.test.ts` e `src/lib/email/log.test.ts`, com o `fetch` global trocado (nenhuma chamada de rede)
+- [x] `src/env.test.ts` cobre `MAILPIT_URL` opcional e inválido
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick + build
