@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { PublicSettings } from "@/content/site";
 import type { Modality } from "@/lib/booking/book";
-import { formatLongDateTime } from "@/lib/booking/timezone";
+import { formatLongDateTime, formatTime } from "@/lib/booking/timezone";
 import { CORES, formatAddress, LinkTexto, Moldura, Paragrafo, Titulo } from "./moldura";
 import { renderEmail } from "./render";
 
@@ -15,6 +15,8 @@ export const PACIENTE_COPY = {
   agendarOutro: "Agendar outro horário",
   horarioAnterior: "Dia e horário anterior",
   horarioNovo: "Novo dia e horário",
+  lembrete: "Lembrete",
+  mudarPeloWhatsapp: "Para mudar ou cancelar, fale com a clínica pelo WhatsApp.",
   presencial: "Presencial",
   teleconsulta: "Teleconsulta",
   linkChamada: "Antes do horário, a clínica envia pelo WhatsApp o link da chamada.",
@@ -180,4 +182,38 @@ export async function cancelamentoEmail(
     </Moldura>,
   );
   return { subject: `${PACIENTE_COPY.cancelado}: ${data.typeName}, ${quando}`, html, text };
+}
+
+export type LembreteData = {
+  name: string;
+  typeName: string;
+  modality: Modality;
+  startsAt: string;
+};
+
+/** Lembrete na véspera (NT-06 AC 2): sem links do agendamento; mudança pelo WhatsApp. */
+export async function lembreteEmail(
+  data: LembreteData,
+  settings: PublicSettings,
+): Promise<EmailPronto> {
+  const quando = formatLongDateTime(data.startsAt);
+  const { html, text } = await renderEmail(
+    <Moldura settings={settings} preview={`${data.typeName}, ${quando}`}>
+      <Titulo>{PACIENTE_COPY.lembrete}</Titulo>
+      <Paragrafo>{`Olá, ${primeiroNome(data.name)}.`}</Paragrafo>
+      <Item termo="Atendimento">{data.typeName}</Item>
+      <Item termo="Modalidade">{modalidade(data.modality)}</Item>
+      <Item termo="Data e horário">{quando}</Item>
+      <Local modality={data.modality} settings={settings} />
+      <Paragrafo style={{ margin: "0 0 4px" }}>{PACIENTE_COPY.mudarPeloWhatsapp}</Paragrafo>
+      <Paragrafo>
+        <LinkTexto href={`https://wa.me/${settings.whatsapp}`}>{settings.phone_mobile}</LinkTexto>
+      </Paragrafo>
+    </Moldura>,
+  );
+  return {
+    subject: `${PACIENTE_COPY.lembrete}: ${data.typeName} amanhã, às ${formatTime(data.startsAt)}`,
+    html,
+    text,
+  };
 }

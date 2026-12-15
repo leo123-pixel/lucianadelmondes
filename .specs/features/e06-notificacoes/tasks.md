@@ -259,9 +259,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C34 em `src/lib/email/paciente.test.tsx`; C6 estendido ao lembrete
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C34 em `src/lib/email/paciente.test.tsx`; C6 estendido ao lembrete
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

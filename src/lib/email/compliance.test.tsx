@@ -6,6 +6,7 @@ import {
   cancelamentoEmail,
   confirmacaoEmail,
   type EmailPronto,
+  lembreteEmail,
   reagendamentoEmail,
 } from "./paciente";
 import { visibleText } from "./test-utils";
@@ -35,6 +36,7 @@ async function todosOsEmails(): Promise<Array<[string, EmailPronto]>> {
       ),
     ]);
     emails.push([`cancelamento ${modality}`, await cancelamentoEmail({ ...BASE, modality }, SITE)]);
+    emails.push([`lembrete ${modality}`, await lembreteEmail({ ...BASE, modality }, SITE)]);
   }
   return emails;
 }
@@ -50,6 +52,8 @@ describe("email compliance", () => {
         "reagendamento teleconsulta",
         "cancelamento presencial",
         "cancelamento teleconsulta",
+        "lembrete presencial",
+        "lembrete teleconsulta",
       ].sort(),
     );
     for (const [nome, email] of emails) {

@@ -4,6 +4,7 @@ import {
   cancelamentoEmail,
   confirmacaoEmail,
   type ConfirmacaoData,
+  lembreteEmail,
   reagendamentoEmail,
 } from "./paciente";
 import { visibleText } from "./test-utils";
@@ -214,5 +215,40 @@ describe("email paciente", () => {
     expect(visible).not.toMatch(/Reagendar|Você pode reagendar/);
     expect(text).toContain("Seu agendamento foi cancelado.");
     expect(text).toContain(`Agendar outro horário ${SITE_URL}/agendar`);
+  });
+
+  it("reminder has the subject time place and the WhatsApp sentence", async () => {
+    const data = {
+      name: "Maria da Silva",
+      typeName: "Avaliação auditiva",
+      modality: "presencial" as const,
+      startsAt: "2026-12-16T12:30:00.000Z",
+    };
+    const { subject, html, text } = await lembreteEmail(data, SITE);
+    const visible = visibleText(html);
+
+    expect(subject).toBe("Lembrete: Avaliação auditiva amanhã, às 08:30");
+    expect(visible).toContain("Olá, Maria.");
+    expect(visible).toContain("quarta-feira, 16 de dezembro, às 08:30");
+    expect(visible).toContain(ADDRESS);
+    expect(links(html)).toContainEqual({ text: "Ver no mapa", href: MAP });
+    expect(visible).toContain("Para mudar ou cancelar, fale com a clínica pelo WhatsApp.");
+    expect(links(html)).toContainEqual({
+      text: "(67) 99127-2015",
+      href: "https://wa.me/5567991272015",
+    });
+    // O lembrete não leva os links assinados.
+    expect(links(html).some((link) => link.href?.includes("/agendamento/"))).toBe(false);
+    for (const piece of [
+      "quarta-feira, 16 de dezembro, às 08:30",
+      "Para mudar ou cancelar, fale com a clínica pelo WhatsApp.",
+      "(67) 99127-2015 https://wa.me/5567991272015",
+    ]) {
+      expect(text).toContain(piece);
+    }
+
+    const tele = await lembreteEmail({ ...data, modality: "teleconsulta" }, SITE);
+    expect(visibleText(tele.html)).toContain(CALL);
+    expect(links(tele.html).some((link) => link.href?.includes("google.com/maps"))).toBe(false);
   });
 });
