@@ -46,7 +46,9 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 **tags** `name`, `slug unique`.
 
-**posts** `title`, `slug unique`, `excerpt`, `content_json jsonb`, `content_html text` (sanitizado no servidor), `cover_media_id → media`, `category_id → categories`, `author_name` (padrão de `settings.responsible_name`), `sources jsonb` (lista de fontes citadas), `status post_status` (`draft` | `scheduled` | `published`), `published_at timestamptz null`, `seo_title varchar(60)`, `seo_description varchar(155)`, `ethics_checklist jsonb` (5 itens, todos `true` para publicar), `reading_minutes int`, `search tsvector` gerado com configuração `portuguese`.
+**posts** `title`, `slug unique`, `excerpt`, `content_json jsonb`, `content_html text` (sanitizado no servidor), `cover_media_id → media`, `category_id → categories`, `author_name` (padrão de `settings.responsible_name`), `sources jsonb` (lista de fontes citadas; cada item é um texto ou `{ "text", "url" }`, e só URL `http` ou `https` vira link), `status post_status` (`draft` | `scheduled` | `published`), `published_at timestamptz null`, `seo_title varchar(60)`, `seo_description varchar(155)`, `ethics_checklist jsonb` (5 itens, todos `true` para publicar), `reading_minutes int`, `cover_title varchar(40) null` (frase da capa tipográfica do cartão, com ao menos um caractere visível; nula usa o título; 0023), `search tsvector` gerado com a configuração `pt_unaccent` (0023; antes, `portuguese`), com pesos A no título, B no resumo e C no texto.
+
+**pt_unaccent** (0023) · configuração de busca em português sem diferença de acento: cópia da `portuguese` com `extensions.unaccent` antes de `portuguese_stem` nas palavras. "audicao" acha "audição" e "zumbidos" acha "zumbido". A extensão `unaccent` fica no schema `extensions`. Refazer a coluna gerada `search` apaga e recria o índice GIN `posts_search_idx`: com muitos posts, a migration demora mais.
 
 **post_tags** `post_id → posts`, `tag_id → tags`, pk composta.
 
@@ -94,6 +96,10 @@ As três rodam com `security invoker` e só o `service_role` as executa (`revoke
 - **`reschedule_appointment(p_token_hash, p_starts_at, p_reschedule_hash, p_cancel_hash)`** (0020): trava o token de reagendar e o agendamento (`for update`). Responde `invalid` sem token com esse hash e essa finalidade; `expired` com o token usado, vencido ou o agendamento cancelado; `deadline` a menos de `settings.reschedule_deadline_hours` do início; `taken` se o novo horário colide (nada muda). No `ok`, move o agendamento, marca os 2 tokens antigos como usados e grava 2 novos, que valem até o novo início.
 - **`cancel_appointment(p_token_hash)`** (0020): as mesmas checagens com o token de cancelar; no `ok`, deixa o agendamento `cancelado` e marca como usados os tokens dele que ainda valiam.
 - **`reschedule_appointment`** (0021, mesma assinatura): no `ok`, zera também `reminder_sent_at`, para o horário novo ganhar lembrete, e devolve `{"status": "ok", "starts_at", "sequence"}`, em que `sequence` é o número de reagendamentos (tokens de reagendar do agendamento menos 1), o `SEQUENCE` do `.ics` do e-mail.
+
+### Funções do blog
+
+- **`list_published_posts(p_category, p_query, p_offset, p_limit)`** (0024): a listagem pública de `/blog` numa chamada. Roda com `security invoker` (a RLS de quem chama vale) e só `anon` e `authenticated` a executam. Devolve `id`, `slug`, `title`, `cover_title`, `excerpt`, `category_id`, `category_name`, `category_slug`, `reading_minutes`, `published_at`, `cover_path`, `cover_alt` (de `media`) e `total`, o número de resultados de todas as páginas (`count(*) over ()`). Filtra `status = 'published'` e `published_at <= now()` também no `where`; `p_category` vazio é todas as categorias, senão o slug da categoria; `p_query` vazio ou só com espaços não busca, senão busca com `websearch_to_tsquery('public.pt_unaccent', left(p_query, 100))`, que não falha com pontuação. Ordena por `ts_rank` e depois `published_at desc` com busca, por `published_at desc` sem ela; `p_offset` mínimo 0 e `p_limit` entre 1 e 24. O destaque, as páginas e o 404 da página além da última ficam no código (`src/lib/blog`).
 
 ### Funções do lembrete
 
@@ -188,6 +194,8 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0020_link_agendamento` | `reschedule_appointment` e `cancel_appointment` |
 | `0021_notificacoes` | `reschedule_appointment` que zera o lembrete e devolve `sequence`, `claim_reminders`, `release_reminder` |
 | `0022_lead_aviso` | `insert_lead`, que devolve o id do lead e o nome do modelo; `insert_lead_unless_recent` passa a chamá-la |
+| `0023_blog_busca` | extensão `unaccent` (schema `extensions`), configuração `pt_unaccent`, `posts.search` refeita com ela e o índice GIN, `posts.cover_title` |
+| `0024_blog_listagem` | `list_published_posts` |
 
 ## Fora do modelo
 

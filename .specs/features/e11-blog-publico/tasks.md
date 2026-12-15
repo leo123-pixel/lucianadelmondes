@@ -752,8 +752,8 @@ T31 → T32
 
 **Done when**:
 
-- [ ] DATA-MODEL descreve as colunas, a configuração, a função e as migrations novas
-- [ ] Gate check passes: `pnpm format:check`
+- [x] DATA-MODEL descreve as colunas, a configuração, a função e as migrations novas
+- [x] Gate check passes: `pnpm format:check`
 
 **Tests**: none
 **Gate**: Quick

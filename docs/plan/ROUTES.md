@@ -6,7 +6,8 @@ Server Components por padrão. Client Components só onde há interação (menu 
 
 ```
 src/
-├── proxy.ts                           # 404 de modelo inativo e de link de agendamento inválido;
+├── proxy.ts                           # 404 de modelo inativo, de link de agendamento inválido,
+│                                      # de artigo não publicado e de página do blog além da última;
 │                                      # protege /admin e põe X-Robots-Tag noindex nele (E7)
 ├── app/
 │   ├── layout.tsx                     # html lang="pt-BR", fontes, banner de consentimento
@@ -32,8 +33,8 @@ src/
 │   │   │   └── comparar/page.tsx                      # Could (?m=a,b,c)
 │   │   ├── duvidas/page.tsx
 │   │   ├── blog/
-│   │   │   ├── page.tsx                               # ?categoria=&q=&pagina=
-│   │   │   └── [slug]/page.tsx
+│   │   │   ├── page.tsx                               # ?categoria=&q=&pagina= (lida na requisição)
+│   │   │   └── [slug]/page.tsx                        # só publicado com a hora chegada; JSON-LD BlogPosting
 │   │   ├── contato/page.tsx
 │   │   └── privacidade/page.tsx
 │   │
@@ -100,6 +101,8 @@ src/
 ```
 
 `/agendar` e `/agendamento/[token]` ficam no grupo `(agenda)` (E5): sem menu, com o rodapé de identificação e o WhatsApp flutuante. O link de agendamento com assinatura errada ou sem token no banco responde 404 porque o `proxy.ts` confere o token antes de a página começar a responder e o reescreve para um caminho sem rota, com o cabeçalho que o `not-found.tsx` da raiz lê para mostrar o aviso do link.
+
+`/blog` e `/blog/[slug]` (E11) leem o banco na requisição: o artigo agendado aparece na hora marcada sem revalidação. Os filtros da listagem ficam no endereço: `?categoria=<slug>` (desconhecida mostra todas), `?q=<texto>` (até 100 caracteres) e `?pagina=<n>` (o que não é inteiro positivo vira 1). A página além da última e o artigo que não está publicado com a hora chegada (rascunho, agendado, data futura ou slug inexistente) respondem 404 porque o `proxy.ts` confere antes de a página começar a responder e os reescreve para um caminho sem rota; os arquivos de `public/blog` passam direto.
 
 O `.ics` do agendamento vai anexado aos e-mails de confirmação e de reagendamento (E6, Q44): não há rota de download. O lembrete da véspera sai pela `/api/cron/lembretes`, que o cron do `vercel.json` chama todo dia às 14:00 UTC (10:00 em Campo Grande).
 
