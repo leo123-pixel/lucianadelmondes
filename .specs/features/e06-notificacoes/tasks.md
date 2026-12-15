@@ -239,9 +239,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C22 (unidade) e C23 (unidade) em `src/lib/email/paciente.test.tsx`; C6 estendido aos dois
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C22 (unidade) e C23 (unidade) em `src/lib/email/paciente.test.tsx`; C6 estendido aos dois
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

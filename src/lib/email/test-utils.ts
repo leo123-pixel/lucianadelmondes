@@ -65,9 +65,13 @@ export function auditStyles(html: string): StyleAudit {
   return { fontSizes, pairs };
 }
 
-/** Texto visível do HTML, sem as tags, com os espaços normalizados. */
+/** Texto visível do HTML, um espaço entre os nós de texto, com os espaços normalizados. */
 export function visibleText(html: string): string {
   const doc = new DOMParser().parseFromString(html, "text/html");
   doc.querySelectorAll("[data-skip-in-text]").forEach((node) => node.remove());
-  return (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  const parts: string[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode())
+    parts.push(node.nodeValue ?? "");
+  return parts.join(" ").replace(/\s+/g, " ").trim();
 }

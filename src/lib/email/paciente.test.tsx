@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { SITE } from "@/content/site";
-import { confirmacaoEmail, type ConfirmacaoData } from "./paciente";
+import {
+  cancelamentoEmail,
+  confirmacaoEmail,
+  type ConfirmacaoData,
+  reagendamentoEmail,
+} from "./paciente";
 import { visibleText } from "./test-utils";
 
 const SITE_URL = "https://plenitudecentroauditivo.com.br";
@@ -137,5 +142,77 @@ describe("email paciente", () => {
     expect(html).not.toContain("<b>Ana");
     expect(visibleText(html)).toContain("Olá, <b>Ana&Bia>.");
     expect(text).toContain("Olá, <b>Ana&Bia>.");
+  });
+
+  it("reschedule shows old and new times the place and the new links", async () => {
+    const data = {
+      ...CONFIRMACAO,
+      previousStartsAt: "2026-12-15T14:00:00.000Z",
+      startsAt: "2026-12-17T18:30:00.000Z",
+      rescheduleToken: "tok-reagendar-novo",
+      cancelToken: "tok-cancelar-novo",
+    };
+    const { subject, html, text } = await reagendamentoEmail(data, SITE);
+    const visible = visibleText(html);
+
+    expect(subject).toBe(
+      "Horário alterado: Avaliação auditiva, quinta-feira, 17 de dezembro, às 14:30",
+    );
+    expect(visible).toContain("Olá, Maria.");
+    expect(visible).toContain("Dia e horário anterior terça-feira, 15 de dezembro, às 10:00");
+    expect(visible).toContain("Novo dia e horário quinta-feira, 17 de dezembro, às 14:30");
+    expect(visible).toContain(ADDRESS);
+    expect(links(html)).toContainEqual({ text: "Ver no mapa", href: MAP });
+    expect(links(html)).toContainEqual({
+      text: "Reagendar",
+      href: `${SITE_URL}/agendamento/tok-reagendar-novo`,
+    });
+    expect(links(html)).toContainEqual({
+      text: "Cancelar",
+      href: `${SITE_URL}/agendamento/tok-cancelar-novo`,
+    });
+    expect(html).not.toContain("tok-reagendar.abc");
+    for (const piece of [
+      "terça-feira, 15 de dezembro, às 10:00",
+      "quinta-feira, 17 de dezembro, às 14:30",
+      `Reagendar ${SITE_URL}/agendamento/tok-reagendar-novo`,
+      `Cancelar ${SITE_URL}/agendamento/tok-cancelar-novo`,
+    ]) {
+      expect(text).toContain(piece);
+    }
+
+    // Teleconsulta: a frase da chamada no lugar do endereço, como na confirmação.
+    const tele = await reagendamentoEmail({ ...data, modality: "teleconsulta" }, SITE);
+    expect(visibleText(tele.html)).toContain(CALL);
+    expect(links(tele.html).some((link) => link.href?.includes("google.com/maps"))).toBe(false);
+  });
+
+  it("cancel says it was cancelled and links to agendar", async () => {
+    const { subject, html, text } = await cancelamentoEmail(
+      {
+        name: "Maria da Silva",
+        typeName: "Avaliação auditiva",
+        modality: "presencial",
+        startsAt: "2026-12-15T14:00:00.000Z",
+        siteUrl: `${SITE_URL}/`,
+      },
+      SITE,
+    );
+    const visible = visibleText(html);
+
+    expect(subject).toBe(
+      "Agendamento cancelado: Avaliação auditiva, terça-feira, 15 de dezembro, às 10:00",
+    );
+    expect(visible).toContain("Seu agendamento foi cancelado.");
+    expect(visible).toContain("terça-feira, 15 de dezembro, às 10:00");
+    expect(links(html)).toContainEqual({
+      text: "Agendar outro horário",
+      href: `${SITE_URL}/agendar`,
+    });
+    // Nenhum link do agendamento cancelado.
+    expect(links(html).some((link) => link.href?.includes("/agendamento/"))).toBe(false);
+    expect(visible).not.toMatch(/Reagendar|Você pode reagendar/);
+    expect(text).toContain("Seu agendamento foi cancelado.");
+    expect(text).toContain(`Agendar outro horário ${SITE_URL}/agendar`);
   });
 });

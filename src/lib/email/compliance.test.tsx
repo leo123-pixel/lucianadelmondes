@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { SITE } from "@/content/site";
 import type { Modality } from "@/lib/booking/book";
 import { findForbiddenTerms } from "@/lib/compliance/forbidden-terms";
-import { confirmacaoEmail, type EmailPronto } from "./paciente";
+import {
+  cancelamentoEmail,
+  confirmacaoEmail,
+  type EmailPronto,
+  reagendamentoEmail,
+} from "./paciente";
 import { visibleText } from "./test-utils";
 
 const MODALIDADES: Modality[] = ["presencial", "teleconsulta"];
@@ -22,6 +27,14 @@ async function todosOsEmails(): Promise<Array<[string, EmailPronto]>> {
   const emails: Array<[string, EmailPronto]> = [];
   for (const modality of MODALIDADES) {
     emails.push([`confirmação ${modality}`, await confirmacaoEmail({ ...BASE, modality }, SITE)]);
+    emails.push([
+      `reagendamento ${modality}`,
+      await reagendamentoEmail(
+        { ...BASE, modality, previousStartsAt: "2026-12-14T13:00:00.000Z" },
+        SITE,
+      ),
+    ]);
+    emails.push([`cancelamento ${modality}`, await cancelamentoEmail({ ...BASE, modality }, SITE)]);
   }
   return emails;
 }
@@ -29,10 +42,16 @@ async function todosOsEmails(): Promise<Array<[string, EmailPronto]>> {
 describe("email compliance", () => {
   it("no e-mail has a forbidden term or Dra", async () => {
     const emails = await todosOsEmails();
-    expect(emails.map(([nome]) => nome)).toEqual([
-      "confirmação presencial",
-      "confirmação teleconsulta",
-    ]);
+    expect(emails.map(([nome]) => nome).sort()).toEqual(
+      [
+        "confirmação presencial",
+        "confirmação teleconsulta",
+        "reagendamento presencial",
+        "reagendamento teleconsulta",
+        "cancelamento presencial",
+        "cancelamento teleconsulta",
+      ].sort(),
+    );
     for (const [nome, email] of emails) {
       for (const [parte, conteudo] of [
         ["assunto", email.subject],

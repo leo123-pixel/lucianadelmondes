@@ -9,6 +9,12 @@ export type EmailPronto = { subject: string; html: string; text: string };
 
 export const PACIENTE_COPY = {
   confirmado: "Agendamento confirmado",
+  alterado: "Horário alterado",
+  cancelado: "Agendamento cancelado",
+  foiCancelado: "Seu agendamento foi cancelado.",
+  agendarOutro: "Agendar outro horário",
+  horarioAnterior: "Dia e horário anterior",
+  horarioNovo: "Novo dia e horário",
   presencial: "Presencial",
   teleconsulta: "Teleconsulta",
   linkChamada: "Antes do horário, a clínica envia pelo WhatsApp o link da chamada.",
@@ -116,4 +122,62 @@ export async function confirmacaoEmail(
     </Moldura>,
   );
   return { subject: `${PACIENTE_COPY.confirmado}: ${data.typeName}, ${quando}`, html, text };
+}
+
+export type ReagendamentoData = ConfirmacaoData & {
+  /** Início anterior (ISO, UTC). */
+  previousStartsAt: string;
+};
+
+/** Reagendamento ao paciente (NT-04 AC 1): horário antigo e novo, local e os links novos. */
+export async function reagendamentoEmail(
+  data: ReagendamentoData,
+  settings: PublicSettings,
+): Promise<EmailPronto> {
+  const quando = formatLongDateTime(data.startsAt);
+  const { html, text } = await renderEmail(
+    <Moldura settings={settings} preview={`${data.typeName}, ${quando}`}>
+      <Titulo>{PACIENTE_COPY.alterado}</Titulo>
+      <Paragrafo>{`Olá, ${primeiroNome(data.name)}.`}</Paragrafo>
+      <Item termo="Atendimento">{data.typeName}</Item>
+      <Item termo="Modalidade">{modalidade(data.modality)}</Item>
+      <Item termo={PACIENTE_COPY.horarioAnterior}>{formatLongDateTime(data.previousStartsAt)}</Item>
+      <Item termo={PACIENTE_COPY.horarioNovo}>{quando}</Item>
+      <Local modality={data.modality} settings={settings} />
+      <LinksDoAgendamento {...data} />
+    </Moldura>,
+  );
+  return { subject: `${PACIENTE_COPY.alterado}: ${data.typeName}, ${quando}`, html, text };
+}
+
+export type CancelamentoData = {
+  name: string;
+  typeName: string;
+  modality: Modality;
+  startsAt: string;
+  siteUrl: string;
+};
+
+/** Cancelamento ao paciente (NT-04 AC 2): sem links do agendamento e sem `.ics`. */
+export async function cancelamentoEmail(
+  data: CancelamentoData,
+  settings: PublicSettings,
+): Promise<EmailPronto> {
+  const quando = formatLongDateTime(data.startsAt);
+  const { html, text } = await renderEmail(
+    <Moldura settings={settings} preview={`${data.typeName}, ${quando}`}>
+      <Titulo>{PACIENTE_COPY.cancelado}</Titulo>
+      <Paragrafo>{`Olá, ${primeiroNome(data.name)}.`}</Paragrafo>
+      <Paragrafo>{PACIENTE_COPY.foiCancelado}</Paragrafo>
+      <Item termo="Atendimento">{data.typeName}</Item>
+      <Item termo="Modalidade">{modalidade(data.modality)}</Item>
+      <Item termo="Data e horário">{quando}</Item>
+      <Paragrafo>
+        <LinkTexto href={`${data.siteUrl.replace(/\/+$/, "")}/agendar`}>
+          {PACIENTE_COPY.agendarOutro}
+        </LinkTexto>
+      </Paragrafo>
+    </Moldura>,
+  );
+  return { subject: `${PACIENTE_COPY.cancelado}: ${data.typeName}, ${quando}`, html, text };
 }
