@@ -733,9 +733,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] As 4 rotas na lista `PAGES`; os testes da varredura passam com elas
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] As 4 rotas na lista `PAGES`; os testes da varredura passam com elas
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

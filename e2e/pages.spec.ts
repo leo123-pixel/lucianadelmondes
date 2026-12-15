@@ -30,6 +30,11 @@ export const SITE_PAGES = [
     "beltone-boost-max-s",
   ].map((slug) => `/aparelhos-auditivos/${slug}`),
   "/aparelhos-auditivos/apps-e-acessorios",
+  // E11: a listagem do blog, uma busca, uma categoria e o artigo da captura.
+  "/blog",
+  "/blog?q=zumbido",
+  "/blog?categoria=perda-auditiva",
+  "/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem",
 ];
 
 /**
@@ -142,6 +147,15 @@ const PHONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
  */
 const VISITOR_VOICE =
   "[data-founder], summary, [data-card-queixa], [data-faixa-queixas], [data-lp-final], [data-depoimento], [data-cta-modelo], [data-voz-visitante]";
+
+/**
+ * Texto dos artigos do blog, que são assinados pela Luciana e podem falar na primeira pessoa
+ * (CLAUDE.md, Voz): título, resumo e capa nos cartões, no destaque e nos relacionados, e o
+ * título, o resumo e o texto na página do artigo. O texto fixo das páginas do blog continua
+ * na varredura.
+ */
+const SIGNED_ARTICLE =
+  "[data-post], [data-destaque-artigo], [data-relacionado], header:has([data-artigo-autoria]) h1, [data-artigo-resumo], [data-corpo-artigo]";
 
 /** Texto visível da página, sem o que casa com `exclude`. */
 async function visibleText(page: Page, exclude?: string) {
@@ -351,7 +365,7 @@ test.describe("pages", () => {
   test("no first person outside the founder section", async ({ page }) => {
     for (const path of ALL_PAGES) {
       await page.goto(path);
-      const text = await visibleText(page, VISITOR_VOICE);
+      const text = await visibleText(page, `${VISITOR_VOICE}, ${SIGNED_ARTICLE}`);
       expect(findFirstPerson(text), path).toBeNull();
     }
   });
