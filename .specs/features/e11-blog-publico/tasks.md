@@ -359,9 +359,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `artigo.test.ts` com repositório em memória: `null` para rascunho, agendado, data futura e slug inexistente; só modelos ativos (com um inativo entre os ligados); HTML limpo; minutos e fontes; relacionados; falha vira `indisponivel`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `artigo.test.ts` com repositório em memória: `null` para rascunho, agendado, data futura e slug inexistente; só modelos ativos (com um inativo entre os ligados); HTML limpo; minutos e fontes; relacionados; falha vira `indisponivel`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
