@@ -378,9 +378,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `schema.test.ts`: todas as propriedades de BP-07 AC 1; `image` só com capa; título com `</script>` não fecha a tag e o JSON volta igual com `JSON.parse`; `headline` com 111 caracteres sai com 110
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `schema.test.ts`: todas as propriedades de BP-07 AC 1; `image` só com capa; título com `</script>` não fecha a tag e o JSON volta igual com `JSON.parse`; `headline` com 111 caracteres sai com 110
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
