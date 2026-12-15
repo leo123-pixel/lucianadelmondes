@@ -279,9 +279,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C26 (unidade), C27 (unidade), C28 (unidade), C29 (unidade) e C32 em `src/lib/email/clinica.test.tsx`; C6 estendido aos avisos
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C26 (unidade), C27 (unidade), C28 (unidade), C29 (unidade) e C32 em `src/lib/email/clinica.test.tsx`; C6 estendido aos avisos
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
