@@ -702,8 +702,9 @@ Proof: run e2e | ✓ emails lead sent twice leaves one clinic notice
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** design abordagem A, as 20 tarefas e as 2 mudanças de texto do spec aprovados em 2026-12-14 ("Aprovar design e tarefas", AD-035)
-**Dispatched:** none
+**Settled mid-build:** design abordagem A, as 20 tarefas e as 2 mudanças de texto do spec aprovados em 2026-12-14 ("Aprovar design e tarefas", AD-035); execução em 3 sub-agentes de lote ("Usar 3 sub-agentes", 2026-12-15, à pergunta "Executo as 20 tarefas inline, uma por vez como no E5, ou em 3 sub-agentes?"): lote 1 fases 1 a 3 (T1 a T8), lote 2 fase 4 (T9 a T14), lote 3 fases 5 a 7 (T15 a T20)
+**Dispatched:** lote 1 (T1 a T8) em 2026-12-15 sobre ae693a4
+
 **Walked:** none - nenhuma tela do E6 tem captura; os e-mails são lidos no Mailpit pelo e2e
 
 ---
