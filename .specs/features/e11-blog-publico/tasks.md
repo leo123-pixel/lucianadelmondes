@@ -496,9 +496,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `estados-blog.test.tsx`: os três textos; "Ver todos os artigos" para `/blog`; "Agende sua avaliação auditiva" para `/agendar?tipo=avaliacao-auditiva` e "Falar no WhatsApp" com a mensagem padrão
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `estados-blog.test.tsx`: os três textos; "Ver todos os artigos" para `/blog`; "Agende sua avaliação auditiva" para `/agendar?tipo=avaliacao-auditiva` e "Falar no WhatsApp" com a mensagem padrão
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
