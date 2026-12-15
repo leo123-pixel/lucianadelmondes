@@ -164,9 +164,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] pgTAP com rascunho, agendado, publicado com data futura e outra categoria entre as linhas: só publicados com a hora chegada; ordem por data; filtro de categoria; busca sem acento, com outra flexão, por relevância (título antes do texto), dentro da categoria, com pontuação sem erro, só os 100 primeiros caracteres; `total` igual ao número de resultados em qualquer página
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] pgTAP com rascunho, agendado, publicado com data futura e outra categoria entre as linhas: só publicados com a hora chegada; ordem por data; filtro de categoria; busca sem acento, com outra flexão, por relevância (título antes do texto), dentro da categoria, com pontuação sem erro, só os 100 primeiros caracteres; `total` igual ao número de resultados em qualquer página
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration (pgTAP)
 **Gate**: DB
