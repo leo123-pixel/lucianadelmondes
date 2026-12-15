@@ -293,7 +293,7 @@
 ## Handoff
 
 - **Feature**: `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E11 Specify: rascunho do spec com Q45 a Q51 respondidas (AD-036), aguardando a aprovação do spec.
+- **Phase / Task**: E11: spec aprovado em 2026-12-15 ("Aprovar o spec"); design (abordagem A recomendada) e 32 tarefas em rascunho, aguardando aprovação.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15; E5 T1 a T30, com as correções dos 9 achados do Verifier e das 7 linhas da rodada 1 de telas; E6 T1 a T20, com as correções dos 5 achados do Verifier (migration 0022 `insert_lead`)
 - **In-progress** (file:line): none
 - **Next step**: próximo épico da Etapa 1: E11, E13 e E14, mais o mínimo do E7, do E8 e do E9, na ordem do pedido. Antes do primeiro deploy (E14): conta da Resend com domínio verificado (E0-13), `RESEND_API_KEY`, `EMAIL_FROM` e `CRON_SECRET` de produção, sem `MAILPIT_URL` em produção.
