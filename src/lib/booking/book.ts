@@ -17,8 +17,16 @@ export type Modality = (typeof MODALITIES)[number];
 export const BOOKING_SOURCES = ["agendar", "landing-avaliacao"] as const;
 export type BookingSource = (typeof BOOKING_SOURCES)[number];
 
-/** O que a confirmação (passo 5) mostra: nada que o paciente não tenha escolhido ou digitado. */
-export type BookingSummary = { modality: Modality; startsAt: string; email: string };
+/**
+ * O que a confirmação (passo 5) mostra: nada que o paciente não tenha escolhido ou digitado,
+ * e se o e-mail de confirmação saiu (Q41).
+ */
+export type BookingSummary = {
+  modality: Modality;
+  startsAt: string;
+  email: string;
+  emailSent: boolean;
+};
 
 /** Estado da tela depois de um envio; fora o sucesso, o navegador mantém o que foi digitado. */
 export type BookingState =
@@ -61,19 +69,26 @@ export type BookingRow = {
 };
 
 export type BookingRepository = {
-  /** Id do modelo ativo com esse slug, ou null. */
-  activeModelId(slug: string): Promise<string | null>;
-  book(row: BookingRow): Promise<{ status: "ok"; appointmentId: string } | { status: "taken" }>;
+  /** Id e nome do modelo ativo com esse slug, ou null. */
+  activeModel(slug: string): Promise<{ id: string; name: string } | null>;
+  book(
+    row: BookingRow,
+  ): Promise<{ status: "ok"; appointmentId: string; endsAt: string } | { status: "taken" }>;
 };
 
-/** O que o E6 recebe para mandar a confirmação com os links. */
+/** O que o E6 recebe para mandar a confirmação com os links e o aviso à clínica. */
 export type BookedEvent = {
   appointmentId: string;
   typeName: string;
   modality: Modality;
   startsAt: string;
+  endsAt: string;
   name: string;
   email: string;
+  whatsapp: string;
+  source: BookingSource;
+  utm: Record<string, string>;
+  interestModelName: string | null;
   rescheduleToken: string;
   cancelToken: string;
 };
@@ -87,8 +102,11 @@ export type BookingDeps = {
   ) => Promise<{ allowed: boolean }>;
   secret: string;
   now?: () => Date;
-  /** Sem efeito no E5; o E6 manda o e-mail daqui. Uma falha aqui não desfaz o agendamento. */
-  onBooked?: (event: BookedEvent) => Promise<void>;
+  /**
+   * Manda a confirmação e o aviso à clínica (E6) e diz se o e-mail ao paciente saiu. Uma
+   * falha aqui não desfaz o agendamento; sem o hook, nenhum e-mail sai.
+   */
+  onBooked?: (event: BookedEvent) => Promise<{ emailSent: boolean }>;
 };
 
 const RATE_LIMIT = { windowSeconds: 60 * 60, max: 5 };
@@ -121,6 +139,7 @@ export async function bookAppointment(
         modality: modality ?? "presencial",
         startsAt: input.startsAt,
         email: input.patient.email.trim(),
+        emailSent: true,
       },
     };
   }
@@ -142,10 +161,10 @@ export async function bookAppointment(
     const startsAt = new Date(input.startsAt).toISOString();
 
     const modelSlug = input.modelSlug.trim();
-    let interestModelId: string | null = null;
+    let interestModel: { id: string; name: string } | null = null;
     if (modelSlug) {
       try {
-        interestModelId = await deps.repo.activeModelId(modelSlug);
+        interestModel = await deps.repo.activeModel(modelSlug);
       } catch (error) {
         // O modelo de interesse é um detalhe: sem ele, o agendamento segue.
         console.warn("agendamento: modelo de interesse não lido", error);
@@ -164,7 +183,7 @@ export async function bookAppointment(
       email,
       consentAt: now.toISOString(),
       consentVersion: PRIVACIDADE_ATUALIZADA_EM.iso,
-      interestModelId,
+      interestModelId: interestModel?.id ?? null,
       source: input.source,
       utm: input.utm,
       rescheduleHash: reschedule.hash,
@@ -180,21 +199,31 @@ export async function bookAppointment(
       return { status: "taken", message: BOOKING_COPY.taken, days: fresh.days };
     }
 
+    let emailSent = false;
     if (deps.onBooked) {
-      await deps
+      emailSent = await deps
         .onBooked({
           appointmentId: result.appointmentId,
           typeName: type.name,
           modality,
           startsAt,
+          endsAt: result.endsAt,
           name,
           email,
+          whatsapp,
+          source: input.source,
+          utm: input.utm,
+          interestModelName: interestModel?.name ?? null,
           rescheduleToken: reschedule.token,
           cancelToken: cancel.token,
         })
-        .catch((error) => console.error("agendamento: aviso após gravar falhou", error));
+        .then((r) => r.emailSent)
+        .catch((error) => {
+          console.error("agendamento: aviso após gravar falhou", error);
+          return false;
+        });
     }
-    return { status: "booked", summary: { modality, startsAt, email } };
+    return { status: "booked", summary: { modality, startsAt, email, emailSent } };
   } catch (error) {
     console.error("agendamento: não foi possível gravar", error);
     return { status: "error", message: BOOKING_COPY.error };

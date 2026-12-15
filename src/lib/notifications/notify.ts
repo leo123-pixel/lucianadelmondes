@@ -1,4 +1,4 @@
-import type { BookingSource, Modality } from "@/lib/booking/book";
+import type { BookedEvent, Modality } from "@/lib/booking/book";
 import {
   avisoAgendamento,
   avisoCancelamento,
@@ -30,21 +30,7 @@ export type NotifyResult = { emailSent: boolean };
 
 export type PatientContact = { name: string; email: string; whatsapp: string };
 
-export type BookedNotice = {
-  appointmentId: string;
-  typeName: string;
-  modality: Modality;
-  startsAt: string;
-  endsAt: string;
-  name: string;
-  email: string;
-  whatsapp: string;
-  source: BookingSource;
-  utm: Record<string, string>;
-  interestModelName: string | null;
-  rescheduleToken: string;
-  cancelToken: string;
-};
+export type BookedNotice = BookedEvent;
 
 export type RescheduledNotice = {
   appointmentId: string;

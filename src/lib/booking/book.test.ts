@@ -64,6 +64,7 @@ type Setup = {
   bookResult?: Awaited<ReturnType<BookingRepository["book"]>>;
   bookError?: Error;
   freeTimesAfter?: FreeTimes;
+  emailSent?: boolean;
 };
 
 function deps(setup: Setup = {}) {
@@ -77,17 +78,25 @@ function deps(setup: Setup = {}) {
     return { type, days: type ? LIVRES : [] };
   });
   const repo: BookingRepository = {
-    activeModelId: vi.fn(async (slug: string) =>
-      slug === "beltone-envision" ? "modelo-envision" : null,
+    activeModel: vi.fn(async (slug: string) =>
+      slug === "beltone-envision" ? { id: "modelo-envision", name: "Beltone Envision" } : null,
     ),
     book: vi.fn(async (row: BookingRow) => {
       if (setup.bookError) throw setup.bookError;
       if (setup.bookResult?.status === "taken") return setup.bookResult;
       rows.push(row);
-      return setup.bookResult ?? { status: "ok" as const, appointmentId: "agendamento-1" };
+      return (
+        setup.bookResult ?? {
+          status: "ok" as const,
+          appointmentId: "agendamento-1",
+          endsAt: "2025-01-14T12:40:00.000Z",
+        }
+      );
     }),
   };
-  const onBooked = vi.fn(async (_event: BookedEvent) => {});
+  const onBooked = vi.fn(async (_event: BookedEvent): Promise<{ emailSent: boolean }> => ({
+    emailSent: setup.emailSent ?? true,
+  }));
   const d: BookingDeps = {
     repo,
     freeTimes,
@@ -110,6 +119,7 @@ describe("book", () => {
         modality: "teleconsulta",
         startsAt: "2025-01-14T12:00:00.000Z",
         email: "maria@exemplo.com",
+        emailSent: true,
       },
     });
     expect(rows).toHaveLength(1);
@@ -160,6 +170,7 @@ describe("book", () => {
         modality: "presencial",
         startsAt: "2025-01-14T12:00:00.000Z",
         email: "maria@exemplo.com",
+        emailSent: true,
       },
     });
     expect(repo.book).not.toHaveBeenCalled();
@@ -257,7 +268,7 @@ describe("book", () => {
     const vazio = deps();
     await bookAppointment(input({ modelSlug: "" }), vazio.d);
     expect(vazio.rows[0].interestModelId).toBeNull();
-    expect(vazio.repo.activeModelId).not.toHaveBeenCalled();
+    expect(vazio.repo.activeModel).not.toHaveBeenCalled();
   });
 
   it("database failure answers the error and keeps the data", async () => {
@@ -278,5 +289,77 @@ describe("book", () => {
       message: BOOKING_COPY.error,
     });
     spy.mockRestore();
+  });
+});
+
+describe("booking book", () => {
+  it("returns booked with emailSent false when the e-mail fails", async () => {
+    const { d, rows } = deps({ emailSent: false });
+    const state = await bookAppointment(input(), d);
+    expect(state).toEqual({
+      status: "booked",
+      summary: {
+        modality: "presencial",
+        startsAt: "2025-01-14T12:00:00.000Z",
+        email: "maria@exemplo.com",
+        emailSent: false,
+      },
+    });
+    expect(rows).toHaveLength(1);
+
+    // O aviso que lança também conta como e-mail não enviado, e o agendamento fica.
+    const falha = deps();
+    falha.d.onBooked = async () => {
+      throw new Error("envio fora");
+    };
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const quebrado = await bookAppointment(input(), falha.d);
+    spy.mockRestore();
+    expect(quebrado).toMatchObject({ status: "booked", summary: { emailSent: false } });
+    expect(falha.rows).toHaveLength(1);
+
+    // Sem o hook, nenhum e-mail sai.
+    const semAviso = deps();
+    semAviso.d.onBooked = undefined;
+    expect(await bookAppointment(input(), semAviso.d)).toMatchObject({
+      status: "booked",
+      summary: { emailSent: false },
+    });
+  });
+
+  it("hands the notice the end whatsapp source utm and the interest model name", async () => {
+    const { d, onBooked } = deps();
+    await bookAppointment(input({ modelSlug: "beltone-envision", source: "landing-avaliacao" }), d);
+    expect(onBooked).toHaveBeenCalledTimes(1);
+    expect(onBooked.mock.calls[0][0]).toMatchObject({
+      appointmentId: "agendamento-1",
+      typeName: "Avaliação auditiva",
+      modality: "presencial",
+      startsAt: "2025-01-14T12:00:00.000Z",
+      endsAt: "2025-01-14T12:40:00.000Z",
+      name: "Maria Souza",
+      email: "maria@exemplo.com",
+      whatsapp: "67991272015",
+      source: "landing-avaliacao",
+      utm: { utm_source: "google" },
+      interestModelName: "Beltone Envision",
+    });
+
+    const semModelo = deps();
+    await bookAppointment(input(), semModelo.d);
+    expect(semModelo.onBooked.mock.calls[0][0].interestModelName).toBeNull();
+  });
+
+  it("calls no notice when nothing was saved", async () => {
+    for (const [setup, overrides] of [
+      [{}, { isBot: true }],
+      [{}, { patient: { name: "M", whatsapp: "1", email: "x", consent: false } }],
+      [{}, { startsAt: "2025-01-14T12:10:00.000Z" }],
+      [{ bookResult: { status: "taken" as const } }, {}],
+    ] as Array<[Setup, Partial<BookingInput>]>) {
+      const { d, onBooked } = deps(setup);
+      await bookAppointment(input(overrides), d);
+      expect(onBooked).not.toHaveBeenCalled();
+    }
   });
 });

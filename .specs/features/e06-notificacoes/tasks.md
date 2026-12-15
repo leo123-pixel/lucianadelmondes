@@ -319,9 +319,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C21 (domínio) em `src/lib/booking/book.test.ts`; os testes existentes ajustados ao `emailSent`, sem perder nenhum
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C21 (domínio) em `src/lib/booking/book.test.ts`; os testes existentes ajustados ao `emailSent`, sem perder nenhum
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

@@ -114,16 +114,16 @@ export function serviceAgendaReader(): AgendaReader {
 export function serviceBookingRepository(): BookingRepository {
   const supabase = createServiceClient();
   return {
-    async activeModelId(slug) {
+    async activeModel(slug) {
       const { data, error } = await supabase
         .from("hearing_aid_models")
-        .select("id")
+        .select("id, name")
         .eq("slug", slug)
         .eq("is_active", true)
         .abortSignal(timeout())
         .maybeSingle();
       if (error) throw error;
-      return data?.id ?? null;
+      return data ? { id: data.id, name: data.name } : null;
     },
     async book(row) {
       const { data, error } = await supabase
@@ -145,10 +145,14 @@ export function serviceBookingRepository(): BookingRepository {
         })
         .abortSignal(timeout());
       if (error) throw error;
-      const result = data as { status: string; appointment_id?: string };
+      const result = data as { status: string; appointment_id?: string; ends_at?: string };
       if (result.status === "taken") return { status: "taken" };
-      if (result.status === "ok" && result.appointment_id) {
-        return { status: "ok", appointmentId: result.appointment_id };
+      if (result.status === "ok" && result.appointment_id && result.ends_at) {
+        return {
+          status: "ok",
+          appointmentId: result.appointment_id,
+          endsAt: new Date(result.ends_at).toISOString(),
+        };
       }
       throw new Error(`book_appointment respondeu ${result.status}`);
     },
