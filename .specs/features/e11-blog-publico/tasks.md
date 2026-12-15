@@ -283,9 +283,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `leitura.test.ts`: campo preenchido vence; 0, 1, 200, 201 e 401 palavras (sem contar as tags) dão 1, 1, 1, 2 e 3; 2026-12-16T02:30Z é "15 de dezembro de 2026" em Campo Grande
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `leitura.test.ts`: campo preenchido vence; 0, 1, 200, 201 e 401 palavras (sem contar as tags) dão 1, 1, 1, 2 e 3; 2026-12-16T02:30Z é "15 de dezembro de 2026" em Campo Grande
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
