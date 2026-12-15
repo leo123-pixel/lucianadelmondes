@@ -457,9 +457,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `card-artigo.test.tsx`: conteúdo e link; `cover_title` na capa ou o título; foto com `alt` no lugar da capa tipográfica; cores dos 6 primeiros índices iguais às da captura; sem categoria nem resumo, sem essas linhas
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `card-artigo.test.tsx`: conteúdo e link; `cover_title` na capa ou o título; foto com `alt` no lugar da capa tipográfica; cores dos 6 primeiros índices iguais às da captura; sem categoria nem resumo, sem essas linhas
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
