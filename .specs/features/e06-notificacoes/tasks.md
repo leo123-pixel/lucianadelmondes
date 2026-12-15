@@ -520,9 +520,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] As duas páginas batem com o código (rotas em `src/app`, funções em `supabase/migrations`)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] As duas páginas batem com o código (rotas em `src/app`, funções em `supabase/migrations`)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: none
 **Gate**: Quick

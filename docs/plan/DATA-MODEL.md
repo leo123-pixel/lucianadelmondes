@@ -93,6 +93,14 @@ As três rodam com `security invoker` e só o `service_role` as executa (`revoke
 - **`book_appointment(p_type_id, p_modality, p_starts_at, p_name, p_whatsapp, p_email, p_consent_at, p_consent_version, p_interest_model_id, p_source, p_utm, p_reschedule_hash, p_cancel_hash)`** (0019): numa transação, reaproveita o paciente do mesmo WhatsApp (trava consultiva por WhatsApp; atualiza nome, e-mail e aceite) ou cria um, grava o agendamento `confirmado` com `ends_at = starts_at + duration_minutes + buffer_minutes` e os 2 tokens. Tipo inativo ou fora do online levanta `check_violation`. Se a trava de exclusão recusar o horário, nada fica gravado, nem o paciente, e a resposta é `{"status": "taken"}`; senão, `{"status": "ok", "appointment_id", "ends_at"}`.
 - **`reschedule_appointment(p_token_hash, p_starts_at, p_reschedule_hash, p_cancel_hash)`** (0020): trava o token de reagendar e o agendamento (`for update`). Responde `invalid` sem token com esse hash e essa finalidade; `expired` com o token usado, vencido ou o agendamento cancelado; `deadline` a menos de `settings.reschedule_deadline_hours` do início; `taken` se o novo horário colide (nada muda). No `ok`, move o agendamento, marca os 2 tokens antigos como usados e grava 2 novos, que valem até o novo início.
 - **`cancel_appointment(p_token_hash)`** (0020): as mesmas checagens com o token de cancelar; no `ok`, deixa o agendamento `cancelado` e marca como usados os tokens dele que ainda valiam.
+- **`reschedule_appointment`** (0021, mesma assinatura): no `ok`, zera também `reminder_sent_at`, para o horário novo ganhar lembrete, e devolve `{"status": "ok", "starts_at", "sequence"}`, em que `sequence` é o número de reagendamentos (tokens de reagendar do agendamento menos 1), o `SEQUENCE` do `.ics` do e-mail.
+
+### Funções do lembrete
+
+Chamadas pela rota `/api/cron/lembretes` (E6). Rodam com `security invoker` e só o `service_role` as executa.
+
+- **`claim_reminders(p_from, p_to)`** (0021): num só `update`, marca `reminder_sent_at = now()` nos agendamentos `confirmado` com `reminder_sent_at` nulo, `starts_at` em `[p_from, p_to)` e paciente com e-mail, e devolve deles `id`, `starts_at`, `ends_at`, `claimed_at` (a marca gravada), `modality`, `type_name`, `name` e `email`. A trava de linha do `update` faz uma rodada concorrente não achar a mesma linha: só quem marcou envia. A janela é o dia seguinte de Campo Grande, calculada no código.
+- **`release_reminder(p_id, p_claimed_at)`** (0021): volta `reminder_sent_at` a nulo só se ainda for exatamente a marca dada (com microssegundos) e devolve se mudou; o lembrete que falhou sai na próxima rodada do dia.
 
 ## Relações
 
@@ -178,6 +186,7 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0018_agenda_publica` | `settings.booking_horizon_days`, `check_appointment_modality()` e o trigger `appointments_check_modality` |
 | `0019_book_appointment` | `book_appointment` |
 | `0020_link_agendamento` | `reschedule_appointment` e `cancel_appointment` |
+| `0021_notificacoes` | `reschedule_appointment` que zera o lembrete e devolve `sequence`, `claim_reminders`, `release_reminder` |
 
 ## Fora do modelo
 

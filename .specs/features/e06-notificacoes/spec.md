@@ -189,14 +189,14 @@ Desde o E5, o paciente agenda, reagenda e cancela pelo site, mas nenhum e-mail s
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| NT-01 | P1: Envio e moldura com a marca | Design | Pending |
-| NT-02 | P1: Arquivo `.ics` | Design | Pending |
-| NT-03 | P1: Confirmação ao paciente | Design | Pending |
-| NT-04 | P1: Reagendamento e cancelamento ao paciente | Design | Pending |
-| NT-05 | P1: Avisos para a clínica | Design | Pending |
-| NT-06 | P2: Lembrete na véspera | Design | Pending |
+| NT-01 | P1: Envio e moldura com a marca | Execute (T2, T4, T5, T9, T15) | Implemented |
+| NT-02 | P1: Arquivo `.ics` | Execute (T1, T3, T16, T20) | Implemented |
+| NT-03 | P1: Confirmação ao paciente | Execute (T5, T9, T10, T13, T14, T15) | Implemented |
+| NT-04 | P1: Reagendamento e cancelamento ao paciente | Execute (T6, T9, T11, T13, T14, T16) | Implemented |
+| NT-05 | P1: Avisos para a clínica | Execute (T8, T9, T12, T13, T15, T16, T17) | Implemented |
+| NT-06 | P2: Lembrete na véspera | Execute (T1, T7, T18, T19, T20) | Implemented |
 
-**Coverage:** 6 total, 0 mapped to tasks.
+**Coverage:** 6 total, 6 mapped to tasks, 0 unmapped
 
 ---
 

@@ -83,8 +83,9 @@ src/
 │   └── api/
 │       ├── horarios/route.ts          # GET ?tipo=: 200 { days } só com datas e inícios, ou 503;
 │       │                              # sempre Cache-Control: no-store
-│       ├── cron/lembretes/route.ts    # Vercel Cron, protegido por CRON_SECRET
-│       ├── agendamento/[token]/ics/route.ts
+│       ├── cron/lembretes/route.ts    # GET do Vercel Cron às 14:00 UTC (vercel.json): só com
+│       │                              # Authorization: Bearer CRON_SECRET, senão 401 sem efeito;
+│       │                              # 200 { sent } ou 500; sempre Cache-Control: no-store (E6)
 │       └── google/callback/route.ts   # OAuth do Google Agenda, Etapa 2
 │
 ├── components/                        # design system (E1)
@@ -99,6 +100,8 @@ src/
 ```
 
 `/agendar` e `/agendamento/[token]` ficam no grupo `(agenda)` (E5): sem menu, com o rodapé de identificação e o WhatsApp flutuante. O link de agendamento com assinatura errada ou sem token no banco responde 404 porque o `proxy.ts` confere o token antes de a página começar a responder e o reescreve para um caminho sem rota, com o cabeçalho que o `not-found.tsx` da raiz lê para mostrar o aviso do link.
+
+O `.ics` do agendamento vai anexado aos e-mails de confirmação e de reagendamento (E6, Q44): não há rota de download. O lembrete da véspera sai pela `/api/cron/lembretes`, que o cron do `vercel.json` chama todo dia às 14:00 UTC (10:00 em Campo Grande).
 
 Redirect em `next.config`: `/avaliacao-auditiva` → `/lp/avaliacao-auditiva` (301).
 
