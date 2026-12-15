@@ -205,9 +205,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `params.test.ts`: página não inteira, zero, negativa ou ausente vira 1; busca vazia ou só com espaços é ignorada; busca cortada em 100 caracteres; valor repetido usa o primeiro
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `params.test.ts`: página não inteira, zero, negativa ou ausente vira 1; busca vazia ou só com espaços é ignorada; busca cortada em 100 caracteres; valor repetido usa o primeiro
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
