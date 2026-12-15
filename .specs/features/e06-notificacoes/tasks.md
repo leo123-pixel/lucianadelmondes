@@ -479,9 +479,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C33 (unidade) e C37 (unidade) em `src/lib/notifications/lembretes.test.ts`, com o fuso do processo em `UTC` e em `Asia/Tokyo`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C33 (unidade) e C37 (unidade) em `src/lib/notifications/lembretes.test.ts`, com o fuso do processo em `UTC` e em `Asia/Tokyo`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
