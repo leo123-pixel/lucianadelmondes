@@ -282,10 +282,18 @@
 - **Date**: 2026-12-14
 - **Status**: active
 
+### AD-036 · active
+- **Decision**: O E11 segue as 7 recomendações do spec. Q45: o destaque é o artigo publicado mais recente, só na página 1 sem filtro e sem busca; 6 artigos por página (`?pagina=`). Q46: campo novo e opcional `posts.cover_title` (até 40 caracteres) para a frase da capa, com o título como reserva; capas sem foto em branco, bronze e grafite; a foto de capa, quando houver, entra no lugar. Q47: busca no título, no resumo e no texto, em português, sem diferença de acento (migration nova refaz `search` com `unaccent`), combinada com a categoria, por relevância, em `?q=`, sem JavaScript. Q48: os botões da lateral do artigo são "Compartilhar no WhatsApp" e "Copiar link"; no celular ficam abaixo do cabeçalho. Q49: bloco "Aparelhos citados neste artigo" entre o texto e as fontes, só com modelos ativos. Q50: o seed local ganha os 7 artigos das capturas, com o texto entre colchetes; o de "Exames" vai para "Perda auditiva"; o E14 troca pelos reais. Q51: WhatsApp flutuante no blog e no artigo, com a mensagem padrão.
+- **Reason**: Pergunta: "Aceita as 7 recomendações (Q45 a Q51) do spec do E11?" Resposta do usuário em 2026-12-15: "Aceitar as 7".
+- **Trade-off**: Um campo a mais para a Luciana preencher no editor (E10); a migration da busca troca a coluna gerada `search`.
+- **Scope**: e11-blog-publico.
+- **Date**: 2026-12-15
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
-- **Phase / Task**: E6 concluído (T1 a T20 em 3 lotes de sub-agentes e as correções dos 5 achados do Verifier). Nada em andamento.
+- **Phase / Task**: E11 Specify: rascunho do spec com Q45 a Q51 respondidas (AD-036), aguardando a aprovação do spec.
 - **Completed**: E0 T1 a T15; E1 T1 a T34; E2 T1 a T29; E3 T1 a T31; E4 T1 a T15; E5 T1 a T30, com as correções dos 9 achados do Verifier e das 7 linhas da rodada 1 de telas; E6 T1 a T20, com as correções dos 5 achados do Verifier (migration 0022 `insert_lead`)
 - **In-progress** (file:line): none
 - **Next step**: próximo épico da Etapa 1: E11, E13 e E14, mais o mínimo do E7, do E8 e do E9, na ordem do pedido. Antes do primeiro deploy (E14): conta da Resend com domínio verificado (E0-13), `RESEND_API_KEY`, `EMAIL_FROM` e `CRON_SECRET` de produção, sem `MAILPIT_URL` em produção.
