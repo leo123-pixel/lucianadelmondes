@@ -144,9 +144,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] pgTAP: `cover_title` aceita até 40 caracteres e recusa 41 e texto em branco; `search` acha "audicao" num título com "audição" e "zumbidos" num texto com "zumbido"; o título pesa mais que o texto
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] pgTAP: `cover_title` aceita até 40 caracteres e recusa 41 e texto em branco; `search` acha "audicao" num título com "audição" e "zumbidos" num texto com "zumbido"; o título pesa mais que o texto
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration (pgTAP)
 **Gate**: DB
