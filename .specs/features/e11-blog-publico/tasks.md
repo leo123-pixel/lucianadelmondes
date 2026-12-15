@@ -692,9 +692,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] Página 2 com os 6 seguintes e sem o destaque; links de página mantêm categoria e busca; página 999 responde 404; busca sem acento, em maiúsculas, com outra flexão e dentro da categoria; rascunho, agendado e futuro nunca aparecem na lista nem na busca
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Página 2 com os 6 seguintes e sem o destaque; links de página mantêm categoria e busca; página 999 responde 404; busca sem acento, em maiúsculas, com outra flexão e dentro da categoria; rascunho, agendado e futuro nunca aparecem na lista nem na busca
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

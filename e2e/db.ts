@@ -119,3 +119,96 @@ export async function bookWithLinks(opts: {
   }
   throw new Error("nenhum dos instantes estava livre");
 }
+
+/** Artigo de teste do blog: prefixo `e2e-` no slug; categoria pelo slug. */
+export type PostDeTeste = {
+  slug: string;
+  title: string;
+  excerpt?: string | null;
+  cover_title?: string | null;
+  content_html?: string;
+  categoria?: string | null;
+  status: "draft" | "scheduled" | "published";
+  published_at: string | null;
+  reading_minutes?: number | null;
+  sources?: unknown[];
+};
+
+/** Insere artigos de teste e devolve os ids, na ordem dada. */
+export async function insertTestPosts(posts: PostDeTeste[]): Promise<string[]> {
+  if (posts.some((p) => !p.slug.startsWith("e2e-"))) throw new Error("slug sem prefixo e2e-");
+  const db = serviceClient();
+  const slugs = [...new Set(posts.flatMap((p) => (p.categoria ? [p.categoria] : [])))];
+  const { data: categorias, error: erroCategorias } = await db
+    .from("categories")
+    .select("id, slug")
+    .in("slug", slugs);
+  if (erroCategorias) throw erroCategorias;
+  const idDa = (slug: string) => {
+    const id = categorias.find((c) => c.slug === slug)?.id;
+    if (!id) throw new Error(`categoria ${slug} não existe`);
+    return id;
+  };
+  const { data, error } = await db
+    .from("posts")
+    .insert(
+      posts.map((p) => ({
+        slug: p.slug,
+        title: p.title,
+        excerpt: p.excerpt ?? null,
+        cover_title: p.cover_title ?? null,
+        content_html: p.content_html ?? "<p>[Texto do artigo.]</p>",
+        category_id: p.categoria ? idDa(p.categoria) : null,
+        status: p.status,
+        published_at: p.published_at,
+        reading_minutes: p.reading_minutes ?? null,
+        sources: (p.sources ?? []) as never,
+      })),
+    )
+    .select("id, slug");
+  if (error) throw error;
+  return posts.map((p) => data.find((d) => d.slug === p.slug)!.id);
+}
+
+/** Apaga os artigos de teste cujo slug começa com `prefixo` (as ligações com modelos vão junto). */
+export async function deleteTestPosts(prefixo: string) {
+  if (!prefixo.startsWith("e2e-")) throw new Error("prefixo sem e2e-");
+  const db = serviceClient();
+  const { data, error } = await db.from("posts").select("id").like("slug", `${prefixo}%`);
+  if (error) throw error;
+  const ids = data.map((p) => p.id);
+  if (ids.length === 0) return;
+  const { error: erroModelos } = await db.from("post_models").delete().in("post_id", ids);
+  if (erroModelos) throw erroModelos;
+  const { error: erroPosts } = await db.from("posts").delete().in("id", ids);
+  if (erroPosts) throw erroPosts;
+}
+
+/** Liga um artigo a modelos (`post_models`). */
+export async function linkPostModels(postId: string, modelIds: string[]) {
+  const { error } = await serviceClient()
+    .from("post_models")
+    .insert(modelIds.map((model_id) => ({ post_id: postId, model_id })));
+  if (error) throw error;
+}
+
+/** Os publicados com a hora chegada, como o visitante os vê: do mais novo ao mais antigo. */
+export async function publishedPosts(opts: { offset?: number; limit: number }) {
+  const offset = opts.offset ?? 0;
+  const { data, error } = await serviceClient()
+    .from("posts")
+    .select("slug, title, excerpt, cover_title, reading_minutes, category:categories(name, slug)")
+    .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .range(offset, offset + opts.limit - 1);
+  if (error) throw error;
+  return data as unknown as {
+    slug: string;
+    title: string;
+    excerpt: string | null;
+    cover_title: string | null;
+    reading_minutes: number | null;
+    category: { name: string; slug: string } | null;
+  }[];
+}
