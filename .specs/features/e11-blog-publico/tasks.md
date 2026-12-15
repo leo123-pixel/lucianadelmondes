@@ -302,9 +302,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `html.test.ts`: `script`, `style`, `iframe`, `onclick`, `onerror` e `href="javascript:..."` saem; intertítulos, listas, links http, figuras com `alt` e legenda ficam; `null` vira texto vazio
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `html.test.ts`: `script`, `style`, `iframe`, `onclick`, `onerror` e `href="javascript:..."` saem; intertítulos, listas, links http, figuras com `alt` e legenda ficam; `null` vira texto vazio
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
