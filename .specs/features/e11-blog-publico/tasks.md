@@ -670,11 +670,11 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `blog-estados.test.tsx`: sem artigos, "Ainda não há artigos publicados."; repositório falhando, o estado indisponível com as duas saídas
-- [ ] `e2e/blog.spec.ts`: textos da captura; destaque com "Ler artigo"; 6 cartões; chip de categoria filtra, marca e mantém a busca; "Todos"; busca sem resultado; chips, busca e páginas sem JavaScript; "Blog" marcado no menu
-- [ ] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Builds `.specs/features/e11-blog-publico/captures/blog.png`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `blog-estados.test.tsx`: sem artigos, "Ainda não há artigos publicados."; repositório falhando, o estado indisponível com as duas saídas
+- [x] `e2e/blog.spec.ts`: textos da captura; destaque com "Ler artigo"; 6 cartões; chip de categoria filtra, marca e mantém a busca; "Todos"; busca sem resultado; chips, busca e páginas sem JavaScript; "Blog" marcado no menu
+- [x] Gate check passes: `pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Builds `.specs/features/e11-blog-publico/captures/blog.png`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Build
