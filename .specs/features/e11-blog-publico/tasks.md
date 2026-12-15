@@ -340,9 +340,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `relacionados.test.ts`: mesma categoria primeiro, depois os mais recentes, sem o próprio e sem repetir, no máximo 3; sem categoria, só os mais recentes; sem candidatos, lista vazia
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `relacionados.test.ts`: mesma categoria primeiro, depois os mais recentes, sem o próprio e sem repetir, no máximo 3; sem categoria, só os mais recentes; sem candidatos, lista vazia
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
