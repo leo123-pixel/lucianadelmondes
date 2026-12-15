@@ -417,9 +417,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `chips-categorias.test.tsx`: ordem das categorias; links com `categoria` e a busca mantida, sem `pagina`; "Todos" sem `categoria`; a atual com `aria-current="page"`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `chips-categorias.test.tsx`: ordem das categorias; links com `categoria` e a busca mantida, sem `pagina`; "Todos" sem `categoria`; a atual com `aria-current="page"`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
