@@ -54,7 +54,7 @@ describe("cancel", () => {
 
   it("sim cancelar sends the token and shows agendamento cancelado with the agendar link", async () => {
     const user = userEvent.setup();
-    submitCancel.mockResolvedValue({ status: "cancelled" });
+    submitCancel.mockResolvedValue({ status: "cancelled", emailSent: true });
     montar();
     await user.click(cancelar());
     await user.click(sim());
@@ -68,6 +68,7 @@ describe("cancel", () => {
       "/agendar",
     );
     expect(screen.queryByRole("button", { name: /cancelar/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Não conseguimos enviar o e-mail/)).not.toBeInTheDocument();
   });
 
   it("a refused cancel shows the message and no action", async () => {
@@ -94,5 +95,28 @@ describe("cancel", () => {
     expect(
       screen.queryByRole("heading", { name: "Agendamento cancelado" }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("booking cancelar", () => {
+  it("shows the WhatsApp sentence when the e-mail was not sent", async () => {
+    const user = userEvent.setup();
+    submitCancel.mockResolvedValue({ status: "cancelled", emailSent: false });
+    montar();
+    await user.click(cancelar());
+    await user.click(sim());
+
+    const titulo = await screen.findByRole("heading", { level: 2, name: "Agendamento cancelado" });
+    expect(titulo).toBeVisible();
+    const frase = screen.getByText(
+      "Não conseguimos enviar o e-mail agora. A clínica confirma pelo WhatsApp.",
+    );
+    expect(frase).toBeVisible();
+    // A frase vem logo abaixo de "Agendamento cancelado".
+    expect(titulo.compareDocumentPosition(frase) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Agendar outro horário" })).toHaveAttribute(
+      "href",
+      "/agendar",
+    );
   });
 });

@@ -399,9 +399,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C20 (componente), C21 (componente) e C25 (componentes) em `confirmacao.test.tsx`, `reagendar.test.tsx` e `cancelar.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C20 (componente), C21 (componente) e C25 (componentes) em `confirmacao.test.tsx`, `reagendar.test.tsx` e `cancelar.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

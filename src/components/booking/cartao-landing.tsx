@@ -119,6 +119,7 @@ export function CartaoLanding({
           modality={resumo.modality}
           startsAt={resumo.startsAt}
           email={resumo.email}
+          emailSent={resumo.emailSent}
           endereco={endereco}
         />
       ) : (

@@ -14,6 +14,7 @@ describe("booking confirmation", () => {
         modality="presencial"
         startsAt={INICIO}
         email="maria@example.com"
+        emailSent
         endereco={ENDERECO}
       />,
     );
@@ -40,6 +41,7 @@ describe("booking confirmation", () => {
         modality="teleconsulta"
         startsAt={INICIO}
         email="joao@example.com"
+        emailSent
         endereco={ENDERECO}
       />,
     );
@@ -55,5 +57,51 @@ describe("booking confirmation", () => {
         "Enviamos a confirmação para joao@example.com, com os links para reagendar ou cancelar.",
       ),
     ).toBeInTheDocument();
+  });
+});
+
+const ENVIADO =
+  "Enviamos a confirmação para maria@example.com, com os links para reagendar ou cancelar.";
+const SEM_EMAIL =
+  "Não conseguimos enviar o e-mail agora. A clínica confirma o seu horário pelo WhatsApp.";
+
+describe("booking confirmacao", () => {
+  it("keeps the sentence when the e-mail was sent", () => {
+    render(
+      <Confirmacao
+        tipo="Avaliação auditiva"
+        modality="presencial"
+        startsAt={INICIO}
+        email="maria@example.com"
+        emailSent
+        endereco={ENDERECO}
+      />,
+    );
+    expect(screen.getByText(ENVIADO)).toBeVisible();
+    expect(screen.queryByText(SEM_EMAIL)).not.toBeInTheDocument();
+  });
+
+  it("shows the WhatsApp sentence when the e-mail was not sent", () => {
+    for (const modality of ["presencial", "teleconsulta"] as const) {
+      const { unmount } = render(
+        <Confirmacao
+          tipo="Avaliação auditiva"
+          modality={modality}
+          startsAt={INICIO}
+          email="maria@example.com"
+          emailSent={false}
+          endereco={ENDERECO}
+        />,
+      );
+      expect(screen.getByText(SEM_EMAIL)).toBeVisible();
+      const texto = document.querySelector("[data-agendamento]")?.textContent ?? "";
+      expect(texto).not.toContain("Enviamos a confirmação");
+      expect(texto).not.toContain("maria@example.com");
+      expect(
+        screen.getByRole("heading", { level: 2, name: "Agendamento confirmado" }),
+      ).toBeVisible();
+      expect(texto).toContain("terça-feira, 14 de janeiro, às 10:00");
+      unmount();
+    }
   });
 });

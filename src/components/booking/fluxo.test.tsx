@@ -226,6 +226,7 @@ describe("booking flow", () => {
         modality: "presencial",
         startsAt: "2031-01-14T13:00:00.000Z",
         email: "maria@example.com",
+        emailSent: true,
       },
     });
     montar();
@@ -238,6 +239,11 @@ describe("booking flow", () => {
     expect(atual()).toBe(5);
     expect(screen.getByText(/terça-feira, 14 de janeiro, às 09:00/)).toBeInTheDocument();
     expect(screen.getByText(ENDERECO)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Enviamos a confirmação para maria@example.com, com os links para reagendar ou cancelar.",
+      ),
+    ).toBeVisible();
 
     const formData = submitBooking.mock.calls[0]?.[1] as FormData;
     expect(Object.fromEntries(formData)).toEqual({
@@ -311,5 +317,34 @@ describe("booking flow", () => {
     expect(screen.getByRole("textbox", { name: "WhatsApp" })).toHaveValue("67999991234");
     expect(screen.getByRole("textbox", { name: "E-mail" })).toHaveValue("maria@example.com");
     expect(screen.getByRole("checkbox")).toBeChecked();
+  });
+});
+
+describe("booking flow e-mail", () => {
+  it("step 5 shows the WhatsApp sentence when the e-mail was not sent", async () => {
+    const user = userEvent.setup();
+    submitBooking.mockResolvedValueOnce({
+      status: "booked",
+      summary: {
+        modality: "presencial",
+        startsAt: "2031-01-14T13:00:00.000Z",
+        email: "maria@example.com",
+        emailSent: false,
+      },
+    });
+    montar();
+    await ateDados(user);
+    await preencher(user);
+    await user.click(screen.getByRole("button", { name: "Confirmar agendamento" }));
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Agendamento confirmado" }),
+    ).toBeVisible();
+    expect(atual()).toBe(5);
+    expect(
+      screen.getByText(
+        "Não conseguimos enviar o e-mail agora. A clínica confirma o seu horário pelo WhatsApp.",
+      ),
+    ).toBeVisible();
+    expect(screen.queryByText(/Enviamos a confirmação/)).not.toBeInTheDocument();
   });
 });

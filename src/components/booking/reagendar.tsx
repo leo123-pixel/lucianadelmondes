@@ -25,7 +25,16 @@ export const REAGENDAR_COPY = {
   semHorario: "Escolha um horário para continuar.",
   confirmar: "Confirmar novo horário",
   alterado: "Horário alterado",
+  /** Acrescentada quando o e-mail com o horário novo não saiu (Q41). */
+  semEmail: "Não conseguimos enviar o e-mail agora. A clínica confirma pelo WhatsApp.",
 } as const;
+
+/** A frase de Q41 sob "Horário alterado" e "Agendamento cancelado" (NT-04 AC 4). */
+export function SemEmail() {
+  return (
+    <p className="m-0 font-ui text-[1.125rem] text-(--color-text)">{REAGENDAR_COPY.semEmail}</p>
+  );
+}
 
 const termo = "font-ui text-ui tracking-[0.2em] text-(--color-text-muted) uppercase";
 const valor = "m-0 font-body text-[1.625rem] text-(--color-text)";
@@ -83,7 +92,7 @@ export function Reagendar({
   const [mensagem, setMensagem] = useState<string | null>(null);
   // Link que deixou de valer no meio do caminho: só a mensagem, sem ação.
   const [encerrado, setEncerrado] = useState<string | null>(null);
-  const [novo, setNovo] = useState<string | null>(null);
+  const [novo, setNovo] = useState<{ startsAt: string; emailSent: boolean } | null>(null);
   const [enviando, startTransition] = useTransition();
 
   const raiz = useRef<HTMLDivElement>(null);
@@ -120,7 +129,7 @@ export function Reagendar({
     startTransition(async () => {
       const estado: LinkActionState = await submitReschedule({ status: "idle" }, formData);
       if (estado.status === "rescheduled") {
-        setNovo(estado.startsAt);
+        setNovo({ startsAt: estado.startsAt, emailSent: estado.emailSent });
       } else if (estado.status === "taken") {
         setCarga({ status: "pronto", days: estado.days });
         setAviso(estado.message);
@@ -138,7 +147,8 @@ export function Reagendar({
     return (
       <div ref={raiz} className="flex flex-col gap-6" data-agendamento="reagendado">
         <TituloPasso id={`${id}-alterado`}>{REAGENDAR_COPY.alterado}</TituloPasso>
-        <ResumoAgendamento appointment={{ ...appointment, startsAt: novo }} />
+        <ResumoAgendamento appointment={{ ...appointment, startsAt: novo.startsAt }} />
+        {!novo.emailSent && <SemEmail />}
       </div>
     );
   }

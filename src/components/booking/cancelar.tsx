@@ -6,7 +6,7 @@ import { submitCancel } from "@/lib/booking/actions";
 import { BOOKING_FIELDS } from "@/lib/booking/fields";
 import type { LinkActionState, LinkAppointment } from "@/lib/booking/link";
 import { AvisoPasso, TituloPasso } from "./opcao";
-import { REAGENDAR_COPY, ResumoAgendamento } from "./reagendar";
+import { REAGENDAR_COPY, ResumoAgendamento, SemEmail } from "./reagendar";
 
 export const CANCELAR_COPY = {
   atual: REAGENDAR_COPY.atual,
@@ -32,7 +32,8 @@ type CancelarProps = {
 export function Cancelar({ token, appointment }: CancelarProps) {
   const id = useId();
   const [confirmando, setConfirmando] = useState(false);
-  const [cancelado, setCancelado] = useState(false);
+  // Cancelado: se o e-mail do cancelamento saiu (Q41).
+  const [cancelado, setCancelado] = useState<{ emailSent: boolean } | null>(null);
   const [mensagem, setMensagem] = useState<string | null>(null);
   // Link que deixou de valer no meio do caminho: só a mensagem, sem ação.
   const [encerrado, setEncerrado] = useState<string | null>(null);
@@ -55,7 +56,7 @@ export function Cancelar({ token, appointment }: CancelarProps) {
     startTransition(async () => {
       const estado: LinkActionState = await submitCancel({ status: "idle" }, formData);
       if (estado.status === "cancelled") {
-        setCancelado(true);
+        setCancelado({ emailSent: estado.emailSent });
       } else if (estado.status === "error") {
         setMensagem(estado.message);
       } else if (estado.status !== "idle" && estado.status !== "rescheduled") {
@@ -68,6 +69,7 @@ export function Cancelar({ token, appointment }: CancelarProps) {
     return (
       <div ref={raiz} className="flex flex-col items-start gap-6" data-agendamento="cancelado">
         <TituloPasso id={`${id}-cancelado`}>{CANCELAR_COPY.cancelado}</TituloPasso>
+        {!cancelado.emailSent && <SemEmail />}
         <Button href="/agendar" variant="outline">
           {CANCELAR_COPY.agendar}
         </Button>

@@ -77,6 +77,7 @@ describe("reschedule", () => {
     submitReschedule.mockResolvedValue({
       status: "rescheduled",
       startsAt: "2031-01-15T15:00:00.000Z",
+      emailSent: true,
     });
     montar();
     await user.click(screen.getByRole("button", { name: "qua 15, quarta-feira, 15 de janeiro" }));
@@ -93,6 +94,7 @@ describe("reschedule", () => {
     const resumo = screen.getByText("quarta-feira, 15 de janeiro, às 11:00");
     expect(resumo).toBeVisible();
     expect(screen.queryByText("sexta-feira, 10 de janeiro, às 09:00")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Não conseguimos enviar o e-mail/)).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Confirmar novo horário" }),
     ).not.toBeInTheDocument();
@@ -144,5 +146,30 @@ describe("reschedule", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/horarios?tipo=adaptacao", { cache: "no-store" });
     await waitFor(() => expect(dias()).toHaveLength(2));
     expect(confirmar()).toBeVisible();
+  });
+});
+
+describe("booking reagendar", () => {
+  it("shows the WhatsApp sentence when the e-mail was not sent", async () => {
+    const user = userEvent.setup();
+    submitReschedule.mockResolvedValue({
+      status: "rescheduled",
+      startsAt: "2031-01-15T15:00:00.000Z",
+      emailSent: false,
+    });
+    montar();
+    await user.click(screen.getByRole("button", { name: "qua 15, quarta-feira, 15 de janeiro" }));
+    await user.click(screen.getByRole("button", { name: "11:00" }));
+    await user.click(confirmar());
+
+    const titulo = await screen.findByRole("heading", { level: 2, name: "Horário alterado" });
+    expect(titulo).toBeVisible();
+    expect(screen.getByText("quarta-feira, 15 de janeiro, às 11:00")).toBeVisible();
+    const frase = screen.getByText(
+      "Não conseguimos enviar o e-mail agora. A clínica confirma pelo WhatsApp.",
+    );
+    expect(frase).toBeVisible();
+    // A frase vem depois do título "Horário alterado".
+    expect(titulo.compareDocumentPosition(frase) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

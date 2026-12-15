@@ -270,6 +270,7 @@ export function Fluxo({
         modality={resumo.modality}
         startsAt={resumo.startsAt}
         email={resumo.email}
+        emailSent={resumo.emailSent}
         endereco={endereco}
       />
     );

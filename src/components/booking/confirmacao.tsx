@@ -9,6 +9,9 @@ export const CONFIRMACAO_COPY = {
   teleconsulta: "Teleconsulta",
   email: (email: string) =>
     `Enviamos a confirmação para ${email}, com os links para reagendar ou cancelar.`,
+  /** No lugar da frase do envio quando o e-mail não saiu (Q41). */
+  semEmail:
+    "Não conseguimos enviar o e-mail agora. A clínica confirma o seu horário pelo WhatsApp.",
   linkChamada: "Antes do horário, a clínica envia pelo WhatsApp o link da chamada.",
 } as const;
 
@@ -18,6 +21,8 @@ type ConfirmacaoProps = {
   /** Início (ISO, UTC), escrito por extenso no relógio de Campo Grande. */
   startsAt: string;
   email: string;
+  /** Se o e-mail de confirmação saiu (NT-03 AC 7 e 8). */
+  emailSent: boolean;
   /** Endereço da clínica, de `settings`; aparece só no presencial. */
   endereco: string;
 };
@@ -25,7 +30,14 @@ type ConfirmacaoProps = {
 const linha = "m-0 font-ui text-[1.125rem] text-(--color-text)";
 
 /** Passo 5 (BK-03, AC 10 a 12). */
-export function Confirmacao({ tipo, modality, startsAt, email, endereco }: ConfirmacaoProps) {
+export function Confirmacao({
+  tipo,
+  modality,
+  startsAt,
+  email,
+  emailSent,
+  endereco,
+}: ConfirmacaoProps) {
   const id = useId();
   return (
     <div className="flex flex-col gap-6" data-agendamento="confirmado">
@@ -64,7 +76,9 @@ export function Confirmacao({ tipo, modality, startsAt, email, endereco }: Confi
           </div>
         )}
       </dl>
-      <p className={linha}>{CONFIRMACAO_COPY.email(email)}</p>
+      <p className={linha}>
+        {emailSent ? CONFIRMACAO_COPY.email(email) : CONFIRMACAO_COPY.semEmail}
+      </p>
       {modality === "teleconsulta" && <p className={linha}>{CONFIRMACAO_COPY.linkChamada}</p>}
     </div>
   );
