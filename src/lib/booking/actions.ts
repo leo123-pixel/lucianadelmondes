@@ -2,6 +2,14 @@
 
 import { headers } from "next/headers";
 import { getServerEnv } from "@/env";
+import { createMailer } from "@/lib/email/mailer";
+import {
+  type NotifyDeps,
+  notifyBooked,
+  notifyCancelled,
+  notifyRescheduled,
+} from "@/lib/notifications/notify";
+import { emailSettings } from "@/lib/notifications/settings";
 import { checkRateLimit, clientIp } from "@/lib/security/rate-limit";
 import { type BookingState, bookAppointment } from "./book";
 import { BOOKING_FIELDS, readBookingForm, text } from "./form";
@@ -11,8 +19,26 @@ import { serviceAgendaReader, serviceBookingRepository, serviceLinkRepository } 
 
 const freeTimes = (typeSlug: string) => getFreeTimes(typeSlug, { reader: serviceAgendaReader() });
 
+/** Envio do ambiente (Resend ou Mailpit), settings dos e-mails e a base dos links (E6). */
+function notifyDeps(): NotifyDeps {
+  const env = getServerEnv();
+  return {
+    mailer: createMailer(env),
+    settings: () => emailSettings(),
+    siteUrl: env.NEXT_PUBLIC_SITE_URL,
+    now: () => new Date(),
+  };
+}
+
 function linkDeps(): LinkDeps {
-  return { repo: serviceLinkRepository(), secret: getServerEnv().BOOKING_TOKEN_SECRET, freeTimes };
+  const notify = notifyDeps();
+  return {
+    repo: serviceLinkRepository(),
+    secret: getServerEnv().BOOKING_TOKEN_SECRET,
+    freeTimes,
+    onRescheduled: (event) => notifyRescheduled(event, notify),
+    onCancelled: (event) => notifyCancelled(event, notify),
+  };
 }
 
 /** Server Action do agendamento (BK-04): funciona com e sem JavaScript. */
@@ -21,11 +47,13 @@ export async function submitBooking(
   formData: FormData,
 ): Promise<BookingState> {
   const ip = clientIp(await headers());
+  const notify = notifyDeps();
   return bookAppointment(readBookingForm(formData, ip), {
     repo: serviceBookingRepository(),
     freeTimes,
     rateLimit: checkRateLimit,
     secret: getServerEnv().BOOKING_TOKEN_SECRET,
+    onBooked: (event) => notifyBooked(event, notify),
   });
 }
 

@@ -3,6 +3,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const createLead = vi.fn();
 vi.mock("./create-lead", () => ({ createLead }));
 vi.mock("./repository", () => ({ serviceLeadRepository: () => ({ repo: "service" }) }));
+const ENV = {
+  NEXT_PUBLIC_SITE_URL: "https://plenitude.test",
+  MAILPIT_URL: "http://127.0.0.1:54324",
+  EMAIL_FROM: "Plenitude <nao-responda@plenitude.test>",
+};
+vi.mock("@/env", () => ({ getServerEnv: () => ENV }));
+const MAILER = { send: vi.fn() };
+const createMailer = vi.fn((_env: unknown) => MAILER);
+vi.mock("@/lib/email/mailer", () => ({ createMailer }));
+const SETTINGS = { notification_email: "avisos@clinica.test" };
+const emailSettings = vi.fn(async () => SETTINGS);
+vi.mock("@/lib/notifications/settings", () => ({ emailSettings }));
+const notifyLead = vi.fn(async (..._args: unknown[]) => {});
+vi.mock("@/lib/notifications/notify", () => ({ notifyLead }));
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-forwarded-for": "200.1.2.3, 10.0.0.1" }),
 }));
@@ -87,5 +101,24 @@ describe("lead action", () => {
     // Sem a caixa marcada, o aceite chega falso.
     expect(input.values.consent).toBe(false);
     expect(input.values.modelId).toBe("");
+  });
+
+  it("passes the clinic notice built from the server env", async () => {
+    await submitLead({ status: "idle" }, form({ name: "Maria", whatsapp: "67999991234" }));
+    const [, deps] = createLead.mock.calls[0] ?? [];
+    const event = { name: "Maria" };
+    await deps.onCreated(event);
+
+    expect(notifyLead).toHaveBeenCalledOnce();
+    const [sent, notifyDeps] = notifyLead.mock.calls[0] as [
+      unknown,
+      { mailer: unknown; settings: () => Promise<unknown>; siteUrl: string; now: () => Date },
+    ];
+    expect(sent).toBe(event);
+    expect(createMailer).toHaveBeenCalledWith(ENV);
+    expect(notifyDeps.mailer).toBe(MAILER);
+    await expect(notifyDeps.settings()).resolves.toBe(SETTINGS);
+    expect(notifyDeps.siteUrl).toBe("https://plenitude.test");
+    expect(notifyDeps.now()).toBeInstanceOf(Date);
   });
 });

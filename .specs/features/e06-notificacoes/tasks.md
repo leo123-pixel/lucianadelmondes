@@ -379,9 +379,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] `src/lib/booking/actions.test.ts` e `src/lib/leads/actions.test.ts` conferem que cada action passa o hook de aviso
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `src/lib/booking/actions.test.ts` e `src/lib/leads/actions.test.ts` conferem que cada action passa o hook de aviso
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick + build

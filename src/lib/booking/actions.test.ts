@@ -13,7 +13,27 @@ vi.mock("./repository", () => ({
   serviceBookingRepository: () => ({ repo: "booking" }),
   serviceLinkRepository: () => ({ repo: "link" }),
 }));
-vi.mock("@/env", () => ({ getServerEnv: () => ({ BOOKING_TOKEN_SECRET: "segredo-de-teste" }) }));
+const ENV = {
+  BOOKING_TOKEN_SECRET: "segredo-de-teste",
+  NEXT_PUBLIC_SITE_URL: "https://plenitude.test",
+  MAILPIT_URL: "http://127.0.0.1:54324",
+  EMAIL_FROM: "Plenitude <nao-responda@plenitude.test>",
+};
+vi.mock("@/env", () => ({ getServerEnv: () => ENV }));
+const MAILER = { send: vi.fn() };
+const createMailer = vi.fn((_env: unknown) => MAILER);
+vi.mock("@/lib/email/mailer", () => ({ createMailer }));
+const SETTINGS = { notification_email: "avisos@clinica.test" };
+const emailSettings = vi.fn(async () => SETTINGS);
+vi.mock("@/lib/notifications/settings", () => ({ emailSettings }));
+const notifyBooked = vi.fn(async (..._args: unknown[]) => ({ emailSent: true }));
+const notifyRescheduled = vi.fn(async (..._args: unknown[]) => ({ emailSent: false }));
+const notifyCancelled = vi.fn(async (..._args: unknown[]) => ({ emailSent: true }));
+vi.mock("@/lib/notifications/notify", () => ({
+  notifyBooked,
+  notifyRescheduled,
+  notifyCancelled,
+}));
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-forwarded-for": "200.1.2.3, 10.0.0.1" }),
 }));
@@ -30,9 +50,10 @@ const START = "2031-03-17T13:00:00.000Z";
 
 beforeEach(() => {
   for (const fn of [bookAppointment, rescheduleByLink, cancelByLink]) fn.mockReset();
+  for (const fn of [notifyBooked, notifyRescheduled, notifyCancelled]) fn.mockClear();
   bookAppointment.mockResolvedValue({ status: "error", message: "x" });
-  rescheduleByLink.mockResolvedValue({ status: "rescheduled", startsAt: START });
-  cancelByLink.mockResolvedValue({ status: "cancelled" });
+  rescheduleByLink.mockResolvedValue({ status: "rescheduled", startsAt: START, emailSent: true });
+  cancelByLink.mockResolvedValue({ status: "cancelled", emailSent: true });
 });
 
 describe("booking actions", () => {
@@ -122,6 +143,7 @@ describe("booking actions", () => {
     ).toEqual({
       status: "rescheduled",
       startsAt: START,
+      emailSent: true,
     });
     const [token, startsAt, deps] = rescheduleByLink.mock.calls[0] ?? [];
     expect(token).toBe("abc.def");
@@ -131,7 +153,44 @@ describe("booking actions", () => {
 
     expect(await submitCancel({ status: "idle" }, form({ token: "abc.def" }))).toEqual({
       status: "cancelled",
+      emailSent: true,
     });
     expect(cancelByLink.mock.calls[0]?.[0]).toBe("abc.def");
+  });
+
+  it("each action passes the e-mail notice built from the server env", async () => {
+    const event = { appointmentId: "agendamento-1" };
+    async function expectNotify(
+      hook: (e: unknown) => Promise<unknown>,
+      notify: typeof notifyBooked,
+      emailSent: boolean,
+    ) {
+      await expect(hook(event)).resolves.toEqual({ emailSent });
+      expect(notify).toHaveBeenCalledOnce();
+      const [sent, deps] = notify.mock.calls[0] as [
+        unknown,
+        { mailer: unknown; settings: () => Promise<unknown>; siteUrl: string; now: () => Date },
+      ];
+      expect(sent).toBe(event);
+      expect(deps.mailer).toBe(MAILER);
+      await expect(deps.settings()).resolves.toBe(SETTINGS);
+      expect(deps.siteUrl).toBe("https://plenitude.test");
+      expect(deps.now()).toBeInstanceOf(Date);
+    }
+
+    await submitBooking({ status: "idle" }, form({ name: "Maria" }));
+    expect(createMailer).toHaveBeenLastCalledWith(ENV);
+    const [, bookingDeps] = bookAppointment.mock.calls[0] ?? [];
+    await expectNotify(bookingDeps.onBooked, notifyBooked, true);
+
+    await submitReschedule({ status: "idle" }, form({ token: "abc.def", inicio: START }));
+    expect(createMailer).toHaveBeenLastCalledWith(ENV);
+    const [, , rescheduleDeps] = rescheduleByLink.mock.calls[0] ?? [];
+    await expectNotify(rescheduleDeps.onRescheduled, notifyRescheduled, false);
+
+    await submitCancel({ status: "idle" }, form({ token: "abc.def" }));
+    expect(createMailer).toHaveBeenLastCalledWith(ENV);
+    const [, cancelDeps] = cancelByLink.mock.calls[0] ?? [];
+    await expectNotify(cancelDeps.onCancelled, notifyCancelled, true);
   });
 });
