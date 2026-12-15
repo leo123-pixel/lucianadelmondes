@@ -419,9 +419,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C2 (envio real), C14 (página), C18 (página), C19 (página), C20 (página) e C26 (página) em `e2e/emails-agendar.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C2 (envio real), C14 (página), C18 (página), C19 (página), C20 (página) e C26 (página) em `e2e/emails-agendar.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
