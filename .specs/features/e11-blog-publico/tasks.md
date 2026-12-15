@@ -612,9 +612,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `continue-lendo.test.tsx`: categoria e título com link para `/blog/<slug>`; lista vazia não renderiza nada
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `continue-lendo.test.tsx`: categoria e título com link para `/blog/<slug>`; lista vazia não renderiza nada
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
