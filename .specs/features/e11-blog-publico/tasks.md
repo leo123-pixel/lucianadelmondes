@@ -650,9 +650,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `barra-leitura.test.tsx`: progresso 0 antes do texto, proporcional no meio, 1 no fim e preso entre 0 e 1; `aria-hidden`; sem transição com `prefers-reduced-motion: reduce` e com transição sem ele
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `barra-leitura.test.tsx`: progresso 0 antes do texto, proporcional no meio, 1 no fim e preso entre 0 e 1; `aria-hidden`; sem transição com `prefers-reduced-motion: reduce` e com transição sem ele
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
