@@ -263,9 +263,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `listar.test.ts` com um repositório em memória que também devolve rascunho, agendado e data futura (L-013): descarta esses; ordena do mais novo; destaque só na página 1 sem filtro nem busca e nunca repetido na grade; categoria desconhecida mostra todas; página além da última vira `fora`; falha do repositório vira `indisponivel`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `listar.test.ts` com um repositório em memória que também devolve rascunho, agendado e data futura (L-013): descarta esses; ordena do mais novo; destaque só na página 1 sem filtro nem busca e nunca repetido na grade; categoria desconhecida mostra todas; página além da última vira `fora`; falha do repositório vira `indisponivel`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
