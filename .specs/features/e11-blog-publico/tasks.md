@@ -593,9 +593,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `aparelhos-citados.test.tsx`: um link por modelo para `/aparelhos-auditivos/<slug>`; lista vazia não renderiza nada
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `aparelhos-citados.test.tsx`: um link por modelo para `/aparelhos-auditivos/<slug>`; lista vazia não renderiza nada
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
