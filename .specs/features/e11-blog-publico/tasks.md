@@ -398,9 +398,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `cabecalho-blog.test.tsx`: textos da captura; campo com placeholder "Buscar: zumbido, aparelho, audiograma" e nome acessível "Buscar artigos"; form `method="get"` para `/blog` com a busca atual preenchida e a categoria atual oculta
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `cabecalho-blog.test.tsx`: textos da captura; campo com placeholder "Buscar: zumbido, aparelho, audiograma" e nome acessível "Buscar artigos"; form `method="get"` para `/blog` com a busca atual preenchida e a categoria atual oculta
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
