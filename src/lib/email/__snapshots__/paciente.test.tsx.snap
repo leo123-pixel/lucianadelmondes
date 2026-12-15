@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`email paciente > confirmation plain text matches the snapshot 1`] = `
+"PLENITUDE
+
+CENTRO AUDITIVO
+
+----------------------------------------
+
+
+AGENDAMENTO CONFIRMADO
+
+Olá, Maria.
+
+Atendimento
+
+Avaliação auditiva
+
+Modalidade
+
+Presencial
+
+Data e horário
+
+terça-feira, 15 de dezembro, às 10:00
+
+Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS
+
+Ver no mapa https://www.google.com/maps/search/?api=1&query=Rua%20da%20Paz%2C%20468%2C%20Jardim%20dos%20Estados%2C%20Campo%20Grande%2FMS
+
+Reagendar https://plenitudecentroauditivo.com.br/agendamento/tok-reagendar.abc · Cancelar https://plenitudecentroauditivo.com.br/agendamento/tok-cancelar.xyz
+
+Você pode reagendar ou cancelar por estes links até 24 horas antes do horário.
+
+----------------------------------------
+
+Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS
+
+WhatsApp (67) 99127-2015 https://wa.me/5567991272015 · Telefone (67) 3301-9858 tel:+556733019858
+
+Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga"
+`;

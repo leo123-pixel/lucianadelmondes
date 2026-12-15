@@ -218,10 +218,10 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C3 (confirmação), C6, C9, C14 (unidade), C15, C16, C17 e C18 (unidade) em `src/lib/email/paciente.test.tsx` e `src/lib/email/compliance.test.tsx`
-- [ ] Snapshot do texto puro da confirmação (E6-01)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C3 (confirmação), C6, C9, C14 (unidade), C15, C16, C17 e C18 (unidade) em `src/lib/email/paciente.test.tsx` e `src/lib/email/compliance.test.tsx`
+- [x] Snapshot do texto puro da confirmação (E6-01)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
