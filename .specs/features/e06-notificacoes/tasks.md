@@ -459,9 +459,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C29 (página) e C45 (página) em `e2e/emails-lead.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C29 (página) e C45 (página) em `e2e/emails-lead.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
