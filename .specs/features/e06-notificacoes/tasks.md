@@ -198,9 +198,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C3 (moldura), C4 e C7 em `src/lib/email/moldura.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C3 (moldura), C4 e C7 em `src/lib/email/moldura.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick + build
