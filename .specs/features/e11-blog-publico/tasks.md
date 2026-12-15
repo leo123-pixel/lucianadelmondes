@@ -244,9 +244,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `repository.test.ts` com um cliente falso: parâmetros da RPC, mapeamento da capa e dos modelos ligados, erro do banco propagado
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `repository.test.ts` com um cliente falso: parâmetros da RPC, mapeamento da capa e dos modelos ligados, erro do banco propagado
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
