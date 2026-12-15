@@ -299,9 +299,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C5 (resposta), C19 (unidade), C30, C31 (agenda), C42 e C43 em `src/lib/notifications/notify.test.ts` e `src/lib/notifications/settings.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C5 (resposta), C19 (unidade), C30, C31 (agenda), C42 e C43 em `src/lib/notifications/notify.test.ts` e `src/lib/notifications/settings.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
