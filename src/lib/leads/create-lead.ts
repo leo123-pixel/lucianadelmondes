@@ -43,7 +43,22 @@ export type LeadRow = {
 export type LeadRepository = {
   /** Já existe lead desse WhatsApp com esse modelo (ou sem modelo, se `null`) desde `since`? */
   existsSince(whatsapp: string, modelId: string | null, since: Date): Promise<boolean>;
-  insert(row: LeadRow): Promise<void>;
+  /** Grava; `false` quando o banco achou um lead igual em 24 h e não gravou. */
+  insert(row: LeadRow): Promise<boolean>;
+  /** Nome do modelo pelo id, para o aviso à clínica. */
+  modelName(id: string): Promise<string | null>;
+};
+
+/** O que o E6 recebe para avisar a clínica de um lead gravado (NT-05 AC 4). */
+export type LeadEvent = {
+  name: string;
+  whatsapp: string;
+  modelName: string | null;
+  source: string;
+  pagePath: string | null;
+  utm: Record<string, string>;
+  /** Quando o lead foi gravado (ISO, UTC); é o `consent_at` da linha. */
+  createdAt: string;
 };
 
 export type LeadDeps = {
@@ -55,6 +70,8 @@ export type LeadDeps = {
     allowed: boolean;
   }>;
   now?: () => Date;
+  /** Aviso à clínica (E6), só depois de o lead ser gravado. Uma falha não muda a resposta. */
+  onCreated?: (event: LeadEvent) => Promise<void>;
 };
 
 const RATE_LIMIT = { windowSeconds: 60 * 60, max: 5 };
@@ -66,7 +83,8 @@ const success = (): LeadState => ({ status: "success", message: LEAD_COPY.succes
 /**
  * Cria o lead do formulário (AP-04), nesta ordem: honeypot (mesma confirmação, nada
  * salvo), validação com o aceite, rate limit `lead:<ip>` (5 por hora), duplicidade
- * (mesmo WhatsApp e modelo em 24 h: mesma confirmação, nada salvo) e insert.
+ * (mesmo WhatsApp e modelo em 24 h: mesma confirmação, nada salvo), insert e, só com o
+ * lead gravado, o aviso à clínica.
  */
 export async function createLead(input: LeadInput, deps: LeadDeps): Promise<LeadState> {
   const { values } = input;
@@ -85,7 +103,7 @@ export async function createLead(input: LeadInput, deps: LeadDeps): Promise<Lead
   try {
     const since = new Date(now.getTime() - DUPLICATE_WINDOW_MS);
     if (await deps.repo.existsSince(whatsapp, modelId, since)) return success();
-    await deps.repo.insert({
+    const inserted = await deps.repo.insert({
       name,
       whatsapp,
       model_id: modelId,
@@ -96,9 +114,32 @@ export async function createLead(input: LeadInput, deps: LeadDeps): Promise<Lead
       consent_version: PRIVACIDADE_ATUALIZADA_EM.iso,
       status: "novo",
     });
-    return success();
+    if (!inserted) return success();
   } catch (error) {
     console.error("lead: não foi possível salvar", error);
     return { status: "error", message: LEAD_COPY.error, values };
   }
+
+  if (deps.onCreated) {
+    try {
+      const modelName = modelId
+        ? await deps.repo.modelName(modelId).catch((error) => {
+            console.warn("lead: nome do modelo não lido", error);
+            return null;
+          })
+        : null;
+      await deps.onCreated({
+        name,
+        whatsapp,
+        modelName,
+        source: input.source,
+        pagePath: input.pagePath,
+        utm: input.utm,
+        createdAt: now.toISOString(),
+      });
+    } catch (error) {
+      console.error("lead: aviso após gravar falhou", error);
+    }
+  }
+  return success();
 }

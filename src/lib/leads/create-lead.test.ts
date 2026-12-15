@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { type LeadFormValues, type LeadInput, type LeadRow, createLead } from "./create-lead";
+import {
+  type LeadEvent,
+  type LeadFormValues,
+  type LeadInput,
+  type LeadRow,
+  createLead,
+} from "./create-lead";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -7,6 +13,7 @@ afterEach(() => {
 
 const SERENE = "6f1c2d3e-4b5a-4c6d-8e7f-001122334455";
 const RELY = "7a1c2d3e-4b5a-4c6d-8e7f-001122334455";
+const MODEL_NAMES: Record<string, string> = { [SERENE]: "Beltone Serene", [RELY]: "Beltone Rely" };
 const CONFIRMATION = "Recebemos seu contato. A Plenitude vai falar com você pelo WhatsApp.";
 
 /** Banco de mentira: guarda as linhas com a hora em que entraram. */
@@ -26,7 +33,9 @@ function memoryRepo() {
         ),
       insert: async (row: LeadRow) => {
         rows.push({ ...row, created_at: clock });
+        return true;
       },
+      modelName: async (id: string) => MODEL_NAMES[id] ?? null,
     },
   };
 }
@@ -166,6 +175,7 @@ describe("create lead", () => {
         insert: async () => {
           throw new Error("connection refused");
         },
+        modelName: async () => null,
       },
       rateLimit: allow,
       now: db.now,
@@ -175,5 +185,104 @@ describe("create lead", () => {
       message: "Não conseguimos enviar agora. Tente de novo ou fale conosco pelo WhatsApp.",
       values,
     });
+  });
+});
+
+describe("leads create lead", () => {
+  it("hands the notice the name whatsapp model page utm and time after saving", async () => {
+    const db = memoryRepo();
+    const rowsAtNotice: number[] = [];
+    const onCreated = vi.fn(async (_event: LeadEvent) => {
+      rowsAtNotice.push(db.rows.length);
+    });
+    await createLead(input(), { repo: db.repo, rateLimit: allow, now: db.now, onCreated });
+
+    expect(onCreated).toHaveBeenCalledTimes(1);
+    expect(rowsAtNotice).toEqual([1]);
+    expect(onCreated.mock.calls[0][0]).toEqual({
+      name: "Maria Aparecida",
+      whatsapp: "67999991234",
+      modelName: "Beltone Serene",
+      source: "vitrine_modelo",
+      pagePath: "/aparelhos-auditivos/beltone-serene",
+      utm: { utm_source: "google", utm_campaign: "aparelhos" },
+      createdAt: "2026-12-13T15:00:00.000Z",
+    });
+
+    const semModelo = memoryRepo();
+    const aviso = vi.fn(async (_event: LeadEvent) => {});
+    await createLead(input({ values: { ...values, modelId: "" } }), {
+      repo: semModelo.repo,
+      rateLimit: allow,
+      now: semModelo.now,
+      onCreated: aviso,
+    });
+    expect(aviso.mock.calls[0][0].modelName).toBeNull();
+  });
+
+  it("sends no notice for a bot or a duplicate", async () => {
+    const db = memoryRepo();
+    const onCreated = vi.fn(async (_event: LeadEvent) => {});
+    const deps = { repo: db.repo, rateLimit: allow, now: db.now, onCreated };
+
+    expect(await createLead(input({ isBot: true }), deps)).toEqual({
+      status: "success",
+      message: CONFIRMATION,
+    });
+    expect(onCreated).not.toHaveBeenCalled();
+
+    await createLead(input(), deps);
+    db.advance(60 * 60 * 1000);
+    expect(await createLead(input(), deps)).toEqual({ status: "success", message: CONFIRMATION });
+    expect(db.rows).toHaveLength(1);
+    expect(onCreated).toHaveBeenCalledTimes(1);
+
+    // O banco também pode achar o repetido (envios ao mesmo tempo) e não gravar.
+    const corrida = vi.fn(async (_event: LeadEvent) => {});
+    const state = await createLead(input(), {
+      repo: {
+        existsSince: async () => false,
+        insert: async () => false,
+        modelName: async () => null,
+      },
+      rateLimit: allow,
+      now: db.now,
+      onCreated: corrida,
+    });
+    expect(state).toEqual({ status: "success", message: CONFIRMATION });
+    expect(corrida).not.toHaveBeenCalled();
+  });
+
+  it("returns the same success when the notice fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const db = memoryRepo();
+    const state = await createLead(input(), {
+      repo: db.repo,
+      rateLimit: allow,
+      now: db.now,
+      onCreated: async () => {
+        throw new Error("envio fora");
+      },
+    });
+    expect(state).toEqual({ status: "success", message: CONFIRMATION });
+    expect(db.rows).toHaveLength(1);
+
+    // O nome do modelo que não é lido também não muda a resposta, e o aviso sai sem ele.
+    const semNome = memoryRepo();
+    const onCreated = vi.fn(async (_event: LeadEvent) => {});
+    const outra = await createLead(input(), {
+      repo: {
+        ...semNome.repo,
+        modelName: async () => {
+          throw new Error("timeout");
+        },
+      },
+      rateLimit: allow,
+      now: semNome.now,
+      onCreated,
+    });
+    expect(outra).toEqual({ status: "success", message: CONFIRMATION });
+    expect(onCreated.mock.calls[0][0].modelName).toBeNull();
   });
 });

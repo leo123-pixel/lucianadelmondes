@@ -359,9 +359,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C31 (lead) e C45 em `src/lib/leads/create-lead.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C31 (lead) e C45 em `src/lib/leads/create-lead.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

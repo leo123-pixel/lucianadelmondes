@@ -21,7 +21,7 @@ export function serviceLeadRepository(): LeadRepository {
     // A checagem acima é o caminho rápido; a função do banco repete a checagem e grava sob
     // uma trava por WhatsApp e modelo, para envios simultâneos não gravarem duas linhas.
     async insert(row) {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .rpc("insert_lead_unless_recent", {
           p_name: row.name,
           p_whatsapp: row.whatsapp,
@@ -35,6 +35,17 @@ export function serviceLeadRepository(): LeadRepository {
         })
         .abortSignal(AbortSignal.timeout(3000));
       if (error) throw error;
+      return data === true;
+    },
+    async modelName(id) {
+      const { data, error } = await supabase
+        .from("hearing_aid_models")
+        .select("name")
+        .eq("id", id)
+        .abortSignal(AbortSignal.timeout(3000))
+        .maybeSingle();
+      if (error) throw error;
+      return data?.name ?? null;
     },
   };
 }

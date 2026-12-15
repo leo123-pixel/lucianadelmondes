@@ -10,6 +10,7 @@ import { buildIcs } from "@/lib/email/ics";
 import { type EmailKind, logEmail } from "@/lib/email/log";
 import type { Mail, MailAttachment, Mailer } from "@/lib/email/mailer";
 import { formatAddress } from "@/lib/email/moldura";
+import type { LeadEvent } from "@/lib/leads/create-lead";
 import {
   cancelamentoEmail,
   confirmacaoEmail,
@@ -35,16 +36,7 @@ export type RescheduledNotice = RescheduledEvent;
 
 export type CancelledNotice = CancelledEvent;
 
-export type LeadNotice = {
-  name: string;
-  whatsapp: string;
-  modelName: string | null;
-  source: string;
-  pagePath: string | null;
-  utm: Record<string, string>;
-  /** Quando o lead foi gravado (ISO, UTC); é o `consent_at` da linha e identifica o lead no log. */
-  createdAt: string;
-};
+export type LeadNotice = LeadEvent;
 
 /**
  * Monta e manda um e-mail; registra o resultado sem dado pessoal (NT-01 AC 8). Nunca lança:
