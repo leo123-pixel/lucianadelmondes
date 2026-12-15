@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <!-- Audiograma ilustrativo, desenho próprio da Plenitude: linhas de nível e a curva, sem eixos nem rótulos. -->
+  <g stroke="#d6a94c" stroke-opacity="0.35" stroke-width="1">
+    <line x1="0" y1="1" x2="600" y2="1"/>
+    <line x1="0" y1="55.5" x2="600" y2="55.5"/>
+    <line x1="0" y1="110" x2="600" y2="110"/>
+    <line x1="0" y1="164.5" x2="600" y2="164.5"/>
+    <line x1="0" y1="219" x2="600" y2="219"/>
+  </g>
+  <path d="M0 34 C 120 35, 240 39, 310 48 S 400 75, 450 110 S 500 150, 515 154 S 570 162, 600 166"
+    fill="none" stroke="#8c6a2e" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

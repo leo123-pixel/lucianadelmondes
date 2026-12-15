@@ -183,7 +183,9 @@ from generate_series(1, 5) d,
 -- Artigos de exemplo do blog (Q50, AD-036): os 7 de captures/blog.png, publicados, do mais
 -- novo (o destaque) ao mais antigo, com título, resumo, categoria, minutos e frase da capa
 -- da captura. O cartão "Exames" da captura vai para "Perda auditiva" (AD-014). O texto de
--- "5 sinais" é o de captures/artigo.png; os outros são marcadores. O E14 troca pelos reais.
+-- "5 sinais" é o de captures/artigo.png, com a figura do audiograma ilustrativo (desenho
+-- próprio, public/blog/audiograma-ilustrativo.svg); os outros são marcadores. O E14 troca
+-- pelos reais.
 insert into public.posts
   (title, slug, excerpt, cover_title, content_html, category_id, sources, status, published_at, reading_minutes)
 select v.title, v.slug, v.excerpt, v.cover_title, v.content_html, c.id,
@@ -198,7 +200,8 @@ from (values
    || '<p>[Texto do artigo escrito ou aprovado pela Luciana. Parágrafos curtos, linha de 60 a 75 caracteres, sem jargão.]</p>'
    || '<h2>2. A TV está sempre mais alta</h2>'
    || '<p>Se as pessoas em casa reclamam do volume e, para você, está normal, pode ser sinal de que os sons agudos já estão comprometidos.</p>'
-   || '<figure><figcaption>Fig. 01 · Audiograma ilustrativo · queda nas frequências agudas</figcaption></figure>'
+   || '<figure><img src="/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220">'
+   || '<figcaption>Fig. 01 · Audiograma ilustrativo · queda nas frequências agudas</figcaption></figure>'
    || '<h2>3. Ambientes cheios cansam</h2>'
    || '<p>[Texto do artigo.]</p>'
    || '<h2>4. O zumbido aparece com frequência</h2>'

@@ -535,9 +535,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `corpo-artigo.test.tsx`: renderiza o HTML recebido dentro de um `article` com o id que a barra de leitura usa
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `corpo-artigo.test.tsx`: renderiza o HTML recebido dentro de um `article` com o id que a barra de leitura usa
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
