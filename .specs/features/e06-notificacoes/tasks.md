@@ -499,10 +499,10 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C38 (unidade) e C41 em `src/app/api/cron/lembretes/route.test.ts` e `src/lib/notifications/vercel.test.ts`
-- [ ] Cobre C33 (página), C35 (página), C36 (página), C38 (página) e C44 (página) em `e2e/lembretes.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C38 (unidade) e C41 em `src/app/api/cron/lembretes/route.test.ts` e `src/lib/notifications/vercel.test.ts`
+- [x] Cobre C33 (página), C35 (página), C36 (página), C38 (página) e C44 (página) em `e2e/lembretes.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

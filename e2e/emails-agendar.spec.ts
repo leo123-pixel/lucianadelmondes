@@ -109,6 +109,12 @@ async function limpar(p: Paciente, avisos: string) {
   await apagarBuscas([`to:${p.email}`, `to:${avisos} ${p.name.split(" ")[1]}`]);
 }
 
+/**
+ * As confirmações na caixa do paciente. O filtro do assunto deixa de fora o lembrete que o
+ * e2e do cron (em paralelo) pode mandar a um agendamento de amanhã.
+ */
+const confirmacoes = (p: Paciente) => `to:${p.email} subject:"Agendamento confirmado"`;
+
 function novoPaciente(): Paciente {
   return {
     name: `Maria ${testWord()} Silva`,
@@ -131,7 +137,7 @@ test.describe("emails agendar", () => {
     const avisos = await enderecoDosAvisos();
     try {
       await agendarPeloSite(page, `/agendar?tipo=${TIPO}`, TIPO, p);
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(confirmacoes(p), 1);
       const mensagem = await ler(resumo!.ID);
       const remetente = /<([^>]+)>/.exec(env("EMAIL_FROM"))?.[1] ?? env("EMAIL_FROM");
       expect(mensagem.From.Address).toBe(remetente);
@@ -155,13 +161,13 @@ test.describe("emails agendar", () => {
       const instante = await agendarPeloSite(page, `/agendar?tipo=${TIPO}`, TIPO, p);
       const gravado = await agendamentoDe(p.whatsapp);
       expect(new Date(gravado.starts_at).toISOString()).toBe(instante);
-      const mensagens = await esperar(`to:${p.email}`, 1);
+      const mensagens = await esperar(confirmacoes(p), 1);
       expect(mensagens.map((m) => m.Subject)).toEqual([
         `Agendamento confirmado: ${TIPO_NOME}, ${formatLongDateTime(instante)}`,
       ]);
       // Nenhum segundo e-mail chega depois do primeiro.
       await page.waitForTimeout(1500);
-      await esperar(`to:${p.email}`, 1, 1000);
+      await esperar(confirmacoes(p), 1, 1000);
     } finally {
       await limpar(p, avisos);
     }
@@ -173,7 +179,7 @@ test.describe("emails agendar", () => {
     try {
       const instante = await agendarPeloSite(page, `/agendar?tipo=${TIPO}`, TIPO, p);
       const gravado = await agendamentoDe(p.whatsapp);
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(confirmacoes(p), 1);
       const mensagem = await ler(resumo!.ID);
 
       const site = env("NEXT_PUBLIC_SITE_URL").replace(/\/+$/, "");
@@ -217,7 +223,7 @@ test.describe("emails agendar", () => {
     try {
       await agendarPeloSite(page, `/agendar?tipo=${TIPO}`, TIPO, p);
       const gravado = await agendamentoDe(p.whatsapp);
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(confirmacoes(p), 1);
       const mensagem = await ler(resumo!.ID);
       expect(mensagem.Attachments.map((a) => a.FileName)).toEqual(["agendamento.ics"]);
       expect(mensagem.Attachments[0]!.ContentType).toBe("text/calendar");
@@ -261,7 +267,7 @@ test.describe("emails agendar", () => {
       await expect(confirmacao).toContainText(ENVIADO(p.email));
       await expect(confirmacao).not.toContainText("Não conseguimos enviar o e-mail agora.");
       const gravado = await agendamentoDe(p.whatsapp);
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(confirmacoes(p), 1);
       expect(resumo!.Subject).toBe(
         `Agendamento confirmado: ${TIPO_NOME}, ${formatLongDateTime(gravado.starts_at)}`,
       );

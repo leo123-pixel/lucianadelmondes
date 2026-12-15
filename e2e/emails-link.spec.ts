@@ -111,6 +111,13 @@ async function cancelar(page: Page, token: string) {
   await expect(page.getByText(SEM_EMAIL)).toHaveCount(0);
 }
 
+/**
+ * Os e-mails de mudança na caixa do paciente. O filtro do assunto deixa de fora o lembrete
+ * que o e2e do cron (em paralelo) pode mandar a um agendamento de amanhã.
+ */
+const alterados = (p: Paciente) => `to:${p.email} subject:"Horário alterado"`;
+const cancelados = (p: Paciente) => `to:${p.email} subject:"Agendamento cancelado"`;
+
 async function limpar(p: Paciente, avisos: string) {
   const db = serviceClient();
   const { data } = await db.from("patients").select("id").eq("whatsapp", p.whatsapp);
@@ -136,7 +143,7 @@ test.describe("emails link", () => {
       const agendado = await agendar(page, p);
       const novo = await reagendar(page, agendado.rescheduleToken);
 
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(alterados(p), 1);
       const mensagem = await ler(resumo!.ID);
       expect(mensagem.Subject).toBe(`Horário alterado: ${TIPO_NOME}, ${formatLongDateTime(novo)}`);
       // Uma linha por item: sem \r, espaços no fim e linhas em branco.
@@ -199,7 +206,7 @@ test.describe("emails link", () => {
       if (error) throw error;
       expect(new Date(gravado.starts_at).toISOString()).toBe(novo);
 
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(alterados(p), 1);
       const mensagem = await ler(resumo!.ID);
       const ics = await anexo(mensagem.ID, mensagem.Attachments[0]!.PartID);
       // O UID da confirmação (`<id do agendamento>@...`), agora com SEQUENCE 1.
@@ -240,7 +247,7 @@ test.describe("emails link", () => {
     try {
       const agendado = await agendar(page, p);
       await cancelar(page, agendado.cancelToken);
-      const [resumo] = await esperar(`to:${p.email}`, 1);
+      const [resumo] = await esperar(cancelados(p), 1);
       const mensagem = await ler(resumo!.ID);
       expect(mensagem.Subject).toBe(
         `Agendamento cancelado: ${TIPO_NOME}, ${formatLongDateTime(agendado.startsAt)}`,
