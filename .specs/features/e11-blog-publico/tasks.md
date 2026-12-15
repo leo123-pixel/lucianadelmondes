@@ -437,9 +437,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `destaque-artigo.test.tsx`: pílula, categoria e minutos ("5 min de leitura"), título, resumo e "Ler artigo" para `/blog/<slug>`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `destaque-artigo.test.tsx`: pílula, categoria e minutos ("5 min de leitura"), título, resumo e "Ler artigo" para `/blog/<slug>`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
