@@ -972,7 +972,7 @@ Proof: run e2e | ✓ artigo marks blog as the current page in the menu
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** 2026-12-15, aprovação do design (abordagem A) e das 32 tarefas ("Aprovar design e tarefas"); registrada em AD-037.
-**Dispatched:** 2026-12-15 - lote 1 (fases 1 e 2, T1 a T7), worker sub-agente, a partir de cb7c522: returned (T1 0ba5763 a T7 50b568c); lote 2 (fase 3, T8 a T13), worker sub-agente, a partir de 50b568c: returned (T8 ebeb707 a T13 60e161c); lote 3 (fase 4, T14 a T19), worker sub-agente, a partir de e09702c: returned (T14 4ced56d a T19 9e48478); lote 4 (fase 5, T20 a T27), worker sub-agente, a partir de 9e48478; lote 5 depois (fase 6)
+**Dispatched:** 2026-12-15 - lote 1 (fases 1 e 2, T1 a T7), worker sub-agente, a partir de cb7c522: returned (T1 0ba5763 a T7 50b568c); lote 2 (fase 3, T8 a T13), worker sub-agente, a partir de 50b568c: returned (T8 ebeb707 a T13 60e161c); lote 3 (fase 4, T14 a T19), worker sub-agente, a partir de e09702c: returned (T14 4ced56d a T19 9e48478); lote 4 (fase 5, T20 a T27), worker sub-agente, a partir de 9e48478: returned (T20 d2b4560 a T27 4f79bc9); lote 5 (fase 6, T28 a T32), worker sub-agente, a partir de 4f79bc9
 **Walked:** none
 
 ---
