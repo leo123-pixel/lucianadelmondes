@@ -321,9 +321,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `fontes.test.ts`: texto, `{ text, url }` com http e https, URL `javascript:` vira texto sem link, itens vazios ou de outro formato saem, JSON que não é lista dá lista vazia
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `fontes.test.ts`: texto, `{ text, url }` com http e https, URL `javascript:` vira texto sem link, itens vazios ou de outro formato saem, JSON que não é lista dá lista vazia
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
