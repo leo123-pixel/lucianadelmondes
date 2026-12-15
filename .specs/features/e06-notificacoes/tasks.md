@@ -703,7 +703,7 @@ Proof: run e2e | ✓ emails lead sent twice leaves one clinic notice
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** design abordagem A, as 20 tarefas e as 2 mudanças de texto do spec aprovados em 2026-12-14 ("Aprovar design e tarefas", AD-035); execução em 3 sub-agentes de lote ("Usar 3 sub-agentes", 2026-12-15, à pergunta "Executo as 20 tarefas inline, uma por vez como no E5, ou em 3 sub-agentes?"): lote 1 fases 1 a 3 (T1 a T8), lote 2 fase 4 (T9 a T14), lote 3 fases 5 a 7 (T15 a T20)
-**Dispatched:** lote 1 (T1 a T8) em 2026-12-15 sobre ae693a4, returned em 8d1edd4 (T1 a T8 commitados, 330 unitários, pgTAP verde; desvio: bronze #80622d nos títulos e links do e-mail, o `--color-accent-text` do site, porque #8c6a2e sobre off-white dá 4,49:1); lote 2 (T9 a T14) em 2026-12-15 sobre 8d1edd4
+**Dispatched:** lote 1 (T1 a T8) em 2026-12-15 sobre ae693a4, returned em 8d1edd4 (T1 a T8 commitados, 330 unitários, pgTAP verde; desvio: bronze #80622d nos títulos e links do e-mail, o `--color-accent-text` do site, porque #8c6a2e sobre off-white dá 4,49:1); lote 2 (T9 a T14) em 2026-12-15 sobre 8d1edd4, returned em 5f14d64 (T9 a T14 commitados, 360 unitários, 113 pgTAP, 140 e2e verdes); lote 3 (T15 a T20) em 2026-12-15 sobre 5f14d64
 
 **Walked:** none - nenhuma tela do E6 tem captura; os e-mails são lidos no Mailpit pelo e2e
 
