@@ -216,6 +216,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: proofs.md at 08ca46e: C18, C32 (e2e)
 - last seen: 2026-12-14T21:35:46Z
 
+### L-035 - Uma regra de estilo que vale para todos os e-mails é auditada em cada e-mail real, não só na moldura com conteúdo de exemplo.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `email, a11y` · harmful: 0
+- features: e06-notificacoes
+- evidence: C7, verification F1 (email, a11y)
+- last seen: 2026-12-15T11:35:01Z
+
+### L-036 - O escape do que o visitante digita é testado em cada saída que mostra o valor, inclusive avisos internos e a UTM que vem da URL.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `email, security` · harmful: 0
+- features: e06-notificacoes
+- evidence: C9, verification F2 (email, security)
+- last seen: 2026-12-15T11:35:01Z
+
+### L-037 - Num laço de teste com dois setups, cada asserção confere o setup da ação que acabou de rodar.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `unit` · harmful: 0
+- features: e06-notificacoes
+- evidence: C24, verification F3 (unit)
+- last seen: 2026-12-15T11:35:01Z
+
+### L-038 - O dado que um aviso precisa sai da mesma chamada que grava, e não de uma segunda leitura que pode falhar e mudar o texto do aviso.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `db, email` · harmful: 0
+- features: e06-notificacoes
+- evidence: NT-05 AC 4, verification F4 e F5 (db, email)
+- last seen: 2026-12-15T11:35:01Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

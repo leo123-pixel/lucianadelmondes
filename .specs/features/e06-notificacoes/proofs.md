@@ -1,9 +1,9 @@
 # e06-notificacoes proofs
 
-**HEAD**: 451f785
+**HEAD**: fb5ee1d
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 77 pass, 0 fail
+**Result**: 81 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -19,7 +19,9 @@
 | C7 | `run unit / ✓ email moldura uses 18 px reading text AA contrast and no ouro text` | pass |
 | C8 | `run unit / ✓ email mailer returns a failure without throwing when the provider fails or is missing` | pass |
 | C8 | `run unit / ✓ email log records kind id and result without personal data` | pass |
+| C8 | `run unit / ✓ notifications notify logs each send with the kind and the id and without personal data` | pass |
 | C9 | `run unit / ✓ email paciente escapes the patient name in the html` | pass |
+| C9 | `run unit / ✓ email clinica escapes the typed name e-mail and utm in the html` | pass |
 | C10 | `run unit / ✓ email ics writes start and end in UTC` | pass |
 | C11 | `run unit / ✓ email ics has the uid summary and location for both modalities` | pass |
 | C12 | `run unit / ✓ email ics keeps the uid with the given sequence` | pass |
@@ -54,6 +56,8 @@
 | C28 | `run unit / ✓ email clinica cancel notice has the time name and whatsapp` | pass |
 | C28 | `run e2e / ✓ emails cancel by link sends the clinic notice` | pass |
 | C29 | `run unit / ✓ email clinica lead notice has name whatsapp model page utm and time` | pass |
+| C29 | `run unit / ✓ leads create lead names the model saved with the lead and never sem modelo for a chosen model` | pass |
+| C29 | `run db / ok insert_lead returns the name of the chosen model` | pass |
 | C29 | `run e2e / ✓ emails lead from the model page sends the clinic notice` | pass |
 | C30 | `run unit / ✓ notifications notify adds the unsent line to the clinic notice when the patient e-mail fails` | pass |
 | C31 | `run unit / ✓ notifications notify keeps emailSent true when only the clinic notice fails` | pass |
@@ -110,19 +114,19 @@ proxy: não deu para conferir o link Error: fora do ar
 `Run e2e` - exit 0
 
 ```
-  ✓  145 [chromium] › e2e/servicos.spec.ts:113:7 › manutencao › manutencao ends with the cta and whatsapp (249ms)
-  ✓  147 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (254ms)
-  ✓  148 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (288ms)
-  ✓  149 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (247ms)
-  ✓  150 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (390ms)
-  ✓  151 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (281ms)
-  ✓  153 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (358ms)
-  ✓  154 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (277ms)
-  ✓  152 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (748ms)
-  ✓  156 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (432ms)
-  ✓  157 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (367ms)
-  ✓  155 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.1s)
-  ✓  158 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (544ms)
+  ✓  146 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (244ms)
+  ✓  147 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (244ms)
+  ✓  149 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (266ms)
+  ✓  148 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (325ms)
+  ✓  151 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (254ms)
+  ✓  150 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (422ms)
+  ✓  152 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (423ms)
+  ✓  154 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (331ms)
+  ✓  153 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (814ms)
+  ✓  156 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (453ms)
+  ✓  155 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (993ms)
+  ✓  157 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (356ms)
+  ✓  158 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (289ms)
 
   158 passed (1.6m)
 ```
@@ -130,7 +134,6 @@ proxy: não deu para conferir o link Error: fora do ar
 `Run db` - exit 0
 
 ```
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0006_papeis.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0007_settings.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0008_blog.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0009_storage_media.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
@@ -145,4 +148,5 @@ psql:/home/user/plenitude-centro-auditivo/supabase/tests/0017_agenda_publica.tes
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0018_book_appointment.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0019_link_agendamento.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0020_notificacoes.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0021_lead_aviso.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 ```

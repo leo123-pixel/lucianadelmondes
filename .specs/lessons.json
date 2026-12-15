@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 35,
+  "next_id": 39,
   "lessons": [
     {
       "id": "L-001",
@@ -624,6 +624,78 @@
       ],
       "created": "2026-12-14T21:35:46Z",
       "last_seen": "2026-12-14T21:35:46Z"
+    },
+    {
+      "id": "L-035",
+      "key": "weak_test::uma regra de estilo que vale para todos os e mails e auditada em cada e mail real nao so na moldura com conteudo de exemplo",
+      "text": "Uma regra de estilo que vale para todos os e-mails é auditada em cada e-mail real, não só na moldura com conteúdo de exemplo.",
+      "signal": "weak_test",
+      "scope": "email, a11y",
+      "status": "candidate",
+      "features": [
+        "e06-notificacoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C7, verification F1 (email, a11y)"
+      ],
+      "created": "2026-12-15T11:35:01Z",
+      "last_seen": "2026-12-15T11:35:01Z"
+    },
+    {
+      "id": "L-036",
+      "key": "weak_test::o escape do que o visitante digita e testado em cada saida que mostra o valor inclusive avisos internos e a utm que vem da url",
+      "text": "O escape do que o visitante digita é testado em cada saída que mostra o valor, inclusive avisos internos e a UTM que vem da URL.",
+      "signal": "weak_test",
+      "scope": "email, security",
+      "status": "candidate",
+      "features": [
+        "e06-notificacoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C9, verification F2 (email, security)"
+      ],
+      "created": "2026-12-15T11:35:01Z",
+      "last_seen": "2026-12-15T11:35:01Z"
+    },
+    {
+      "id": "L-037",
+      "key": "weak_test::num laco de teste com dois setups cada assercao confere o setup da acao que acabou de rodar",
+      "text": "Num laço de teste com dois setups, cada asserção confere o setup da ação que acabou de rodar.",
+      "signal": "weak_test",
+      "scope": "unit",
+      "status": "candidate",
+      "features": [
+        "e06-notificacoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C24, verification F3 (unit)"
+      ],
+      "created": "2026-12-15T11:35:01Z",
+      "last_seen": "2026-12-15T11:35:01Z"
+    },
+    {
+      "id": "L-038",
+      "key": "ac_gap::o dado que um aviso precisa sai da mesma chamada que grava e nao de uma segunda leitura que pode falhar e mudar o texto do aviso",
+      "text": "O dado que um aviso precisa sai da mesma chamada que grava, e não de uma segunda leitura que pode falhar e mudar o texto do aviso.",
+      "signal": "ac_gap",
+      "scope": "db, email",
+      "status": "candidate",
+      "features": [
+        "e06-notificacoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "NT-05 AC 4, verification F4 e F5 (db, email)"
+      ],
+      "created": "2026-12-15T11:35:01Z",
+      "last_seen": "2026-12-15T11:35:01Z"
     }
   ]
 }
