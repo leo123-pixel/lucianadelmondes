@@ -555,9 +555,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `chamada-artigo.test.tsx`: os dois textos e "Agendar avaliação" para `/agendar?tipo=avaliacao-auditiva`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `chamada-artigo.test.tsx`: os dois textos e "Agendar avaliação" para `/agendar?tipo=avaliacao-auditiva`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
