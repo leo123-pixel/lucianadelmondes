@@ -455,6 +455,11 @@ isOneToOne: false
 "cancel_appointment":
 { Args: { "p_token_hash": string }; Returns: Json
                            },
+"claim_reminders":
+{ Args: { "p_from": string,"p_to": string }; Returns: {
+              "claimed_at": string,"email": string,"ends_at": string,"id": string,"modality": Database["public"]['Enums']["appointment_modality"],"name": string,"starts_at": string,"type_name": string
+            }[]
+                           },
 "cleanup_expired_data":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -469,6 +474,9 @@ isOneToOne: false
                            },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"release_reminder":
+{ Args: { "p_claimed_at": string,"p_id": string }; Returns: boolean
                            },
 "reschedule_appointment":
 { Args: { "p_cancel_hash": string,"p_reschedule_hash": string,"p_starts_at": string,"p_token_hash": string }; Returns: Json

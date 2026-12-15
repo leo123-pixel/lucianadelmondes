@@ -135,11 +135,11 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C12 (banco), C33 (banco), C35 (banco), C36 (banco), C37 (banco), C39, C40 e C44 em `supabase/tests/0020_notificacoes.test.sql`, mais a recusa de quem não é service role
-- [ ] Os testes de `supabase/tests/0019_link_agendamento.test.sql` seguem passando
-- [ ] `src/lib/supabase/types.ts` regenerado
-- [ ] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C12 (banco), C33 (banco), C35 (banco), C36 (banco), C37 (banco), C39, C40 e C44 em `supabase/tests/0020_notificacoes.test.sql`, mais a recusa de quem não é service role
+- [x] Os testes de `supabase/tests/0019_link_agendamento.test.sql` seguem passando
+- [x] `src/lib/supabase/types.ts` regenerado
+- [x] Gate check passes: `pnpm db:reset && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: integration
 **Gate**: DB
