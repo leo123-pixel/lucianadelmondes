@@ -3,11 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 import { BOOKING_COPY } from "./book";
 import type { FreeTimes } from "./free-times";
 import {
+  type CancelledEvent,
   cancelByLink,
   type LinkDbStatus,
   type LinkDeps,
   type LinkRepository,
   readBookingLink,
+  type RescheduledEvent,
   rescheduleByLink,
   type TokenRow,
 } from "./link";
@@ -17,6 +19,8 @@ const SECRET = "s".repeat(40);
 const NOW = new Date("2031-03-10T12:00:00.000Z");
 const STARTS = "2031-03-14T14:00:00.000Z"; // 4 dias depois
 const NEW_START = "2031-03-17T13:00:00.000Z";
+const NEW_END = "2031-03-17T13:40:00.000Z";
+const CONTACT = { name: "Maria Souza", email: "maria@example.com", whatsapp: "67999990000" };
 
 const DEADLINE_MESSAGE =
   "Faltam menos de 24 horas para o seu horário. Para mudar ou cancelar, fale com a clínica pelo WhatsApp.";
@@ -31,24 +35,34 @@ function row(
     purpose: "reschedule",
     expiresAt: STARTS,
     usedAt: null,
+    contact: CONTACT,
     ...over,
     appointment: {
+      id: "agendamento-1",
       status: "confirmado",
       typeSlug: "avaliacao-auditiva",
       typeName: "Avaliação auditiva",
       modality: "presencial",
       startsAt: STARTS,
+      endsAt: "2031-03-14T14:40:00.000Z",
       ...appointment,
     },
   };
 }
 
-function setup(tokenRow: TokenRow | null, dbStatus: LinkDbStatus = "ok") {
+function setup(tokenRow: TokenRow | null, dbStatus: LinkDbStatus = "ok", emailSent = true) {
   const { token, hash } = createBookingToken(SECRET);
   const repo = {
     tokenByHash: vi.fn(async (h: string) => (h === hash ? tokenRow : null)),
     deadlineHours: vi.fn(async () => 24),
-    reschedule: vi.fn(async (..._args: [string, string, string, string]) => dbStatus),
+    reschedule: vi.fn(
+      async (
+        ..._args: [string, string, string, string]
+      ): Promise<Awaited<ReturnType<LinkRepository["reschedule"]>>> =>
+        dbStatus === "ok"
+          ? { status: dbStatus, sequence: 2, endsAt: NEW_END }
+          : { status: dbStatus },
+    ),
     cancel: vi.fn(async (_hash: string) => dbStatus),
   } satisfies LinkRepository;
   const freeDays: FreeTimes = {
@@ -56,8 +70,8 @@ function setup(tokenRow: TokenRow | null, dbStatus: LinkDbStatus = "ok") {
     days: [{ date: "2031-03-17", times: [NEW_START, "2031-03-17T14:00:00.000Z"] }],
   };
   const freeTimes = vi.fn(async (_slug: string) => freeDays);
-  const onRescheduled = vi.fn(async () => {});
-  const onCancelled = vi.fn(async () => {});
+  const onRescheduled = vi.fn(async (_event: RescheduledEvent) => ({ emailSent }));
+  const onCancelled = vi.fn(async (_event: CancelledEvent) => ({ emailSent }));
   const deps: LinkDeps = {
     repo,
     secret: SECRET,
@@ -170,7 +184,7 @@ describe("booking link", () => {
   it("reschedule moves to a free time with two new tokens", async () => {
     const r = setup(row());
     const result = await rescheduleByLink(r.token, "2031-03-17T09:00:00-04:00", r.deps);
-    expect(result).toEqual({ status: "rescheduled", startsAt: NEW_START });
+    expect(result).toEqual({ status: "rescheduled", startsAt: NEW_START, emailSent: true });
 
     expect(r.repo.reschedule).toHaveBeenCalledTimes(1);
     const [oldHash, startsAt, rescheduleHash, cancelHash] = r.repo.reschedule.mock.calls[0];
@@ -231,7 +245,7 @@ describe("booking link", () => {
 
   it("cancel sets cancelled with the database answer", async () => {
     const r = setup(row({ purpose: "cancel" }));
-    expect(await cancelByLink(r.token, r.deps)).toEqual({ status: "cancelled" });
+    expect(await cancelByLink(r.token, r.deps)).toEqual({ status: "cancelled", emailSent: true });
     expect(r.repo.cancel).toHaveBeenCalledWith(r.hash);
     expect(r.onCancelled).toHaveBeenCalledTimes(1);
 
@@ -257,5 +271,119 @@ describe("booking link", () => {
       message: BOOKING_COPY.error,
     });
     spy.mockRestore();
+  });
+
+  it("calls no notice when the reschedule or cancel is refused", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    // O banco recusa depois da leitura.
+    for (const status of ["taken", "expired", "deadline", "invalid"] as const) {
+      const r = setup(row(), status);
+      const result = await rescheduleByLink(r.token, NEW_START, r.deps);
+      expect(result.status).toBe(status);
+      expect(r.repo.reschedule).toHaveBeenCalledTimes(1);
+      expect(r.onRescheduled).not.toHaveBeenCalled();
+      expect(r.onCancelled).not.toHaveBeenCalled();
+    }
+    for (const status of ["expired", "deadline", "invalid"] as const) {
+      const c = setup(row({ purpose: "cancel" }), status);
+      expect((await cancelByLink(c.token, c.deps)).status).toBe(status);
+      expect(c.repo.cancel).toHaveBeenCalledTimes(1);
+      expect(c.onRescheduled).not.toHaveBeenCalled();
+      expect(c.onCancelled).not.toHaveBeenCalled();
+    }
+    // A leitura já recusa: link vencido, dentro do prazo, de outra finalidade ou inválido.
+    const inside = new Date(NOW.getTime() + 3600_000).toISOString();
+    for (const [tokenRow, expected] of [
+      [row({ usedAt: "2031-03-09T10:00:00.000Z" }), "expired"],
+      [row({}, { startsAt: inside }), "deadline"],
+      [row({ purpose: "cancel" }), "invalid"],
+      [null, "invalid"],
+    ] as const) {
+      const r = setup(tokenRow);
+      expect((await rescheduleByLink(r.token, NEW_START, r.deps)).status).toBe(expected);
+      const c = setup(tokenRow && { ...tokenRow, purpose: "cancel" });
+      expect((await cancelByLink(c.token, c.deps)).status).toBe(
+        tokenRow?.purpose === "cancel" ? "cancelled" : expected,
+      );
+      expect(r.onRescheduled).not.toHaveBeenCalled();
+      expect(r.onCancelled).not.toHaveBeenCalled();
+    }
+    // Um horário que não está livre também não avisa.
+    const notFree = setup(row());
+    expect(
+      (await rescheduleByLink(notFree.token, "2031-03-17T20:00:00.000Z", notFree.deps)).status,
+    ).toBe("taken");
+    expect(notFree.onRescheduled).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
+  it("keeps the change with emailSent false when the e-mail fails", async () => {
+    const r = setup(row(), "ok", false);
+    expect(await rescheduleByLink(r.token, NEW_START, r.deps)).toEqual({
+      status: "rescheduled",
+      startsAt: NEW_START,
+      emailSent: false,
+    });
+    expect(r.repo.reschedule).toHaveBeenCalledTimes(1);
+
+    const c = setup(row({ purpose: "cancel" }), "ok", false);
+    expect(await cancelByLink(c.token, c.deps)).toEqual({ status: "cancelled", emailSent: false });
+    expect(c.repo.cancel).toHaveBeenCalledTimes(1);
+
+    // O aviso que lança, ou nenhum aviso, também conta como e-mail não enviado.
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup(row());
+    t.onRescheduled.mockRejectedValueOnce(new Error("envio fora"));
+    expect(await rescheduleByLink(t.token, NEW_START, t.deps)).toEqual({
+      status: "rescheduled",
+      startsAt: NEW_START,
+      emailSent: false,
+    });
+    const u = setup(row({ purpose: "cancel" }));
+    u.onCancelled.mockRejectedValueOnce(new Error("envio fora"));
+    expect(await cancelByLink(u.token, u.deps)).toEqual({ status: "cancelled", emailSent: false });
+    spy.mockRestore();
+    const semAviso = setup(row({ purpose: "cancel" }));
+    semAviso.deps.onCancelled = undefined;
+    expect(await cancelByLink(semAviso.token, semAviso.deps)).toEqual({
+      status: "cancelled",
+      emailSent: false,
+    });
+  });
+
+  it("hands the notice the appointment the old and new times the sequence and the contact", async () => {
+    const r = setup(row());
+    await rescheduleByLink(r.token, NEW_START, r.deps);
+    expect(r.onRescheduled.mock.calls[0][0]).toMatchObject({
+      appointmentId: "agendamento-1",
+      typeSlug: "avaliacao-auditiva",
+      typeName: "Avaliação auditiva",
+      modality: "presencial",
+      previousStartsAt: STARTS,
+      startsAt: NEW_START,
+      endsAt: NEW_END,
+      sequence: 2,
+      contact: CONTACT,
+    });
+
+    // Sem o fim lido do banco, o novo fim mantém a duração (40 minutos).
+    const semFim = setup(row());
+    semFim.repo.reschedule.mockResolvedValueOnce({ status: "ok", sequence: 1 });
+    await rescheduleByLink(semFim.token, NEW_START, semFim.deps);
+    expect(semFim.onRescheduled.mock.calls[0][0]).toMatchObject({
+      endsAt: NEW_END,
+      sequence: 1,
+    });
+
+    const c = setup(row({ purpose: "cancel" }));
+    await cancelByLink(c.token, c.deps);
+    expect(c.onCancelled.mock.calls[0][0]).toEqual({
+      appointmentId: "agendamento-1",
+      typeSlug: "avaliacao-auditiva",
+      typeName: "Avaliação auditiva",
+      modality: "presencial",
+      startsAt: STARTS,
+      contact: CONTACT,
+    });
   });
 });

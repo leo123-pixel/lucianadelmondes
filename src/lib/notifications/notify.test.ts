@@ -43,6 +43,7 @@ const BOOKED: BookedNotice = {
 
 const RESCHEDULED: RescheduledNotice = {
   appointmentId: BOOKED.appointmentId,
+  typeSlug: "avaliacao-auditiva",
   typeName: "Avaliação auditiva",
   modality: "presencial",
   previousStartsAt: "2026-12-15T14:00:00.000Z",
@@ -56,6 +57,7 @@ const RESCHEDULED: RescheduledNotice = {
 
 const CANCELLED: CancelledNotice = {
   appointmentId: BOOKED.appointmentId,
+  typeSlug: "avaliacao-auditiva",
   typeName: "Avaliação auditiva",
   modality: "teleconsulta",
   startsAt: "2026-12-15T14:00:00.000Z",

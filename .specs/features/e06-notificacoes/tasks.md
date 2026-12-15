@@ -339,9 +339,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C24 e C25 (domínio) em `src/lib/booking/link.test.ts`; o teste de que `LinkView` não leva nome, WhatsApp nem e-mail segue passando
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C24 e C25 (domínio) em `src/lib/booking/link.test.ts`; o teste de que `LinkView` não leva nome, WhatsApp nem e-mail segue passando
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

@@ -171,12 +171,31 @@ function linkStatus(data: unknown): LinkDbStatus {
 /** O link lê o token pelo hash e muda o agendamento pelas funções do banco (BK-06). */
 export function serviceLinkRepository(): LinkRepository {
   const supabase = createServiceClient();
+
+  /**
+   * Fim gravado pelo reagendamento, lido pelo token novo (a função devolve o início e o
+   * `sequence`). Já gravado, uma falha aqui só deixa o fim para o domínio calcular.
+   */
+  async function endsAtOf(rescheduleHash: string): Promise<string | undefined> {
+    const { data, error } = await supabase
+      .from("booking_tokens")
+      .select("appointments!inner(ends_at)")
+      .eq("token_hash", rescheduleHash)
+      .abortSignal(timeout())
+      .maybeSingle();
+    if (error || !data) {
+      console.warn("reagendamento: fim não lido", error);
+      return undefined;
+    }
+    return new Date(data.appointments.ends_at).toISOString();
+  }
+
   return {
     async tokenByHash(hash) {
       const { data, error } = await supabase
         .from("booking_tokens")
         .select(
-          "purpose, expires_at, used_at, appointments!inner(status, modality, starts_at, appointment_types!inner(slug, name))",
+          "purpose, expires_at, used_at, appointments!inner(id, status, modality, starts_at, ends_at, appointment_types!inner(slug, name), patients!inner(name, email, whatsapp))",
         )
         .eq("token_hash", hash)
         .abortSignal(timeout())
@@ -189,11 +208,19 @@ export function serviceLinkRepository(): LinkRepository {
         expiresAt: data.expires_at,
         usedAt: data.used_at,
         appointment: {
+          id: a.id,
           status: a.status,
           modality: a.modality,
           startsAt: a.starts_at,
+          endsAt: a.ends_at,
           typeSlug: a.appointment_types.slug,
           typeName: a.appointment_types.name,
+        },
+        // Só para o e-mail e o aviso à clínica; `readBookingLink` não o devolve (BK-06 AC 9).
+        contact: {
+          name: a.patients.name,
+          email: a.patients.email ?? "",
+          whatsapp: a.patients.whatsapp,
         },
       };
       return row;
@@ -218,7 +245,10 @@ export function serviceLinkRepository(): LinkRepository {
         })
         .abortSignal(timeout());
       if (error) throw error;
-      return linkStatus(data);
+      const status = linkStatus(data);
+      if (status !== "ok") return { status };
+      const sequence = (data as { sequence?: number }).sequence;
+      return { status, sequence, endsAt: await endsAtOf(rescheduleHash) };
     },
     async cancel(hash) {
       const { data, error } = await supabase

@@ -26,11 +26,15 @@ export type LinkView =
   | { kind: "deadline"; hours: number }
   | { kind: "reschedule" | "cancel"; appointment: LinkAppointment };
 
+/** Contato do paciente: só para o e-mail e o aviso à clínica, nunca para `LinkView`. */
+export type LinkContact = { name: string; email: string; whatsapp: string };
+
 export type TokenRow = {
   purpose: "reschedule" | "cancel";
   expiresAt: string;
   usedAt: string | null;
-  appointment: { status: string } & LinkAppointment;
+  appointment: { id: string; status: string; endsAt: string } & LinkAppointment;
+  contact: LinkContact;
 };
 
 /** Resposta de `reschedule_appointment` e `cancel_appointment`. */
@@ -39,31 +43,49 @@ export type LinkDbStatus = "ok" | "taken" | "invalid" | "expired" | "deadline";
 export type LinkRepository = {
   tokenByHash(hash: string): Promise<TokenRow | null>;
   deadlineHours(): Promise<number>;
+  /** Com `ok`, o número de reagendamentos (`SEQUENCE` do `.ics`) e o novo fim. */
   reschedule(
     hash: string,
     startsAt: string,
     rescheduleHash: string,
     cancelHash: string,
-  ): Promise<LinkDbStatus>;
+  ): Promise<{ status: LinkDbStatus; sequence?: number; endsAt?: string }>;
   cancel(hash: string): Promise<LinkDbStatus>;
 };
 
-export type RescheduledEvent = LinkAppointment & { rescheduleToken: string; cancelToken: string };
+/** O que o E6 recebe para mandar o horário novo com os links novos e o aviso à clínica. */
+export type RescheduledEvent = LinkAppointment & {
+  appointmentId: string;
+  previousStartsAt: string;
+  endsAt: string;
+  sequence: number;
+  contact: LinkContact;
+  rescheduleToken: string;
+  cancelToken: string;
+};
+
+/** O que o E6 recebe para mandar a confirmação do cancelamento e o aviso à clínica. */
+export type CancelledEvent = LinkAppointment & { appointmentId: string; contact: LinkContact };
+
+type Notice = { emailSent: boolean };
 
 export type LinkDeps = {
   repo: LinkRepository;
   secret: string;
   now?: () => Date;
   freeTimes?: (typeSlug: string) => Promise<FreeTimes>;
-  /** Sem efeito no E5; o E6 manda o e-mail com os links novos. */
-  onRescheduled?: (event: RescheduledEvent) => Promise<void>;
-  onCancelled?: (appointment: LinkAppointment) => Promise<void>;
+  /**
+   * Mandam o e-mail ao paciente e o aviso à clínica (E6) e dizem se o e-mail saiu. Uma falha
+   * aqui não desfaz a mudança; sem o hook, nenhum e-mail sai.
+   */
+  onRescheduled?: (event: RescheduledEvent) => Promise<Notice>;
+  onCancelled?: (event: CancelledEvent) => Promise<Notice>;
 };
 
 export type LinkActionState =
   | { status: "idle" }
-  | { status: "rescheduled"; startsAt: string }
-  | { status: "cancelled" }
+  | { status: "rescheduled"; startsAt: string; emailSent: boolean }
+  | { status: "cancelled"; emailSent: boolean }
   | { status: "taken"; message: string; days: FreeDay[] }
   | { status: "invalid" | "expired" | "deadline" | "error"; message: string };
 
@@ -75,11 +97,22 @@ const HOUR = 60 * 60_000;
  * `settings` do horário, nenhuma ação; senão, reagendar ou cancelar conforme o token.
  */
 export async function readBookingLink(token: string, deps: LinkDeps): Promise<LinkView> {
-  const hash = verifyBookingToken(token, deps.secret);
-  if (!hash) return { kind: "invalid" };
-  const row = await deps.repo.tokenByHash(hash);
-  if (!row) return { kind: "invalid" };
+  return (await readLink(token, deps)).view;
+}
 
+/** A leitura do link com a linha lida, para a ação saber o agendamento e o contato. */
+async function readLink(
+  token: string,
+  deps: LinkDeps,
+): Promise<{ view: LinkView; row: TokenRow | null }> {
+  const hash = verifyBookingToken(token, deps.secret);
+  if (!hash) return { view: { kind: "invalid" }, row: null };
+  const row = await deps.repo.tokenByHash(hash);
+  if (!row) return { view: { kind: "invalid" }, row: null };
+  return { view: await viewOf(row, deps), row };
+}
+
+async function viewOf(row: TokenRow, deps: LinkDeps): Promise<LinkView> {
   const now = (deps.now ?? (() => new Date()))().getTime();
   if (
     row.usedAt ||
@@ -113,6 +146,21 @@ async function fromDb(
   return { status: "invalid", message: LINK_COPY.invalid };
 }
 
+/** O hook do E6, se houver; sem ele, ou se ele falha, o e-mail não saiu (Q41). */
+async function notice<E>(
+  hook: ((event: E) => Promise<Notice>) | undefined,
+  event: E,
+  label: string,
+): Promise<boolean> {
+  if (!hook) return false;
+  try {
+    return (await hook(event)).emailSent;
+  } catch (error) {
+    console.error(`${label}: aviso após gravar falhou`, error);
+    return false;
+  }
+}
+
 const sameInstant = (a: string, b: string) => {
   const t = new Date(a).getTime();
   return !Number.isNaN(t) && t === new Date(b).getTime();
@@ -125,8 +173,8 @@ export async function rescheduleByLink(
   deps: LinkDeps,
 ): Promise<LinkActionState> {
   try {
-    const view = await readBookingLink(token, deps);
-    if (view.kind !== "reschedule") return refusal(view);
+    const { view, row } = await readLink(token, deps);
+    if (view.kind !== "reschedule" || !row) return refusal(view);
     if (!deps.freeTimes) throw new Error("freeTimes ausente");
 
     const { days } = await deps.freeTimes(view.appointment.typeSlug);
@@ -137,7 +185,8 @@ export async function rescheduleByLink(
     const hash = verifyBookingToken(token, deps.secret) as string;
     const reschedule = createBookingToken(deps.secret);
     const cancel = createBookingToken(deps.secret);
-    const status = await deps.repo.reschedule(hash, start, reschedule.hash, cancel.hash);
+    const result = await deps.repo.reschedule(hash, start, reschedule.hash, cancel.hash);
+    const status = result.status;
 
     if (status === "taken") {
       const fresh = await deps.freeTimes(view.appointment.typeSlug);
@@ -145,15 +194,25 @@ export async function rescheduleByLink(
     }
     if (status !== "ok") return fromDb(status, deps);
 
-    await deps
-      .onRescheduled?.({
+    // Sem o fim lido do banco, o novo fim mantém a duração do agendamento.
+    const duration =
+      new Date(row.appointment.endsAt).getTime() - new Date(row.appointment.startsAt).getTime();
+    const emailSent = await notice(
+      deps.onRescheduled,
+      {
         ...view.appointment,
+        appointmentId: row.appointment.id,
+        previousStartsAt: view.appointment.startsAt,
         startsAt: start,
+        endsAt: result.endsAt ?? new Date(new Date(start).getTime() + duration).toISOString(),
+        sequence: result.sequence ?? 1,
+        contact: row.contact,
         rescheduleToken: reschedule.token,
         cancelToken: cancel.token,
-      })
-      .catch((error) => console.error("reagendamento: aviso após gravar falhou", error));
-    return { status: "rescheduled", startsAt: start };
+      },
+      "reagendamento",
+    );
+    return { status: "rescheduled", startsAt: start, emailSent };
   } catch (error) {
     console.error("reagendamento: não foi possível concluir", error);
     return { status: "error", message: BOOKING_COPY.error };
@@ -163,16 +222,18 @@ export async function rescheduleByLink(
 /** Cancela pelo link de cancelar. */
 export async function cancelByLink(token: string, deps: LinkDeps): Promise<LinkActionState> {
   try {
-    const view = await readBookingLink(token, deps);
-    if (view.kind !== "cancel") return refusal(view);
+    const { view, row } = await readLink(token, deps);
+    if (view.kind !== "cancel" || !row) return refusal(view);
     const hash = verifyBookingToken(token, deps.secret) as string;
     const status = await deps.repo.cancel(hash);
     if (status === "taken") throw new Error("cancelamento não devolve taken");
     if (status !== "ok") return fromDb(status, deps);
-    await deps
-      .onCancelled?.(view.appointment)
-      .catch((error) => console.error("cancelamento: aviso após gravar falhou", error));
-    return { status: "cancelled" };
+    const emailSent = await notice(
+      deps.onCancelled,
+      { ...view.appointment, appointmentId: row.appointment.id, contact: row.contact },
+      "cancelamento",
+    );
+    return { status: "cancelled", emailSent };
   } catch (error) {
     console.error("cancelamento: não foi possível concluir", error);
     return { status: "error", message: BOOKING_COPY.error };
