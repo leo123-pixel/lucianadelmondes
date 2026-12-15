@@ -224,9 +224,9 @@ T31 → T32
 
 **Done when**:
 
-- [ ] `paginacao.test.ts`: sem filtro, a página 1 pede 7 e a 2 começa no oitavo; com filtro, 6 por página sem destaque; total de páginas com 0, 1, 7, 8 e 13 artigos; página além da última é fora do alcance
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] `paginacao.test.ts`: sem filtro, a página 1 pede 7 e a 2 começa no oitavo; com filtro, 6 por página sem destaque; total de páginas com 0, 1, 7, 8 e 13 artigos; página além da última é fora do alcance
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
