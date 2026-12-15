@@ -178,9 +178,9 @@ T19 → T20
 
 **Done when**:
 
-- [ ] Cobre C10, C11, C12 (unidade) e C13 em `src/lib/email/ics.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C10, C11, C12 (unidade) e C13 em `src/lib/email/ics.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
