@@ -7,7 +7,9 @@ import { Card } from "@/components/ui/card";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import type { PublicSettings } from "@/content/site";
-import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { ClinicaJsonLd, JsonLd } from "@/components/site/json-ld";
+import { metadadosDaPagina, urlDoSite } from "@/lib/seo/metadados";
+import { fundadoraSchema } from "@/lib/seo/schema";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -60,6 +62,9 @@ const TRES_PALAVRAS = [
 export default function AClinica() {
   return (
     <>
+      {/* Dados estruturados da clínica e da fundadora (SE-03). */}
+      <ClinicaJsonLd />
+      <JsonLd dados={fundadoraSchema(urlDoSite())} />
       <Section
         surface="dark"
         spacing="none"

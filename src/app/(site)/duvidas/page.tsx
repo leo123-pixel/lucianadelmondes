@@ -7,7 +7,9 @@ import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { FAQ, type FaqTema } from "@/content/faq";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
+import { JsonLd } from "@/components/site/json-ld";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { duvidasSchema } from "@/lib/seo/schema";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -27,6 +29,10 @@ const GRUPOS: Array<{ tema: FaqTema; titulo: string }> = [
 export default function Duvidas() {
   return (
     <>
+      {/* As mesmas perguntas e respostas da página, como FAQPage (SE-03, AC 4). */}
+      <JsonLd
+        dados={duvidasSchema(GRUPOS.flatMap(({ tema }) => FAQ.filter((q) => q.tema === tema)))}
+      />
       <Section
         surface="dark"
         spacing="none"

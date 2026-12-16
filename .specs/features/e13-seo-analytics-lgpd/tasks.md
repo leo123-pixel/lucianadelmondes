@@ -167,9 +167,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C13 a C17 (unit) em `src/lib/seo/schema.test.ts`; C13, C14 e C16 (e2e) em `e2e/schema.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C13 a C17 (unit) em `src/lib/seo/schema.test.ts`; C13, C14 e C16 (e2e) em `e2e/schema.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, e2e
 **Gate**: Full
