@@ -87,9 +87,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C2, C3, C4 e C11 (unit) em `src/lib/seo/metadados.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C2, C3, C4 e C11 (unit) em `src/lib/seo/metadados.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { FontSizeScript } from "@/components/site/font-size-toggle";
+import { robotsDoAmbiente, urlDoSite } from "@/lib/seo/metadados";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Base dos endereços relativos das marcas; fora da produção, nada se indexa (SE-02, AC 4).
+  metadataBase: new URL(urlDoSite() || "http://localhost:3000"),
+  robots: robotsDoAmbiente(),
   title: "Plenitude Centro Auditivo",
   description:
     "Clínica de audiologia em Campo Grande (MS). Avaliação auditiva, adaptação de aparelhos auditivos Beltone e acompanhamento.",
