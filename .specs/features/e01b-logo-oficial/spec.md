@@ -26,7 +26,7 @@ O site mostra um logotipo provisório feito de texto (AD-019) porque a logo ofic
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Arquivo da logo | `public/brand/logo-plenitude.png` (946 × 345), o original com só o fundo recortado | AD-038 | y - AD-038 |
+| Arquivo da logo | `logo-plenitude` em `public/brand/` (PNG 946 × 345), o original com só o fundo recortado | AD-038 | y - AD-038 |
 | Tamanho no cabeçalho e nas landings | 56 px de altura a partir de 1024 px de largura; 44 px abaixo | Abaixo disso "CENTRO AUDITIVO" fica ilegível | y - AD-039 |
 | Tamanho no rodapé | 72 px de altura | Mais espaço no rodapé | y - AD-039 |
 | E-mails, ícone da aba e imagem de compartilhamento | Fora desta mudança | Imagem em e-mail precisa de endereço público | y - AD-039 |
@@ -47,7 +47,7 @@ O site mostra um logotipo provisório feito de texto (AD-019) porque a logo ofic
 
 **Acceptance Criteria**:
 
-1. The system SHALL mostrar a imagem `/brand/logo-plenitude.png` com o texto alternativo "Plenitude Centro Auditivo" no cabeçalho do site, no rodapé do site e no topo das landings, e nenhum logotipo textual nessas posições.
+1. The system SHALL mostrar a imagem oficial da logo (o arquivo `logo-plenitude`, servido em `/brand/`) com o texto alternativo "Plenitude Centro Auditivo" no cabeçalho do site, no rodapé do site e no topo das landings, e nenhum logotipo textual nessas posições.
 2. WHEN a janela tem 1024 px de largura ou mais THEN o system SHALL mostrar a logo do cabeçalho do site e do topo das landings com 56 px de altura.
 3. WHEN a janela tem menos de 1024 px de largura THEN o system SHALL mostrar a logo do cabeçalho do site e do topo das landings com 44 px de altura.
 4. The system SHALL mostrar a logo do rodapé do site com 72 px de altura.
