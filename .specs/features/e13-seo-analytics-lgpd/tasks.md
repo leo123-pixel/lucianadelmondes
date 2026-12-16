@@ -10,8 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e13-seo-analytics-lgpd/spec.md`
 **Design**: `.specs/features/e13-seo-analytics-lgpd/design.md`
-**Status**: Draft
-**Approved**: [pendente]
+**Status**: Approved
+**Approved**: 2026-12-16 - user: "Aprovar e 2 sub-agentes" (resposta a "Aprova o design e as tarefas, e prefere 2 sub-agentes ou execução aqui?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib/seo src/lib/consent src/lib/analytics src/components/site src/components/booking src/components/vitrine --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test e2e/seo.spec.ts e2e/indexacao.spec.ts e2e/schema.spec.ts e2e/cookies.spec.ts e2e/medicao.spec.ts --reporter=list`
@@ -481,6 +481,6 @@ Proof: run unit | ✓ sitemap lists only the fixed pages when the database fails
 
 ## Handoff
 
-**Dispatched:** -
+**Dispatched:** 2026-12-16 - lote 1 (fases 1 e 2, T1 a T5) para um sub-agente de execução
 **Settled mid-build:** -
 **Walked:** -
