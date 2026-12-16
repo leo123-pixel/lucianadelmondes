@@ -149,4 +149,4 @@ Proof: run unit | ✓ logo shows no link on landings
 
 **Dispatched:** none
 **Settled mid-build:** none
-**Walked:** none
+**Walked:** 2026-12-16, servidor de produção local (`pnpm build`, `next start --port 3100`). `/` a 1440 e a 390 px: a logo no cabeçalho com 56 e 44 px de altura, sem caixa de fundo visível sobre o grafite. `/blog` a 1440 px, rodapé: a logo de 72 px sobre o fundo mais escuro do rodapé, também sem caixa. `/lp/avaliacao-auditiva` a 1440 e a 390 px: a logo no topo, sem link, ao lado do telefone. Nenhum logotipo textual sobrou nas três posições.
