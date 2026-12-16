@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Spec**: `.specs/features/e01b-logo-oficial/spec.md` (sem design: mudança pequena, decisões em AD-038 e AD-039)
-**Status**: Draft
-**Approved**: [pendente]
+**Status**: Approved
+**Approved**: 2026-12-16 - user: "Aprovar as tarefas" (resposta a "Aprova as 3 tarefas da troca da logo?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/components/site --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test --reporter=list`
