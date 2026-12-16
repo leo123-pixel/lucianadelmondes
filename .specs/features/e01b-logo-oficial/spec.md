@@ -1,6 +1,6 @@
 # E1b Logo oficial Specification
 
-**Approved**: [pendente]
+**Approved**: 2026-12-16 - user: "Aprovar o spec" (resposta a "Aprova a spec da troca da logo?")
 
 ## Problem Statement
 
