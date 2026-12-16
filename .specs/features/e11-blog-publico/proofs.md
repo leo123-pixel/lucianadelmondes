@@ -1,9 +1,9 @@
 # e11-blog-publico proofs
 
-**HEAD**: 0413cf2
+**HEAD**: 7a46085
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 83 pass, 2 fail
+**Result**: 87 pass, 1 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -13,7 +13,7 @@
 | C3 | `run unit / ✓ blog listar orders the posts newest first` | pass |
 | C3 | `run db / ok list_published_posts orders by published_at newest first` | pass |
 | C4 | `run db / ok seed creates the seven posts of the capture as published` | pass |
-| C5 | `browser captures/blog.running.png` | **not judged** (screens.md) |
+| C5 | `browser captures/blog.running.png` | pass |
 | C5 | `run e2e / ✓ blog shows the title the text and the search of the capture` | pass |
 | C6 | `run unit / ✓ blog listar shows the newest post as destaque only on page 1 without filter or search` | pass |
 | C6 | `run e2e / ✓ blog shows the newest post as destaque with ler artigo` | pass |
@@ -34,6 +34,7 @@
 | C17 | `run e2e / ✓ blog a search with no match shows nenhum artigo encontrado` | pass |
 | C18 | `run unit / ✓ blog page shows the empty state when no post is published` | pass |
 | C19 | `run unit / ✓ blog page shows the unavailable state with both exits when the database fails` | pass |
+| C19 | `run unit / ✓ blog existe answers desconhecido when the database fails, so the page decides` | pass |
 | C20 | `run e2e / ✓ blog chips pages and search work without javascript` | pass |
 | C21 | `run unit / ✓ blog cabecalho shows the search field with its placeholder and accessible name` | pass |
 | C22 | `run e2e / ✓ blog dados search shows only the posts with the words searched` | pass |
@@ -50,7 +51,7 @@
 | C28 | `run db / ok list_published_posts uses only the first 100 characters` | pass |
 | C29 | `run e2e / ✓ blog dados never shows a draft a scheduled or a future post in the list or the search` | pass |
 | C30 | `run e2e / ✓ blog chips pages and search work without javascript` | pass |
-| C31 | `browser captures/artigo.running.png` | **not judged** (screens.md) |
+| C31 | `browser captures/artigo.running.png` | **diverges** (screens.md) |
 | C31 | `run e2e / ✓ artigo shows the header the text the call and the sources of the capture` | pass |
 | C32 | `run unit / ✓ blog artigo returns null for a post not published or with a future date` | pass |
 | C32 | `run e2e / ✓ artigo answers 404 for a draft a scheduled a future and an unknown slug` | pass |
@@ -63,12 +64,14 @@
 | C38 | `run unit / ✓ blog fontes artigo links a source with url and hides the block without sources` | pass |
 | C38 | `run unit / ✓ blog fontes keeps only text and http or https links` | pass |
 | C39 | `run unit / ✓ blog barra leitura fills in proportion to the text passed` | pass |
+| C39 | `run unit / ✓ blog barra leitura sits on the base of the site header` | pass |
 | C40 | `run unit / ✓ blog barra leitura changes with no transition under reduced motion` | pass |
 | C41 | `run unit / ✓ blog compartilhar opens wa.me with the title and the address` | pass |
 | C41 | `run e2e / ✓ artigo shares on whatsapp and copies the link` | pass |
 | C42 | `run unit / ✓ blog compartilhar copies the address and announces link copiado` | pass |
 | C43 | `run e2e / ✓ artigo has the title description and canonical of the post` | pass |
 | C44 | `run unit / ✓ blog artigo page shows the unavailable state when the database fails` | pass |
+| C44 | `run unit / ✓ blog existe artigo answers desconhecido when the database fails, so the page decides` | pass |
 | C45 | `run unit / ✓ blog relacionados puts the same category first then the newest never the post itself` | pass |
 | C45 | `run e2e / ✓ artigo continue lendo shows other posts with the same category first` | pass |
 | C46 | `run unit / ✓ blog continue lendo shows category and title linking to the post` | pass |
@@ -104,14 +107,14 @@ psql:/home/user/plenitude-centro-auditivo/supabase/tests/0020_notificacoes.test.
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0021_lead_aviso.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0022_blog_busca.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
-psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:68: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
+psql:/home/user/plenitude-centro-auditivo/supabase/tests/0023_blog_listagem.test.sql:76: NOTICE:  text-search query contains only stop words or doesn't contain lexemes, ignored
 psql:/home/user/plenitude-centro-auditivo/supabase/tests/0024_blog_seed.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 ```
 
@@ -138,19 +141,19 @@ proxy: não deu para conferir o link Error: fora do ar
 `Run e2e` - exit 0
 
 ```
-  ✓  168 [chromium] › e2e/servicos.spec.ts:113:7 › manutencao › manutencao ends with the cta and whatsapp (292ms)
-  ✓  170 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (279ms)
-  ✓  171 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (337ms)
-  ✓  172 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (284ms)
-  ✓  173 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (448ms)
-  ✓  174 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (342ms)
-  ✓  176 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (363ms)
-  ✓  177 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (231ms)
-  ✓  175 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (877ms)
-  ✓  179 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (453ms)
-  ✓  180 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (368ms)
-  ✓  178 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.1s)
-  ✓  181 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (523ms)
+  ✓  168 [chromium] › e2e/servicos.spec.ts:113:7 › manutencao › manutencao ends with the cta and whatsapp (353ms)
+  ✓  170 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (381ms)
+  ✓  171 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (413ms)
+  ✓  172 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (334ms)
+  ✓  173 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (591ms)
+  ✓  174 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (430ms)
+  ✓  176 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (588ms)
+  ✓  177 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (381ms)
+  ✓  175 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (1.1s)
+  ✓  179 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (629ms)
+  ✓  180 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (407ms)
+  ✓  178 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.4s)
+  ✓  181 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (540ms)
 
-  181 passed (1.8m)
+  181 passed (2.4m)
 ```
