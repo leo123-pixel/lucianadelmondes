@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 44,
+  "next_id": 46,
   "lessons": [
     {
       "id": "L-001",
@@ -786,6 +786,42 @@
       ],
       "created": "2026-12-16T13:08:45Z",
       "last_seen": "2026-12-16T13:08:45Z"
+    },
+    {
+      "id": "L-044",
+      "key": "weak_test::medida em e2e de algo dentro de um suspense espera o conteudo final networkidle e topass porque o fallback e trocado no meio da medida",
+      "text": "Medida em e2e de algo dentro de um Suspense espera o conteúdo final (networkidle e toPass), porque o fallback é trocado no meio da medida.",
+      "signal": "weak_test",
+      "scope": "e2e streaming",
+      "status": "candidate",
+      "features": [
+        "e01b-logo-oficial"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F1, C4 C5 (e2e streaming)"
+      ],
+      "created": "2026-12-16T13:55:07Z",
+      "last_seen": "2026-12-16T13:55:07Z"
+    },
+    {
+      "id": "L-045",
+      "key": "spec_precision_gap::tamanhos fixos em px na spec viram classes em px no codigo classes em rem crescem com o botao a o e2e liga a escala maior",
+      "text": "Tamanhos fixos em px na spec viram classes em px no código: classes em rem crescem com o botão A+; o e2e liga a escala maior.",
+      "signal": "spec_precision_gap",
+      "scope": "ui escala de fonte",
+      "status": "candidate",
+      "features": [
+        "e01b-logo-oficial"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F3, AC 2 e 3 (ui escala de fonte)"
+      ],
+      "created": "2026-12-16T13:55:07Z",
+      "last_seen": "2026-12-16T13:55:07Z"
     }
   ]
 }

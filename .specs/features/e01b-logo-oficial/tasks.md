@@ -154,6 +154,6 @@ Proof: run e2e | ✓ logo fits the alt text in its box when the image does not l
 
 ## Handoff
 
-**Dispatched:** 2026-12-16 - Verifier (sub-agente independente) sobre e801d64 mais os docs das provas, faixa 352f1f9..HEAD, com `check_proofs.py` 13 pass em e801d64; sem sub-agente de telas (nenhum critério cita captura)
+**Dispatched:** 2026-12-16 - Verifier (sub-agente independente) sobre e801d64 mais os docs das provas, faixa 352f1f9..HEAD, com `check_proofs.py` 13 pass em e801d64; sem sub-agente de telas (nenhum critério cita captura); Verifier returned (FAIL, 4 achados: F1 Major, F2 a F4 Minor, fechados em e2951d7; C8 novo para o caso de borda)
 **Settled mid-build:** none
 **Walked:** 2026-12-16, servidor de produção local (`pnpm build`, `next start --port 3100`). `/` a 1440 e a 390 px: a logo no cabeçalho com 56 e 44 px de altura, sem caixa de fundo visível sobre o grafite. `/blog` a 1440 px, rodapé: a logo de 72 px sobre o fundo mais escuro do rodapé, também sem caixa. `/lp/avaliacao-auditiva` a 1440 e a 390 px: a logo no topo, sem link, ao lado do telefone. Nenhum logotipo textual sobrou nas três posições.

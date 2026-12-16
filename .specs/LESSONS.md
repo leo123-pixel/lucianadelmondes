@@ -270,6 +270,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md achado 3, CLAUDE.md alvos 44 px (ui alvos)
 - last seen: 2026-12-16T13:08:45Z
 
+### L-044 - Medida em e2e de algo dentro de um Suspense espera o conteúdo final (networkidle e toPass), porque o fallback é trocado no meio da medida.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e streaming` · harmful: 0
+- features: e01b-logo-oficial
+- evidence: verification.md F1, C4 C5 (e2e streaming)
+- last seen: 2026-12-16T13:55:07Z
+
+### L-045 - Tamanhos fixos em px na spec viram classes em px no código: classes em rem crescem com o botão A+; o e2e liga a escala maior.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `ui escala de fonte` · harmful: 0
+- features: e01b-logo-oficial
+- evidence: verification.md F3, AC 2 e 3 (ui escala de fonte)
+- last seen: 2026-12-16T13:55:07Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

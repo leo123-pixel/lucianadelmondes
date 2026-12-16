@@ -69,9 +69,9 @@ O site mostra um logotipo provisório feito de texto (AD-019) porque a logo ofic
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| LG-01 | P1: Logo oficial no site | - | Pending |
+| LG-01 | P1: Logo oficial no site | Fases 1 e 2 | Verified |
 
-**Coverage:** 1 total, 0 mapped to tasks, 1 unmapped (tarefas depois da aprovação).
+**Coverage:** 1 total, 1 mapped to tasks (T1 a T3), 0 unmapped; verificado em 2026-12-16.
 
 ---
 
