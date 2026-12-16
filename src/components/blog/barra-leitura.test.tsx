@@ -64,6 +64,9 @@ describe("blog barra leitura", () => {
     // Depois do texto continua cheia, nunca passa de 1 nem fica abaixo de 0.
     expect(progressoDeLeitura(rect(-3500), JANELA)).toBe(1);
     expect(progressoDeLeitura(rect(5000), JANELA)).toBe(0);
+    // Texto que cabe inteiro na janela: cheia assim que o fim aparece, vazia antes.
+    expect(progressoDeLeitura({ top: 200, height: 500 }, JANELA)).toBe(1);
+    expect(progressoDeLeitura({ top: 400, height: 500 }, JANELA)).toBe(0);
 
     // Na tela: a barra acompanha a rolagem.
     simularMovimento(false);
@@ -91,7 +94,24 @@ describe("blog barra leitura", () => {
     render(<BarraLeitura />);
     const barra = document.querySelector("[data-barra-leitura]")!;
     expect(barra).toHaveAttribute("aria-hidden", "true");
-    expect(barra).toHaveClass("fixed", "top-0", "pointer-events-none");
+    expect(barra).toHaveClass("fixed", "h-[2px]", "pointer-events-none");
+  });
+
+  it("sits on the base of the site header", () => {
+    simularMovimento(false);
+    textoEm(600);
+    const cabecalho = document.createElement("header");
+    cabecalho.setAttribute("data-cabecalho-site", "");
+    cabecalho.getBoundingClientRect = () => ({ top: 0, bottom: 75, height: 75 }) as DOMRect;
+    document.body.append(cabecalho);
+    const { unmount } = render(<BarraLeitura />);
+    expect(document.querySelector<HTMLElement>("[data-barra-leitura]")!.style.top).toBe("75px");
+    unmount();
+    cabecalho.remove();
+
+    // Sem o cabeçalho do site, no topo da janela.
+    render(<BarraLeitura />);
+    expect(document.querySelector<HTMLElement>("[data-barra-leitura]")!.style.top).toBe("0px");
   });
 
   it("changes with no transition under reduced motion", () => {

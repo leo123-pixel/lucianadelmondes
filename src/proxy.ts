@@ -63,8 +63,8 @@ async function linkProxy(request: NextRequest) {
  */
 async function blogProxy(request: NextRequest) {
   const slug = request.nextUrl.pathname.split("/")[2];
-  // Arquivos de `public/blog` (as figuras dos artigos) passam direto.
-  if (slug?.includes(".")) return NextResponse.next();
+  // As figuras dos artigos ficam em `public/img/blog`, fora deste caminho: aqui todo
+  // segmento é um slug, e o que não é artigo publicado responde 404.
   const status =
     slug === undefined
       ? await statusDaListagem(request.nextUrl.searchParams)

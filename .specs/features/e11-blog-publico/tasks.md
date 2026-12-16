@@ -827,6 +827,7 @@ Proof: run unit | ✓ blog page shows the empty state when no post is published
 
 **C19** - Banco fora: "Não conseguimos carregar os artigos agora." com as duas saídas e status 200 (BP-02, AC 15)
 Proof: run unit | ✓ blog page shows the unavailable state with both exits when the database fails
+Proof: run unit | ✓ blog existe answers desconhecido when the database fails, so the page decides
 
 **C20** - Chips e páginas funcionam sem JavaScript (BP-02, AC 16)
 Proof: run e2e | ✓ blog chips pages and search work without javascript
@@ -896,6 +897,7 @@ Proof: run unit | ✓ blog fontes keeps only text and http or https links
 
 **C39** - A barra de leitura enche na proporção do texto que passou (BP-04, AC 9)
 Proof: run unit | ✓ blog barra leitura fills in proportion to the text passed
+Proof: run unit | ✓ blog barra leitura sits on the base of the site header
 
 **C40** - Com movimento reduzido, a barra muda sem transição (BP-04, AC 10)
 Proof: run unit | ✓ blog barra leitura changes with no transition under reduced motion
@@ -912,6 +914,7 @@ Proof: run e2e | ✓ artigo has the title description and canonical of the post
 
 **C44** - Banco fora no artigo: "Não conseguimos carregar este artigo agora." com as duas saídas e status 200 (BP-04, AC 14)
 Proof: run unit | ✓ blog artigo page shows the unavailable state when the database fails
+Proof: run unit | ✓ blog existe artigo answers desconhecido when the database fails, so the page decides
 
 **C45** - "Continue lendo" com até 3 outros, mesma categoria primeiro, nunca o próprio (BP-05, AC 1)
 Proof: run unit | ✓ blog relacionados puts the same category first then the newest never the post itself

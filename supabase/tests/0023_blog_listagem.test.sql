@@ -63,6 +63,14 @@ select set_config('t.pontuacao', (
   select coalesce(string_agg(r.slug, ',' order by r.slug), '')
   from public.list_published_posts(null, '"zumbido" & | ! :* ( ouvido?', 0, 24) as r
 ), true);
+select set_config('t.hifen', (
+  select coalesce(string_agg(r.slug, ',' order by r.slug), '')
+  from public.list_published_posts(null, '-zumbido', 0, 24) as r
+), true);
+select set_config('t.hifen_meio', (
+  select coalesce(string_agg(r.slug, ',' order by r.slug), '')
+  from public.list_published_posts(null, 'zumbido -ouvido', 0, 24) as r
+), true);
 select set_config('t.so_pontuacao', (
   select count(*)::text from public.list_published_posts(null, '?!&|:*()', 0, 24)
 ), true);
@@ -150,9 +158,12 @@ select is(
   'list_published_posts searches only inside the chosen category'
 );
 
--- C28 (BP-03 AC 8): aspas, operadores e parênteses não dão erro; só pontuação não acha nada.
+-- C28 (BP-03 AC 8): aspas, operadores e parênteses não dão erro; só pontuação não acha nada;
+-- o hífen não nega a palavra: "-zumbido" acha os mesmos artigos que "zumbido".
 select ok(
   current_setting('t.pontuacao') = 'lista-zumbido'
+  and current_setting('t.hifen') = 'lista-texto,lista-zumbido'
+  and current_setting('t.hifen_meio') = 'lista-zumbido'
   and current_setting('t.so_pontuacao') = '0',
   'list_published_posts treats punctuation as plain text'
 );

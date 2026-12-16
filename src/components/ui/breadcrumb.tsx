@@ -32,7 +32,7 @@ export function Breadcrumb({
                   <Link
                     href={level.href}
                     className={cx(
-                      "inline-flex min-h-11 items-center transition-colors hover:text-accent",
+                      "inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-accent",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent-text)",
                     )}
                   >

@@ -6,7 +6,7 @@ const html = [
   "<p>Pedir para repetir várias vezes ao dia não é falta de atenção.</p>",
   "<h2>1. Você pede para repetirem</h2>",
   "<p>[Texto do artigo.]</p>",
-  '<figure><img src="/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220">',
+  '<figure><img src="/img/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220">',
   "<figcaption>Fig. 01 · Audiograma ilustrativo · queda nas frequências agudas</figcaption></figure>",
 ].join("");
 
@@ -25,7 +25,7 @@ describe("blog corpo artigo", () => {
     const img = within(figura).getByRole("img", {
       name: "Audiograma ilustrativo com queda nas frequências agudas",
     });
-    expect(img).toHaveAttribute("src", "/blog/audiograma-ilustrativo.svg");
+    expect(img).toHaveAttribute("src", "/img/blog/audiograma-ilustrativo.svg");
     expect(figura.querySelector("figcaption")).toHaveTextContent(
       /^Fig\. 01 · Audiograma ilustrativo · queda nas frequências agudas$/,
     );

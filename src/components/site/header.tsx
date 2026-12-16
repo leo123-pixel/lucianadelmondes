@@ -17,6 +17,7 @@ type HeaderProps = {
 export function Header({ nav = MAIN_NAV, cta = BOOKING_CTA }: HeaderProps) {
   return (
     <header
+      data-cabecalho-site=""
       data-surface="dark"
       className="sticky top-0 z-40 border-b border-ouro/18 bg-grafite/90 backdrop-blur-md"
     >

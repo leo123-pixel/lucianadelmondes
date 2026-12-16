@@ -4,6 +4,7 @@ import { bookWithLinks, serviceClient, testIp, testWhatsapp } from "./db";
 import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findFirstPerson } from "../src/lib/compliance/first-person";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappMessageFor } from "../src/content/whatsapp";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
 export const SITE_PAGES = [
@@ -244,6 +245,17 @@ test.describe("pages", () => {
         "href",
         /^https:\/\/wa\.me\/5567991272015\?text=/,
       );
+      // A mensagem é a da página, não qualquer texto; no blog, a padrão (achado 4 do
+      // Verifier do E11, BP-08 AC 3).
+      const destino = new URL((await whatsapp.getAttribute("href"))!);
+      // A página de um modelo desenha o seu, com o nome do aparelho (conferido em modelo.spec).
+      const paginaDeModelo = /^\/aparelhos-auditivos\/(?!apps-e-acessorios$)[^/?]+$/.test(path);
+      if (!paginaDeModelo) {
+        expect(destino.searchParams.get("text"), path).toBe(whatsappMessageFor(path));
+      }
+      if (path.startsWith("/blog")) {
+        expect(destino.searchParams.get("text"), path).toBe(DEFAULT_WHATSAPP_MESSAGE);
+      }
 
       // No celular, as mesmas informações do desktop numa coluna (AD-025).
       await page.setViewportSize({ width: 390, height: 844 });

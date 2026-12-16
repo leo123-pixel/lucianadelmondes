@@ -53,13 +53,13 @@ describe("blog html", () => {
   });
 
   it("keeps the figure of the example post with a relative src and the alt", () => {
-    // A figura de "5 sinais" no seed: o desenho próprio em public/blog, com endereço relativo.
+    // A figura de "5 sinais" no seed: o desenho próprio em public/img/blog, com endereço relativo.
     const figura =
-      '<figure><img src="/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220">' +
+      '<figure><img src="/img/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220">' +
       "<figcaption>Fig. 01 · Audiograma ilustrativo · queda nas frequências agudas</figcaption></figure>";
 
     expect(limparHtml(figura)).toBe(
-      '<figure><img src="/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220" />' +
+      '<figure><img src="/img/blog/audiograma-ilustrativo.svg" alt="Audiograma ilustrativo com queda nas frequências agudas" width="600" height="220" />' +
         "<figcaption>Fig. 01 · Audiograma ilustrativo · queda nas frequências agudas</figcaption></figure>",
     );
   });

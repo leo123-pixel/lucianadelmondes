@@ -120,6 +120,12 @@ test.describe("artigo", () => {
       "href",
       "/blog?categoria=perda-auditiva",
     );
+    // Alvos de toque de 44 px nos dois sentidos, inclusive o curto "Blog" (achado 3 do Verifier).
+    for (const link of await trilha.getByRole("link").all()) {
+      const caixa = (await link.boundingBox())!;
+      expect(caixa.width, await link.innerText()).toBeGreaterThanOrEqual(44);
+      expect(caixa.height, await link.innerText()).toBeGreaterThanOrEqual(44);
+    }
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "5 sinais de que você não está ouvindo bem",
     );
@@ -185,7 +191,9 @@ test.describe("artigo", () => {
   test("artigo answers 404 for a draft a scheduled a future and an unknown slug", async ({
     page,
   }) => {
-    for (const slug of [...OCULTOS.map((p) => p.slug), `${PREFIXO}nao-existe`]) {
+    // Slugs com ponto também: nenhum arquivo é servido em /blog (achado 1 do Verifier).
+    const comPonto = [`${PREFIXO}x.y`, "robots.txt", `${COM_MODELOS.slug}.html`];
+    for (const slug of [...OCULTOS.map((p) => p.slug), `${PREFIXO}nao-existe`, ...comPonto]) {
       const resposta = await page.goto(`/blog/${slug}`);
       expect(resposta?.status(), slug).toBe(404);
       await expect(page.getByRole("heading", { level: 1 }), slug).toHaveText(
