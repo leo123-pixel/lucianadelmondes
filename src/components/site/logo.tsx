@@ -54,11 +54,13 @@ export function Logo({ className, link = true, variant = "cabecalho" }: LogoProp
         "inline-flex min-h-11 min-w-11 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text)",
         className,
       )}
+      // O nome do link vem inteiro daqui: montado a partir do conteúdo, o navegador põe um
+      // espaço entre o texto alternativo e ", início". Começa pelo texto alternativo, que é o
+      // que se vê (axe: label-content-name-mismatch).
+      aria-label={`${LOGO_ALT}, início`}
       data-logo=""
     >
-      {/* O nome acessível começa pelo texto alternativo da imagem. */}
       {imagem}
-      <span className="sr-only">, início</span>
     </Link>
   );
 }

@@ -107,9 +107,9 @@ T2 → T3
 
 **Done when**:
 
-- [ ] Cobre C1 (e2e), C2, C3, C4 (e2e), C5 e C6 (e2e) em `e2e/logo.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1 (e2e), C2, C3, C4 (e2e), C5 e C6 (e2e) em `e2e/logo.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

@@ -11,16 +11,13 @@ describe("logo", () => {
     expect(img).toHaveAttribute("height", "345");
     // Nada do logotipo textual provisório (AD-019) fica visível.
     const logo = container.querySelector("[data-logo]")!;
-    const visivel = [...logo.querySelectorAll("span:not(.sr-only)")].map((s) => s.textContent);
-    expect(visivel).toEqual([]);
-    expect(logo).not.toHaveTextContent(/^Plenitude/);
+    expect(logo.textContent).toBe("");
   });
 
   it("links home with the name Plenitude Centro Auditivo, início", () => {
     render(<Logo />);
     const link = screen.getByRole("link", { name: "Plenitude Centro Auditivo, início" });
     expect(link).toHaveAttribute("href", "/");
-    expect(link).not.toHaveAttribute("aria-label");
     expect(link).toHaveClass("min-h-11", "min-w-11");
   });
 
