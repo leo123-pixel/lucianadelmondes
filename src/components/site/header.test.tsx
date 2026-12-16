@@ -13,7 +13,12 @@ describe("header", () => {
     const desktopLinks = within(header)
       .getAllByRole("link")
       .filter((link) => !link.closest("[data-mobile-menu]"))
-      .map((link) => link.getAttribute("aria-label") ?? link.textContent);
+      // Nome acessível: a logo é uma imagem, o nome começa pelo texto alternativo.
+      .map(
+        (link) =>
+          link.getAttribute("aria-label") ??
+          (link.querySelector("img")?.getAttribute("alt") ?? "") + link.textContent,
+      );
     expect(desktopLinks).toEqual([
       "Plenitude Centro Auditivo, início",
       "A clínica",

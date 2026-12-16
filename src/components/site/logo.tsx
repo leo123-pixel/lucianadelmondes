@@ -1,24 +1,49 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cx } from "@/lib/cx";
 
+/** A logo oficial com só o fundo preto recortado (AD-038): 946 × 345, para superfícies escuras. */
+export const LOGO_SRC = "/brand/logo-plenitude.png";
+export const LOGO_ALT = "Plenitude Centro Auditivo";
+const LOGO_LARGURA = 946;
+const LOGO_ALTURA = 345;
+
+/** Alturas de AD-039; a largura segue a proporção do arquivo. */
+const ALTURA = {
+  cabecalho: "h-11 lg:h-14",
+  rodape: "h-[72px]",
+} as const;
+
+type LogoProps = {
+  className?: string;
+  /** Sem link nas landings (PG-11 AC3). */
+  link?: boolean;
+  /** `cabecalho`: 44 px abaixo de 1024 px e 56 px a partir dele (também nas landings); `rodape`: 72 px. */
+  variant?: keyof typeof ALTURA;
+};
+
 /**
- * Logotipo textual provisório (AD-019). Troque pelo arquivo oficial em public/brand/
- * quando ele chegar (C-09), mantendo o link e o nome acessível.
+ * Logo oficial da Plenitude (AD-038, AD-039), no lugar do logotipo textual provisório de
+ * AD-019, que continua só nos e-mails. Sem alteração além do recorte do fundo.
  */
-export function Logo({ className, link = true }: { className?: string; link?: boolean }) {
-  // Nas landings a logo não leva a outra página (PG-11 AC3).
+export function Logo({ className, link = true, variant = "cabecalho" }: LogoProps) {
+  const imagem = (
+    <Image
+      src={LOGO_SRC}
+      alt={LOGO_ALT}
+      width={LOGO_LARGURA}
+      height={LOGO_ALTURA}
+      unoptimized
+      priority={variant === "cabecalho"}
+      className={cx("w-auto max-w-none", ALTURA[variant])}
+      data-logo-variant={variant}
+    />
+  );
+
   if (!link) {
     return (
-      <span
-        className={cx("inline-flex min-h-11 flex-col justify-center leading-none", className)}
-        data-logo=""
-      >
-        <span className="font-display text-[1.375rem] tracking-[0.08em] text-accent uppercase">
-          Plenitude
-        </span>{" "}
-        <span className="mt-1.5 font-ui text-[0.625rem] tracking-[0.42em] text-muted uppercase">
-          Centro Auditivo
-        </span>
+      <span className={cx("inline-flex items-center", className)} data-logo="">
+        {imagem}
       </span>
     );
   }
@@ -26,18 +51,13 @@ export function Logo({ className, link = true }: { className?: string; link?: bo
     <Link
       href="/"
       className={cx(
-        "inline-flex min-h-11 flex-col justify-center leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text)",
+        "inline-flex min-h-11 min-w-11 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text)",
         className,
       )}
       data-logo=""
     >
-      <span className="font-display text-[1.375rem] tracking-[0.08em] text-accent uppercase">
-        Plenitude
-      </span>
-      {/* O nome acessível vem do texto visível (axe: label-content-name-mismatch). */}{" "}
-      <span className="mt-1.5 font-ui text-[0.625rem] tracking-[0.42em] text-muted uppercase">
-        Centro Auditivo
-      </span>
+      {/* O nome acessível começa pelo texto alternativo da imagem. */}
+      {imagem}
       <span className="sr-only">, início</span>
     </Link>
   );

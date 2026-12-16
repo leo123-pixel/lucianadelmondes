@@ -67,9 +67,9 @@ T2 → T3
 
 **Done when**:
 
-- [ ] Cobre C1 (unit), C6 (unit) e C7 em `src/components/site/logo.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1 (unit), C6 (unit) e C7 em `src/components/site/logo.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
