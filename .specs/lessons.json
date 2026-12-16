@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 39,
+  "next_id": 44,
   "lessons": [
     {
       "id": "L-001",
@@ -696,6 +696,96 @@
       ],
       "created": "2026-12-15T11:35:01Z",
       "last_seen": "2026-12-15T11:35:01Z"
+    },
+    {
+      "id": "L-039",
+      "key": "ac_gap::quando o proxy faz o 404 de uma rota dinamica nao deixe passar segmentos com ponto sirva arquivos estaticos fora do caminho da rota e teste slugs com ponto",
+      "text": "Quando o proxy faz o 404 de uma rota dinâmica, não deixe passar segmentos com ponto: sirva arquivos estáticos fora do caminho da rota e teste slugs com ponto.",
+      "signal": "ac_gap",
+      "scope": "proxy 404",
+      "status": "candidate",
+      "features": [
+        "e11-blog-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achado 1, BP-04 AC 2 (proxy 404)"
+      ],
+      "created": "2026-12-16T13:08:45Z",
+      "last_seen": "2026-12-16T13:08:45Z"
+    },
+    {
+      "id": "L-040",
+      "key": "ac_gap::busca do site em postgres usa plainto tsquery nao websearch to tsquery hifen aspas e or sao operadores no websearch teste palavra no pgtap",
+      "text": "Busca do site em Postgres usa plainto_tsquery, não websearch_to_tsquery: hífen, aspas e or são operadores no websearch; teste '-palavra' no pgTAP.",
+      "signal": "ac_gap",
+      "scope": "busca postgres",
+      "status": "candidate",
+      "features": [
+        "e11-blog-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achado 2, BP-03 AC 8 (busca postgres)"
+      ],
+      "created": "2026-12-16T13:08:45Z",
+      "last_seen": "2026-12-16T13:08:45Z"
+    },
+    {
+      "id": "L-041",
+      "key": "weak_test::assercao de link confere o valor inteiro o texto da mensagem nao so o prefixo e um criterio de status http cita a prova da camada que decide o status",
+      "text": "Asserção de link confere o valor inteiro (o texto da mensagem, não só o prefixo), e um critério de status HTTP cita a prova da camada que decide o status.",
+      "signal": "weak_test",
+      "scope": "e2e asserções",
+      "status": "candidate",
+      "features": [
+        "e11-blog-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achados 4 e 5, C57 C19 C44 (e2e asserções)"
+      ],
+      "created": "2026-12-16T13:08:45Z",
+      "last_seen": "2026-12-16T13:08:45Z"
+    },
+    {
+      "id": "L-042",
+      "key": "spec_precision_gap::quando a captura desenha a posicao de um elemento fixo fio sob o cabecalho o criterio diz essa posicao em vez de topo da janela",
+      "text": "Quando a captura desenha a posição de um elemento fixo (fio sob o cabeçalho), o critério diz essa posição em vez de 'topo da janela'.",
+      "signal": "spec_precision_gap",
+      "scope": "ui posição",
+      "status": "candidate",
+      "features": [
+        "e11-blog-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "screens.md rodada 1, BP-04 AC 9 (ui posição)"
+      ],
+      "created": "2026-12-16T13:08:45Z",
+      "last_seen": "2026-12-16T13:08:45Z"
+    },
+    {
+      "id": "L-043",
+      "key": "ac_gap::links de texto curtos trilha chips levam min w 11 alem de min h 11 e o e2e mede largura e altura",
+      "text": "Links de texto curtos (trilha, chips) levam min-w-11 além de min-h-11, e o e2e mede largura e altura.",
+      "signal": "ac_gap",
+      "scope": "ui alvos",
+      "status": "candidate",
+      "features": [
+        "e11-blog-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achado 3, CLAUDE.md alvos 44 px (ui alvos)"
+      ],
+      "created": "2026-12-16T13:08:45Z",
+      "last_seen": "2026-12-16T13:08:45Z"
     }
   ]
 }

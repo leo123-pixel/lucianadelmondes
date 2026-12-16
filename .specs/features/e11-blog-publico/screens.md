@@ -1,14 +1,16 @@
 # E11 Blog público screens
 
 **Verifier**: independent sub-agent (author != verifier)
-**Round**: 1
+**Round**: 2
+
+Rodada 1 (2026-12-16): blog `matches`, artigo `diverges` com 1 linha (barra de leitura). Rodada 2 (2026-12-16): só a foto do artigo foi refeita, no build da HEAD 0b49ac7 (conserto em 82417aa), mesma janela 1440 × 3332, DSF 1, movimento reduzido; só a linha que diferia foi reaberta. As demais linhas ficam como na rodada 1.
 
 Fotos refeitas em 2026-12-16 contra o servidor de produção em `http://localhost:3100`, Chromium do Playwright, janela do tamanho exato de cada captura (1440 × 2566 e 1440 × 3332), deviceScaleFactor 1, `prefers-reduced-motion: reduce`. Para a paginação da listagem, 8 artigos publicados de teste (`e2e-telas-1` a `e2e-telas-8`, "Tecnologia em aparelhos auditivos", datas de 2020) foram inseridos antes da foto e apagados depois; nenhum outro artigo `e2e-` aparece nas fotos.
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
 | `captures/blog.running.png` | `captures/blog.png` | matches | 0 rows differ |
-| `captures/artigo.running.png` | `captures/artigo.png` | diverges | 1 row differs |
+| `captures/artigo.running.png` | `captures/artigo.png` | matches | rodada 1: diverges, 1 row differs; rodada 2: 0 rows differ |
 
 ### `captures/blog.running.png`
 
@@ -35,7 +37,7 @@ Fotos refeitas em 2026-12-16 contra o servidor de produção em `http://localhos
 | Element | Result | Picture draws |
 | --- | --- | --- |
 | header igual ao da listagem, "Blog" marcado | same | logotipo textual (AD-019) e "A+" (AD-018) |
-| barra de leitura: fio dourado de 2 px ao longo da base do header, parcialmente cheio (até x ≈ 1118) | differs | nenhum fio dourado sob o header: a barra existe, mas é fixa no topo da janela (y 0 a 3, por cima do header) e, neste estado, está vazia (`scaleX(0)`); ao rolar, enche sobre a borda superior do header, não sob ele |
+| barra de leitura: fio dourado de 2 px ao longo da base do header, parcialmente cheio (até x ≈ 1118) | same | rodada 2: fio dourado de 2 px logo abaixo do header (y 75 a 76, top igual à base do `data-cabecalho-site`), cheio de ponta a ponta porque o texto inteiro cabe na janela de 3332 px; ao rolar numa janela de 900 px ele enche de 0 a 1 conforme o texto passa e fica sob o header. Nota: a captura desenha o fio cheio só até x ≈ 1118, um estado de leitura parcial. Rodada 1 (differs): nenhum fio dourado sob o header: a barra existe, mas é fixa no topo da janela (y 0 a 3, por cima do header) e, neste estado, está vazia (`scaleX(0)`); ao rolar, enche sobre a borda superior do header, não sob ele |
 | faixa escura do cabeçalho do artigo com um fio vertical fino à direita do centro | same | |
 | breadcrumb "BLOG / PERDA AUDITIVA" com a barra dourada | same | |
 | título "5 sinais de que você não está ouvindo bem" em duas linhas, grande, branco | same | maiúsculas cheias (AD-020) |

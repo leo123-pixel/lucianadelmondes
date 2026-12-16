@@ -237,16 +237,16 @@ Os links "Blog" do menu e "Ver todos os artigos" da Home levam a `/blog`, que re
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| BP-01 | P1: Leitura dos artigos publicados (BL-06, E11-01) | - | Pending |
-| BP-02 | P1: Listagem do blog (BL-06, E11-02) | - | Pending |
-| BP-03 | P1: Busca em português (BL-06, E11-02) | - | Pending |
-| BP-04 | P1: Página do artigo (BL-07, E11-03) | - | Pending |
-| BP-05 | P2: Continue lendo (BL-07, E11-04) | - | Pending |
-| BP-06 | P2: Aparelhos citados (PRD, E11-05) | - | Pending |
-| BP-07 | P1: Schema BlogPosting (BL-08, RT-06, E11-06) | - | Pending |
-| BP-08 | P1: Conformidade das páginas do épico (CFFa) | - | Pending |
+| BP-01 | P1: Leitura dos artigos publicados (BL-06, E11-01) | Fases 1 e 6 | Verified |
+| BP-02 | P1: Listagem do blog (BL-06, E11-02) | Fases 1, 4 e 6 | Verified |
+| BP-03 | P1: Busca em português (BL-06, E11-02) | Fases 1 e 6 | Verified |
+| BP-04 | P1: Página do artigo (BL-07, E11-03) | Fases 2, 4, 5 e 6 | Verified |
+| BP-05 | P2: Continue lendo (BL-07, E11-04) | Fases 2, 5 e 6 | Verified |
+| BP-06 | P2: Aparelhos citados (PRD, E11-05) | Fases 2, 5 e 6 | Verified |
+| BP-07 | P1: Schema BlogPosting (BL-08, RT-06, E11-06) | Fases 2 e 6 | Verified |
+| BP-08 | P1: Conformidade das páginas do épico (CFFa) | Fase 6 | Verified |
 
-**Coverage:** 8 total, 0 mapped to tasks, 8 unmapped (tasks depois da aprovação).
+**Coverage:** 8 total, 8 mapped to tasks (T1 a T32), 0 unmapped; verificados em 2026-12-16 (Verifier e telas, rodada 2).
 
 ---
 

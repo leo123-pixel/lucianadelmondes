@@ -240,6 +240,36 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: NT-05 AC 4, verification F4 e F5 (db, email)
 - last seen: 2026-12-15T11:35:01Z
 
+### L-039 - Quando o proxy faz o 404 de uma rota dinâmica, não deixe passar segmentos com ponto: sirva arquivos estáticos fora do caminho da rota e teste slugs com ponto.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `proxy 404` · harmful: 0
+- features: e11-blog-publico
+- evidence: verification.md achado 1, BP-04 AC 2 (proxy 404)
+- last seen: 2026-12-16T13:08:45Z
+
+### L-040 - Busca do site em Postgres usa plainto_tsquery, não websearch_to_tsquery: hífen, aspas e or são operadores no websearch; teste '-palavra' no pgTAP.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `busca postgres` · harmful: 0
+- features: e11-blog-publico
+- evidence: verification.md achado 2, BP-03 AC 8 (busca postgres)
+- last seen: 2026-12-16T13:08:45Z
+
+### L-041 - Asserção de link confere o valor inteiro (o texto da mensagem, não só o prefixo), e um critério de status HTTP cita a prova da camada que decide o status.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e asserções` · harmful: 0
+- features: e11-blog-publico
+- evidence: verification.md achados 4 e 5, C57 C19 C44 (e2e asserções)
+- last seen: 2026-12-16T13:08:45Z
+
+### L-042 - Quando a captura desenha a posição de um elemento fixo (fio sob o cabeçalho), o critério diz essa posição em vez de 'topo da janela'.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `ui posição` · harmful: 0
+- features: e11-blog-publico
+- evidence: screens.md rodada 1, BP-04 AC 9 (ui posição)
+- last seen: 2026-12-16T13:08:45Z
+
+### L-043 - Links de texto curtos (trilha, chips) levam min-w-11 além de min-h-11, e o e2e mede largura e altura.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `ui alvos` · harmful: 0
+- features: e11-blog-publico
+- evidence: verification.md achado 3, CLAUDE.md alvos 44 px (ui alvos)
+- last seen: 2026-12-16T13:08:45Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
