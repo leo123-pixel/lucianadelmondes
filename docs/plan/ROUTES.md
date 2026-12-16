@@ -12,9 +12,12 @@ src/
 ├── app/
 │   ├── layout.tsx                     # html lang="pt-BR", fontes, banner de consentimento
 │   ├── not-found.tsx                  # 404 com CTA; o do link inválido quando o proxy o marca
-│   ├── sitemap.ts                     # páginas, modelos ativos, posts publicados
-│   ├── robots.ts                      # disallow /admin
-│   ├── opengraph-image.tsx
+│   ├── sitemap.ts                     # /sitemap.xml: páginas públicas, modelos ativos e posts
+│   │                                  # publicados, lido a cada requisição; banco fora = só as fixas (E13)
+│   ├── robots.ts                      # /robots.txt: em produção (VERCEL_ENV) permite tudo, bloqueia
+│   │                                  # /api/ e aponta o sitemap; fora dela, bloqueia tudo (E13)
+│   ├── icon.png, apple-icon.png       # a orelha da logo, 32 e 180 px (E13); a imagem de
+│   │                                  # compartilhamento é public/og/plenitude.png
 │   │
 │   ├── (site)/                        # layout com Header, Footer e WhatsApp flutuante
 │   │   ├── layout.tsx

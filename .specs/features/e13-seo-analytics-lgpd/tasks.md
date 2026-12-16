@@ -147,9 +147,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C8, C9, C10 e C11 (unit) em `src/lib/seo/indexacao.test.ts`; C8, C9 e C10 (e2e) em `e2e/indexacao.spec.ts`; C41 (unit)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C8, C9, C10 e C11 (unit) em `src/lib/seo/indexacao.test.ts`; C8, C9 e C10 (e2e) em `e2e/indexacao.spec.ts`; C41 (unit)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, e2e
 **Gate**: Full
