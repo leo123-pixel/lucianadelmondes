@@ -306,6 +306,14 @@
 - **Date**: 2026-12-16
 - **Status**: active
 
+### AD-039 · active
+- **Decision**: A troca do logotipo textual pela logo oficial (AD-038) segue 4 regras. (1) Cabeçalho do site e topo das landings: 56 px de altura a partir de 1024 px de largura e 44 px abaixo disso. (2) Rodapé: 72 px de altura. (3) Os e-mails continuam com o logotipo textual até o lançamento (E14), porque a imagem precisa de endereço público e muitos leitores de e-mail bloqueiam imagens; o ícone da aba e a imagem de compartilhamento ficam para o E13. (4) A imagem tem o texto alternativo "Plenitude Centro Auditivo"; onde leva à página inicial (cabeçalho e rodapé), o nome do link é "Plenitude Centro Auditivo, início".
+- **Reason**: Pergunta: "Aceita as 4 recomendações para a troca da logo?" Resposta do usuário em 2026-12-16: "Aceitar as 4".
+- **Trade-off**: O cabeçalho fica uns 8 px mais alto. Os e-mails seguem com o logotipo textual até o domínio existir.
+- **Scope**: e01b-logo-oficial; AD-019 deixa de valer para o site e continua valendo para os e-mails.
+- **Date**: 2026-12-16
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e11-blog-publico` fechado em 2026-12-16 (32 tarefas; Verifier FAIL com 5 achados menores e 1 linha de telas, todos fechados em 82417aa; telas rodada 2 matches); `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
