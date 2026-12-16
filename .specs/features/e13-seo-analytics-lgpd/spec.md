@@ -1,6 +1,6 @@
 # E13 SEO, analytics e LGPD Specification
 
-**Approved**: [pendente]
+**Approved**: 2026-12-16 - user: "Aprovar o spec" (resposta a "Aprova a spec do E13?")
 
 ## Problem Statement
 
@@ -33,13 +33,13 @@ O site está pronto para ser encontrado e medido, mas ainda não diz isso ao Goo
 | Aviso de cookies | "Aceitar todos", "Só os necessários" e "Escolher" (Estatística e Marketing), mesmo destaque; validade de 12 meses; "Preferências de cookies" no rodapé | AD-040, 2; política de privacidade (PG-12) | y - AD-040 |
 | Categorias | Estatística = GA4; Marketing = Meta Pixel e Google Ads | Texto já publicado na política de privacidade | y - AD-040 |
 | Conversões | Os 5 eventos do PRD com `path`, `utm_*` e `model` quando houver | AD-040, 3; RF-07 | y - AD-040 |
-| Evento "formulário enviado" | O site só tem os formulários de agendamento e de pedido de informação, que já têm evento próprio; `form_submitted` fica definido e é mandado também nesses dois envios, com `form` = `agendamento` ou `aparelho`, para quem quiser medir "qualquer formulário" | Sem formulário de contato no site; nada é inventado | n |
-| Mapeamento para o Meta | WhatsApp e ligação = `Contact`; agendamento = `Schedule`; pedido de aparelho = `Lead`; formulário = evento personalizado `FormSubmitted` | Eventos padrão do Meta | n |
+| Evento "formulário enviado" | O site só tem os formulários de agendamento e de pedido de informação, que já têm evento próprio; `form_submitted` fica definido e é mandado também nesses dois envios, com `form` = `agendamento` ou `aparelho`, para quem quiser medir "qualquer formulário" | Sem formulário de contato no site; nada é inventado | y - aprovação da spec |
+| Mapeamento para o Meta | WhatsApp e ligação = `Contact`; agendamento = `Schedule`; pedido de aparelho = `Lead`; formulário = evento personalizado `FormSubmitted` | Eventos padrão do Meta | y - aprovação da spec |
 | Schema | MedicalBusiness na home e em `/a-clinica`; Person (founder) em `/a-clinica`; FAQPage em `/duvidas`; sem horário e sem coordenadas | AD-040, 4 | y - AD-040 |
 | Indexação | Sitemap com páginas públicas, modelos ativos e artigos publicados; noindex em `/lp/*`, `/agendamento/*`, `/design-system` e na página 404; `/api/` bloqueado no robots; fora da produção, tudo noindex | AD-040, 5 | y - AD-040 |
-| Produção | `VERCEL_ENV=production` define a produção; sem essa variável, o site se trata como fora da produção | Padrão da Vercel, onde o site vai rodar | n |
-| Formato do título | "Página \| Plenitude Centro Auditivo", o separador que 7 páginas já usam (a recomendação de AD-040 dizia "·") | Consistência com o que já está no ar | n |
-| Títulos e descrições | Os da tabela abaixo, com revisão final do Leonardo | AD-040, 6 | n |
+| Produção | `VERCEL_ENV=production` define a produção; sem essa variável, o site se trata como fora da produção | Padrão da Vercel, onde o site vai rodar | y - aprovação da spec |
+| Formato do título | "Página \| Plenitude Centro Auditivo", o separador que 7 páginas já usam (a recomendação de AD-040 dizia "·") | Consistência com o que já está no ar | y - aprovação da spec |
+| Títulos e descrições | Os da tabela abaixo, com revisão final do Leonardo | AD-040, 6 | y - aprovação da spec |
 | Imagem de compartilhamento | 1200 × 630, logo sobre o grafite e "Ouça a vida em plenitude."; artigos com capa usam a capa | AD-040, 7 | y - AD-040 |
 | Ícone da aba | A orelha recortada da logo oficial, sem mudar o desenho, sobre fundo transparente, em 32 × 32 e 180 × 180 (Apple) | AD-040, 7 | y - AD-040 |
 
@@ -60,7 +60,7 @@ O site está pronto para ser encontrado e medido, mas ainda não diz isso ao Goo
 | `/blog` (só a descrição) | (mantido) | Artigos sobre audição, perda auditiva, zumbido e aparelhos auditivos, da Plenitude Centro Auditivo, em Campo Grande (MS). |
 | `/lp/avaliacao-auditiva` (noindex) | Agende sua avaliação auditiva \| Plenitude Centro Auditivo | Avaliação auditiva com a fonoaudióloga Luciana Delmondes, em Campo Grande (MS). |
 
-**Open questions:** none - as linhas marcadas n são confirmadas na aprovação desta spec.
+**Open questions:** none.
 
 ---
 
