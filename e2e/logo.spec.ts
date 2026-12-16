@@ -81,7 +81,6 @@ test.describe("logo", () => {
       for (const path of PAGINAS) {
         await page.goto(path);
         const logo = rodape(page);
-        await logo.scrollIntoViewIfNeeded();
         expect((await caixa(logo)).height, `${path} ${largura}`).toBeCloseTo(72, 0);
       }
     }
@@ -94,7 +93,6 @@ test.describe("logo", () => {
         await page.goto(path);
         const alvos = path === LANDING ? [topoLanding(page)] : [cabecalho(page), rodape(page)];
         for (const logo of alvos) {
-          await logo.scrollIntoViewIfNeeded();
           const { width, height } = await caixa(logo);
           expect(Math.abs(width - height * PROPORCAO), `${path} ${largura}`).toBeLessThanOrEqual(1);
         }
@@ -106,13 +104,17 @@ test.describe("logo", () => {
     for (const largura of [390, 1440]) {
       await page.setViewportSize({ width: largura, height: 900 });
       await page.goto("/blog");
+      await page.waitForLoadState("networkidle");
       for (const logo of [cabecalho(page), rodape(page)]) {
         await expect(logo).toHaveAttribute("href", "/");
         await expect(logo).toHaveAccessibleName("Plenitude Centro Auditivo, início");
-        await logo.scrollIntoViewIfNeeded();
-        const alvo = (await logo.boundingBox())!;
-        expect(alvo.width, `${largura}`).toBeGreaterThanOrEqual(44);
-        expect(alvo.height, `${largura}`).toBeGreaterThanOrEqual(44);
+        // Mede de novo se o rodapé for trocado no meio (achado F1 do Verifier).
+        await expect(async () => {
+          await logo.scrollIntoViewIfNeeded();
+          const alvo = (await logo.boundingBox())!;
+          expect(alvo.width, `${largura}`).toBeGreaterThanOrEqual(44);
+          expect(alvo.height, `${largura}`).toBeGreaterThanOrEqual(44);
+        }).toPass({ timeout: 10_000 });
       }
     }
     // Na landing, a logo não é link (PG-11 AC 3).

@@ -1,22 +1,28 @@
 # e01b-logo-oficial proofs
 
-**HEAD**: e801d64
+**HEAD**: 3da803c
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 13 pass, 0 fail
+**Result**: 17 pass, 2 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
 | C1 | `run unit / ✓ logo shows the official logo image with its alt text and no text logotype` | pass |
 | C1 | `run e2e / ✓ logo appears in the header the footer and the landing with no text logotype` | pass |
 | C2 | `run e2e / ✓ logo is 56 px tall in the header and the landing from 1024 px` | pass |
+| C2 | `run e2e / ✓ logo keeps 44 and 56 px in the header with the larger font` | pass |
 | C3 | `run e2e / ✓ logo is 44 px tall in the header and the landing below 1024 px` | pass |
+| C3 | `run e2e / ✓ logo keeps 44 and 56 px in the header with the larger font` | pass |
 | C4 | `run unit / ✓ footer shows the footer variant of the logo` | pass |
-| C4 | `run e2e / ✓ logo is 72 px tall in the footer` | pass |
+| C4 | `run e2e / ✓ logo is 72 px tall in the footer` | **fail** |
 | C5 | `run e2e / ✓ logo keeps the proportion of the file` | pass |
 | C6 | `run unit / ✓ logo links home with the name Plenitude Centro Auditivo, início` | pass |
 | C6 | `run e2e / ✓ logo links home with a 44 px target in the header and the footer` | pass |
 | C7 | `run unit / ✓ logo shows no link on landings` | pass |
+| C7 | `run unit / ✓ landing shell shows the logo without a link the phone and no menu` | pass |
+| C7 | `run e2e / ✓ logo shows no link in the landing header` | pass |
+| C8 | `run e2e / ✓ logo fits the alt text in its box when the image does not load` | pass |
+| Run e2e | `pnpm exec playwright test --reporter=list` | **fail** - exit 1 |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
@@ -26,15 +32,15 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/components/site/audiograma.test.tsx > audiograma > exposes a text description 34ms
+ ✓ src/components/site/phone-link.test.tsx > phone link > tracks phone_click with path and line 82ms
  ✓ src/components/site/com-settings.test.ts > opening hours line > shows the hours from settings, or the marker while they are empty 2ms
 
  Test Files  18 passed (18)
       Tests  40 passed (40)
-   Start at  13:39:40
-   Duration  5.92s (environment 62%, setup 18%, tests 12%, import 5%, transform 2%)
+   Start at  13:55:10
+   Duration  6.24s (environment 61%, setup 18%, tests 14%, import 5%, transform 1%)
 
-Environment  jsdom was created 18 times · 9.54s total, 62% of tracked time
+Environment  jsdom was created 18 times · 9.90s total, 61% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -43,22 +49,22 @@ Not implemented: navigation to another Document
 Not implemented: navigation to another Document
 ```
 
-`Run e2e` - exit 0
+`Run e2e` - exit 1
 
 ```
-  ✓  175 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (308ms)
-  ✓  176 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (334ms)
-  ✓  177 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (398ms)
-  ✓  178 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (341ms)
-  ✓  180 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (422ms)
-  ✓  179 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (554ms)
-  ✓  181 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (486ms)
-  ✓  183 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (376ms)
-  ✓  182 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (1.1s)
-  ✓  185 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (603ms)
-  ✓  186 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (484ms)
-  ✓  184 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.4s)
-  ✓  187 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (419ms)
+      82 |         await page.goto(path);
+      83 |         const logo = rodape(page);
+    > 84 |         await logo.scrollIntoViewIfNeeded();
+         |                    ^
+      85 |         expect((await caixa(logo)).height, `${path} ${largura}`).toBeCloseTo(72, 0);
+      86 |       }
+      87 |     }
+        at /home/user/plenitude-centro-auditivo/e2e/logo.spec.ts:84:20
 
-  187 passed (2.4m)
+    Error Context: test-results/logo-logo-is-72-px-tall-in-the-footer-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/logo.spec.ts:78:7 › logo › is 72 px tall in the footer ────────────────────────
+  1 did not run
+  188 passed (2.6m)
 ```

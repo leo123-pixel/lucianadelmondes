@@ -77,8 +77,8 @@ O site mostra um logotipo provisório feito de texto (AD-019) porque a logo ofic
 
 ## Sources
 
-- `docs/brand/logo-plenitude-original.jpeg` - a logo original enviada pelo usuário em 2026-12-16
-- `public/brand/logo-plenitude.png` - o mesmo desenho com o fundo recortado (AD-038)
+- A logo original enviada pelo usuário em 2026-12-16, guardada em `docs/brand/` (arquivo de marca, não captura de tela: esta mudança não tem captura)
+- O mesmo desenho com o fundo recortado, em `public/brand/` (AD-038)
 - `.specs/STATE.md` AD-019, AD-038 e AD-039 - o logotipo provisório, o recorte e as 4 regras da troca
 
 ---
