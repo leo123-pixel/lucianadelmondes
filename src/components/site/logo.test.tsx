@@ -29,7 +29,7 @@ describe("logo", () => {
 
   it("uses 44 px below 1024 px and 56 px from it, or 72 px in the footer variant", () => {
     const { unmount } = render(<Logo />);
-    expect(screen.getByRole("img")).toHaveClass("h-11", "lg:h-14", "w-auto");
+    expect(screen.getByRole("img")).toHaveClass("h-[44px]", "lg:h-[56px]", "w-auto");
     unmount();
     render(<Logo variant="rodape" />);
     expect(screen.getByRole("img")).toHaveClass("h-[72px]", "w-auto");

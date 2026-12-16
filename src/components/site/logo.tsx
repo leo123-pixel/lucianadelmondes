@@ -8,9 +8,12 @@ export const LOGO_ALT = "Plenitude Centro Auditivo";
 const LOGO_LARGURA = 946;
 const LOGO_ALTURA = 345;
 
-/** Alturas de AD-039; a largura segue a proporção do arquivo. */
+/**
+ * Alturas de AD-039 em px, não em rem: o botão A+ aumenta o texto, não a logo. A largura
+ * segue a proporção do arquivo.
+ */
 const ALTURA = {
-  cabecalho: "h-11 lg:h-14",
+  cabecalho: "h-[44px] lg:h-[56px]",
   rodape: "h-[72px]",
 } as const;
 
@@ -35,7 +38,8 @@ export function Logo({ className, link = true, variant = "cabecalho" }: LogoProp
       height={LOGO_ALTURA}
       unoptimized
       priority={variant === "cabecalho"}
-      className={cx("w-auto max-w-none", ALTURA[variant])}
+      // Fonte pequena para o texto alternativo caber na caixa se a imagem não carregar.
+      className={cx("w-auto max-w-none text-[11px] leading-tight", ALTURA[variant])}
       data-logo-variant={variant}
     />
   );

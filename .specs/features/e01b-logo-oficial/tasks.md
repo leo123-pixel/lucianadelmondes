@@ -125,9 +125,11 @@ Proof: run e2e | ✓ logo appears in the header the footer and the landing with 
 
 **C2** - Logo de 56 px de altura no cabeçalho e na landing a 1440 px (LG-01, AC 2)
 Proof: run e2e | ✓ logo is 56 px tall in the header and the landing from 1024 px
+Proof: run e2e | ✓ logo keeps 44 and 56 px in the header with the larger font
 
 **C3** - Logo de 44 px de altura no cabeçalho e na landing a 390 px (LG-01, AC 3)
 Proof: run e2e | ✓ logo is 44 px tall in the header and the landing below 1024 px
+Proof: run e2e | ✓ logo keeps 44 and 56 px in the header with the larger font
 
 **C4** - Logo de 72 px de altura no rodapé (LG-01, AC 4)
 Proof: run unit | ✓ footer shows the footer variant of the logo
@@ -142,6 +144,11 @@ Proof: run e2e | ✓ logo links home with a 44 px target in the header and the f
 
 **C7** - Na landing, a logo sem link (LG-01, AC 7)
 Proof: run unit | ✓ logo shows no link on landings
+Proof: run unit | ✓ landing shell shows the logo without a link the phone and no menu
+Proof: run e2e | ✓ logo shows no link in the landing header
+
+**C8** - Se a imagem não carregar, o texto alternativo "Plenitude Centro Auditivo" cabe na caixa da logo no cabeçalho e no rodapé (LG-01, Edge Cases)
+Proof: run e2e | ✓ logo fits the alt text in its box when the image does not load
 
 ---
 

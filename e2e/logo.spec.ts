@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 
 /** LG-01 (AD-038, AD-039): a logo oficial no cabeçalho, no rodapé e no topo das landings. */
 const PAGINAS = ["/", "/blog"];
@@ -10,12 +11,22 @@ const cabecalho = (page: Page) => page.locator("header[data-cabecalho-site] [dat
 const rodape = (page: Page) => page.getByRole("contentinfo").locator("[data-logo]");
 const topoLanding = (page: Page) => page.locator("header [data-logo]").first();
 
-/** A imagem carregada (não só o texto alternativo) e a caixa dela na página. */
+/**
+ * A caixa da imagem carregada (não só o texto alternativo). O rodapé chega primeiro como
+ * fallback do Suspense e é trocado pelo do banco: espera a página parar de carregar e mede
+ * de novo se a imagem sair do DOM no meio (achado F1 do Verifier).
+ */
 async function caixa(logo: Locator) {
-  const img = logo.getByRole("img", { name: ALT });
-  await expect(img).toBeVisible();
-  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(946);
-  return (await img.boundingBox())!;
+  await logo.page().waitForLoadState("networkidle");
+  let medida: { x: number; y: number; width: number; height: number } | null = null;
+  await expect(async () => {
+    await logo.scrollIntoViewIfNeeded();
+    const img = logo.getByRole("img", { name: ALT });
+    expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(946);
+    medida = await img.boundingBox();
+    expect(medida).not.toBeNull();
+  }).toPass({ timeout: 10_000 });
+  return medida!;
 }
 
 test.describe("logo", () => {
@@ -107,5 +118,75 @@ test.describe("logo", () => {
     // Na landing, a logo não é link (PG-11 AC 3).
     await page.goto(LANDING);
     await expect(topoLanding(page).locator("xpath=ancestor-or-self::a")).toHaveCount(0);
+  });
+
+  test("shows no link in the landing header", async ({ page }) => {
+    for (const largura of [390, 1440]) {
+      await page.setViewportSize({ width: largura, height: 900 });
+      await page.goto(LANDING);
+      const logo = topoLanding(page);
+      await expect(logo.getByRole("img", { name: ALT }), `${largura}`).toBeVisible();
+      await expect(logo.locator("xpath=ancestor-or-self::a"), `${largura}`).toHaveCount(0);
+      await expect(
+        page
+          .locator("header")
+          .first()
+          .getByRole("link", { name: /Plenitude/ }),
+      ).toHaveCount(0);
+    }
+  });
+
+  test("keeps 44 and 56 px in the header with the larger font", async ({ page }) => {
+    // O A+ aumenta o texto, não a logo (achado F3 do Verifier).
+    await page.addInitScript((key) => localStorage.setItem(key, "lg"), FONT_SCALE_KEY);
+    for (const [largura, altura] of [
+      [390, 44],
+      [1440, 56],
+    ]) {
+      await page.setViewportSize({ width: largura, height: 900 });
+      for (const path of [...PAGINAS, LANDING]) {
+        await page.goto(path);
+        await expect(page.locator("html")).toHaveAttribute("data-font-scale", "lg");
+        const logo = path === LANDING ? topoLanding(page) : cabecalho(page);
+        expect((await caixa(logo)).height, `${path} ${largura}`).toBeCloseTo(altura, 0);
+      }
+      await page.goto("/");
+      expect((await caixa(rodape(page))).height, `rodapé ${largura}`).toBeCloseTo(72, 0);
+    }
+  });
+
+  test("fits the alt text in its box when the image does not load", async ({ page }) => {
+    await page.route("**/brand/logo-plenitude.png", (rota) => rota.abort());
+    for (const largura of [390, 1440]) {
+      await page.setViewportSize({ width: largura, height: 900 });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      for (const logo of [cabecalho(page), rodape(page)]) {
+        const img = logo.getByRole("img", { name: ALT });
+        await img.scrollIntoViewIfNeeded();
+        // O texto alternativo, quebrado em linhas na largura da caixa, cabe na altura dela.
+        const cabe = await img.evaluate((el: HTMLImageElement) => {
+          const estilo = getComputedStyle(el);
+          const ctx = document.createElement("canvas").getContext("2d")!;
+          ctx.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+          const largura = el.getBoundingClientRect().width;
+          const altura = el.getBoundingClientRect().height;
+          const linhas: string[] = [];
+          for (const palavra of el.alt.split(" ")) {
+            const ultima = linhas.at(-1);
+            if (ultima && ctx.measureText(`${ultima} ${palavra}`).width <= largura) {
+              linhas[linhas.length - 1] = `${ultima} ${palavra}`;
+            } else linhas.push(palavra);
+          }
+          const maisLarga = Math.max(...linhas.map((l) => ctx.measureText(l).width));
+          return {
+            quebrado: el.naturalWidth === 0,
+            larguraOk: maisLarga <= largura,
+            alturaOk: linhas.length * parseFloat(estilo.lineHeight) <= altura,
+          };
+        });
+        expect(cabe, `${largura}`).toEqual({ quebrado: true, larguraOk: true, alturaOk: true });
+      }
+    }
   });
 });
