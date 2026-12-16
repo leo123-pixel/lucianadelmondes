@@ -187,9 +187,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C20, C21, C22 e C39 (unit) em `src/lib/consent/consentimento.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C20, C21, C22 e C39 (unit) em `src/lib/consent/consentimento.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
