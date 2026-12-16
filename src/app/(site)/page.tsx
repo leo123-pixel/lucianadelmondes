@@ -9,6 +9,15 @@ import { HomeHero } from "@/components/home/hero";
 import { HomeModelos } from "@/components/home/modelos";
 import { HomeQueixas } from "@/components/home/queixas";
 import { HomeServicos } from "@/components/home/servicos";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/",
+  titulo: "Clínica de audiologia em Campo Grande | Plenitude Centro Auditivo",
+  descricao:
+    "Avaliação auditiva, adaptação de aparelhos auditivos Beltone e acompanhamento com a fonoaudióloga Luciana Delmondes, no Jardim dos Estados, em Campo Grande (MS).",
+});
 
 /** Home (PG-02), na ordem da captura home-desktop. */
 export default function Home() {

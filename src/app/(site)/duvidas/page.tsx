@@ -7,6 +7,15 @@ import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { FAQ, type FaqTema } from "@/content/faq";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/duvidas",
+  titulo: "Dúvidas sobre audição e aparelhos auditivos | Plenitude Centro Auditivo",
+  descricao:
+    "Respostas sobre perda auditiva, avaliação auditiva e aparelhos auditivos, da Plenitude Centro Auditivo, em Campo Grande (MS).",
+});
 
 const GRUPOS: Array<{ tema: FaqTema; titulo: string }> = [
   { tema: "queixa", titulo: "Sinais e primeiros passos" },

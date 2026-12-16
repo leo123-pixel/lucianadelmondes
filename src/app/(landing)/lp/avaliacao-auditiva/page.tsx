@@ -12,6 +12,15 @@ import { getFreeTimes } from "@/lib/booking/free-times";
 import { serviceAgendaReader } from "@/lib/booking/repository";
 import { UTM_KEYS } from "@/lib/leads/form";
 import { getPublicSettings } from "@/lib/settings";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/lp/avaliacao-auditiva",
+  indexar: false,
+  titulo: "Agende sua avaliação auditiva | Plenitude Centro Auditivo",
+  descricao: "Avaliação auditiva com a fonoaudióloga Luciana Delmondes, em Campo Grande (MS).",
+});
 
 export const instant = false;
 

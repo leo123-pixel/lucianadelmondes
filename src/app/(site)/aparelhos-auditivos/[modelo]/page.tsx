@@ -19,6 +19,7 @@ import { type CatalogModel, listActiveModels } from "@/lib/catalog/models";
 import { otherModels } from "@/lib/catalog/selection";
 import { UTM_KEYS } from "@/lib/leads/form";
 import { getPublicSettings } from "@/lib/settings";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 // A página lê o banco na requisição e devolve tudo no HTML: o formulário funciona sem
 // JavaScript (AP-04, AC 10) e o 404 sai com o status certo (AP-03, AC 2).
@@ -42,12 +43,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const modelos = await catalogo();
   const modelo = modelos?.find((m) => m.slug === slug);
   if (!modelo) return { title: "Aparelhos auditivos Beltone | Plenitude Centro Auditivo" };
-  return {
-    title: modelo.seoTitle ?? `${modelo.name} em Campo Grande | Plenitude Centro Auditivo`,
-    description:
+  return metadadosDaPagina({
+    caminho: `/aparelhos-auditivos/${modelo.slug}`,
+    titulo: modelo.seoTitle ?? `${modelo.name} em Campo Grande | Plenitude Centro Auditivo`,
+    descricao:
       modelo.seoDescription ??
       `${modelo.summary} Conheça o ${modelo.name} na Plenitude Centro Auditivo, representante oficial Beltone.`,
-  };
+  });
 }
 
 /** Apps compatíveis com o modelo (`model_apps`), para a linha "Apps" da ficha. */

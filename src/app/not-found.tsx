@@ -10,6 +10,8 @@ import { LINK_INVALIDO_HEADER } from "@/lib/booking/link-exists";
 
 export const metadata: Metadata = {
   title: "Página não encontrada · Plenitude Centro Auditivo",
+  // A página de não encontrado nunca se indexa (SE-02, AC 5).
+  robots: { index: false, follow: false },
 };
 
 /** O 404 do site, ou o do link de reagendar e cancelar quando o `proxy.ts` o marcou. */

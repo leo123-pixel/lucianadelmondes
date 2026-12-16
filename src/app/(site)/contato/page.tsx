@@ -9,6 +9,15 @@ import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import type { PublicSettings } from "@/content/site";
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/content/whatsapp";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/contato",
+  titulo: "Contato | Plenitude Centro Auditivo",
+  descricao:
+    "Rua da Paz, 468, Jardim dos Estados, Campo Grande (MS). Telefones, WhatsApp e e-mail da Plenitude Centro Auditivo.",
+});
 
 const linkClass =
   "inline-flex min-h-11 items-center text-body underline decoration-(--color-accent-text)/50 underline-offset-4 transition-colors hover:text-accent";

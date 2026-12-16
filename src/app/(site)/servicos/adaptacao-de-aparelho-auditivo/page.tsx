@@ -6,6 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { AVISO_INDICACAO } from "@/content/avisos";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/servicos/adaptacao-de-aparelho-auditivo",
+  titulo: "Adaptação de aparelho auditivo | Plenitude Centro Auditivo",
+  descricao:
+    "Seleção a partir da avaliação, teste na clínica e adaptação de aparelhos auditivos Beltone, com retornos de acompanhamento em Campo Grande (MS).",
+});
 
 /** As quatro etapas da adaptação, nesta ordem (PG-05 AC1). */
 const ETAPAS: Passo[] = [

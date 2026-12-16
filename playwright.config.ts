@@ -34,6 +34,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
     // A página /design-system é lida no build: a flag precisa estar ligada para o build do e2e.
-    env: { ENABLE_DESIGN_SYSTEM: "1" },
+    // `VERCEL_ENV=production`: o e2e vê o site como em produção, com robots e indexação (E13).
+    env: { ENABLE_DESIGN_SYSTEM: "1", VERCEL_ENV: "production" },
   },
 });

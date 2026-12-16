@@ -8,6 +8,15 @@ import { Card } from "@/components/ui/card";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { FAQ_AVALIACAO } from "@/content/faq";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/servicos/avaliacao-auditiva",
+  titulo: "Avaliação auditiva em Campo Grande | Plenitude Centro Auditivo",
+  descricao:
+    "Audiometria tonal, logoaudiometria e imitanciometria com a fonoaudióloga Luciana Delmondes, no Jardim dos Estados, em Campo Grande (MS).",
+});
 
 const QUEM = [
   "Escuta, mas não entende as palavras",

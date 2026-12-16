@@ -6,6 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { whatsappMessageFor } from "@/content/whatsapp";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/servicos/manutencao-e-acompanhamento",
+  titulo: "Manutenção e acompanhamento | Plenitude Centro Auditivo",
+  descricao:
+    "Limpeza, ajustes e retornos para conferir a audição e o funcionamento do aparelho auditivo ao longo do tempo, em Campo Grande (MS).",
+});
 
 const PATH = "/servicos/manutencao-e-acompanhamento";
 

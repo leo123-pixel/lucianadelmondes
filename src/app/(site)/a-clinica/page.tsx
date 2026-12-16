@@ -7,6 +7,15 @@ import { Card } from "@/components/ui/card";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import type { PublicSettings } from "@/content/site";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/a-clinica",
+  titulo: "A clínica | Plenitude Centro Auditivo",
+  descricao:
+    "Conheça a Plenitude Centro Auditivo e a fonoaudióloga Luciana Delmondes, fundadora da clínica, em Campo Grande (MS). Representante oficial Beltone.",
+});
 
 /** Endereço e fixo de "Onde estamos". */
 function OndeEstamos({ settings }: { settings: PublicSettings }) {

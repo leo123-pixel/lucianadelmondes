@@ -6,6 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/servicos",
+  titulo: "Serviços | Plenitude Centro Auditivo",
+  descricao:
+    "Avaliação auditiva, adaptação de aparelho auditivo, manutenção e acompanhamento e tampões personalizados em Campo Grande (MS).",
+});
 
 /** Índice de serviços (PG-08): os quatro, com a avaliação em destaque. */
 export default function Servicos() {

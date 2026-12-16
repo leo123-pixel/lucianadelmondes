@@ -17,6 +17,7 @@ import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
 import { getPublicEnv } from "@/env";
 import { type Artigo, buscarArtigo } from "@/lib/blog/artigo";
 import { blogPosting, jsonLd } from "@/lib/blog/schema";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 // O artigo é lido na requisição: o agendado aparece na hora marcada, sem revalidação.
 export const instant = false;
@@ -41,11 +42,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   }
   // A descrição segue a do schema: `seo_description`, o resumo ou o começo do texto.
   const { description } = blogPosting(artigo, siteUrl()) as { description: string };
-  return {
-    title: artigo.seoTitle ?? `${artigo.titulo} | Plenitude Centro Auditivo`,
-    description,
-    alternates: { canonical: `${siteUrl()}/blog/${artigo.slug}` },
-  };
+  // Artigo com capa compartilha a capa; sem capa, a imagem padrão (SE-01, AC 5).
+  return metadadosDaPagina({
+    caminho: `/blog/${artigo.slug}`,
+    titulo: artigo.seoTitle ?? `${artigo.titulo} | Plenitude Centro Auditivo`,
+    descricao: description,
+    ...(artigo.capa
+      ? { imagem: { url: artigo.capa.src, alt: artigo.capa.alt ?? artigo.titulo } }
+      : {}),
+  });
 }
 
 /** Banco fora do ar (BP-04, AC 14): a mensagem, a listagem e o WhatsApp. */

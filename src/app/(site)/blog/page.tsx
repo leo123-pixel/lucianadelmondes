@@ -10,14 +10,18 @@ import { PaginacaoBlog } from "@/components/blog/paginacao-blog";
 import { Section } from "@/components/ui/section";
 import { listarBlog } from "@/lib/blog/listar";
 import { lerParametros } from "@/lib/blog/params";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 // A listagem lê o banco na requisição e sai inteira no HTML: chips, busca e páginas
 // funcionam sem JavaScript (BP-02 AC 16, BP-03 AC 10) e o 404 sai com o status certo.
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Blog | Plenitude Centro Auditivo",
-};
+export const metadata: Metadata = metadadosDaPagina({
+  caminho: "/blog",
+  titulo: "Blog | Plenitude Centro Auditivo",
+  descricao:
+    "Artigos sobre audição, perda auditiva, zumbido e aparelhos auditivos, da Plenitude Centro Auditivo, em Campo Grande (MS).",
+});
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

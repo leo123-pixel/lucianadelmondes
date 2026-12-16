@@ -6,6 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { whatsappMessageFor } from "@/content/whatsapp";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/servicos/tampoes-personalizados",
+  titulo: "Tampões personalizados | Plenitude Centro Auditivo",
+  descricao:
+    "Tampões e protetores moldados ao seu ouvido para natação, proteção da água, ruído no trabalho e pré-molde para ponto musical, em Campo Grande (MS).",
+});
 
 const PATH = "/servicos/tampoes-personalizados";
 

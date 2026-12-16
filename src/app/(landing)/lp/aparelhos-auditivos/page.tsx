@@ -11,15 +11,18 @@ import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
 import { type CatalogModel, listActiveModels } from "@/lib/catalog/models";
 import { landingModels } from "@/lib/catalog/selection";
 import { UTM_KEYS } from "@/lib/leads/form";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 // Lê o banco na requisição e devolve tudo no HTML: o formulário funciona sem JavaScript.
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Aparelhos auditivos Beltone em Campo Grande | Plenitude Centro Auditivo",
-  description:
+export const metadata: Metadata = metadadosDaPagina({
+  caminho: "/lp/aparelhos-auditivos",
+  indexar: false,
+  titulo: "Aparelhos auditivos Beltone em Campo Grande | Plenitude Centro Auditivo",
+  descricao:
     "Representante oficial Beltone em Campo Grande (MS). Conheça os aparelhos e deixe seu contato: a indicação depende da avaliação auditiva.",
-};
+});
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

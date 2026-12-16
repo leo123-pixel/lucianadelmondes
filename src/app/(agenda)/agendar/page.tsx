@@ -8,14 +8,16 @@ import { AGENDA_UNAVAILABLE_MESSAGE } from "@/lib/booking/free-times";
 import { listOnlineTypes, type OnlineType } from "@/lib/booking/repository";
 import { UTM_KEYS } from "@/lib/leads/form";
 import { getPublicSettings } from "@/lib/settings";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Agendamento online | Plenitude Centro Auditivo",
-  description:
+export const metadata: Metadata = metadadosDaPagina({
+  caminho: "/agendar",
+  titulo: "Agendamento online | Plenitude Centro Auditivo",
+  descricao:
     "Agende sua avaliação auditiva ou retorno na Plenitude Centro Auditivo, em Campo Grande (MS), e receba a confirmação por e-mail.",
-};
+});
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

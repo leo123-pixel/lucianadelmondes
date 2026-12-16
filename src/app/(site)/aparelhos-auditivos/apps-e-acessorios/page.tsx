@@ -9,15 +9,17 @@ import { FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { GradeModelos } from "@/components/vitrine/grade-modelos";
 import { type AppWithModels, listActiveAppsWithModels } from "@/lib/catalog/apps";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 // Lê o banco na requisição e devolve a lista no HTML.
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Apps e acessórios Beltone | Plenitude Centro Auditivo",
-  description:
+export const metadata: Metadata = metadadosDaPagina({
+  caminho: "/aparelhos-auditivos/apps-e-acessorios",
+  titulo: "Apps e acessórios Beltone | Plenitude Centro Auditivo",
+  descricao:
     "Os apps e acessórios Beltone que conectam o aparelho auditivo ao celular e à TV, e os modelos compatíveis com cada um.",
-};
+});
 
 const TIPO: Record<AppWithModels["kind"], string> = { app: "App", accessory: "Acessório" };
 const SEM_MODELOS = "[Modelos compatíveis conforme ficha Beltone]";

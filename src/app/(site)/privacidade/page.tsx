@@ -5,6 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { PRIVACIDADE_ATUALIZADA_EM as ATUALIZADA_EM } from "@/content/privacidade";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
+
+// Título e descrição da tabela do E13 (SE-01).
+export const metadata = metadadosDaPagina({
+  caminho: "/privacidade",
+  titulo: "Política de privacidade | Plenitude Centro Auditivo",
+  descricao: "Como a Plenitude Centro Auditivo trata os seus dados pessoais e os cookies do site.",
+});
 
 function Bloco({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) {
   return (
