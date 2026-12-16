@@ -314,6 +314,14 @@
 - **Date**: 2026-12-16
 - **Status**: active
 
+### AD-040 · active
+- **Decision**: O E13 segue 7 regras. (1) GA4, Meta Pixel e Google Ads ligados direto no site, sem Google Tag Manager, com os códigos das contas em variáveis de ambiente; sem código, nada carrega. (2) Aviso de cookies no rodapé da tela com "Aceitar todos", "Só os necessários" e "Escolher" (as categorias Estatística e Marketing da política), de mesmo destaque; nenhum script de medição antes do aceite; a escolha vale 12 meses; link "Preferências de cookies" no rodapé para mudar. (3) Conversões do PRD (WhatsApp, ligação, agendamento concluído, pedido de informação de aparelho, formulário) com página, UTMs e modelo de interesse quando houver. (4) Dados estruturados: MedicalBusiness com nome, endereço da Rua da Paz, telefones e site na home e em `/a-clinica`; Person da Luciana como fundadora em `/a-clinica`; FAQPage em `/duvidas`; horário e coordenadas ficam de fora até a clínica informar. (5) Sitemap com as páginas públicas, os modelos ativos e os artigos publicados; noindex nas landings de anúncio, no link de agendamento, no design system e nas rotas de API; fora da produção, o site inteiro com noindex. (6) Título e descrição únicos por página, listados na spec para aprovação, com revisão final do Leonardo. (7) Imagem de compartilhamento padrão de 1200 × 630 com a logo sobre o grafite e "Ouça a vida em plenitude."; artigos usam a capa quando têm; ícone da aba com a orelha recortada da logo oficial, sem mudar o desenho.
+- **Reason**: Pergunta: "Aceita as 7 recomendações do E13?" Resposta do usuário em 2026-12-16: "Aceitar as 7".
+- **Trade-off**: Sem as contas da clínica (GA4, Meta, Google Ads), a medição fica pronta mas desligada. O schema sai sem horário e sem coordenadas até a clínica informar.
+- **Scope**: e13-seo-analytics-lgpd.
+- **Date**: 2026-12-16
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e01b-logo-oficial` fechado em 2026-12-16 (3 tarefas; Verifier FAIL com 4 achados; F1 a F3 fechados em e2951d7; F4, o texto alternativo transparente do next/image, consertado em 96038da depois da rodada 2, sem terceira rodada: pergunta "Fecho a troca da logo e sigo para o E13?", resposta do usuário em 2026-12-16: "Fechar e seguir"; 18 provas verdes em 96038da); `e11-blog-publico` fechado em 2026-12-16 (32 tarefas; Verifier FAIL com 5 achados menores e 1 linha de telas, todos fechados em 82417aa; telas rodada 2 matches); `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
