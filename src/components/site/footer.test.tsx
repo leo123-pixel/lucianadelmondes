@@ -8,6 +8,17 @@ function identification() {
 }
 
 describe("footer", () => {
+  it("shows the footer variant of the logo", () => {
+    render(<Footer settings={SITE} />);
+    const footer = screen.getByRole("contentinfo");
+    const logo = within(footer).getByRole("img", { name: "Plenitude Centro Auditivo" });
+    expect(logo).toHaveAttribute("data-logo-variant", "rodape");
+    expect(logo).toHaveClass("h-[72px]");
+    expect(
+      within(footer).getByRole("link", { name: "Plenitude Centro Auditivo, início" }),
+    ).toHaveAttribute("href", "/");
+  });
+
   it("shows the CFFa identification line", () => {
     render(<Footer settings={SITE} />);
     expect(identification()).toBe(

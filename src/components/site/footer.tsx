@@ -47,8 +47,8 @@ export function Footer({ settings }: { settings: PublicSettings }) {
     >
       <div className="mx-auto flex max-w-site flex-col gap-6 md:gap-14">
         <div className="grid gap-9 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-12">
-          <div className="flex flex-col gap-5" data-footer-brand="">
-            <Logo />
+          <div className="flex flex-col items-start gap-5" data-footer-brand="">
+            <Logo variant="rodape" />
             <p className="text-[1.1875rem] leading-[1.55] text-cinza-nevoa">
               Ouvir bem é voltar ao que importa.
             </p>
