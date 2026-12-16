@@ -99,6 +99,12 @@ const absoluto = (url: string) => new URL(url).href;
 const meta = (page: Page, seletor: string) =>
   page.locator(`meta[${seletor}]`).first().getAttribute("content");
 
+/** Largura e altura de um PNG, lidas do cabeçalho IHDR. */
+function tamanhoDoPng(corpo: Buffer) {
+  expect(corpo.subarray(1, 4).toString("latin1")).toBe("PNG");
+  return { largura: corpo.readUInt32BE(16), altura: corpo.readUInt32BE(20) };
+}
+
 async function abrir(page: Page, caminho: string) {
   const resposta = await page.goto(caminho);
   expect(resposta?.status(), caminho).toBe(200);
@@ -224,5 +230,39 @@ test.describe("seo", () => {
       expect(robots.length, caminho).toBeGreaterThan(0);
       for (const r of robots) expect(r, caminho).toContain("noindex");
     }
+  });
+
+  test("the default share image is a 1200 by 630 png", async ({ page, request }) => {
+    await abrir(page, "/a-clinica");
+    const imagem = new URL((await meta(page, 'property="og:image"'))!);
+    expect(imagem.origin).toBe(new URL(origem()).origin);
+    expect(imagem.pathname).toBe("/og/plenitude.png");
+    expect(await meta(page, 'property="og:image:width"')).toBe("1200");
+    expect(await meta(page, 'property="og:image:height"')).toBe("630");
+    const resposta = await request.get(imagem.pathname);
+    expect(resposta.status()).toBe(200);
+    expect(resposta.headers()["content-type"]).toBe("image/png");
+    expect(tamanhoDoPng(await resposta.body())).toEqual({ largura: 1200, altura: 630 });
+  });
+
+  test("the tab icon is 32 px and the apple icon is 180 px", async ({ page, request }) => {
+    await abrir(page, "/");
+    for (const [rel, lado] of [
+      ["icon", 32],
+      ["apple-touch-icon", 180],
+    ] as const) {
+      const links = page.locator(`link[rel="${rel}"]`);
+      await expect(links, rel).toHaveCount(1);
+      await expect(links).toHaveAttribute("type", "image/png");
+      await expect(links).toHaveAttribute("sizes", `${lado}x${lado}`);
+      const resposta = await request.get((await links.getAttribute("href"))!);
+      expect(resposta.status(), rel).toBe(200);
+      const corpo = await resposta.body();
+      expect(tamanhoDoPng(corpo), rel).toEqual({ largura: lado, altura: lado });
+      // Fundo transparente: PNG com canal alfa (tipo de cor 6).
+      expect(corpo.readUInt8(25), rel).toBe(6);
+    }
+    // Sem o favicon.ico padrão do Next.
+    expect((await request.get("/favicon.ico")).status()).toBe(404);
   });
 });
