@@ -1,9 +1,9 @@
 # e11-blog-publico proofs
 
-**HEAD**: 7a46085
+**HEAD**: e972bf0
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 87 pass, 1 fail
+**Result**: 88 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -51,7 +51,7 @@
 | C28 | `run db / ok list_published_posts uses only the first 100 characters` | pass |
 | C29 | `run e2e / ✓ blog dados never shows a draft a scheduled or a future post in the list or the search` | pass |
 | C30 | `run e2e / ✓ blog chips pages and search work without javascript` | pass |
-| C31 | `browser captures/artigo.running.png` | **diverges** (screens.md) |
+| C31 | `browser captures/artigo.running.png` | pass |
 | C31 | `run e2e / ✓ artigo shows the header the text the call and the sources of the capture` | pass |
 | C32 | `run unit / ✓ blog artigo returns null for a post not published or with a future date` | pass |
 | C32 | `run e2e / ✓ artigo answers 404 for a draft a scheduled a future and an unknown slug` | pass |
@@ -141,19 +141,19 @@ proxy: não deu para conferir o link Error: fora do ar
 `Run e2e` - exit 0
 
 ```
-  ✓  168 [chromium] › e2e/servicos.spec.ts:113:7 › manutencao › manutencao ends with the cta and whatsapp (353ms)
-  ✓  170 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (381ms)
-  ✓  171 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (413ms)
-  ✓  172 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (334ms)
-  ✓  173 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (591ms)
-  ✓  174 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (430ms)
-  ✓  176 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (588ms)
-  ✓  177 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (381ms)
-  ✓  175 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (1.1s)
-  ✓  179 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (629ms)
-  ✓  180 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (407ms)
-  ✓  178 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.4s)
-  ✓  181 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (540ms)
+  ✓  170 [chromium] › e2e/servicos.spec.ts:139:7 › tampoes › tampoes ends with whatsapp naming custom earplugs and the cta (338ms)
+  ✓  169 [chromium] › e2e/servicos.spec.ts:130:7 › tampoes › tampoes shows the four uses (367ms)
+  ✓  172 [chromium] › e2e/smoke.spec.ts:4:7 › smoke › home answers 200 on the production build (393ms)
+  ✓  171 [chromium] › e2e/servicos.spec.ts:152:7 › servicos › servicos lists the four services with avaliacao featured (444ms)
+  ✓  174 [chromium] › e2e/vitrine.spec.ts:124:7 › vitrine › vitrine ends with the scheduling button (380ms)
+  ✓  173 [chromium] › e2e/vitrine.spec.ts:67:7 › vitrine › vitrine shows one card per active model linking to its page (664ms)
+  ✓  175 [chromium] › e2e/vitrine.spec.ts:133:7 › vitrine › vitrine hero keeps the beltone seal on the button line (612ms)
+  ✓  177 [chromium] › e2e/vitrine.spec.ts:151:7 › vitrine › vitrine apps section links to apps e acessorios (430ms)
+  ✓  176 [chromium] › e2e/vitrine.spec.ts:84:7 › vitrine › vitrine each chip filters the grid and marks itself current (1.3s)
+  ✓  179 [chromium] › e2e/vitrine.spec.ts:104:7 › vitrine › vitrine todos shows every active model (738ms)
+  ✓  178 [chromium] › e2e/vitrine.spec.ts:163:9 › vitrine › without javascript › vitrine filters work without javascript (1.5s)
+  ✓  180 [chromium] › e2e/vitrine.spec.ts:113:7 › vitrine › vitrine shows the indication notice under the grid (477ms)
+  ✓  181 [settings] › e2e/settings.spec.ts:6:7 › settings › footer shows the clinic data read from public_settings (395ms)
 
-  181 passed (2.4m)
+  181 passed (2.5m)
 ```
