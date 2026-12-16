@@ -41,6 +41,10 @@ export function Logo({ className, link = true, variant = "cabecalho" }: LogoProp
       // Fonte pequena para o texto alternativo caber na caixa se a imagem não carregar.
       className={cx("w-auto max-w-none text-[11px] leading-tight", ALTURA[variant])}
       data-logo-variant={variant}
+      // O next/image deixa o texto alternativo transparente até o onError dele rodar, o que
+      // não acontece se a imagem falha antes da hidratação (achado F4 do Verifier): a cor
+      // própria vence e o texto aparece.
+      style={{ color: "var(--color-muted)" }}
     />
   );
 

@@ -183,11 +183,18 @@ test.describe("logo", () => {
           const maisLarga = Math.max(...linhas.map((l) => ctx.measureText(l).width));
           return {
             quebrado: el.naturalWidth === 0,
+            // O texto precisa aparecer, não só caber: nada de cor transparente.
+            visivel: !["transparent", "rgba(0, 0, 0, 0)"].includes(estilo.color),
             larguraOk: maisLarga <= largura,
             alturaOk: linhas.length * parseFloat(estilo.lineHeight) <= altura,
           };
         });
-        expect(cabe, `${largura}`).toEqual({ quebrado: true, larguraOk: true, alturaOk: true });
+        expect(cabe, `${largura}`).toEqual({
+          quebrado: true,
+          visivel: true,
+          larguraOk: true,
+          alturaOk: true,
+        });
       }
     }
   });
