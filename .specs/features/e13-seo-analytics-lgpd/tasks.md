@@ -227,9 +227,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C18, C19, C20, C21, C22, C23, C24 e C25 (e2e) em `e2e/cookies.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C18, C19, C20, C21, C22, C23, C24 e C25 (e2e) em `e2e/cookies.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

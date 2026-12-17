@@ -22,9 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <FontSizeScript />
       </head>
       <body>
-        {children}
-        {/* Site, landings e agenda (CK-01): o aviso só aparece sem uma escolha guardada. */}
+        {/* Site, landings e agenda (CK-01): o aviso só aparece sem uma escolha guardada. Vem
+            antes do conteúdo para ser o primeiro alcançado pelo teclado e pelo leitor de tela. */}
         <AvisoCookies />
+        {children}
       </body>
     </html>
   );

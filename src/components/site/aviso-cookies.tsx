@@ -88,6 +88,8 @@ export function AvisoCookies() {
       guardada ? { estatistica: guardada.estatistica, marketing: guardada.marketing } : SEM_ESCOLHA,
     );
     setVista("escolher");
+    // O botão "Escolher" some: o foco segue para a primeira caixa.
+    setReaberto((n) => n + 1);
   }
 
   return (
@@ -97,9 +99,12 @@ export function AvisoCookies() {
       aria-describedby={tituloId}
       data-surface="dark"
       data-aviso-cookies=""
-      className="fixed inset-x-3 bottom-[5.75rem] z-40 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-card border border-ouro/35 bg-(--color-surface-raised) p-5 shadow-raised md:right-[7.5rem] md:bottom-7 md:left-7 md:max-w-[56rem] md:p-7"
+      className="fixed inset-x-3 bottom-[5.75rem] z-40 max-h-[60dvh] overflow-y-auto rounded-card border border-ouro/35 bg-(--color-surface-raised) p-5 shadow-raised md:right-[7.5rem] md:bottom-7 md:left-7 md:max-h-[calc(100dvh-4rem)] md:max-w-[56rem] md:p-7"
     >
-      <p id={tituloId} className="m-0 text-body-sm text-(--color-text)">
+      <p
+        id={tituloId}
+        className="m-0 text-[1.125rem] leading-normal text-(--color-text) md:text-body-sm"
+      >
         Usamos cookies necessários para o site funcionar. Com o seu aceite, usamos também cookies de
         estatística e de marketing, para entender as visitas e medir os anúncios. Saiba mais na{" "}
         <Link
@@ -176,7 +181,7 @@ function Categoria({
   inputRef?: Ref<HTMLInputElement>;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-start gap-3 text-body-sm text-(--color-text)">
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 text-[1.125rem] leading-normal text-(--color-text) md:text-body-sm">
       <input
         ref={inputRef}
         type="checkbox"
