@@ -187,6 +187,7 @@ O site está pronto para ser encontrado e medido, mas ainda não diz isso ao Goo
 - IF o navegador bloqueia o armazenamento local THEN o system SHALL mostrar o aviso a cada página e não carregar nenhuma ferramenta.
 - IF um bloqueador de anúncios impede o carregamento de um script THEN o system SHALL seguir funcionando, sem erro na página.
 - WHEN o banco está fora do ar THEN o system SHALL servir o sitemap só com as páginas fixas.
+- WHEN a página é `/agendamento/*` THEN o system SHALL não carregar nenhuma ferramenta nem mandar nenhum evento, porque o endereço leva o token pessoal do agendamento (acrescentado em 2026-12-17, do achado F2 do Verifier).
 
 ---
 

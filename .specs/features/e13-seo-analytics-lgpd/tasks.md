@@ -477,10 +477,14 @@ Proof: run e2e | ✓ medicao a blocked tool script leaves the page working
 **C41** - Banco fora do ar: o sitemap só com as páginas fixas (Edge Cases)
 Proof: run unit | ✓ sitemap lists only the fixed pages when the database fails
 
+**C42** - Em `/agendamento/*`, nenhuma ferramenta carrega e nenhum pedido leva o token (Edge Cases)
+Proof: run unit | ✓ ferramentas loads no tool on a personal booking link
+Proof: run e2e | ✓ medicao a booking link loads no tool and no request carries its token
+
 ---
 
 ## Handoff
 
-**Dispatched:** 2026-12-16 - lote 1 (fases 1 e 2, T1 a T5) para um sub-agente de execução: returned (T1 a T5 em 91473cb..a570310; unit 492, e2e 205, db 139; pendente do usuário: recorte da orelha mostra o início do "P" e do "C"); 2026-12-16 - lote 2 (fases 3 e 4, T6 a T12) para um sub-agente de execução: returned (T6 a T12 em df7ac6b..e82828f; unit 522, e2e 224, db 139); ícone aceito pelo usuário (AD-041); 2026-12-17 - Verifier (sub-agente independente) sobre 92407cd, faixa 1eb53fb..HEAD, com `check_proofs.py` 79 pass em 92407cd; sem sub-agente de telas (nenhum critério cita captura)
-**Settled mid-build:** -
+**Dispatched:** 2026-12-16 - lote 1 (fases 1 e 2, T1 a T5) para um sub-agente de execução: returned (T1 a T5 em 91473cb..a570310; unit 492, e2e 205, db 139; pendente do usuário: recorte da orelha mostra o início do "P" e do "C"); 2026-12-16 - lote 2 (fases 3 e 4, T6 a T12) para um sub-agente de execução: returned (T6 a T12 em df7ac6b..e82828f; unit 522, e2e 224, db 139); ícone aceito pelo usuário (AD-041); 2026-12-17 - Verifier (sub-agente independente) sobre 92407cd, faixa 1eb53fb..HEAD, com `check_proofs.py` 79 pass em 92407cd; sem sub-agente de telas (nenhum critério cita captura); Verifier returned (FAIL: F1 a F3 Major, F4 a F7 Minor); 2026-12-17 - conserto de F1 a F7 numa só passada para um sub-agente de execução
+**Settled mid-build:** 2026-12-17 - do achado F2 do Verifier: nenhuma ferramenta em `/agendamento/*`, porque o endereço leva o token pessoal de reagendar e cancelar; novo caso de borda na spec e C42. Do ponto 4 do Verifier: o Meta recebe só o evento (`Contact`, `Schedule`, `Lead`, `FormSubmitted`), sem `tipo`, `model` nem UTMs, porque tipo de atendimento ligado ao cookie do Meta pode ser dado de saúde (CV-01 AC 8); o GA4 segue com todos os parâmetros. De F7: `model` é sempre o slug do modelo. Informado ao usuário.
 **Walked:** 2026-12-17, servidor de produção local com o ambiente do e2e (`VERCEL_ENV=production`, códigos de teste), pedidos ao Google, ao Meta e ao `wa.me` interceptados. `/` a 390 e a 1440 px num navegador limpo: o aviso aparece, nenhum pedido às ferramentas antes da escolha; "Escolher" mostra Estatística e Marketing desmarcadas e "Salvar escolha"; salvar sem marcar nada fecha o aviso e nenhum pedido sai. `/lp/avaliacao-auditiva`: "Preferências de cookies" no rodapé reabre em "Escolher". A 390 px, o botão flutuante do WhatsApp encobre o fim do link "Preferências de cookies" no rodapé da landing (passado ao Verifier). A 390 px o aviso ocupa cerca de 60% da tela, com a página rolando por trás.
