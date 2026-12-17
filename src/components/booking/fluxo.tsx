@@ -10,6 +10,7 @@ import {
   useTransition,
 } from "react";
 import { Button } from "@/components/ui/button";
+import { registrarAgendamento } from "@/lib/analytics/conversoes";
 import { submitBooking } from "@/lib/booking/actions";
 import type { BookingSource, BookingState, BookingSummary, Modality } from "@/lib/booking/book";
 import { BOOKING_FIELDS } from "@/lib/booking/fields";
@@ -153,6 +154,8 @@ export function Fluxo({
     startTransition(async () => {
       const estado: BookingState = await submitBooking({ status: "idle" }, formData);
       if (estado.status === "booked") {
+        // Conversão só no sucesso (CV-01, AC 3 e 7).
+        registrarAgendamento({ tipo: tipoSlug ?? "", model: modelo, utm });
         setErros({});
         setResumo(estado.summary);
         setPasso(5);

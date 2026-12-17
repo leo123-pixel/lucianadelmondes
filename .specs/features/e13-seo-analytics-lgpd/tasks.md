@@ -287,9 +287,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C33, C34 e C37 (unit) em `src/components/booking/fluxo.test.tsx`, `src/components/booking/cartao-landing.test.tsx` e `src/components/vitrine/lead-form.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C33, C34 e C37 (unit) em `src/components/booking/fluxo.test.tsx`, `src/components/booking/cartao-landing.test.tsx` e `src/components/vitrine/lead-form.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Full

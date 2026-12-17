@@ -2,6 +2,7 @@
 
 import { type FormEvent, useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
+import { modeloDoEndereco, registrarAgendamento } from "@/lib/analytics/conversoes";
 import { submitBooking } from "@/lib/booking/actions";
 import type { BookingState, BookingSummary } from "@/lib/booking/book";
 import { BOOKING_FIELDS, TIPO_LANDING } from "@/lib/booking/fields";
@@ -90,6 +91,8 @@ export function CartaoLanding({
     startTransition(async () => {
       const estado: BookingState = await submitBooking({ status: "idle" }, formData);
       if (estado.status === "booked") {
+        // Conversão só no sucesso (CV-01, AC 3 e 7).
+        registrarAgendamento({ tipo: TIPO_LANDING, model: modeloDoEndereco(), utm });
         setResumo(estado.summary);
       } else if (estado.status === "invalid") {
         setErros(estado.errors);

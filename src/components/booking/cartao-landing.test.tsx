@@ -218,3 +218,57 @@ describe("landing card e-mail", () => {
     expect(screen.queryByText(/Enviamos a confirmação/)).not.toBeInTheDocument();
   });
 });
+
+describe("cartao landing", () => {
+  const conversoes = () =>
+    (window.dataLayer ?? []).filter((x) => "event" in x && typeof x.event === "string");
+
+  beforeEach(() => {
+    delete window.dataLayer;
+    window.history.replaceState(
+      null,
+      "",
+      "/lp/avaliacao-auditiva?utm_source=google&utm_campaign=avaliacao",
+    );
+  });
+  afterEach(() => {
+    delete window.dataLayer;
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("a booking tracks booking_completed and form_submitted", async () => {
+    const user = userEvent.setup();
+    submitBooking
+      .mockResolvedValueOnce({ status: "error", message: "Não conseguimos concluir agora." })
+      .mockResolvedValueOnce({
+        status: "booked",
+        summary: {
+          modality: "presencial",
+          startsAt: "2031-01-14T14:00:00.000Z",
+          email: "maria@example.com",
+          emailSent: true,
+        },
+      });
+    montar();
+    await user.click(screen.getByRole("button", { name: "10:00" }));
+    await preencher(user);
+    // Um envio que falha não registra nada.
+    await user.click(screen.getByRole("button", { name: "Confirmar agendamento" }));
+    await screen.findByText("Não conseguimos concluir agora.");
+    expect(conversoes()).toEqual([]);
+
+    await user.click(screen.getByRole("button", { name: "Confirmar agendamento" }));
+    await screen.findByRole("heading", { level: 2, name: "Agendamento confirmado" });
+    const comum = {
+      path: "/lp/avaliacao-auditiva",
+      tipo: "avaliacao-auditiva",
+      utm_source: "google",
+      utm_campaign: "avaliacao",
+    };
+    expect(conversoes()).toEqual([
+      { event: "booking_completed", ...comum },
+      { event: "form_submitted", form: "agendamento", ...comum },
+    ]);
+    expect(JSON.stringify(conversoes())).not.toMatch(/Maria|67999991234|maria@example\.com/);
+  });
+});

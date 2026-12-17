@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LeadState } from "@/lib/leads/create-lead";
 import { LEAD_MESSAGES, validateLead } from "@/lib/leads/validate";
 import { LeadForm } from "./lead-form";
@@ -179,5 +179,94 @@ describe("lead form", () => {
     );
     expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Maria");
     expect(screen.getByRole("checkbox", { name: /política de privacidade/ })).toBeChecked();
+  });
+});
+
+describe("lead form", () => {
+  const conversoes = () =>
+    (window.dataLayer ?? []).filter((x) => "event" in x && typeof x.event === "string");
+
+  beforeEach(() => {
+    delete window.dataLayer;
+    window.history.replaceState(
+      null,
+      "",
+      "/aparelhos-auditivos?utm_source=meta&utm_campaign=aparelhos",
+    );
+  });
+  afterEach(() => {
+    delete window.dataLayer;
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("a lead tracks hearing_aid_lead and form_submitted with the path model and utms", async () => {
+    submitLead.mockResolvedValue({
+      status: "success",
+      message: "Recebemos seu contato. A Plenitude vai falar com você pelo WhatsApp.",
+    });
+    render(
+      <LeadForm
+        modelos={modelos}
+        source="vitrine"
+        pagePath="/aparelhos-auditivos"
+        utm={{ utm_source: "meta", utm_campaign: "aparelhos" }}
+      />,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Nome" }), {
+      target: { value: "Maria" },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: "WhatsApp" }), {
+      target: { value: "67999991234" },
+    });
+    // A pessoa escolhe o aparelho na lista.
+    fireEvent.change(screen.getByRole("combobox", { name: "Aparelho de interesse" }), {
+      target: { value: SERENE },
+    });
+    expect(conversoes()).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    await screen.findByRole("status");
+
+    const comum = {
+      path: "/aparelhos-auditivos",
+      model: "Beltone Serene",
+      utm_source: "meta",
+      utm_campaign: "aparelhos",
+    };
+    await waitFor(() =>
+      expect(conversoes()).toEqual([
+        { event: "hearing_aid_lead", ...comum },
+        { event: "form_submitted", form: "aparelho", ...comum },
+      ]),
+    );
+    expect(JSON.stringify(conversoes())).not.toMatch(/Maria|67999991234/);
+  });
+
+  it("a failed lead tracks nothing", async () => {
+    submitLead
+      .mockResolvedValueOnce({
+        status: "invalid",
+        errors: { consent: "Para enviar, aceite a política de privacidade." },
+        values: { name: "Maria", whatsapp: "67999991234", modelId: SERENE, consent: false },
+      })
+      .mockResolvedValueOnce({
+        status: "error",
+        message: "Não conseguimos enviar agora.",
+        values: { name: "Maria", whatsapp: "67999991234", modelId: SERENE, consent: true },
+      })
+      .mockResolvedValueOnce({
+        status: "rate_limited",
+        message: "Muitos envios.",
+        values: { name: "Maria", whatsapp: "67999991234", modelId: SERENE, consent: true },
+      });
+    render(<LeadForm modelos={modelos} source="vitrine" pagePath="/aparelhos-auditivos" />);
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    await waitFor(() => expect(submitLead).toHaveBeenCalledTimes(1));
+    await screen.findByRole("checkbox", { name: /política de privacidade/ });
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    expect(await screen.findByText("Não conseguimos enviar agora.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
+    expect(await screen.findByText("Muitos envios.")).toBeInTheDocument();
+    expect(submitLead).toHaveBeenCalledTimes(3);
+    expect(conversoes()).toEqual([]);
   });
 });

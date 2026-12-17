@@ -348,3 +348,80 @@ describe("booking flow e-mail", () => {
     expect(screen.queryByText(/Enviamos a confirmação/)).not.toBeInTheDocument();
   });
 });
+
+/** Os eventos de conversão registrados (o dataLayer guarda cada `track()`). */
+const conversoes = () =>
+  (window.dataLayer ?? []).filter((x) => "event" in x && typeof x.event === "string");
+
+const AGENDADO = {
+  status: "booked",
+  summary: {
+    modality: "presencial",
+    startsAt: "2031-01-14T13:00:00.000Z",
+    email: "maria@example.com",
+    emailSent: true,
+  },
+};
+
+describe("fluxo", () => {
+  beforeEach(() => {
+    delete window.dataLayer;
+    window.history.replaceState(
+      null,
+      "",
+      "/agendar?tipo=avaliacao-auditiva&modelo=trust&utm_source=google",
+    );
+  });
+  afterEach(() => {
+    delete window.dataLayer;
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("a booking tracks booking_completed and form_submitted with the path type model and utms", async () => {
+    const user = userEvent.setup();
+    submitBooking.mockResolvedValueOnce(AGENDADO);
+    montar();
+    await ateDados(user);
+    await preencher(user);
+    // Antes do envio, nada.
+    expect(conversoes()).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Confirmar agendamento" }));
+    await screen.findByRole("heading", { level: 2, name: "Agendamento confirmado" });
+
+    const comum = {
+      path: "/agendar",
+      tipo: "avaliacao-auditiva",
+      model: "trust",
+      utm_source: "google",
+    };
+    // Uma vez cada, sem nome, WhatsApp nem e-mail.
+    expect(conversoes()).toEqual([
+      { event: "booking_completed", ...comum },
+      { event: "form_submitted", form: "agendamento", ...comum },
+    ]);
+    expect(JSON.stringify(conversoes())).not.toMatch(/Maria|67999991234|maria@example\.com/);
+  });
+
+  it("a failed booking tracks nothing", async () => {
+    const user = userEvent.setup();
+    submitBooking
+      .mockResolvedValueOnce({ status: "invalid", errors: { email: "Informe um e-mail válido." } })
+      .mockResolvedValueOnce({ status: "error", message: "Não conseguimos concluir agora." })
+      .mockResolvedValueOnce({ status: "rate_limited", message: "Muitas tentativas." })
+      .mockResolvedValueOnce({ status: "taken", message: "Este horário acabou.", days: NOVOS });
+    montar();
+    await ateDados(user);
+    await preencher(user);
+    const confirmar = () => screen.getByRole("button", { name: "Confirmar agendamento" });
+    await user.click(confirmar());
+    await screen.findByText(/Informe um e-mail válido/);
+    await user.click(confirmar());
+    await screen.findByText("Não conseguimos concluir agora.");
+    await user.click(confirmar());
+    await screen.findByText("Muitas tentativas.");
+    await user.click(confirmar());
+    await waitFor(() => expect(atual()).toBe(3));
+    expect(submitBooking).toHaveBeenCalledTimes(4);
+    expect(conversoes()).toEqual([]);
+  });
+});

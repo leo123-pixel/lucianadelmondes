@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckboxField, SelectField, TextField } from "@/components/ui/field";
+import { registrarPedidoDeAparelho } from "@/lib/analytics/conversoes";
 import { submitLead } from "@/lib/leads/actions";
 import type { LeadFormValues, LeadState } from "@/lib/leads/create-lead";
 import { LEAD_FIELDS, type LeadSource, UTM_KEYS } from "@/lib/leads/form";
@@ -35,6 +36,17 @@ export function LeadForm({
   submitLabel = "Quero conhecer este aparelho",
 }: LeadFormProps) {
   const [state, action, pending] = useActionState(submitLead, INITIAL);
+  // O aparelho escolhido no envio, para a conversão; e o último sucesso já registrado.
+  const escolhido = useRef("");
+  const registrado = useRef<LeadState | null>(null);
+
+  // Conversão só no sucesso, uma vez por envio (CV-01, AC 4 e 7).
+  useEffect(() => {
+    if (state.status !== "success" || registrado.current === state) return;
+    registrado.current = state;
+    const modelo = modelos.find((m) => m.id === escolhido.current)?.name;
+    registrarPedidoDeAparelho({ model: modelo, utm });
+  }, [state, modelos, utm]);
 
   if (state.status === "success") {
     return (
@@ -56,6 +68,9 @@ export function LeadForm({
     <form
       key={JSON.stringify(values ?? null)}
       action={action}
+      onSubmit={(e) => {
+        escolhido.current = String(new FormData(e.currentTarget).get(LEAD_FIELDS.modelId) ?? "");
+      }}
       className="relative flex flex-col gap-6"
       data-lead="formulario"
       noValidate
