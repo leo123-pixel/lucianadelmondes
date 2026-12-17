@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { interceptarFerramentas } from "./ferramentas";
 
 /** Navegador limpo: sem a escolha que o playwright.config.ts guarda para os outros testes. */
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -23,6 +24,11 @@ async function guardar(page: Page, valor: object) {
 }
 
 test.describe("cookies", () => {
+  // Com "Aceitar todos" as ferramentas carregam: nada sai para o Google nem para o Meta.
+  test.beforeEach(async ({ page }) => {
+    await interceptarFerramentas(page);
+  });
+
   test("the notice shows on the site a landing and the booking page with three equal buttons", async ({
     page,
   }) => {

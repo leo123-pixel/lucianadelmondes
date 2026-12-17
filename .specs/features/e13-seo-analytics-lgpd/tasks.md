@@ -307,9 +307,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C26 a C38 e C40 (e2e) em `e2e/medicao.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C26 a C38 e C40 (e2e) em `e2e/medicao.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

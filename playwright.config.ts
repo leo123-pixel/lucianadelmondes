@@ -62,6 +62,15 @@ export default defineConfig({
     timeout: 240_000,
     // A página /design-system é lida no build: a flag precisa estar ligada para o build do e2e.
     // `VERCEL_ENV=production`: o e2e vê o site como em produção, com robots e indexação (E13).
-    env: { ENABLE_DESIGN_SYSTEM: "1", VERCEL_ENV: "production" },
+    // Códigos de teste das ferramentas (E13): os scripts e os envios são interceptados nos
+    // testes (e2e/medicao.spec.ts); nada sai para o Google nem para o Meta.
+    env: {
+      ENABLE_DESIGN_SYSTEM: "1",
+      VERCEL_ENV: "production",
+      NEXT_PUBLIC_GA4_ID: "G-TESTE00000",
+      NEXT_PUBLIC_META_PIXEL_ID: "000000000000000",
+      NEXT_PUBLIC_GOOGLE_ADS_ID: "AW-000000000",
+      NEXT_PUBLIC_GOOGLE_ADS_LABEL_BOOKING_COMPLETED: "rotuloTesteAgenda",
+    },
   },
 });
