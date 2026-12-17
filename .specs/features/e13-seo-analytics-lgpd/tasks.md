@@ -481,6 +481,6 @@ Proof: run unit | ✓ sitemap lists only the fixed pages when the database fails
 
 ## Handoff
 
-**Dispatched:** 2026-12-16 - lote 1 (fases 1 e 2, T1 a T5) para um sub-agente de execução: returned (T1 a T5 em 91473cb..a570310; unit 492, e2e 205, db 139; pendente do usuário: recorte da orelha mostra o início do "P" e do "C"); 2026-12-16 - lote 2 (fases 3 e 4, T6 a T12) para um sub-agente de execução
+**Dispatched:** 2026-12-16 - lote 1 (fases 1 e 2, T1 a T5) para um sub-agente de execução: returned (T1 a T5 em 91473cb..a570310; unit 492, e2e 205, db 139; pendente do usuário: recorte da orelha mostra o início do "P" e do "C"); 2026-12-16 - lote 2 (fases 3 e 4, T6 a T12) para um sub-agente de execução: returned (T6 a T12 em df7ac6b..e82828f; unit 522, e2e 224, db 139); ícone aceito pelo usuário (AD-041)
 **Settled mid-build:** -
 **Walked:** -

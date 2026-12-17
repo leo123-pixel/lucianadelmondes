@@ -322,6 +322,14 @@
 - **Date**: 2026-12-16
 - **Status**: active
 
+### AD-041 · active
+- **Decision**: O ícone da aba (32 × 32 e 180 × 180) fica com o recorte da orelha da logo oficial como está, mesmo com o início do "P" de PLENITUDE e do "C" de CENTRO aparecendo na borda direita, porque as curvas da orelha passam por trás das letras e não se separam sem alterar o desenho.
+- **Reason**: Pergunta: "Aceita o ícone assim ou esperamos um ícone oficial da designer?" Resposta do usuário em 2026-12-16: "Aceitar o ícone assim".
+- **Trade-off**: O ícone mostra pedaços das letras; um ícone oficial da designer substitui os arquivos quando existir.
+- **Scope**: e13-seo-analytics-lgpd.
+- **Date**: 2026-12-16
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e01b-logo-oficial` fechado em 2026-12-16 (3 tarefas; Verifier FAIL com 4 achados; F1 a F3 fechados em e2951d7; F4, o texto alternativo transparente do next/image, consertado em 96038da depois da rodada 2, sem terceira rodada: pergunta "Fecho a troca da logo e sigo para o E13?", resposta do usuário em 2026-12-16: "Fechar e seguir"; 18 provas verdes em 96038da); `e11-blog-publico` fechado em 2026-12-16 (32 tarefas; Verifier FAIL com 5 achados menores e 1 linha de telas, todos fechados em 82417aa; telas rodada 2 matches); `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
