@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { whatsappHref, whatsappMessageFor } from "@/content/whatsapp";
-import { track } from "@/lib/analytics/track";
 
 type WhatsAppButtonProps = {
   /** Só dígitos, com DDI (settings.whatsapp). */
@@ -23,7 +22,8 @@ export function isModelPath(pathname: string | null | undefined) {
 /**
  * Botão flutuante em todas as páginas. É um link comum: funciona sem JavaScript. Na página
  * de um modelo, o do layout não aparece: a página desenha o seu, com a mensagem que cita o
- * aparelho (AP-03, AC 6). `usePathname` também roda no servidor.
+ * aparelho (AP-03, AC 6). `usePathname` também roda no servidor. O clique é registrado
+ * pelo ouvinte único de `Medicao` (E13).
  */
 export function WhatsAppButton({ phone, message }: WhatsAppButtonProps) {
   const pathname = usePathname();
@@ -36,7 +36,6 @@ export function WhatsAppButton({ phone, message }: WhatsAppButtonProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Conversar no WhatsApp"
-      onClick={() => track("whatsapp_click", { path: pathname })}
       className="anim-pulso fixed right-5 bottom-5 z-50 flex size-[62px] items-center justify-center rounded-full bg-ouro text-grafite transition-colors hover:bg-ouro-luz focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro md:right-7 md:bottom-7"
       data-whatsapp=""
     >

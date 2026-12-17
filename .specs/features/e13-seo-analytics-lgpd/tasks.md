@@ -267,9 +267,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C31 e C32 (unit) em `src/lib/analytics/cliques.test.ts` e `src/components/site/medicao.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: os testes de `onClick` dos dois componentes passam para `medicao.test.tsx`, nenhum caso a menos
+- [x] Cobre C31 e C32 (unit) em `src/lib/analytics/cliques.test.ts` e `src/components/site/medicao.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: os testes de `onClick` dos dois componentes passam para `medicao.test.tsx`, nenhum caso a menos
 
 **Tests**: unit
 **Gate**: Quick

@@ -1,15 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { PhoneLink } from "./phone-link";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/contato" }));
-
-afterEach(() => {
-  delete window.dataLayer;
-});
-
 describe("phone link", () => {
-  it("tracks phone_click with path and line", () => {
+  // O registro do clique (phone_click com caminho e linha) passou para o ouvinte único de
+  // Medicao (E13): o caso está em medicao.test.tsx.
+  it("links the international tel format as a text link or a button", () => {
     render(
       <>
         <PhoneLink phone="(67) 99127-2015" line="mobile" />
@@ -24,14 +20,5 @@ describe("phone link", () => {
     // Formato internacional, só dígitos depois do +55.
     expect(mobile).toHaveAttribute("href", "tel:+5567991272015");
     expect(landline).toHaveAttribute("href", "tel:+556733019858");
-
-    // Sem clique, nenhum evento; cada clique registra caminho e linha.
-    expect(window.dataLayer ?? []).toEqual([]);
-    fireEvent.click(mobile);
-    fireEvent.click(landline);
-    expect(window.dataLayer).toEqual([
-      { event: "phone_click", path: "/contato", line: "mobile" },
-      { event: "phone_click", path: "/contato", line: "landline" },
-    ]);
   });
 });

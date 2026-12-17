@@ -1,13 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { WhatsAppButton } from "./whatsapp-button";
 
 let pathname = "/aparelhos-auditivos/serene";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
-
-afterEach(() => {
-  delete window.dataLayer;
-});
 
 describe("whatsapp button", () => {
   it("opens wa.me with the page message", () => {
@@ -27,15 +23,8 @@ describe("whatsapp button", () => {
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
 
-  it("tracks whatsapp_click with the path", () => {
-    pathname = "/aparelhos-auditivos";
-    render(<WhatsAppButton phone="5567991272015" />);
-    const link = screen.getByRole("link", { name: "Conversar no WhatsApp" });
-    // Sem clique, nenhum evento.
-    expect(window.dataLayer ?? []).toEqual([]);
-    fireEvent.click(link);
-    expect(window.dataLayer).toEqual([{ event: "whatsapp_click", path: "/aparelhos-auditivos" }]);
-  });
+  // O registro do clique (whatsapp_click) passou para o ouvinte único de Medicao (E13):
+  // o caso está em medicao.test.tsx.
 
   it("gives way on a model page and shows everywhere else", () => {
     const shown = (path: string, message?: string) => {
