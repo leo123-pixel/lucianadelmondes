@@ -98,7 +98,10 @@ async function escolherNovo(page: Page) {
 }
 
 const semAcao = async (page: Page) => {
-  await expect(page.getByRole("button")).toHaveCount(0);
+  // Nenhuma ação sobre o horário: o único botão da página é o "Preferências de cookies" do
+  // rodapé da moldura (E13, CK-01 AC 6), que não mexe no agendamento.
+  await expect(page.getByRole("main").getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("button")).toHaveText(["Preferências de cookies"]);
   await expect(page.getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute(
     "href",
     /^https:\/\/wa\.me\//,

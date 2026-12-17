@@ -3,6 +3,32 @@ import { defineConfig, devices } from "@playwright/test";
 const port = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://localhost:${port}`;
 
+/**
+ * Os testes começam com a escolha de cookies "Só os necessários" já guardada, para o aviso
+ * (E13, CK-01) não mudar o que cada página testa. A data é a de agora, gerada a cada
+ * execução: uma data fixa venceria em 12 meses e o aviso voltaria. Os testes do aviso e da
+ * medição usam um navegador limpo (`test.use({ storageState: SEM_ESCOLHA })`).
+ */
+const ESTADO_CONSENTIDO = {
+  cookies: [],
+  origins: [
+    {
+      origin: baseURL,
+      localStorage: [
+        {
+          name: "plenitude.cookies",
+          value: JSON.stringify({
+            versao: 1,
+            estatistica: false,
+            marketing: false,
+            data: new Date().toISOString(),
+          }),
+        },
+      ],
+    },
+  ],
+};
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -12,6 +38,7 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "off",
+    storageState: ESTADO_CONSENTIDO,
   },
   projects: [
     {

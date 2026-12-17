@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { PublicSettings } from "@/content/site";
 import { Logo } from "./logo";
 import { PhoneLink } from "./phone-link";
+import { PreferenciasCookies } from "./preferencias-cookies";
 
 /** Linha de identificação exigida pelo CFFa em toda página pública (DS-02, AC 7 a 9). */
 export function identificationLine(settings: PublicSettings) {
@@ -125,6 +126,10 @@ export function Footer({ settings }: { settings: PublicSettings }) {
               Política de privacidade
             </Link>{" "}
             · © 2026
+          </p>
+          {/* Reabre o aviso de cookies em "Escolher" (CK-01, AC 6). */}
+          <p>
+            <PreferenciasCookies className={linkClass} />
           </p>
         </div>
       </div>

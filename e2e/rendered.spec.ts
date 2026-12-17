@@ -649,8 +649,10 @@ test.describe("rendered", () => {
     await expect(footer.locator("[data-footer-brand]")).toContainText(
       "Ouvir bem é voltar ao que importa.",
     );
+    // "Preferências de cookies" reabre o aviso de cookies (E13, CK-01 AC 6).
     expect(await visibleTexts("footer [data-legal] ~ p")).toEqual([
       "Política de privacidade · © 2026",
+      "Preferências de cookies",
     ]);
 
     // No celular, as mesmas informações numa coluna (AD-025, decisão do usuário).
@@ -681,6 +683,7 @@ test.describe("rendered", () => {
     const legal = await visibleTexts("footer [data-legal], footer [data-legal] ~ p");
     expect(legal).toEqual([
       "Plenitude Centro Auditivo · CNPJ 66.299.768/0001-16 · Luciana Delmondes, Fonoaudióloga · Política de privacidade",
+      "Preferências de cookies",
     ]);
   });
 });

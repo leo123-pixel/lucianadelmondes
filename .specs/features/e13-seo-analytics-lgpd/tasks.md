@@ -207,9 +207,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C18, C19, C20 e C23 (unit) em `src/components/site/aviso-cookies.test.tsx` e `src/components/site/preferencias-cookies.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C18, C19, C20 e C23 (unit) em `src/components/site/aviso-cookies.test.tsx` e `src/components/site/preferencias-cookies.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Full

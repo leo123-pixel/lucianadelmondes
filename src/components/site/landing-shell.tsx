@@ -4,6 +4,7 @@ import { ComSettings } from "@/components/site/com-settings";
 import { identificationLine } from "@/components/site/footer";
 import { Logo } from "@/components/site/logo";
 import { PhoneLink } from "@/components/site/phone-link";
+import { PreferenciasCookies } from "@/components/site/preferencias-cookies";
 import { FloatingWhatsApp } from "@/components/site/site-shell";
 
 type LandingShellProps = {
@@ -49,6 +50,8 @@ export function LandingShell({ children, phoneLabel }: LandingShellProps) {
           >
             Política de privacidade
           </Link>
+          {" · "}
+          <PreferenciasCookies className="inline-flex min-h-11 items-center underline-offset-4 hover:text-accent hover:underline" />
         </p>
       </footer>
       <FloatingWhatsApp />

@@ -4,7 +4,10 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
-import { PRIVACIDADE_ATUALIZADA_EM as ATUALIZADA_EM } from "@/content/privacidade";
+import {
+  PRIVACIDADE_ATUALIZADA_EM as ATUALIZADA_EM,
+  COOKIES_CATEGORIAS,
+} from "@/content/privacidade";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
 
 // Título e descrição da tabela do E13 (SE-01).
@@ -152,16 +155,13 @@ export default function Privacidade() {
               <Bloco id="cookies" titulo="Cookies">
                 <ul>
                   <li>
-                    <strong>Necessários:</strong> lembram a sua escolha sobre cookies e o tamanho de
-                    letra que você preferir. Não dependem de aceite.
+                    <strong>Necessários:</strong> {COOKIES_CATEGORIAS.necessarios}
                   </li>
                   <li>
-                    <strong>Estatística:</strong> Google Analytics, para contar visitas e páginas
-                    vistas. Só depois do seu aceite.
+                    <strong>Estatística:</strong> {COOKIES_CATEGORIAS.estatistica}
                   </li>
                   <li>
-                    <strong>Marketing:</strong> Meta Pixel e Google Ads, para medir os anúncios. Só
-                    depois do seu aceite.
+                    <strong>Marketing:</strong> {COOKIES_CATEGORIAS.marketing}
                   </li>
                 </ul>
               </Bloco>

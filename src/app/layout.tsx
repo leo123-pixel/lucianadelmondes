@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AvisoCookies } from "@/components/site/aviso-cookies";
 import { FontSizeScript } from "@/components/site/font-size-toggle";
 import { robotsDoAmbiente, urlDoSite } from "@/lib/seo/metadados";
 import { fontVariables } from "./fonts";
@@ -20,7 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <FontSizeScript />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Site, landings e agenda (CK-01): o aviso só aparece sem uma escolha guardada. */}
+        <AvisoCookies />
+      </body>
     </html>
   );
 }
