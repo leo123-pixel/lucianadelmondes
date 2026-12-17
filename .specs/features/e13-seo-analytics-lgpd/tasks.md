@@ -247,9 +247,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C26, C27, C28, C29, C30, C35, C36, C38 e C40 (unit) em `src/lib/analytics/ferramentas.test.ts` e `src/lib/analytics/track.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C26, C27, C28, C29, C30, C35, C36, C38 e C40 (unit) em `src/lib/analytics/ferramentas.test.ts` e `src/lib/analytics/track.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

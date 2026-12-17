@@ -1,11 +1,17 @@
 /**
- * Eventos de conversão (RF-07). Hoje só vão para window.dataLayer; a E13 liga GA4,
- * Meta Pixel e Google Ads depois do consentimento, sem mudar quem chama track().
+ * Eventos de conversão (RF-07). Vão para `window.dataLayer` e, com o aceite da categoria,
+ * às ferramentas (E13): GA4, Meta Pixel e Google Ads. Quem chama `track()` não muda.
+ * Nome, telefone, e-mail e WhatsApp nunca saem daqui (CV-01, AC 8).
  */
-export type AnalyticsEvent =
-  "whatsapp_click" | "phone_click" | "booking_completed" | "hearing_aid_lead" | "form_submitted";
+import {
+  type EventoDeConversao,
+  enviarEvento,
+  type Parametros,
+  parametrosSeguros,
+} from "./ferramentas";
 
-export type AnalyticsParams = Record<string, string | number | boolean | undefined>;
+export type AnalyticsEvent = EventoDeConversao;
+export type AnalyticsParams = Parametros;
 
 declare global {
   interface Window {
@@ -16,5 +22,10 @@ declare global {
 export function track(event: AnalyticsEvent, params: AnalyticsParams = {}) {
   if (typeof window === "undefined") return;
   window.dataLayer ??= [];
-  window.dataLayer.push({ event, ...params });
+  window.dataLayer.push({ event, ...parametrosSeguros(params) });
+  try {
+    enviarEvento(event, params);
+  } catch {
+    // Uma ferramenta com problema não quebra a página.
+  }
 }

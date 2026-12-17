@@ -19,6 +19,16 @@ export const serverSchema = publicSchema.extend({
   EMAIL_FROM: optional(z.string()),
   MAILPIT_URL: optional(z.url()),
   CRON_SECRET: optional(z.string().min(32)),
+  // Ferramentas de medição (E13): opcionais; sem código, a ferramenta não carrega. O
+  // navegador lê cada uma pelo nome em src/lib/analytics/ferramentas.ts.
+  NEXT_PUBLIC_GA4_ID: optional(z.string()),
+  NEXT_PUBLIC_META_PIXEL_ID: optional(z.string()),
+  NEXT_PUBLIC_GOOGLE_ADS_ID: optional(z.string()),
+  NEXT_PUBLIC_GOOGLE_ADS_LABEL_WHATSAPP_CLICK: optional(z.string()),
+  NEXT_PUBLIC_GOOGLE_ADS_LABEL_PHONE_CLICK: optional(z.string()),
+  NEXT_PUBLIC_GOOGLE_ADS_LABEL_BOOKING_COMPLETED: optional(z.string()),
+  NEXT_PUBLIC_GOOGLE_ADS_LABEL_HEARING_AID_LEAD: optional(z.string()),
+  NEXT_PUBLIC_GOOGLE_ADS_LABEL_FORM_SUBMITTED: optional(z.string()),
   ENABLE_DESIGN_SYSTEM: z.preprocess(
     blankToUndefined,
     z

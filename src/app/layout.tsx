@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AvisoCookies } from "@/components/site/aviso-cookies";
 import { FontSizeScript } from "@/components/site/font-size-toggle";
+import { Medicao } from "@/components/site/medicao";
 import { robotsDoAmbiente, urlDoSite } from "@/lib/seo/metadados";
 import { fontVariables } from "./fonts";
 import "./globals.css";
@@ -26,6 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             antes do conteúdo para ser o primeiro alcançado pelo teclado e pelo leitor de tela. */}
         <AvisoCookies />
         {children}
+        {/* Ferramentas de medição só depois do aceite (CK-02). */}
+        <Medicao />
       </body>
     </html>
   );
