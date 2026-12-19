@@ -338,6 +338,14 @@
 - **Date**: 2026-12-19
 - **Status**: active
 
+### AD-043 · active
+- **Decision**: O mínimo do E7 segue 7 regras. (1) Sem cadastro público: a conta de admin é criada por `pnpm admin:criar`, rodado pelo Leonardo com nome e e-mail; o e-mail da Luciana fica `[e-mail da Luciana a confirmar]` até ela informar; a conta da recepção fica para a Etapa 2 (convite). (2) Sexta tentativa errada em 15 minutos com o mesmo e-mail bloqueia o login por 15 minutos; a mensagem de erro é sempre "E-mail ou senha incorretos". (3) Recuperação por link no e-mail, em português, válido por 1 hora; a resposta é sempre "Se o e-mail estiver cadastrado, enviamos um link"; o envio em produção depende do SMTP do Supabase (lista do E14). (4) A sessão expira com 2 horas sem uso e, de todo modo, 12 horas depois do login; ao expirar, volta ao login e, depois de entrar, à página onde estava. (5) Menu lateral com o desenho da captura 11 (grafite, logo oficial com "PAINEL", "Sair" embaixo), só com o que existe na Etapa 1: Agenda, Vitrine e Leads; no celular, abre por um botão. (6) `/admin` leva à Agenda enquanto o painel da captura 11 não existe (Etapa 2). (7) Todo o `/admin` com `X-Robots-Tag: noindex`, anônimo vai ao login e nenhuma ferramenta de medição carrega no admin.
+- **Reason**: Pergunta: "Aceita as 7 recomendações do E7?" Resposta do usuário em 2026-12-19: "Aceitar as 7".
+- **Trade-off**: Sem painel inicial nem conta da recepção até a Etapa 2; a recuperação de senha em produção depende do SMTP configurado no lançamento.
+- **Scope**: e07-admin-acesso.
+- **Date**: 2026-12-19
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e13-seo-analytics-lgpd` fechado em 2026-12-19 (12 tarefas; Verifier FAIL com 3 achados Major e 4 Minor, todos fechados em 7f73474; C42 novo, julgado "yes"; 81 provas verdes em 7f73474; `validate_verification.py` 0); `e01b-logo-oficial` fechado em 2026-12-16 (3 tarefas; Verifier FAIL com 4 achados; F1 a F3 fechados em e2951d7; F4, o texto alternativo transparente do next/image, consertado em 96038da depois da rodada 2, sem terceira rodada: pergunta "Fecho a troca da logo e sigo para o E13?", resposta do usuário em 2026-12-16: "Fechar e seguir"; 18 provas verdes em 96038da); `e11-blog-publico` fechado em 2026-12-16 (32 tarefas; Verifier FAIL com 5 achados menores e 1 linha de telas, todos fechados em 82417aa; telas rodada 2 matches); `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)
