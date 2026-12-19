@@ -10,8 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e07-admin-acesso/spec.md`
 **Design**: `.specs/features/e07-admin-acesso/design.md`
-**Status**: Draft
-**Approved**: [pendente]
+**Status**: Approved
+**Approved**: 2026-12-19 - user: "Aprovar e 2 sub-agentes" (resposta a "Aprova o design e as tarefas, e prefere 2 sub-agentes ou execução aqui?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib/admin src/components/admin src/lib/seo src/lib/analytics src/components/site --reporter=verbose`
 **Run db**: `pnpm db:test`
@@ -417,6 +417,6 @@ Proof: run e2e | ✓ admin acesso the login and sair work without javascript
 
 ## Handoff
 
-**Dispatched:** -
+**Dispatched:** 2026-12-19 - lote 1 (fases 1 e 2, T1 a T6) para um sub-agente de execução
 **Settled mid-build:** -
 **Walked:** -

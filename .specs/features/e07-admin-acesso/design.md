@@ -1,7 +1,7 @@
 # E7 Admin: acesso Design
 
 **Spec**: `.specs/features/e07-admin-acesso/spec.md`
-**Status**: Draft
+**Status**: Approved (com as tarefas, 2026-12-19)
 
 ---
 
