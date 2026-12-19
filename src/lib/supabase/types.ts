@@ -497,6 +497,9 @@ isOneToOne: false
                            },
 "reschedule_appointment":
 { Args: { "p_cancel_hash": string,"p_reschedule_hash": string,"p_starts_at": string,"p_token_hash": string }; Returns: Json
+                           },
+"save_availability":
+{ Args: { "p_antecedencia": number,"p_faixas": Json,"p_intervalo": number,"p_reagendar": number }; Returns: undefined
                            }
           }
           Enums: {

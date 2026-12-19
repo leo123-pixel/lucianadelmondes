@@ -128,8 +128,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C25 e C29 (db)
-- [ ] Gate full passa
+- [x] Cobre C25 e C29 (db)
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full
