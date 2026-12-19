@@ -140,16 +140,16 @@ T7 → T10
 ### T4: Entrar e sair
 
 **What**: `/admin/login` (grafite, logo oficial, "Entrar no painel", e-mail, senha, "Entrar", "Esqueci minha senha", mensagens de `motivo`: "Sua sessão expirou. Entre de novo.", "Você saiu do painel.", "Esta conta não tem acesso ao painel.") e as ações `entrar` e `sair`: antes de tentar, lê a contagem de `login:<e-mail>` (5 erros em 15 min → "Muitas tentativas. Tente de novo em 15 minutos."); senha errada conta um erro e mostra "E-mail ou senha incorretos." com o e-mail mantido; Auth fora → mensagem de indisponível sem contar; sem perfil → sai; acerto cria o cookie e vai a `voltar` (só se começa com `/admin/`) ou a `/admin/agenda`. Formulários comuns, sem depender de JavaScript.
-**Where**: `src/app/admin/(acesso)/layout.tsx`, `src/app/admin/(acesso)/login/page.tsx`, `src/lib/admin/acesso.ts`, `src/components/admin/form-login.tsx`
+**Where**: `src/app/admin/(acesso)/layout.tsx`, `src/app/admin/(acesso)/login/page.tsx`, `src/lib/admin/acesso.ts`, `src/components/admin/form-login.tsx`, `src/lib/admin/acoes.ts` (as Server Actions: um arquivo `"use server"` só exporta funções assíncronas, então as mensagens e a regra ficam em `acesso.ts`), `src/components/ui/field.tsx` (`type="password"`)
 **Depends on**: T3
 **Reuses**: `Logo`, `TextField`, `Button`, `checkRateLimit`
 **Requirement**: AU-01
 
 **Done when**:
 
-- [ ] Cobre C1, C2, C3, C4, C5, C6 e C33 (unit) em `src/lib/admin/acesso.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C2, C3, C4, C5, C6 e C33 (unit) em `src/lib/admin/acesso.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

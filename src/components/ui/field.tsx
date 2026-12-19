@@ -30,7 +30,7 @@ type TextFieldProps = {
   name: string;
   error?: string;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "id" | "className" | "type"> & {
-    type?: "text" | "tel" | "email";
+    type?: "text" | "tel" | "email" | "password";
   };
 
 export function TextField({ label, name, error, type = "text", ...input }: TextFieldProps) {

@@ -1,0 +1,138 @@
+import { INICIO_DO_PAINEL } from "./proxy";
+import { criarSessao } from "./sessao";
+
+/**
+ * Entrar e sair do painel (AU-01). O Supabase Auth confere a senha; aqui ficam o bloqueio
+ * por tentativas (só os erros contam), a regra de equipe (`profiles`) e o cookie do prazo.
+ * As Server Actions em `acoes.ts` chamam estas funções com as dependências reais.
+ */
+
+export const MENSAGENS = {
+  incorretos: "E-mail ou senha incorretos.",
+  bloqueado: "Muitas tentativas. Tente de novo em 15 minutos.",
+  indisponivel: "Não conseguimos entrar agora. Tente de novo em alguns minutos.",
+  semAcesso: "Esta conta não tem acesso ao painel.",
+  expirou: "Sua sessão expirou. Entre de novo.",
+  saiu: "Você saiu do painel.",
+} as const;
+
+/** O aviso do login para cada `?motivo=` (proxy, `exigirEquipe` e "Sair"). */
+export function mensagemDoMotivo(motivo: string | undefined): string | null {
+  if (motivo === "expirou") return MENSAGENS.expirou;
+  if (motivo === "saiu") return MENSAGENS.saiu;
+  if (motivo === "sem-acesso") return MENSAGENS.semAcesso;
+  return null;
+}
+
+/** 5 erros em 15 minutos bloqueiam o e-mail por 15 minutos (AD-043, 2). */
+export const LIMITE_DE_ERROS = 5;
+export const JANELA_SEGUNDOS = 900;
+export const chaveDoLogin = (email: string) => `login:${email}`;
+
+export type EstadoLogin = { status: "idle" } | { status: "erro"; mensagem: string; email: string };
+
+export type ResultadoDoAuth =
+  { ok: true; userId: string } | { ok: false; motivo: "credenciais" | "indisponivel" };
+
+export type DepsAcesso = {
+  /** Erros contados para a chave na janela, sem contar mais um (`rate_limit_count`). */
+  contarErros(chave: string): Promise<number>;
+  /** Conta um erro (`hit_rate_limit`). */
+  contarErro(chave: string): Promise<void>;
+  /** `signInWithPassword`; a sessão do Auth fica aberta quando dá certo. */
+  entrarNoAuth(email: string, senha: string): Promise<ResultadoDoAuth>;
+  /** A linha de `profiles`, ou `null`; erro do banco lança. */
+  perfil(userId: string): Promise<{ full_name: string } | null>;
+  /** Encerra a sessão do Auth (`scope`: só este navegador ou também os outros). */
+  sair(escopo?: "local" | "others"): Promise<void>;
+  gravarSessao(valor: string): Promise<void>;
+  apagarSessao(): Promise<void>;
+  agora(): Date;
+  segredo?: string;
+  /** `redirect()` do Next: não volta. */
+  redirecionar(destino: string): never;
+};
+
+/**
+ * O destino depois do login: `voltar` só quando é um caminho do painel (`/admin/...`),
+ * conferido depois de normalizado (sem `..` nem outro domínio); senão, a Agenda (AU-01,
+ * AC 1 e 6).
+ */
+export function destinoSeguro(voltar: string | null | undefined): string {
+  if (!voltar || !voltar.startsWith("/admin/")) return INICIO_DO_PAINEL;
+  try {
+    const base = "http://painel.local";
+    const url = new URL(voltar, base);
+    if (url.origin !== base || !url.pathname.startsWith("/admin/")) return INICIO_DO_PAINEL;
+    return `${url.pathname}${url.search}`;
+  } catch {
+    return INICIO_DO_PAINEL;
+  }
+}
+
+const texto = (formData: FormData, campo: string) => {
+  const valor = formData.get(campo);
+  return typeof valor === "string" ? valor : "";
+};
+
+/**
+ * Entrar (AU-01): antes de tentar, lê os erros do e-mail nos últimos 15 minutos (5 ou mais
+ * bloqueiam, mesmo com a senha certa); senha errada conta um erro e mostra a mensagem única
+ * com o e-mail mantido; Auth ou banco fora mostram o aviso de indisponível sem contar nada;
+ * conta sem perfil sai; o acerto cria o cookie do prazo e vai a `voltar` ou à Agenda.
+ */
+export async function entrar(
+  _anterior: EstadoLogin,
+  formData: FormData,
+  deps: DepsAcesso,
+): Promise<EstadoLogin> {
+  const digitado = texto(formData, "email").trim();
+  const email = digitado.toLowerCase();
+  const senha = texto(formData, "senha");
+  const erro = (mensagem: string): EstadoLogin => ({ status: "erro", mensagem, email: digitado });
+  if (!email || !senha) return erro(MENSAGENS.incorretos);
+
+  const chave = chaveDoLogin(email);
+  let erros: number;
+  try {
+    erros = await deps.contarErros(chave);
+  } catch (e) {
+    console.error("login: contagem de tentativas indisponível", e);
+    return erro(MENSAGENS.indisponivel);
+  }
+  if (erros >= LIMITE_DE_ERROS) return erro(MENSAGENS.bloqueado);
+
+  const auth = await deps.entrarNoAuth(email, senha);
+  if (!auth.ok) {
+    if (auth.motivo === "indisponivel") return erro(MENSAGENS.indisponivel);
+    try {
+      await deps.contarErro(chave);
+    } catch (e) {
+      console.error("login: não foi possível contar o erro", e);
+    }
+    return erro(MENSAGENS.incorretos);
+  }
+
+  let perfil: { full_name: string } | null;
+  try {
+    perfil = await deps.perfil(auth.userId);
+  } catch (e) {
+    console.error("login: perfil indisponível", e);
+    await deps.sair();
+    return erro(MENSAGENS.indisponivel);
+  }
+  if (!perfil) {
+    await deps.sair();
+    return erro(MENSAGENS.semAcesso);
+  }
+
+  await deps.gravarSessao(criarSessao(deps.agora(), deps.segredo));
+  return deps.redirecionar(destinoSeguro(texto(formData, "voltar")));
+}
+
+/** Sair (AU-01, AC 5): encerra a sessão do Auth, apaga o prazo e vai ao login com o aviso. */
+export async function sair(deps: DepsAcesso): Promise<never> {
+  await deps.sair();
+  await deps.apagarSessao();
+  return deps.redirecionar("/admin/login?motivo=saiu");
+}
