@@ -87,9 +87,9 @@ T7 → T10
 
 **Done when**:
 
-- [ ] Cobre C3 (db) e C22 (unit)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C3 (db) e C22 (unit)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: db, unit
 **Gate**: Full

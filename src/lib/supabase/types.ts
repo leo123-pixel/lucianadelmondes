@@ -483,6 +483,9 @@ isOneToOne: false
               "category_id": string,"category_name": string,"category_slug": string,"cover_alt": string,"cover_path": string,"cover_title": string,"excerpt": string,"id": string,"published_at": string,"reading_minutes": number,"slug": string,"title": string,"total": number
             }[]
                            },
+"rate_limit_count":
+{ Args: { "p_key": string,"p_window_seconds": number }; Returns: number
+                           },
 "release_reminder":
 { Args: { "p_claimed_at": string,"p_id": string }; Returns: boolean
                            },

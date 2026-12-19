@@ -19,8 +19,13 @@ export const PAGINAS_FIXAS = [
   "/agendar",
 ] as const;
 
-/** Caminhos que nunca entram no sitemap (SE-02, AC 2). */
-const PRIVADOS = [/^\/lp(\/|$)/, /^\/agendamento(\/|$)/, /^\/design-system(\/|$)/];
+/** Caminhos que nunca entram no sitemap (SE-02, AC 2; AU-04, AC 6). */
+const PRIVADOS = [
+  /^\/lp(\/|$)/,
+  /^\/agendamento(\/|$)/,
+  /^\/design-system(\/|$)/,
+  /^\/admin(\/|$)/,
+];
 
 export type ModeloDoSitemap = { slug: string; ativo?: boolean };
 export type ArtigoDoSitemap = { slug: string; status?: string; published_at: string | null };
@@ -53,13 +58,13 @@ export function entradasDoSitemap(
 }
 
 /**
- * `/robots.txt` (SE-02, AC 3 e 4): em produção permite tudo, bloqueia `/api/` e aponta o
- * sitemap; fora da produção, bloqueia tudo.
+ * `/robots.txt` (SE-02, AC 3 e 4): em produção permite tudo, bloqueia `/api/` e o painel
+ * (`/admin/`, AU-04, AC 6) e aponta o sitemap; fora da produção, bloqueia tudo.
  */
 export function regrasDeRobots(base: string, producao: boolean): MetadataRoute.Robots {
   if (!producao) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
     sitemap: `${base.replace(/\/+$/, "")}/sitemap.xml`,
   };
 }

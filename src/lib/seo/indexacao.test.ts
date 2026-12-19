@@ -83,9 +83,18 @@ describe("entradasDoSitemap", () => {
 describe("regrasDeRobots", () => {
   it("in production allows all blocks api and points to the sitemap", () => {
     expect(regrasDeRobots(BASE, true)).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+      rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
       sitemap: "https://www.exemplo.com.br/sitemap.xml",
     });
+  });
+
+  it("blocks admin in production", () => {
+    const regras = regrasDeRobots(BASE, true).rules;
+    const disallow = Array.isArray(regras)
+      ? regras.flatMap((r) => r.disallow ?? [])
+      : regras.disallow;
+    expect([disallow].flat()).toContain("/admin/");
+    expect([disallow].flat()).toContain("/api/");
   });
 
   it("outside production blocks everything", () => {

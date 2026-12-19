@@ -142,6 +142,7 @@ test.describe("indexacao", () => {
       "User-Agent: *",
       "Allow: /",
       "Disallow: /api/",
+      "Disallow: /admin/",
       `Sitemap: ${origem()}/sitemap.xml`,
     ]);
   });
