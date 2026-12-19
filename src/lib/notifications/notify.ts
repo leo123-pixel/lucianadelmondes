@@ -246,6 +246,54 @@ export async function notifyCancelled(
   return { emailSent };
 }
 
+export type CancelledByClinicNotice = {
+  appointmentId: string;
+  name: string;
+  /** `patients.email` pode ser nulo: sem destino, conta como envio que falhou. */
+  email: string | null;
+  typeName: string;
+  modality: Modality;
+  startsAt: string;
+};
+
+/**
+ * Cancelamento feito pela clínica no painel (E8, AL-02 AC 5 e 8): só o e-mail de
+ * cancelamento ao paciente, sem aviso à clínica, que foi quem cancelou.
+ */
+export async function notifyCancelledByClinic(
+  event: CancelledByClinicNotice,
+  deps: NotifyDeps,
+): Promise<NotifyResult> {
+  const id = event.appointmentId;
+  const to = event.email;
+  if (!to) {
+    logEmail("cancelamento", id, { ok: false, reason: "sem_email" });
+    return { emailSent: false };
+  }
+  const settings = await loadSettings(deps);
+  if (!settings) {
+    logEmail("cancelamento", id, { ok: false, reason: "sem_settings" });
+    return { emailSent: false };
+  }
+  const emailSent = await deliver(deps, "cancelamento", id, async () =>
+    mail(
+      to,
+      await cancelamentoEmail(
+        {
+          name: event.name,
+          typeName: event.typeName,
+          modality: event.modality,
+          startsAt: event.startsAt,
+          siteUrl: deps.siteUrl,
+        },
+        settings,
+      ),
+      settings,
+    ),
+  );
+  return { emailSent };
+}
+
 /** Aviso de novo lead à clínica (NT-05 AC 4). O lead não tem e-mail ao paciente. */
 export async function notifyLead(event: LeadNotice, deps: NotifyDeps): Promise<void> {
   const settings = await loadSettings(deps);

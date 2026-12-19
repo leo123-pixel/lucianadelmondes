@@ -10,6 +10,7 @@ import {
   type RescheduledNotice,
   notifyBooked,
   notifyCancelled,
+  notifyCancelledByClinic,
   notifyLead,
   notifyRescheduled,
 } from "./notify";
@@ -297,5 +298,54 @@ describe("notifications notify", () => {
       expect(line).not.toContain(PATIENT);
       expect(line).not.toContain("67991234567");
     }
+  });
+});
+
+describe("notifyCancelledByClinic", () => {
+  const BY_CLINIC = {
+    appointmentId: BOOKED.appointmentId,
+    name: "Maria da Silva",
+    email: PATIENT as string | null,
+    typeName: "Avaliação auditiva",
+    modality: "presencial" as const,
+    startsAt: "2026-12-15T14:00:00.000Z",
+  };
+
+  it("sends only the patient cancellation email", async () => {
+    const { mailer, sent } = fakeMailer();
+    await expect(notifyCancelledByClinic(BY_CLINIC, deps(mailer))).resolves.toEqual({
+      emailSent: true,
+    });
+    // Só o e-mail ao paciente: a clínica foi quem cancelou, sem aviso a ela.
+    expect(sent.map((m) => m.to)).toEqual([PATIENT]);
+    expect(sent[0].subject).toContain("Avaliação auditiva");
+    expect(sent[0].attachments).toBeUndefined();
+    const text = visibleText(sent[0].html);
+    expect(text).toContain("Olá, Maria.");
+    expect(text).toContain("Presencial");
+    expect(vi.mocked(console.info).mock.calls.map((c) => c.join(" "))).toContain(
+      `[email] cancelamento ${BOOKED.appointmentId} ok`,
+    );
+  });
+
+  it("logs a refused email and returns emailSent false", async () => {
+    const { mailer } = fakeMailer(() => REFUSED);
+    await expect(notifyCancelledByClinic(BY_CLINIC, deps(mailer))).resolves.toEqual({
+      emailSent: false,
+    });
+    expect(vi.mocked(console.warn).mock.calls.map((c) => c.join(" "))).toContain(
+      `[email] cancelamento ${BOOKED.appointmentId} falhou: validation_error`,
+    );
+  });
+
+  it("counts a patient without email as a failed and logged send", async () => {
+    const { mailer, sent } = fakeMailer();
+    await expect(
+      notifyCancelledByClinic({ ...BY_CLINIC, email: null }, deps(mailer)),
+    ).resolves.toEqual({ emailSent: false });
+    expect(sent).toHaveLength(0);
+    const warnings = vi.mocked(console.warn).mock.calls.map((c) => c.join(" "));
+    expect(warnings).toContain(`[email] cancelamento ${BOOKED.appointmentId} falhou: sem_email`);
+    for (const line of warnings) expect(line).not.toContain("Maria");
   });
 });
