@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { MenuAdmin } from "@/components/admin/menu-admin";
 import { sairAction } from "@/lib/admin/acoes";
+import { lerRegras, type RegrasGravadas } from "@/lib/admin/agenda/regras";
 import { exigirEquipe } from "@/lib/admin/equipe";
+import { createClient } from "@/lib/supabase/server";
 
 // A moldura lê a sessão a cada requisição e pode esperar por ela (sem casca estática).
 export const instant = false;
@@ -18,6 +20,14 @@ export const metadata: Metadata = {
  */
 export default async function PainelLayout({ children }: LayoutProps<"/admin">) {
   const equipe = await exigirEquipe();
+  // O cartão "Disponibilidade" das páginas da Agenda (AL-03 AC 1); sem as regras, o menu
+  // segue sem o cartão.
+  const disponibilidade: RegrasGravadas | null = await lerRegras(await createClient()).catch(
+    (error: unknown) => {
+      console.error("painel: regras da agenda não lidas", error);
+      return null;
+    },
+  );
   return (
     <div className="min-h-dvh lg:flex">
       <a
@@ -26,7 +36,7 @@ export default async function PainelLayout({ children }: LayoutProps<"/admin">) 
       >
         Pular para o conteúdo
       </a>
-      <MenuAdmin nome={equipe.nome} acaoSair={sairAction} />
+      <MenuAdmin nome={equipe.nome} acaoSair={sairAction} disponibilidade={disponibilidade} />
       <main
         id="conteudo"
         tabIndex={-1}

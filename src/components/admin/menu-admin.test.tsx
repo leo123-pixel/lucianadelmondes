@@ -115,6 +115,66 @@ describe("MenuAdmin", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(botao).toHaveFocus();
   });
+
+  it("shows the disponibilidade card only on agenda pages", async () => {
+    const user = userEvent.setup();
+    const regras = {
+      faixas: [1, 2, 3, 4, 5].flatMap((weekday) => [
+        { weekday, start_time: "08:00", end_time: "12:00" },
+        { weekday, start_time: "13:30", end_time: "18:00" },
+      ]),
+      antecedencia: 12,
+      reagendar: 24,
+      intervalo: 30,
+    };
+    const cartao = (container: HTMLElement) =>
+      container.querySelector("[data-menu-lateral] [data-resumo-disponibilidade]");
+
+    for (const caminho of ["/admin/agenda", "/admin/agenda/disponibilidade"]) {
+      pathname = caminho;
+      const { container, unmount } = render(
+        <MenuAdmin nome="Luciana" acaoSair={vi.fn()} disponibilidade={regras} />,
+      );
+      const card = cartao(container) as HTMLElement;
+      expect(card, caminho).not.toBeNull();
+      expect(within(card).getByRole("heading", { name: "Disponibilidade" })).toBeInTheDocument();
+      expect(card).toHaveTextContent("Seg a sex · 08:00 às 18:00");
+      expect(card).toHaveTextContent("Antecedência mínima 12 h");
+      expect(within(card).getByRole("link", { name: /Editar regras/ })).toHaveAttribute(
+        "href",
+        "/admin/agenda/disponibilidade",
+      );
+      // O cartão vem depois dos itens do menu.
+      const nav = within(container).getByRole("navigation", { name: "Painel" });
+      expect(nav.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      unmount();
+    }
+
+    for (const caminho of ["/admin/vitrine", "/admin/leads", "/admin/agendamentos"]) {
+      pathname = caminho;
+      const { container, unmount } = render(
+        <MenuAdmin nome="Luciana" acaoSair={vi.fn()} disponibilidade={regras} />,
+      );
+      expect(cartao(container), caminho).toBeNull();
+      expect(screen.queryByText("Disponibilidade")).toBeNull();
+      unmount();
+    }
+
+    // Sem as regras lidas, a Agenda segue sem o cartão.
+    pathname = "/admin/agenda";
+    const semRegras = render(<MenuAdmin nome="Luciana" acaoSair={vi.fn()} />);
+    expect(cartao(semRegras.container)).toBeNull();
+    semRegras.unmount();
+
+    // O menu do celular segue só com os três itens.
+    render(<MenuAdmin nome="Luciana" acaoSair={vi.fn()} disponibilidade={regras} />);
+    await user.click(screen.getByRole("button", { name: "Menu" }));
+    expect(
+      within(screen.getByRole("dialog", { name: "Menu" }))
+        .getAllByRole("link")
+        .map((l) => l.textContent),
+    ).toEqual(["Agenda", "Vitrine", "Leads"]);
+  });
 });
 
 describe("secoes admin", () => {

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { ResumoDisponibilidade } from "@/components/admin/agenda/resumo-disponibilidade";
 import { Logo } from "@/components/site/logo";
+import type { RegrasGravadas } from "@/lib/admin/agenda/regras";
 import { cx } from "@/lib/cx";
 
 /** Itens da Etapa 1 (AD-043, 5): só o que existe. */
@@ -148,9 +150,19 @@ const FOCAVEIS = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"
  * "PAINEL", itens com ícone, o item atual em ouro sobre fundo marcado, a pessoa e "Sair"
  * embaixo), só com Agenda, Vitrine e Leads. Abaixo de 1024 px, o botão "Menu" abre o mesmo
  * conteúdo por cima da página; fecha com "Fechar", Esc ou ao escolher um item, e o foco
- * volta ao botão.
+ * volta ao botão. Nas páginas da Agenda, o cartão "Disponibilidade" (AL-03 AC 1) fica abaixo
+ * dos itens, como na captura 12.
  */
-export function MenuAdmin({ nome, acaoSair }: { nome: string; acaoSair: AcaoSair }) {
+export function MenuAdmin({
+  nome,
+  acaoSair,
+  disponibilidade = null,
+}: {
+  nome: string;
+  acaoSair: AcaoSair;
+  /** As regras gravadas, lidas no layout; `null` quando não foi possível ler. */
+  disponibilidade?: RegrasGravadas | null;
+}) {
   const caminho = usePathname() ?? "";
   const [aberto, setAberto] = useState(false);
   const botaoRef = useRef<HTMLButtonElement>(null);
@@ -209,6 +221,9 @@ export function MenuAdmin({ nome, acaoSair }: { nome: string; acaoSair: AcaoSair
         <nav aria-label="Painel" className="mt-7 px-[18px]">
           <Itens caminho={caminho} />
         </nav>
+        {disponibilidade && ehAtual(caminho, "/admin/agenda") && (
+          <ResumoDisponibilidade regras={disponibilidade} className="mx-[18px] mt-7" />
+        )}
         <div className="mt-auto pt-8">
           <Pessoa nome={nome} acaoSair={acaoSair} />
         </div>

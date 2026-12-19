@@ -236,8 +236,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C21 (unit); os testes do `MenuAdmin` seguem verdes
-- [ ] Gate quick passa
+- [x] Cobre C21 (unit); os testes do `MenuAdmin` seguem verdes
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
