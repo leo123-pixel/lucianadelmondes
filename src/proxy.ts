@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { adminProxy } from "@/lib/admin/proxy";
 import { statusDaListagem, statusDoArtigo } from "@/lib/blog/existe";
 import { LINK_INVALIDO_HEADER, linkTokenStatus, restTokenLookup } from "@/lib/booking/link-exists";
 import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
@@ -9,6 +10,10 @@ import { modelSlugStatus, restSlugLookup } from "@/lib/catalog/model-exists";
  * responder, quando o status já é 200; por isso a conferência fica aqui.
  */
 export async function proxy(request: NextRequest) {
+  // Painel (AU-04, AU-05): sessão, prazo e `X-Robots-Tag`.
+  if (request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/")) {
+    return adminProxy(request);
+  }
   if (request.nextUrl.pathname.startsWith("/agendamento/")) return linkProxy(request);
   if (request.nextUrl.pathname === "/blog" || request.nextUrl.pathname.startsWith("/blog/")) {
     return blogProxy(request);
@@ -74,5 +79,12 @@ async function blogProxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/aparelhos-auditivos/:modelo", "/agendamento/:token", "/blog", "/blog/:slug"],
+  matcher: [
+    "/aparelhos-auditivos/:modelo",
+    "/agendamento/:token",
+    "/blog",
+    "/blog/:slug",
+    "/admin",
+    "/admin/:path*",
+  ],
 };

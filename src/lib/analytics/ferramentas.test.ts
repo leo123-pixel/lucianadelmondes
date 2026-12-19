@@ -259,6 +259,31 @@ describe("ferramentas", () => {
     expect(doMeta()).toHaveLength(1);
   });
 
+  it("loads no tool on the admin", () => {
+    vi.stubEnv("NEXT_PUBLIC_GA4_ID", "G-TESTE00000");
+    vi.stubEnv("NEXT_PUBLIC_META_PIXEL_ID", "000000000000000");
+    vi.stubEnv("NEXT_PUBLIC_GOOGLE_ADS_ID", "AW-000000000");
+    salvarConsentimento(TODAS);
+    for (const caminho of ["/admin", "/admin/login", "/admin/agenda"]) {
+      window.history.pushState({}, "", caminho);
+      pathname = caminho;
+      try {
+        // Com tudo aceito, o painel não carrega ferramenta nem manda visita ou evento.
+        const { unmount } = render(createElement(Medicao));
+        carregarFerramentas(TODAS, IDS);
+        enviarVisita(caminho, TODAS, IDS);
+        enviarEvento("whatsapp_click", {}, TODAS, IDS);
+        expect(scripts()).toEqual([]);
+        expect(window.gtag).toBeUndefined();
+        expect(window.fbq).toBeUndefined();
+        expect(window.dataLayer ?? []).toEqual([]);
+        unmount();
+      } finally {
+        window.history.pushState({}, "", "/");
+      }
+    }
+  });
+
   it("ignores a script that fails to load", () => {
     carregarFerramentas(TODAS, IDS);
     for (const s of document.querySelectorAll("script[src]")) {

@@ -104,12 +104,15 @@ export function parametrosSeguros(
 
 /**
  * O link pessoal de reagendar e cancelar (`/agendamento/<token>`): o endereço leva o token,
- * então ali nenhuma ferramenta carrega e nada é mandado (Edge Cases, C42).
+ * então ali nenhuma ferramenta carrega e nada é mandado (Edge Cases, C42). O painel
+ * (`/admin`) também: só cookies necessários, nenhuma medição (AU-04, AC 3).
  */
 export function ehRotaPessoal(
   caminho: string = typeof location === "undefined" ? "" : location.pathname,
 ) {
-  return caminho.startsWith("/agendamento/");
+  return (
+    caminho.startsWith("/agendamento/") || caminho === "/admin" || caminho.startsWith("/admin/")
+  );
 }
 
 // Estado desta aba: o que já foi carregado e configurado.

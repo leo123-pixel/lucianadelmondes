@@ -122,7 +122,9 @@ export function AvisoCookies() {
     if (reaberto > 0) primeiraCaixa.current?.focus();
   }, [reaberto]);
 
-  const aberto = !dispensado && (estado === "sem" || reaberto > 0);
+  // O painel (`/admin`) só usa cookies necessários: nenhum aviso ali (AU-04, AC 3).
+  const noPainel = pathname === "/admin" || !!pathname?.startsWith("/admin/");
+  const aberto = !noPainel && !dispensado && (estado === "sem" || reaberto > 0);
   useEspacoDoAviso(regiao, aberto);
   if (!aberto) return null;
 

@@ -96,6 +96,19 @@ describe("AvisoCookies", () => {
     }
   });
 
+  it("does not show on the admin", () => {
+    // Sem escolha guardada, o aviso apareceria em qualquer página do site; no painel, não.
+    for (const caminho of ["/admin", "/admin/login", "/admin/agenda"]) {
+      pathname = caminho;
+      const { unmount } = pagina();
+      expect(screen.queryByRole("region", { name: "Aviso de cookies" })).toBeNull();
+      unmount();
+    }
+    pathname = "/";
+    pagina();
+    expect(screen.getByRole("region", { name: "Aviso de cookies" })).toBeInTheDocument();
+  });
+
   it("stays closed while a choice is saved", () => {
     salvarConsentimento({ estatistica: false, marketing: false });
     pagina();

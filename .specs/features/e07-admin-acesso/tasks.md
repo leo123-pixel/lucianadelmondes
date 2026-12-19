@@ -127,9 +127,9 @@ T7 → T10
 
 **Done when**:
 
-- [ ] Cobre C17, C18, C19, C20, C21, C26 e C34 (unit) em `src/lib/admin/proxy.test.ts`, `src/lib/admin/equipe.test.ts`, `src/lib/analytics/ferramentas.test.ts` e `src/components/site/aviso-cookies.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C17, C18, C19, C20, C21, C26 e C34 (unit) em `src/lib/admin/proxy.test.ts`, `src/lib/admin/equipe.test.ts`, `src/lib/analytics/ferramentas.test.ts` e `src/components/site/aviso-cookies.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
