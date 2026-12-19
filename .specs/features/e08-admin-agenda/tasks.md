@@ -380,8 +380,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C10 e C51; a foto `.specs/features/e08-admin-agenda/captures/admin-agenda.running.png` existe
-- [ ] Gate full passa
+- [x] Cobre C10 e C51; a foto `.specs/features/e08-admin-agenda/captures/admin-agenda.running.png` existe
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full

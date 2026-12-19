@@ -79,7 +79,7 @@ function Detalhes({
   return (
     <>
       <div className="flex flex-col gap-1">
-        <p data-nome="" className="m-0 font-body text-[2.25rem] leading-tight text-off-white">
+        <p data-nome="" className="m-0 font-body text-[1.875rem] leading-tight text-off-white">
           {atendimento.nome}
         </p>
         <p data-detalhes="" className="m-0 font-ui text-[1.125rem] text-cinza-nevoa">

@@ -58,6 +58,20 @@ export function resumirRegras(regras: RegrasGravadas): string[] {
   return linhas;
 }
 
+/** A faixa ("08:00 às 18:00") e as horas ("12 h", "24 h antes") não se partem no cartão estreito. */
+function semQuebrar(linha: string) {
+  const trecho = linha.match(/\d{2}:\d{2} às \d{2}:\d{2}|\d+ h( antes)?/);
+  if (!trecho || trecho.index === undefined) return linha;
+  const fim = trecho.index + trecho[0].length;
+  return (
+    <>
+      {linha.slice(0, trecho.index)}
+      <span className="whitespace-nowrap">{trecho[0]}</span>
+      {linha.slice(fim)}
+    </>
+  );
+}
+
 /**
  * Cartão "Disponibilidade" da captura 12 (AL-03 AC 1): o resumo das regras gravadas e
  * "Editar regras". Fica numa superfície escura (o menu lateral ou o topo da Agenda).
@@ -85,7 +99,7 @@ export function ResumoDisponibilidade({
       </h2>
       <ul className="m-0 mt-3 grid list-none gap-1 p-0 font-ui text-[1.125rem] leading-snug text-cinza-nevoa">
         {resumirRegras(regras).map((linha) => (
-          <li key={linha}>{linha}</li>
+          <li key={linha}>{semQuebrar(linha)}</li>
         ))}
       </ul>
       <Link

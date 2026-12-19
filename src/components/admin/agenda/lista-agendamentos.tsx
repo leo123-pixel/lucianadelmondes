@@ -60,9 +60,9 @@ export function ListaAgendamentos({
                   href={urlDaAgenda(filtros, { id: linha.id })}
                   aria-current={escolhido ? "true" : undefined}
                   className={cx(
-                    "grid gap-x-6 gap-y-1 px-5 py-4 font-ui text-[1.125rem] text-(--color-text) no-underline hover:bg-(--color-border) sm:grid-cols-[10.5rem_1fr_auto]",
+                    "grid gap-x-6 gap-y-1 px-5 py-4 font-ui text-[1.125rem] text-(--color-text) no-underline hover:bg-(--color-surface) sm:grid-cols-[10.5rem_1fr_auto]",
                     escolhido &&
-                      "bg-(--color-border) shadow-[inset_4px_0_0_var(--color-accent-text)]",
+                      "bg-(--color-surface) shadow-[inset_4px_0_0_var(--color-accent-text)]",
                     FOCO,
                   )}
                 >

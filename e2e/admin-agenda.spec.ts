@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { type Browser, type BrowserContext, expect, type Page, test } from "@playwright/test";
 import {
   addDays,
@@ -21,6 +22,8 @@ import { apagarBuscas, esperar, ler, testEmail, testWord } from "./mailpit";
 const TIPO = "avaliacao-auditiva";
 const TIPO_NOME = "Avaliação auditiva";
 const JANELA = { width: 1440, height: 1000 };
+const FOTO = ".specs/features/e08-admin-agenda/captures/admin-agenda.running.png";
+const PAGINAS = ["/admin/agenda", "/admin/agenda/disponibilidade", "/admin/agenda/bloqueios"];
 
 type Status = "pendente" | "confirmado" | "realizado" | "faltou" | "cancelado";
 
@@ -128,6 +131,25 @@ async function statusNoBanco(id: string) {
   return data.status;
 }
 
+/**
+ * Um bloqueio de madrugada daqui a 27 dias, fora das faixas de atendimento: aparece na lista
+ * de bloqueios sem tirar horários que os testes do `/agendar` conferem em paralelo.
+ */
+async function bloqueioDeMadrugada(motivo: string) {
+  const dia = addDays(hoje(), 27);
+  const { data, error } = await serviceClient()
+    .from("blocks")
+    .insert({
+      starts_at: localToUtc(dia, "01:00").toISOString(),
+      ends_at: localToUtc(dia, "02:00").toISOString(),
+      reason: motivo,
+    })
+    .select("id")
+    .single();
+  if (error) throw error;
+  return data.id;
+}
+
 /** "Sáb 19/12 · 06:00", como a lista e o painel escrevem. */
 function quando(inicio: string) {
   const data = localDate(new Date(inicio));
@@ -140,7 +162,7 @@ function quando(inicio: string) {
 async function painel(browser: Browser, opts: { javaScriptEnabled?: boolean } = {}) {
   const conta = await criarConta({ nome: "Luciana Agenda" });
   contas.push(conta);
-  const contexto = await browser.newContext({ viewport: JANELA, ...opts });
+  const contexto = await browser.newContext({ viewport: JANELA, deviceScaleFactor: 1, ...opts });
   const page = await contexto.newPage();
   await entrar(page, conta);
   return { page, contexto };
@@ -679,5 +701,214 @@ test.describe("admin agenda", () => {
       expect(await statusNoBanco(confirmado.id)).toBe("cancelado");
       await esperar(`to:${p.email}`, 1);
     });
+  });
+  test("below 1024 px the panel replaces the list with voltar para a lista", async ({
+    browser,
+  }) => {
+    const p = await novoPaciente();
+    const ag = await inserir(p, { dia: 1, status: "confirmado" });
+    const { page, contexto } = await painel(browser);
+    await comContexto(contexto, async () => {
+      const lista = page.getByRole("list", { name: "Agendamentos" });
+      const voltar = painelAberto(page).getByRole("link", { name: "Voltar para a lista" });
+
+      // A 1024 px, a lista e o painel lado a lado, sem "Voltar para a lista".
+      await page.setViewportSize({ width: 1024, height: 900 });
+      await page.goto(`/admin/agenda?periodo=7&id=${ag.id}`);
+      await expect(lista).toBeVisible();
+      await expect(painelAberto(page)).toBeVisible();
+      await expect(voltar).toBeHidden();
+      const listaBox = (await lista.boundingBox())!;
+      const painelBox = (await painelAberto(page).boundingBox())!;
+      expect(painelBox.x).toBeGreaterThanOrEqual(listaBox.x + listaBox.width);
+
+      // Abaixo de 1024 px, o painel no lugar da lista, com "Voltar para a lista".
+      for (const width of [1023, 390, 360]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(`/admin/agenda?periodo=7&id=${ag.id}`);
+        await expect(painelAberto(page)).toBeVisible();
+        await expect(painelAberto(page).getByText(p.nome, { exact: true })).toBeVisible();
+        await expect(lista).toBeHidden();
+        await expect(page.getByLabel("Período")).toBeHidden();
+        await expect(voltar).toBeVisible();
+      }
+
+      // "Voltar para a lista" volta à lista com os mesmos filtros, sem o painel.
+      await voltar.click();
+      await expect(page).toHaveURL(/\/admin\/agenda\?periodo=7$/);
+      await expect(lista).toBeVisible();
+      await expect(page.locator(`[data-agendamento="${ag.id}"]`)).toBeVisible();
+      await expect(painelAberto(page)).toHaveCount(0);
+      await expect(page.getByLabel("Período")).toHaveValue("7");
+    });
+  });
+
+  test("has no horizontal scroll from 360 to 1440 px", async ({ browser }) => {
+    const p = await novoPaciente();
+    const ag = await inserir(p, { dia: 1, status: "confirmado", modelo: null, origem: "site" });
+    const { page, contexto } = await painel(browser);
+    const larguraExtra = () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+    await comContexto(contexto, async () => {
+      for (const width of [360, 390, 768, 1023, 1024, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        for (const caminho of [...PAGINAS, `/admin/agenda?id=${ag.id}`]) {
+          await page.goto(caminho);
+          await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+          expect(await larguraExtra(), `${caminho} a ${width} px`).toBeLessThanOrEqual(0);
+        }
+      }
+    });
+  });
+
+  test("the three pages have no axe violations", async ({ browser }) => {
+    const p = await novoPaciente();
+    const ag = await inserir(p, { dia: 1, status: "confirmado" });
+    await inserir(p, { dia: 0, status: "pendente" });
+    await inserir(p, { dia: 2, status: "pendente", modalidade: "teleconsulta" });
+    const motivo = `E2E agenda ${p.palavra}`;
+    const bloqueio = await bloqueioDeMadrugada(motivo);
+    const { page, contexto } = await painel(browser);
+    const axe = async (onde: string) =>
+      expect(
+        (
+          await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+            .analyze()
+        ).violations,
+        onde,
+      ).toEqual([]);
+    try {
+      await comContexto(contexto, async () => {
+        // A foto da captura: a janela de 1440 × 1000, com um atendimento escolhido.
+        await page.goto(`/admin/agenda?id=${ag.id}`);
+        await expect(painelAberto(page)).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        await page.mouse.move(JANELA.width - 1, JANELA.height - 1);
+        await page.screenshot({ path: FOTO });
+
+        for (const viewport of [JANELA, { width: 390, height: 844 }]) {
+          await page.setViewportSize(viewport);
+          await page.goto(`/admin/agenda?id=${ag.id}`);
+          await axe(`agenda com o painel a ${viewport.width} px`);
+          await page.goto("/admin/agenda");
+          await axe(`agenda a ${viewport.width} px`);
+          await page.goto("/admin/agenda/disponibilidade");
+          await axe(`disponibilidade a ${viewport.width} px`);
+          await page.goto("/admin/agenda/bloqueios");
+          await expect(page.locator(`[data-bloqueio="${bloqueio}"]`)).toBeVisible();
+          await axe(`bloqueios a ${viewport.width} px`);
+        }
+
+        // Os estados com mensagem: a confirmação do cancelamento, o erro da disponibilidade,
+        // o erro do bloqueio e a confirmação de apagar.
+        await page.setViewportSize(JANELA);
+        await page.goto(`/admin/agenda?id=${ag.id}`);
+        await painelAberto(page).getByLabel("Alterar status").selectOption({ label: "Cancelado" });
+        await painelAberto(page).getByRole("button", { name: "Salvar status" }).click();
+        await expect(painelAberto(page).getByRole("button", { name: "Voltar" })).toBeVisible();
+        await axe("confirmação do cancelamento");
+
+        await page.goto("/admin/agenda/disponibilidade");
+        await page.getByLabel("Antecedência mínima (horas)").fill("500");
+        await page.getByRole("button", { name: "Salvar disponibilidade" }).click();
+        await expect(page.getByText("Use um número de 0 a 168.")).toBeVisible();
+        await axe("erro da disponibilidade");
+
+        await page.goto("/admin/agenda/bloqueios");
+        await page.getByRole("button", { name: "Salvar bloqueio" }).click();
+        await expect(page.getByText("Informe uma data válida.")).toBeVisible();
+        await axe("erro do bloqueio");
+        await page
+          .locator(`[data-bloqueio="${bloqueio}"]`)
+          .getByRole("button", { name: /^Apagar o bloqueio/ })
+          .click();
+        await expect(
+          page.locator(`[data-bloqueio="${bloqueio}"]`).getByRole("button", { name: "Voltar" }),
+        ).toBeVisible();
+        await axe("confirmação de apagar");
+      });
+    } finally {
+      await serviceClient().from("blocks").delete().eq("reason", motivo);
+    }
+  });
+
+  test("the three pages have 44 px targets and 18 px text", async ({ browser }) => {
+    const p = await novoPaciente();
+    const ag = await inserir(p, {
+      dia: 1,
+      status: "confirmado",
+      modelo: (await modelBySlug("beltone-serene")).id,
+      origem: "site",
+    });
+    const motivo = `E2E agenda ${p.palavra}`;
+    const bloqueio = await bloqueioDeMadrugada(motivo);
+    const { page, contexto } = await painel(browser);
+    /** Alvos visíveis menores que 44 × 44 e textos visíveis menores que 18 px. */
+    const medir = () =>
+      page.evaluate(() => {
+        const visivel = (el: Element) => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          // Um elemento só para o leitor de tela (`sr-only`) mede 1 × 1 px.
+          return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+        };
+        const alvos = [
+          ...document.querySelectorAll("a[href], button, select, input:not([type=hidden])"),
+        ]
+          .filter(visivel)
+          .map((el) => {
+            // Um radio conta pelo rótulo que o envolve, que é o alvo do clique.
+            const alvo = el.matches("input[type=radio]") ? (el.closest("label") ?? el) : el;
+            return { el, r: alvo.getBoundingClientRect() };
+          })
+          .filter(({ r }) => r.width < 44 || r.height < 44)
+          .map(
+            ({ el, r }) =>
+              `${el.textContent?.trim() || el.getAttribute("name")} ${r.width}x${r.height}`,
+          );
+        const textos: string[] = [];
+        const andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = andar.nextNode(); n; n = andar.nextNode()) {
+          const pai = n.parentElement;
+          if (!pai || !n.textContent?.trim() || !visivel(pai)) continue;
+          if (pai.closest("script, style, next-route-announcer, [aria-hidden='true']")) continue;
+          const px = parseFloat(getComputedStyle(pai).fontSize);
+          if (px < 18) textos.push(`${n.textContent.trim()} ${px}px`);
+        }
+        return { alvos, textos };
+      });
+    try {
+      await comContexto(contexto, async () => {
+        for (const viewport of [JANELA, { width: 390, height: 844 }]) {
+          await page.setViewportSize(viewport);
+          for (const caminho of [...PAGINAS, `/admin/agenda?id=${ag.id}`]) {
+            await page.goto(caminho);
+            await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+            expect(await medir(), `${caminho} a ${viewport.width} px`).toEqual({
+              alvos: [],
+              textos: [],
+            });
+          }
+          await page.goto("/admin/agenda/bloqueios");
+          await page.getByLabel("Algumas horas").check();
+          await page
+            .locator(`[data-bloqueio="${bloqueio}"]`)
+            .getByRole("button", { name: /^Apagar o bloqueio/ })
+            .click();
+          await expect(
+            page.locator(`[data-bloqueio="${bloqueio}"]`).getByRole("button", { name: "Voltar" }),
+          ).toBeVisible();
+          expect(await medir(), `bloqueios com a confirmação a ${viewport.width} px`).toEqual({
+            alvos: [],
+            textos: [],
+          });
+        }
+      });
+    } finally {
+      await serviceClient().from("blocks").delete().eq("reason", motivo);
+    }
   });
 });
