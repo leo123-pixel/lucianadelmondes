@@ -247,9 +247,9 @@ T7 → T10
 
 **Done when**:
 
-- [ ] Cobre C7, C8, C9, C10, C11, C12, C13, C14 e C16 (e2e) em `e2e/admin-senha.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C7, C8, C9, C10, C11, C12, C13, C14 e C16 (e2e) em `e2e/admin-senha.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

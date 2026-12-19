@@ -93,8 +93,11 @@ function authDoSupabase(
   return {
     async temUsuario() {
       try {
-        const { data, error } = await supabase.auth.getClaims();
-        return !error && !!data?.claims?.sub;
+        // `getUser` pergunta ao Auth, não só confere a assinatura do token: uma sessão
+        // encerrada em outro lugar (a troca de senha encerra as outras, AU-02 AC 3) deixa de
+        // valer já, e não só quando o token vencer.
+        const { data, error } = await supabase.auth.getUser();
+        return !error && !!data?.user?.id;
       } catch {
         // Auth fora: ninguém passa (o login mostra o aviso de indisponível).
         return false;
