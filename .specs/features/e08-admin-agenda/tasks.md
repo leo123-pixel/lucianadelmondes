@@ -594,7 +594,7 @@ Proof: run e2e | ✓ admin agenda the three pages have 44 px targets and 18 px t
 ## Handoff
 
 **Settled mid-build:** botão "Salvar status" ao lado do select e filtro padrão "De hoje em diante", aprovados com as tarefas (AD-046)
-**Dispatched:** none
+**Dispatched:** lote 1 (T1 a T7) em e02e4e7
 **Walked:** none
 
 ---
