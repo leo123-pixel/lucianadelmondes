@@ -109,9 +109,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C17, C19, C20 e C48 (db); os testes de 0018 a 0020 seguem verdes
-- [ ] `pnpm db:types` atualiza `src/lib/supabase/types.ts`
-- [ ] Gate full passa
+- [x] Cobre C17, C19, C20 e C48 (db); os testes de 0018 a 0020 seguem verdes
+- [x] `pnpm db:types` atualiza `src/lib/supabase/types.ts`
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full

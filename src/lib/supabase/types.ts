@@ -455,6 +455,9 @@ isOneToOne: false
 "cancel_appointment":
 { Args: { "p_token_hash": string }; Returns: Json
                            },
+"change_appointment_status":
+{ Args: { "p_de": Database["public"]['Enums']["appointment_status"],"p_id": string,"p_para": Database["public"]['Enums']["appointment_status"] }; Returns: Json
+                           },
 "claim_reminders":
 { Args: { "p_from": string,"p_to": string }; Returns: {
               "claimed_at": string,"email": string,"ends_at": string,"id": string,"modality": Database["public"]['Enums']["appointment_modality"],"name": string,"starts_at": string,"type_name": string

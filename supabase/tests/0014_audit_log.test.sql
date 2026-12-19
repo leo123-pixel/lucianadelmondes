@@ -107,7 +107,9 @@ reset role;
 
 select ok(
   (select diff from novas where entity = 'patients') = '{"columns": ["email"]}'::jsonb
-  and (select diff from novas where entity = 'appointments') = '{"columns": ["status"]}'::jsonb
+  -- E8 (0028): em appointments, o status (que não é dado pessoal) vai antes e depois.
+  and (select diff from novas where entity = 'appointments')
+      = '{"columns": ["status"], "status": {"before": "pendente", "after": "confirmado"}}'::jsonb
   and (select diff from novas where entity = 'leads') = '{"columns": ["notes", "status"]}'::jsonb
   and (select string_agg(entity || ':' || action || ':' || diff::text, ' ' order by id)
          from public.audit_log where id > current_setting('teste.marco2')::bigint)
@@ -117,7 +119,7 @@ select ok(
         || 'appointments:delete:{"columns": []} '
         || 'patients:delete:{"columns": []} '
         || 'leads:delete:{"columns": []}'
-  and (select bool_and(diff::text !~ '(sigilo|Sigilo|9999|confirmado|em_contato)')
+  and (select bool_and((diff - 'status')::text !~ '(sigilo|Sigilo|9999|confirmado|em_contato)')
          from public.audit_log
         where id > current_setting('teste.marco')::bigint
           and entity in ('patients', 'appointments', 'leads')),
