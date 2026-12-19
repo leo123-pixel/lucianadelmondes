@@ -44,14 +44,15 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /settings\.spec\.ts/,
+      testIgnore: /(settings|admin-agenda-regras|admin-agenda-bloqueios)\.spec\.ts/,
     },
-    // Testes que alteram a linha única de settings rodam depois de todos os outros, para
-    // não trocar dados da clínica que as demais páginas conferem em paralelo.
+    // Testes que alteram a linha única de settings, as regras de disponibilidade ou os
+    // bloqueios rodam depois de todos os outros, para não trocar dados da clínica nem os
+    // horários que as demais páginas conferem em paralelo.
     {
       name: "settings",
       use: { ...devices["Desktop Chrome"] },
-      testMatch: /settings\.spec\.ts/,
+      testMatch: /(settings|admin-agenda-regras|admin-agenda-bloqueios)\.spec\.ts/,
       dependencies: ["chromium"],
     },
   ],

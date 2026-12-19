@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { FormDisponibilidade } from "@/components/admin/agenda/form-disponibilidade";
 import { salvarDisponibilidadeAction } from "@/lib/admin/agenda/acoes";
 import { formularioDasRegras, lerRegras } from "@/lib/admin/agenda/regras";
@@ -11,6 +12,8 @@ export const metadata: Metadata = { title: "Disponibilidade" };
  * antecedência, reagendamento e intervalo, com os valores gravados.
  */
 export default async function Disponibilidade() {
+  // As regras são lidas a cada requisição: nada desta página é pré-renderizado.
+  await connection();
   const regras = await lerRegras(await createClient());
   return (
     <div className="flex flex-col gap-8">
