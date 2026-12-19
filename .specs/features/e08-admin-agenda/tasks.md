@@ -218,8 +218,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C34, C35, C37, C40, C41, C42, C43, C45, C47 e C48 (unit)
-- [ ] Gate quick passa
+- [x] Cobre C34, C35, C37, C40, C41, C42, C43, C45, C47 e C48 (unit)
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
