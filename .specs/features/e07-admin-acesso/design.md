@@ -118,3 +118,4 @@ Chaves de `hit_rate_limit`: `login:<e-mail em minúsculas>` (janela 900 s, limit
 | Contar só os erros | `hit_rate_limit` chamado depois de uma senha errada; antes de tentar, uma leitura da contagem (`rate_limit_count`, migration nova só de leitura) | A sexta tentativa é recusada mesmo com a senha certa, sem contar os acertos |
 | Conta nova | `inviteUserByEmail` com `redirect_to` para `/admin/redefinir-senha` | A pessoa cria a própria senha; ninguém a vê |
 | Equipe | `profiles` lido no layout e em `exigirEquipe`, não no proxy | Uma consulta por página, não por arquivo estático |
+| Usuário no proxy | `getUser()` (pergunta ao Auth), não `getClaims()` | Decidido no T9: com `getClaims()` uma sessão encerrada em outro navegador ainda passava pelo proxy (AU-02 AC 3); custa uma chamada ao Auth por requisição do `/admin` |
