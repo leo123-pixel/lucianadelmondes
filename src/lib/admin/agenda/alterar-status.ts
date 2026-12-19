@@ -112,3 +112,28 @@ export async function alterarStatus(
     atual: "cancelado",
   };
 }
+
+/**
+ * O envio do formulário "Alterar status" do painel: `id`, `de` (o status que a tela
+ * mostrava), `para` e, na confirmação do cancelamento, `confirmado`. "Voltar" (`voltar`)
+ * fecha a confirmação sem gravar nada.
+ */
+export async function alterarStatusDoFormulario(
+  data: FormData,
+  deps: AlterarStatusDeps,
+): Promise<EstadoStatus> {
+  const texto = (nome: string) => {
+    const valor = data.get(nome);
+    return typeof valor === "string" ? valor.trim() : "";
+  };
+  if (texto("voltar")) return { status: "idle" };
+  return alterarStatus(
+    {
+      id: texto("id"),
+      de: texto("de"),
+      para: texto("para"),
+      confirmado: texto("confirmado") === "1",
+    },
+    deps,
+  );
+}

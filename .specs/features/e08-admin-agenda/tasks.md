@@ -272,8 +272,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C7, C11, C14 e C49 (unit)
-- [ ] Gate quick passa
+- [x] Cobre C7, C11, C14 e C49 (unit)
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
