@@ -107,9 +107,9 @@ T7 → T10
 
 **Done when**:
 
-- [ ] Cobre C23, C24 e C25 (unit) em `src/lib/admin/sessao.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C23, C24 e C25 (unit) em `src/lib/admin/sessao.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
