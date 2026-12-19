@@ -17,6 +17,7 @@
     "db:stop": "node scripts/require-supabase.mjs && supabase stop",
     "db:reset": "node scripts/require-supabase.mjs && supabase db reset",
     "db:test": "node scripts/require-supabase.mjs && supabase test db --debug",
+    "admin:criar": "node --env-file-if-exists=.env.local scripts/admin-criar.mjs",
     "db:types": "node scripts/require-supabase.mjs && supabase gen types typescript --schema public > src/lib/supabase/types.ts"
   },
   "dependencies": {

@@ -187,6 +187,14 @@ Detalhes em `DATA-MODEL.md`.
 | E7-07 | Usuários e papéis (convidar recepção) | AD-05 | E7-04 | 4 | Should | 2 | Recepção não vê Blog nem Configurações |
 | E7-08 | 2FA opcional (TOTP) | AD-01 | E7-01 | 4 | Must | 2 | Com 2FA ativo, login pede o código |
 
+**Operação: criar a conta de admin (AD-043, 1).** O cadastro público do Supabase Auth fica desligado; a conta da clínica nasce por comando, rodado pelo responsável técnico:
+
+```bash
+pnpm admin:criar --nome "<nome>" --email "<e-mail>"
+```
+
+O comando lê `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `NEXT_PUBLIC_SITE_URL` do ambiente (ou do `.env.local`, sem sobrepor o que já está no ambiente), convida o e-mail pelo Supabase Auth e cria a linha `profiles` com papel `admin`. A pessoa recebe o e-mail "Seu acesso ao painel da Plenitude" e cria a própria senha em `/admin/redefinir-senha`. E-mail que já tem conta é recusado com "Já existe uma conta com este e-mail."; sem nome, sem e-mail ou com e-mail inválido, o comando sai com erro e nada é criado. A chave nunca é impressa. Em produção, o envio do convite depende do SMTP do Supabase (E14) e o endereço `<site>/admin/redefinir-senha` precisa estar nas URLs de redirecionamento do Auth.
+
 
 ### E8 Admin: agenda (AG-01 a AG-10)
 

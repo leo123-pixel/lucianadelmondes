@@ -180,16 +180,16 @@ T7 → T10
 ### T6: Comando `admin:criar`
 
 **What**: `pnpm admin:criar --nome "<nome>" --email "<e-mail>"`: com `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` do ambiente, convida o e-mail (`inviteUserByEmail`, `redirect_to` = `<NEXT_PUBLIC_SITE_URL>/admin/redefinir-senha`) e cria `profiles` com papel `admin`; e-mail que já tem conta → "Já existe uma conta com este e-mail." sem criar; sem nome, sem e-mail ou e-mail inválido → erro, nada criado; nunca imprime a chave. `docs` de operação com o comando.
-**Where**: `scripts/admin-criar.mjs`, `scripts/admin-criar.test.mjs`, `package.json`, `docs/plan/PLAN.md`
+**Where**: `scripts/admin-criar.mjs`, `scripts/admin-criar.test.mjs`, `package.json`, `docs/plan/PLAN.md`, `vitest.config.mts` (o `include` passa a pegar `scripts/**/*.test.mjs`)
 **Depends on**: T1
 **Reuses**: `src/lib/supabase/service.ts` (padrão do cliente)
 **Requirement**: AU-03
 
 **Done when**:
 
-- [ ] Cobre C14 e C15 (unit) em `scripts/admin-criar.test.mjs`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C14 e C15 (unit) em `scripts/admin-criar.test.mjs`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
