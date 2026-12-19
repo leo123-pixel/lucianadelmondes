@@ -593,7 +593,7 @@ Proof: run e2e | ✓ admin agenda the three pages have 44 px targets and 18 px t
 
 ## Handoff
 
-**Settled mid-build:** botão "Salvar status" ao lado do select e filtro padrão "De hoje em diante", aprovados com as tarefas (AD-046)
+**Settled mid-build:** botão "Salvar status" ao lado do select e filtro padrão "De hoje em diante", aprovados com as tarefas (AD-046). Textos novos do lote 1 para a Luciana revisar: "Escolha 15, 20, 30, 45 ou 60 minutos." e "Informe uma data válida."; envio duplo de status mostra "Status atualizado." sem novo e-mail; `0014_audit_log.test.sql` passou a esperar o status antes e depois (AL-02 AC 10)
 **Dispatched:** lote 1 (T1 a T7) em e02e4e7
 **Walked:** none
 
