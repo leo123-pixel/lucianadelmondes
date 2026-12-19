@@ -207,9 +207,9 @@ T7 → T10
 
 **Done when**:
 
-- [ ] Cobre C28, C29, C30 e C32 (unit) em `src/components/admin/menu-admin.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C28, C29, C30 e C32 (unit) em `src/components/admin/menu-admin.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
