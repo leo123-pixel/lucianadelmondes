@@ -11,8 +11,12 @@ vi.mock("@/lib/leads/actions", () => ({
 
 const SERENE = "6f1c2d3e-4b5a-4c6d-8e7f-001122334455";
 const modelos = [
-  { id: "1a1c2d3e-4b5a-4c6d-8e7f-001122334455", name: "Beltone Envision" },
-  { id: SERENE, name: "Beltone Serene" },
+  {
+    id: "1a1c2d3e-4b5a-4c6d-8e7f-001122334455",
+    name: "Beltone Envision",
+    slug: "beltone-envision",
+  },
+  { id: SERENE, name: "Beltone Serene", slug: "beltone-serene" },
 ];
 
 beforeEach(() => {
@@ -228,7 +232,8 @@ describe("lead form", () => {
 
     const comum = {
       path: "/aparelhos-auditivos",
-      model: "Beltone Serene",
+      // Sempre o slug, o mesmo valor do agendamento (F7).
+      model: "beltone-serene",
       utm_source: "meta",
       utm_campaign: "aparelhos",
     };

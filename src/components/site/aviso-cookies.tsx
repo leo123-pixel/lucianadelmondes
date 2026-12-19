@@ -1,7 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { type Ref, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import {
+  type Ref,
+  type RefObject,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { COOKIES_CATEGORIAS } from "@/content/privacidade";
 import {
@@ -31,6 +40,38 @@ function focarConteudo() {
   alvo.focus({ preventScroll: true });
 }
 
+/** Variável CSS com o espaço que o aviso aberto toma do fim da janela (ver `globals.css`). */
+const VAR_ESPACO = "--aviso-cookies-espaco";
+/** Folga entre o fim da página e o topo do aviso. */
+const FOLGA = 12;
+
+/**
+ * Enquanto o aviso está aberto, a página ganha embaixo o espaço que ele ocupa, para o fim
+ * dela (o rodapé com a identificação e "Preferências de cookies") rolar até acima dele
+ * (CK-01, AC 8). Fechado, o espaço sai.
+ */
+function useEspacoDoAviso(aviso: RefObject<HTMLDivElement | null>, aberto: boolean) {
+  useEffect(() => {
+    const el = aviso.current;
+    if (!aberto || !el) return;
+    const raiz = document.documentElement;
+    const medir = () => {
+      const topo = el.getBoundingClientRect().top;
+      const espaco = Math.max(0, Math.ceil(window.innerHeight - topo + FOLGA));
+      raiz.style.setProperty(VAR_ESPACO, `${espaco}px`);
+    };
+    medir();
+    const observador = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(medir);
+    observador?.observe(el);
+    window.addEventListener("resize", medir);
+    return () => {
+      observador?.disconnect();
+      window.removeEventListener("resize", medir);
+      raiz.style.removeProperty(VAR_ESPACO);
+    };
+  }, [aviso, aberto]);
+}
+
 /** Mesmo estilo nos três botões (CK-01, AC 1): mesma variante, mesmo tamanho, sem movimento. */
 const botao = "w-full motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
@@ -48,7 +89,17 @@ export function AvisoCookies() {
   const [vista, setVista] = useState<Vista>("inicio");
   const [marcas, setMarcas] = useState<Categorias>(SEM_ESCOLHA);
   const primeiraCaixa = useRef<HTMLInputElement>(null);
+  const regiao = useRef<HTMLDivElement>(null);
   const tituloId = useId();
+
+  // Sem escolha legível (armazenamento bloqueado), fechar vale só para a página aberta: a
+  // cada nova página, também pelo menu, o aviso volta (Edge Cases).
+  const pathname = usePathname();
+  const [rota, setRota] = useState(pathname);
+  if (rota !== pathname) {
+    setRota(pathname);
+    if (dispensado && !lerConsentimento()) setDispensado(false);
+  }
 
   useEffect(
     () =>
@@ -72,6 +123,7 @@ export function AvisoCookies() {
   }, [reaberto]);
 
   const aberto = !dispensado && (estado === "sem" || reaberto > 0);
+  useEspacoDoAviso(regiao, aberto);
   if (!aberto) return null;
 
   function salvar(categorias: Categorias) {
@@ -94,6 +146,7 @@ export function AvisoCookies() {
 
   return (
     <div
+      ref={regiao}
       role="region"
       aria-label="Aviso de cookies"
       aria-describedby={tituloId}

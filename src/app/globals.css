@@ -147,6 +147,8 @@
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    /* Com o aviso de cookies aberto, o fim da página rola até acima dele (CK-01, AC 8). */
+    padding-bottom: var(--aviso-cookies-espaco, 0px);
   }
 
   h1,

@@ -44,7 +44,7 @@ export function Footer({ settings }: { settings: PublicSettings }) {
   return (
     <footer
       data-surface="dark"
-      className="border-t border-ouro/20 bg-(--color-surface-sunken) px-gutter pt-12 pb-24 md:pt-[88px] md:pb-9"
+      className="border-t border-ouro/20 bg-(--color-surface-sunken) px-gutter pt-12 pb-28 md:pt-[88px]"
     >
       <div className="mx-auto flex max-w-site flex-col gap-6 md:gap-14">
         <div className="grid gap-9 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-12">

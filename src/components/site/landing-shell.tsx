@@ -38,7 +38,7 @@ export function LandingShell({ children, phoneLabel }: LandingShellProps) {
         </div>
       </header>
       <main id="conteudo">{children}</main>
-      <footer data-surface="dark" className="border-t border-surface px-gutter py-8">
+      <footer data-surface="dark" className="border-t border-surface px-gutter pt-8 pb-28">
         <p className="m-0 mx-auto max-w-[77.5rem] text-center font-ui text-[0.8125rem] leading-relaxed tracking-[0.06em] text-muted">
           <ComSettings>
             {(s) => <span data-identificacao="">{identificationLine(s)}</span>}

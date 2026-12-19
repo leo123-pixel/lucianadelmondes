@@ -376,4 +376,128 @@ test.describe("cookies", () => {
       }
     }
   });
+
+  test("the notice leaves the end of the page readable", async ({ page }) => {
+    for (const viewport of VIEWPORTS) {
+      await page.setViewportSize(viewport);
+      for (const path of ["/", "/contato", "/lp/avaliacao-auditiva", "/agendar"]) {
+        await page.goto(path);
+        await expect(aviso(page)).toBeVisible();
+        for (const vista of ["inicio", "escolher"]) {
+          if (vista === "escolher")
+            await aviso(page).getByRole("button", { name: "Escolher" }).click();
+          const ctx = `${path} ${vista} @${viewport.width}`;
+          // Rolada até o fim, a linha de identificação e "Preferências de cookies" do rodapé
+          // ficam inteiras na janela, acima do aviso, sem cruzar com ele.
+          await expect
+            .poll(async () => {
+              await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+              return page.evaluate(() => {
+                const regiao = document.querySelector('[aria-label="Aviso de cookies"]');
+                const rodape = [...document.querySelectorAll("footer")].at(-1);
+                const alvos = [
+                  rodape?.querySelector("[data-identificacao]"),
+                  rodape?.querySelector("[data-preferencias-cookies]"),
+                ];
+                if (!regiao || alvos.some((a) => !a)) return ["sem aviso ou rodapé"];
+                const topo = regiao.getBoundingClientRect().top;
+                return alvos
+                  .map((el) => {
+                    const r = el!.getBoundingClientRect();
+                    const legivel = r.top >= 0 && r.bottom <= topo && r.height > 0;
+                    return legivel ? "" : `${(el as HTMLElement).innerText.slice(0, 30)}`;
+                  })
+                  .filter(Boolean);
+              });
+            }, ctx)
+            .toEqual([]);
+        }
+      }
+    }
+  });
+
+  test("the whatsapp button leaves the end of the footer readable", async ({ page }) => {
+    await page.goto("/");
+    await guardar(page, {
+      versao: 1,
+      estatistica: false,
+      marketing: false,
+      data: new Date().toISOString(),
+    });
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ["/", "/contato", "/lp/avaliacao-auditiva", "/agendar"]) {
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        await expect(aviso(page)).toHaveCount(0);
+        const ctx = `${path} @${width}`;
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        const whatsapp = page.locator("[data-whatsapp]").filter({ visible: true });
+        await expect(whatsapp, ctx).toBeVisible();
+        const preferencias = page
+          .getByRole("contentinfo")
+          .getByRole("button", { name: "Preferências de cookies" });
+        await expect(preferencias, ctx).toBeInViewport({ ratio: 1 });
+        const w = (await whatsapp.boundingBox())!;
+        const p = (await preferencias.boundingBox())!;
+        const cruza =
+          w.x < p.x + p.width &&
+          p.x < w.x + w.width &&
+          w.y < p.y + p.height &&
+          p.y < w.y + w.height;
+        expect(cruza, ctx).toBe(false);
+        // E nada do rodapé fica sob o botão.
+        const sob = await page.evaluate(() => {
+          const botao = [...document.querySelectorAll("[data-whatsapp]")].find(
+            (el) => el.getClientRects().length > 0,
+          )!;
+          const b = botao.getBoundingClientRect();
+          const rodape = [...document.querySelectorAll("footer")].at(-1)!;
+          return [...rodape.querySelectorAll("p, a, button, span, address")]
+            .filter((el) => (el as HTMLElement).innerText?.trim())
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return (
+                r.width > 0 &&
+                r.left < b.right &&
+                b.left < r.right &&
+                r.top < b.bottom &&
+                b.top < r.bottom
+              );
+            })
+            .map((el) => (el as HTMLElement).innerText.trim().slice(0, 30));
+        });
+        expect(sob, ctx).toEqual([]);
+      }
+    }
+  });
+
+  test("with storage blocked the notice comes back on each page", async ({ page }) => {
+    // Navegador que não deixa ler nem gravar: a escolha nunca fica guardada.
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", {
+        configurable: true,
+        get() {
+          throw new DOMException("bloqueado", "SecurityError");
+        },
+      });
+    });
+    const pedidos = await interceptarFerramentas(page);
+    await page.goto("/");
+    await expect(aviso(page)).toBeVisible();
+    await aviso(page).getByRole("button", { name: "Aceitar todos" }).click();
+    await expect(aviso(page)).toHaveCount(0);
+    // Pelo menu, sem recarregar: o aviso volta.
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "A clínica", exact: true })
+      .filter({ visible: true })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/a-clinica$/);
+    await expect(aviso(page)).toBeVisible();
+    // E nenhuma ferramenta, mesmo depois de "Aceitar todos".
+    await page.waitForLoadState("networkidle");
+    expect(pedidos.map((p) => p.url.href)).toEqual([]);
+  });
 });

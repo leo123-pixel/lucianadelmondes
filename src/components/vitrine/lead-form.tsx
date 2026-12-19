@@ -10,8 +10,11 @@ import type { LeadFormValues, LeadState } from "@/lib/leads/create-lead";
 import { LEAD_FIELDS, type LeadSource, UTM_KEYS } from "@/lib/leads/form";
 
 export type LeadFormProps = {
-  /** Os modelos que o visitante pode escolher em "Aparelho de interesse". */
-  modelos: { id: string; name: string }[];
+  /**
+   * Os modelos que o visitante pode escolher em "Aparelho de interesse". O `slug` vai na
+   * conversão (`model`), o mesmo valor do agendamento (`?modelo=`).
+   */
+  modelos: { id: string; name: string; slug: string }[];
   /** Na página do modelo, o modelo da página já vem escolhido (AP-04, AC 2). */
   modeloId?: string;
   source: LeadSource;
@@ -44,7 +47,7 @@ export function LeadForm({
   useEffect(() => {
     if (state.status !== "success" || registrado.current === state) return;
     registrado.current = state;
-    const modelo = modelos.find((m) => m.id === escolhido.current)?.name;
+    const modelo = modelos.find((m) => m.id === escolhido.current)?.slug;
     registrarPedidoDeAparelho({ model: modelo, utm });
   }, [state, modelos, utm]);
 

@@ -16,7 +16,13 @@ const GTAG = `(() => {
   const enviar = (url) => fetch(url, { mode: "no-cors", keepalive: true }).catch(() => {});
   const tratar = (args) => {
     const a = Array.from(args);
-    if (a[0] === "config") { configs[a[1]] = a[2] || {}; return; }
+    if (a[0] === "config") {
+      configs[a[1]] = a[2] || {};
+      // Como o gtag.js: sem \`send_page_view: false\`, o config manda a visita sozinho.
+      if (configs[a[1]].send_page_view !== false && String(a[1]).startsWith("G-"))
+        tratar(["event", "page_view", { send_to: a[1], automatico: "config" }]);
+      return;
+    }
     if (a[0] !== "event") return;
     const nome = a[1];
     const params = a[2] || {};
@@ -49,7 +55,18 @@ const FBEVENTS = `(() => {
   let pixel = "";
   const enviar = (url) => fetch(url, { mode: "no-cors", keepalive: true }).catch(() => {});
   fbq.callMethod = (...a) => {
-    if (a[0] === "init") { pixel = a[1]; return; }
+    if (a[0] === "init") {
+      pixel = a[1];
+      // Como o fbevents.js: sem \`fbq.disablePushState\`, cada pushState manda um PageView.
+      if (!fbq.disablePushState) {
+        const push = history.pushState.bind(history);
+        history.pushState = (...x) => {
+          push(...x);
+          enviar("https://www.facebook.com/tr/?" + new URLSearchParams({ id: pixel, ev: "PageView", automatico: "pushState" }));
+        };
+      }
+      return;
+    }
     if (a[0] !== "track" && a[0] !== "trackCustom") return;
     const p = new URLSearchParams({ id: pixel, ev: a[1] });
     for (const [k, v] of Object.entries(a[2] || {})) p.set("cd[" + k + "]", String(v));

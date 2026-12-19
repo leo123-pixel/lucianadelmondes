@@ -141,7 +141,7 @@ export default async function LandingAparelhos({ searchParams }: { searchParams:
           </div>
           <div className="rounded-card border border-ouro/25 bg-(--color-surface-raised) p-6 md:p-9">
             <LeadForm
-              modelos={modelos.map((m) => ({ id: m.id, name: m.name }))}
+              modelos={modelos.map((m) => ({ id: m.id, name: m.name, slug: m.slug }))}
               source="lp_aparelhos"
               pagePath="/lp/aparelhos-auditivos"
               utm={utmDe(query)}

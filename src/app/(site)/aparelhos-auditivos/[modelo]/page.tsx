@@ -232,7 +232,7 @@ function Contato({
         </div>
         <div className="rounded-card border border-ouro/25 bg-(--color-surface-raised) p-6 md:p-9">
           <LeadForm
-            modelos={modelos.map((m) => ({ id: m.id, name: m.name }))}
+            modelos={modelos.map((m) => ({ id: m.id, name: m.name, slug: m.slug }))}
             modeloId={modelo.id}
             source="vitrine_modelo"
             pagePath={`/aparelhos-auditivos/${modelo.slug}`}

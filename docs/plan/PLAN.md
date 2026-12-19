@@ -276,6 +276,13 @@ Detalhes em `DATA-MODEL.md`.
 | E14-09 | Testes de RLS na CI contra o schema final | RT-10 | E4-09 | 1 | Must | Job dedicado verde |
 | E14-10 | Revisão final de conteúdo com a cliente | - | E14-06 | 2 | Must | Aprovação registrada |
 
+#### Configuração das contas no lançamento (E14-08)
+
+O site manda a visita de cada página e os eventos por conta própria, só depois do aceite (E13). As contas não podem somar envios automáticos a isso:
+
+- Meta (Gerenciador de Eventos): a correspondência avançada automática fica desligada. O site já desliga a configuração automática (`autoConfig`) e a visita automática a cada mudança de endereço do pixel; a correspondência avançada é ligada na conta e leria e-mail e telefone dos formulários.
+- GA4 (Fluxo de dados da Web, medição aprimorada): "Mudanças de página com base em eventos do histórico do navegador" fica desligada. A visita de cada rota já sai do site (`page_view` manual, `send_page_view: false`); ligada, cada navegação contaria duas vezes.
+
 ### Conteúdo dependente da cliente
 
 Nada aqui bloqueia o desenvolvimento. Cada item é um valor em `settings`, em `content/` ou um placeholder centralizado.

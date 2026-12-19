@@ -1,11 +1,16 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { COOKIES_CATEGORIAS } from "@/content/privacidade";
 import { salvarConsentimento } from "@/lib/consent/consentimento";
 import { AvisoCookies } from "./aviso-cookies";
 
+let pathname = "/";
+vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+
 afterEach(() => {
+  vi.restoreAllMocks();
   window.localStorage.clear();
+  pathname = "/";
 });
 
 function guardado() {
@@ -100,5 +105,49 @@ describe("AvisoCookies", () => {
       salvarConsentimento({ estatistica: true, marketing: true }, new Date("2024-01-01T00:00:00Z"));
     });
     expect(screen.getByRole("region", { name: "Aviso de cookies" })).toBeInTheDocument();
+  });
+
+  it("with storage blocked the notice comes back on the next page", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("bloqueado", "SecurityError");
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("bloqueado", "SecurityError");
+    });
+    const { rerender } = pagina();
+    const aviso = () => screen.queryByRole("region", { name: "Aviso de cookies" });
+    fireEvent.click(within(aviso()!).getByRole("button", { name: "Aceitar todos" }));
+    // Fecha na página aberta, mesmo sem guardar.
+    expect(aviso()).toBeNull();
+    // Nova página pelo menu, sem recarregar: sem escolha guardada, o aviso volta.
+    pathname = "/a-clinica";
+    rerender(
+      <>
+        <main id="conteudo">
+          <h1>Conteúdo</h1>
+        </main>
+        <AvisoCookies />
+      </>,
+    );
+    expect(aviso()).toBeInTheDocument();
+  });
+
+  it("with a saved choice a new page keeps the notice closed", () => {
+    const { rerender } = pagina();
+    fireEvent.click(
+      within(screen.getByRole("region", { name: "Aviso de cookies" })).getByRole("button", {
+        name: "Só os necessários",
+      }),
+    );
+    pathname = "/a-clinica";
+    rerender(
+      <>
+        <main id="conteudo">
+          <h1>Conteúdo</h1>
+        </main>
+        <AvisoCookies />
+      </>,
+    );
+    expect(screen.queryByRole("region", { name: "Aviso de cookies" })).toBeNull();
   });
 });

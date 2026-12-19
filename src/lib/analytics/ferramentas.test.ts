@@ -91,7 +91,10 @@ describe("ferramentas", () => {
         .filter((c) => c[0] === "config")
         .map((c) => c[1]),
     ).toEqual(["G-TESTE00000", "AW-000000000"]);
-    expect(chamadasFbq()).toEqual([["init", "000000000000000"]]);
+    expect(chamadasFbq()).toEqual([
+      ["set", "autoConfig", false, "000000000000000"],
+      ["init", "000000000000000"],
+    ]);
 
     enviarVisita("/a-clinica", TODAS, IDS);
     expect(chamadasGtag()).toContainEqual([
@@ -188,6 +191,72 @@ describe("ferramentas", () => {
     expect(doMeta()).toHaveLength(1);
     expect(chamadasFbq().filter((c) => c[1] === "PageView")).toHaveLength(1);
     expect(chamadasGtag().filter((c) => c[1] === "page_view")).toHaveLength(1);
+  });
+
+  it("turns off the automatic sends of the tools before init", () => {
+    // O estado do fbq no momento em que o fbevents.js entra na página: é quando ele lê.
+    let noAnexo: { disablePushState?: boolean; fila: unknown[][] } | null = null;
+    const anexar = document.head.appendChild.bind(document.head);
+    const espiao = vi.spyOn(document.head, "appendChild").mockImplementation((no) => {
+      if (no instanceof HTMLScriptElement && no.src.includes("connect.facebook.net"))
+        noAnexo = { disablePushState: window.fbq?.disablePushState, fila: [...chamadasFbq()] };
+      return anexar(no);
+    });
+    try {
+      carregarFerramentas(TODAS, IDS);
+    } finally {
+      espiao.mockRestore();
+    }
+    // Meta: sem visita automática a cada pushState e sem configuração automática (que lê
+    // os campos dos formulários), as duas antes do `init` e antes do script.
+    expect(noAnexo).toEqual({
+      disablePushState: true,
+      fila: [
+        ["set", "autoConfig", false, "000000000000000"],
+        ["init", "000000000000000"],
+      ],
+    });
+    // Google: nenhum `config` manda visita sozinho; a visita é só a manual, uma por rota.
+    const configs = chamadasGtag().filter((c) => c[0] === "config");
+    expect(configs).toEqual([
+      ["config", "G-TESTE00000", { send_page_view: false }],
+      ["config", "AW-000000000", { send_page_view: false }],
+    ]);
+    // Sem visita manual, nenhuma visita foi mandada por nenhuma das duas.
+    expect(chamadasGtag().some((c) => c[1] === "page_view")).toBe(false);
+    expect(chamadasFbq().some((c) => c[1] === "PageView")).toBe(false);
+  });
+
+  it("loads no tool on a personal booking link", () => {
+    vi.stubEnv("NEXT_PUBLIC_GA4_ID", "G-TESTE00000");
+    vi.stubEnv("NEXT_PUBLIC_META_PIXEL_ID", "000000000000000");
+    vi.stubEnv("NEXT_PUBLIC_GOOGLE_ADS_ID", "AW-000000000");
+    salvarConsentimento(TODAS);
+    const token = "TOKEN-SECRETO-abc123";
+    window.history.pushState({}, "", `/agendamento/${token}?x=1`);
+    pathname = `/agendamento/${token}`;
+    busca = "x=1";
+    try {
+      // Com tudo aceito, a rota do link pessoal não carrega nada nem manda visita.
+      const { unmount } = render(createElement(Medicao));
+      // Aceitar ali também não carrega nada.
+      salvarConsentimento(TODAS);
+      carregarFerramentas(TODAS, IDS);
+      enviarVisita(`/agendamento/${token}?x=1`, TODAS, IDS);
+      enviarEvento("whatsapp_click", { path: `/agendamento/${token}` }, TODAS, IDS);
+      expect(scripts()).toEqual([]);
+      expect(window.gtag).toBeUndefined();
+      expect(window.fbq).toBeUndefined();
+      expect(JSON.stringify(window.dataLayer ?? [])).not.toContain(token);
+      unmount();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+
+    // Fora dela, com a mesma escolha, as ferramentas carregam.
+    carregarFerramentas(TODAS, IDS);
+    expect(doGoogle()).toHaveLength(1);
+    expect(doMeta()).toHaveLength(1);
   });
 
   it("ignores a script that fails to load", () => {

@@ -23,6 +23,7 @@ export type Ids = {
 type Gtag = (...args: unknown[]) => void;
 type Fbq = ((...args: unknown[]) => void) & {
   queue?: unknown[][];
+  disablePushState?: boolean;
   callMethod?: (...args: unknown[]) => void;
   push?: unknown;
   loaded?: boolean;
@@ -73,6 +74,19 @@ const CHAVE_PESSOAL =
 const PARECE_EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 /** Dez dígitos ou mais (DDD e número), com ou sem separadores: um telefone. */
 const PARECE_TELEFONE = /(?:\+?\d[\s().-]*){10,}/;
+/**
+ * Nos `utm_*`, só dígitos seguidos são o código da campanha (o `{campaignid}` do Google Ads
+ * tem 10 a 11 dígitos) e ficam; telefone ali é o escrito como telefone: com `+`, parênteses,
+ * espaço ou hífen entre os dígitos.
+ */
+const TELEFONE_ESCRITO = /(?:\+\s*\d|\(\s*\d{2}\s*\)|\d[\s-]+\d)/;
+const ehUtm = (chave: string) => /^utm_/i.test(chave);
+
+function pareceDadoPessoal(chave: string, valor: string) {
+  if (PARECE_EMAIL.test(valor)) return true;
+  if (!PARECE_TELEFONE.test(valor)) return false;
+  return ehUtm(chave) ? TELEFONE_ESCRITO.test(valor) : true;
+}
 
 /** Os parâmetros sem nome, telefone, e-mail e WhatsApp (CV-01, AC 8) e sem valores vazios. */
 export function parametrosSeguros(
@@ -82,12 +96,20 @@ export function parametrosSeguros(
   for (const [chave, valor] of Object.entries(params)) {
     if (valor === undefined || valor === "") continue;
     if (CHAVE_PESSOAL.test(chave)) continue;
-    if (typeof valor === "string" && (PARECE_EMAIL.test(valor) || PARECE_TELEFONE.test(valor))) {
-      continue;
-    }
+    if (typeof valor === "string" && pareceDadoPessoal(chave, valor)) continue;
     seguros[chave] = valor;
   }
   return seguros;
+}
+
+/**
+ * O link pessoal de reagendar e cancelar (`/agendamento/<token>`): o endereço leva o token,
+ * então ali nenhuma ferramenta carrega e nada é mandado (Edge Cases, C42).
+ */
+export function ehRotaPessoal(
+  caminho: string = typeof location === "undefined" ? "" : location.pathname,
+) {
+  return caminho.startsWith("/agendamento/");
 }
 
 // Estado desta aba: o que já foi carregado e configurado.
@@ -135,8 +157,13 @@ function prepararMeta(id: string) {
   fbq.loaded = true;
   fbq.version = "2.0";
   fbq.queue = [];
+  // Antes do `init`: o fbevents.js não manda visita sozinho a cada `pushState` (a visita
+  // sai só pela `Medicao`, uma por rota, e para quando o aceite é retirado) e não lê os
+  // campos dos formulários (configuração automática), que levariam e-mail e telefone.
+  fbq.disablePushState = true;
   window.fbq = fbq;
   window._fbq ??= fbq;
+  fbq("set", "autoConfig", false, id);
   fbq("init", id);
   anexarScript("https://connect.facebook.net/en_US/fbevents.js");
 }
@@ -165,12 +192,19 @@ function apagarCookies(padrao: RegExp) {
  */
 export function carregarFerramentas(escolha: Categorias | null, ids: Ids = idsDoAmbiente()) {
   if (typeof window === "undefined") return;
+  if (ehRotaPessoal()) {
+    // Ferramenta já carregada antes, numa navegação sem recarregar: o GA4 fica desligado.
+    if (ids.ga4) (window as unknown as Record<string, boolean>)[`ga-disable-${ids.ga4}`] = true;
+    if (ids.ads) (window as unknown as Record<string, boolean>)[`ga-disable-${ids.ads}`] = true;
+    return;
+  }
   const ga4 = !!escolha?.estatistica && !!ids.ga4;
   const ads = !!escolha?.marketing && !!ids.ads;
   const meta = !!escolha?.marketing && !!ids.meta;
 
   // Opção oficial do GA4 para não mandar nada daquele código.
   if (ids.ga4) (window as unknown as Record<string, boolean>)[`ga-disable-${ids.ga4}`] = !ga4;
+  if (ids.ads) (window as unknown as Record<string, boolean>)[`ga-disable-${ids.ads}`] = !ads;
   if (!escolha?.estatistica) apagarCookies(COOKIES_DAS_FERRAMENTAS.estatistica);
   if (!escolha?.marketing) apagarCookies(COOKIES_DAS_FERRAMENTAS.marketing);
 
@@ -203,6 +237,7 @@ export function enviarVisita(
   so?: Partial<Categorias>,
 ) {
   if (typeof window === "undefined") return;
+  if (ehRotaPessoal() || ehRotaPessoal(caminho)) return;
   carregarFerramentas(escolha, ids);
   const a = aceites({ escolha, ids });
   if (a.ga4 && (!so || so.estatistica)) {
@@ -218,8 +253,9 @@ export function enviarVisita(
 
 /**
  * Manda um evento às ferramentas aceitas (CV-01, AC 5 e 6): ao GA4 com o mesmo nome e
- * parâmetros; ao Meta como `Contact`, `Schedule`, `Lead` ou `FormSubmitted`; ao Google Ads
- * só quando o evento tem rótulo de conversão. Nunca com dado pessoal.
+ * parâmetros; ao Meta só o evento, `Contact`, `Schedule`, `Lead` ou `FormSubmitted`, sem
+ * parâmetro nenhum (tipo de atendimento ou modelo ligado ao cookie do Meta pode ser dado de
+ * saúde); ao Google Ads só quando o evento tem rótulo de conversão. Nunca com dado pessoal.
  */
 export function enviarEvento(
   evento: EventoDeConversao,
@@ -228,13 +264,14 @@ export function enviarEvento(
   ids: Ids = idsDoAmbiente(),
 ) {
   if (typeof window === "undefined") return;
+  if (ehRotaPessoal()) return;
   carregarFerramentas(escolha, ids);
   const a = aceites({ escolha, ids });
   const seguros = parametrosSeguros(params);
   if (a.ga4) window.gtag!("event", evento, { ...seguros, send_to: ids.ga4 });
   if (a.meta) {
     const [metodo, nome] = META[evento];
-    window.fbq!(metodo, nome, seguros);
+    window.fbq!(metodo, nome);
   }
   const rotulo = ids.rotulosAds?.[evento];
   if (a.ads && rotulo) window.gtag!("event", "conversion", { send_to: `${ids.ads}/${rotulo}` });

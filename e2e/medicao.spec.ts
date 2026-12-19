@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { deleteLeads, serviceClient, testIp, testWhatsapp } from "./db";
+import { bookWithLinks, deleteLeads, serviceClient, testIp, testWhatsapp } from "./db";
 import {
   enviosAds,
   enviosGa4,
@@ -143,11 +143,15 @@ test.describe("medicao", () => {
     await aceitarTodos(page);
     await expect.poll(() => enviosMeta(pedidos).length).toBe(1);
 
-    // Retira o aceite pelas preferências do rodapé.
-    await page
-      .getByRole("contentinfo")
-      .getByRole("button", { name: "Preferências de cookies" })
-      .click();
+    // Retira o aceite pelas preferências do rodapé. O aviso fechado devolve o espaço que
+    // reservava no fim da página: tenta até o clique abrir as preferências.
+    await expect(async () => {
+      await page
+        .getByRole("contentinfo")
+        .getByRole("button", { name: "Preferências de cookies" })
+        .click();
+      await expect(aviso(page)).toBeVisible({ timeout: 1000 });
+    }).toPass();
     await aviso(page)
       .getByRole("checkbox", { name: /^Estatística/ })
       .uncheck();
@@ -188,11 +192,12 @@ test.describe("medicao", () => {
         expect.objectContaining({ en: "whatsapp_click", "ep.path": "/contato" }),
         expect.objectContaining({ en: "phone_click", "ep.path": "/contato", "ep.line": linha }),
       ]);
+    // Ao Meta só o evento, sem parâmetros.
     await expect
       .poll(() => enviosMeta(pedidos).filter((e) => e.ev !== "PageView"))
       .toEqual([
-        expect.objectContaining({ ev: "Contact", "cd[path]": "/contato" }),
-        expect.objectContaining({ ev: "Contact", "cd[path]": "/contato", "cd[line]": linha }),
+        { id: "000000000000000", ev: "Contact" },
+        { id: "000000000000000", ev: "Contact" },
       ]);
     // Sem rótulo de conversão para cliques no build de teste: nada ao Google Ads.
     expect(enviosAds(pedidos)).toEqual([]);
@@ -275,14 +280,12 @@ test.describe("medicao", () => {
           { en: "booking_completed", tid: GA4, ...comum },
           { en: "form_submitted", tid: GA4, "ep.form": "agendamento", ...comum },
         ]);
-      const meta = Object.fromEntries(
-        Object.entries(comum).map(([k, v]) => [`cd[${k.slice(3)}]`, v]),
-      );
+      // Ao Meta só o evento: nem tipo, nem modelo, nem UTMs (dado de saúde).
       await expect
         .poll(() => enviosMeta(pedidos).filter((e) => e.ev !== "PageView"))
         .toEqual([
-          { id: "000000000000000", ev: "Schedule", ...meta },
-          { id: "000000000000000", ev: "FormSubmitted", "cd[form]": "agendamento", ...meta },
+          { id: "000000000000000", ev: "Schedule" },
+          { id: "000000000000000", ev: "FormSubmitted" },
         ]);
       // O agendamento tem rótulo de conversão no build de teste; o formulário, não.
       expect(enviosAds(pedidos)).toEqual([
@@ -300,7 +303,8 @@ test.describe("medicao", () => {
       await pedirAparelho(page, "/aparelhos-auditivos/beltone-serene?utm_source=google", dados);
       const comum = {
         "ep.path": "/aparelhos-auditivos/beltone-serene",
-        "ep.model": "Beltone Serene",
+        // O slug, como no agendamento.
+        "ep.model": "beltone-serene",
         "ep.utm_source": "google",
       };
       await expect
@@ -316,10 +320,10 @@ test.describe("medicao", () => {
             .map((e) => e.ev),
         )
         .toEqual(["Lead", "FormSubmitted"]);
-      expect(enviosMeta(pedidos).find((e) => e.ev === "Lead")).toMatchObject({
-        "cd[path]": "/aparelhos-auditivos/beltone-serene",
-        "cd[model]": "Beltone Serene",
-        "cd[utm_source]": "google",
+      // Ao Meta só o evento, sem modelo nem UTMs.
+      expect(enviosMeta(pedidos).find((e) => e.ev === "Lead")).toEqual({
+        id: "000000000000000",
+        ev: "Lead",
       });
       // Sem rótulo para o pedido de aparelho no build de teste: nada ao Google Ads.
       expect(enviosAds(pedidos)).toEqual([]);
@@ -385,5 +389,64 @@ test.describe("medicao", () => {
     expect(enviosGa4(pedidos)).toEqual([]);
     expect(enviosMeta(pedidos)).toEqual([]);
     expect(erros).toEqual([]);
+  });
+
+  test("a booking link loads no tool and no request carries its token", async ({ page }) => {
+    const pedidos = await interceptarFerramentas(page);
+    const todos: { url: string; corpo: string }[] = [];
+    page.on("request", (r) => todos.push({ url: r.url(), corpo: r.postData() ?? "" }));
+    const whatsapp = testWhatsapp();
+    const resposta = await page.request.get("/api/horarios?tipo=avaliacao-auditiva");
+    const dias = ((await resposta.json()) as { days: { times: string[] }[] }).days;
+    const limite = Date.now() + 26 * 3600_000;
+    const { rescheduleToken: token } = await bookWithLinks({
+      typeSlug: "avaliacao-auditiva",
+      modality: "presencial",
+      instantes: dias.flatMap((d) => d.times).filter((t) => new Date(t).getTime() > limite),
+      whatsapp,
+      name: "Fulana Medição",
+      email: "medicao.link@teste.local",
+    });
+    try {
+      await page.goto(`/agendamento/${token}?utm_source=email`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      // "Aceitar todos" no próprio link: nada carrega ali.
+      await aceitarTodos(page);
+      await semSairDaPagina(page);
+      await page.locator("[data-whatsapp]").filter({ visible: true }).click();
+      await page.reload();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(500);
+
+      // Nenhum pedido ao Google nem ao Meta, nenhum script, nenhuma função das ferramentas.
+      expect(dasFerramentas(pedidos)).toEqual([]);
+      expect(
+        await page.evaluate(() => {
+          const w = window as unknown as Record<string, unknown>;
+          return [typeof w.gtag, typeof w.fbq];
+        }),
+      ).toEqual(["undefined", "undefined"]);
+      expect(
+        await page.evaluate(() =>
+          JSON.stringify((window as unknown as { dataLayer?: unknown[] }).dataLayer ?? []),
+        ),
+      ).not.toContain(token);
+      expect(await cookiesDasFerramentas(page)).toEqual([]);
+      // Nenhum pedido fora do próprio site leva o token, nem no endereço nem no corpo.
+      const daqui = new URL(page.url()).origin;
+      const fora = todos.filter((r) => !r.url.startsWith(daqui));
+      for (const r of fora) {
+        expect(decodeURIComponent(r.url), r.url).not.toContain(token);
+        expect(r.corpo, r.url).not.toContain(token);
+      }
+
+      // Com a mesma escolha, fora do link as ferramentas carregam: o teste não é vazio.
+      await page.goto("/contato");
+      await expect.poll(() => enviosGa4(pedidos).length).toBeGreaterThan(0);
+      for (const p of pedidos) expect(decodeURIComponent(p.url.href)).not.toContain(token);
+    } finally {
+      await limparPaciente(whatsapp);
+    }
   });
 });

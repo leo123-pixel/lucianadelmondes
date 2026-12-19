@@ -4,6 +4,7 @@
  * Nome, telefone, e-mail e WhatsApp nunca saem daqui (CV-01, AC 8).
  */
 import {
+  ehRotaPessoal,
   type EventoDeConversao,
   enviarEvento,
   type Parametros,
@@ -21,6 +22,8 @@ declare global {
 
 export function track(event: AnalyticsEvent, params: AnalyticsParams = {}) {
   if (typeof window === "undefined") return;
+  // No link pessoal de reagendar e cancelar, nada sai, nem para o dataLayer (C42).
+  if (ehRotaPessoal()) return;
   window.dataLayer ??= [];
   window.dataLayer.push({ event, ...parametrosSeguros(params) });
   try {

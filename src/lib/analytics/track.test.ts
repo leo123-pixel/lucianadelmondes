@@ -9,7 +9,9 @@ const chamadasGtag = () =>
     .filter((x) => !("event" in x && typeof x.event === "string"))
     .map((x) => Array.from(x as unknown as ArrayLike<unknown>));
 const eventosGtag = () => chamadasGtag().filter((c) => c[0] === "event");
-const chamadasFbq = () => (window.fbq?.queue ?? []).filter((c) => c[0] !== "init");
+// Só os envios: fora as chamadas de preparo (`set` e `init`).
+const chamadasFbq = () =>
+  (window.fbq?.queue ?? []).filter((c) => c[0] !== "init" && c[0] !== "set");
 
 function codigos() {
   vi.stubEnv("NEXT_PUBLIC_GA4_ID", "G-TESTE00000");
@@ -81,12 +83,13 @@ describe("track", () => {
     track("booking_completed", { path: "/agendar" });
     track("hearing_aid_lead", { path: "/aparelhos-auditivos/serene", model: "serene" });
     track("form_submitted", { form: "aparelho", path: "/aparelhos-auditivos/serene" });
+    // Ao Meta só o evento, sem parâmetros (Settled mid-build: dado de saúde).
     expect(chamadasFbq()).toEqual([
-      ["track", "Contact", { path: "/" }],
-      ["track", "Contact", { path: "/", line: "mobile" }],
-      ["track", "Schedule", { path: "/agendar" }],
-      ["track", "Lead", { path: "/aparelhos-auditivos/serene", model: "serene" }],
-      ["trackCustom", "FormSubmitted", { form: "aparelho", path: "/aparelhos-auditivos/serene" }],
+      ["track", "Contact"],
+      ["track", "Contact"],
+      ["track", "Schedule"],
+      ["track", "Lead"],
+      ["trackCustom", "FormSubmitted"],
     ]);
     // Estatística recusada: nada ao GA4.
     expect(
@@ -138,5 +141,79 @@ describe("track", () => {
       "form_submitted",
       { form: "agendamento", path: "/agendar", utm_source: "meta", send_to: "G-TESTE00000" },
     ]);
+  });
+
+  it("sends meta only the event without the type model or utms", () => {
+    codigos();
+    salvarConsentimento({ estatistica: true, marketing: true });
+    const params = {
+      path: "/agendar",
+      tipo: "adaptacao",
+      model: "beltone-serene",
+      utm_source: "meta",
+      utm_campaign: "lancamento",
+    };
+    track("booking_completed", params);
+    track("form_submitted", { form: "agendamento", ...params });
+    track("hearing_aid_lead", {
+      path: "/aparelhos-auditivos/beltone-serene",
+      model: "beltone-serene",
+    });
+    // O Meta recebe o evento e nada mais: nem tipo, nem modelo, nem UTMs.
+    expect(chamadasFbq()).toEqual([
+      ["track", "Schedule"],
+      ["trackCustom", "FormSubmitted"],
+      ["track", "Lead"],
+    ]);
+    expect(JSON.stringify(chamadasFbq())).not.toMatch(/adaptacao|beltone|utm|lancamento|agendar/);
+    // O GA4 segue com todos os parâmetros.
+    expect(
+      eventosGtag().filter((c) => (c[2] as { send_to?: string }).send_to === "G-TESTE00000"),
+    ).toEqual([
+      ["event", "booking_completed", { ...params, send_to: "G-TESTE00000" }],
+      ["event", "form_submitted", { form: "agendamento", ...params, send_to: "G-TESTE00000" }],
+      [
+        "event",
+        "hearing_aid_lead",
+        {
+          path: "/aparelhos-auditivos/beltone-serene",
+          model: "beltone-serene",
+          send_to: "G-TESTE00000",
+        },
+      ],
+    ]);
+  });
+
+  it("keeps numeric utm values and still drops an email or phone in other keys", () => {
+    codigos();
+    salvarConsentimento({ estatistica: true, marketing: false });
+    track("booking_completed", {
+      path: "/agendar",
+      // O {campaignid} do Google Ads: 10 a 11 dígitos, não é telefone.
+      utm_campaign: "21034567890",
+      utm_id: "1234567890",
+      // Em outras chaves, valor que parece e-mail ou telefone continua fora.
+      origem: "maria@exemplo.com",
+      ref: "67999990000",
+      contato: "(67) 99999-0000",
+    });
+    expect(eventosGtag()).toEqual([
+      [
+        "event",
+        "booking_completed",
+        {
+          path: "/agendar",
+          utm_campaign: "21034567890",
+          utm_id: "1234567890",
+          send_to: "G-TESTE00000",
+        },
+      ],
+    ]);
+    expect(window.dataLayer?.[0]).toEqual({
+      event: "booking_completed",
+      path: "/agendar",
+      utm_campaign: "21034567890",
+      utm_id: "1234567890",
+    });
   });
 });
