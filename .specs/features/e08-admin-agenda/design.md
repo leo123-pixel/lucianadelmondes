@@ -1,7 +1,7 @@
 # E8 Admin: agenda (mínimo) Design
 
 **Spec**: `.specs/features/e08-admin-agenda/spec.md`
-**Status**: Draft
+**Status**: Approved (com as tarefas, 2026-12-19)
 
 ---
 

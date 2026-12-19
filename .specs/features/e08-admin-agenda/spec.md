@@ -178,6 +178,7 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 | Captura 12: botão "Reagendar" no painel | Sem o botão | Reagendar pela clínica é da Etapa 2 | y (AD-045) |
 | Captura 12: cartão "Sincronizado com Google Agenda" | Sem o cartão | E8-09 é da Etapa 2 | y (AD-045) |
 | Captura 12: menu com Início, Blog, Pacientes e Configurações | Só Agenda, Vitrine e Leads, com o desenho do E7 | AD-043, 5; AD-044 | y (AD-043) |
+| Captura 12: select "Alterar status" sem botão | Botão "Salvar status" ao lado do select | Sem JavaScript a escolha não chega ao servidor | y (AD-046) |
 | Captura 12: só desktop | Abaixo de 1024 px, o painel abre abaixo da lista | Uso no celular (E7-04) | y (AD-045) |
 
 ## Sources

@@ -10,8 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e08-admin-agenda/spec.md`
 **Design**: `.specs/features/e08-admin-agenda/design.md`
-**Status**: Draft
-**Approved**: pending
+**Status**: Approved
+**Approved**: 2026-12-19 - user: "Aprovar e seguir (Recomendado)" e "3 sub-agentes (Recomendado)" (respostas a "Aprova o design e as tarefas com essas duas diferenças?" e "Prefere 3 sub-agentes ou executar aqui?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib/admin/agenda src/components/admin src/lib/notifications --reporter=verbose`
 **Run db**: `pnpm db:test`
@@ -593,7 +593,7 @@ Proof: run e2e | ✓ admin agenda the three pages have 44 px targets and 18 px t
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** botão "Salvar status" ao lado do select e filtro padrão "De hoje em diante", aprovados com as tarefas (AD-046)
 **Dispatched:** none
 **Walked:** none
 
