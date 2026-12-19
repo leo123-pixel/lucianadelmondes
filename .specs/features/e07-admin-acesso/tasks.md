@@ -417,6 +417,6 @@ Proof: run e2e | ✓ admin acesso the login and sair work without javascript
 
 ## Handoff
 
-**Dispatched:** 2026-12-19 - lote 1 (fases 1 e 2, T1 a T6) para um sub-agente de execução
-**Settled mid-build:** -
+**Dispatched:** 2026-12-19 - lote 1 (fases 1 e 2, T1 a T6) para um sub-agente de execução: returned (T1 a T6 em 02bfe7e..61dda58; unit 561, e2e 228, db 143); 2026-12-19 - lote 2 (fases 3 e 4, T7 a T10) para um sub-agente de execução
+**Settled mid-build:** 2026-12-19 - AU-02 AC 4: o link de redefinição só é gasto quando a senha nova é enviada (as duas senhas são conferidas antes do `verifyOtp`), então o aviso "Este link não vale mais" aparece no envio, e de imediato só quando falta o `token_hash`; assim um leitor de e-mail que abre o link não o gasta. Os links dos e-mails usam `{{ .RedirectTo }}` para seguir o site que pediu.
 **Walked:** -
