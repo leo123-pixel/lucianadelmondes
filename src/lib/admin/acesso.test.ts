@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   type DepsAcesso,
+  type DepsPedido,
+  type DepsTroca,
   type EstadoLogin,
   entrar,
   MENSAGENS,
   mensagemDoMotivo,
+  pedirLink,
   sair,
+  trocarSenha,
 } from "./acesso";
 import { lerSessao } from "./sessao";
 
@@ -224,5 +228,169 @@ describe("sair", () => {
     expect(sb.estado.cookie).toBeNull();
     expect(mensagemDoMotivo("saiu")).toBe("Você saiu do painel.");
     expect(mensagemDoMotivo("expirou")).toBe("Sua sessão expirou. Entre de novo.");
+  });
+});
+
+const FRASE = "Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha.";
+
+/** Auth simulado da recuperação: contas, links mandados e a contagem dos pedidos. */
+function recuperacaoSimulada(contas: string[]) {
+  const enviados: string[] = [];
+  const pedidos = new Map<string, number>();
+  const deps: DepsPedido = {
+    async contarPedido(chave) {
+      const n = (pedidos.get(chave) ?? 0) + 1;
+      pedidos.set(chave, n);
+      return n <= 3;
+    },
+    async enviarLink(email) {
+      // Como o Supabase: sem conta, nada sai, e a resposta é a mesma.
+      if (contas.includes(email)) enviados.push(email);
+    },
+  };
+  return { deps, enviados };
+}
+
+describe("pedirLink", () => {
+  it("answers the same sentence with or without an account", async () => {
+    const r = recuperacaoSimulada([LUCIANA.email]);
+    const comConta = await pedirLink(
+      IDLE_PEDIDO,
+      formulario({ email: "Luciana@teste.local" }),
+      r.deps,
+    );
+    const semConta = await pedirLink(
+      IDLE_PEDIDO,
+      formulario({ email: "ninguem@teste.local" }),
+      r.deps,
+    );
+    expect(comConta).toEqual({ status: "enviado", mensagem: FRASE });
+    expect(semConta).toEqual(comConta);
+    expect(r.enviados).toEqual([LUCIANA.email]);
+  });
+
+  it("sends no fourth email in 15 minutes", async () => {
+    const r = recuperacaoSimulada([LUCIANA.email]);
+    for (let i = 0; i < 4; i++) {
+      const estado = await pedirLink(IDLE_PEDIDO, formulario({ email: LUCIANA.email }), r.deps);
+      expect(estado).toEqual({ status: "enviado", mensagem: FRASE });
+    }
+    expect(r.enviados).toHaveLength(3);
+  });
+});
+
+const IDLE_PEDIDO = { status: "idle" } as const;
+const IDLE_TROCA = { status: "idle" } as const;
+
+/** Auth simulado da troca: links válidos de uso único, senha, sessões abertas. */
+function trocaSimulada(linksValidos: string[]) {
+  const estado = {
+    senha: "senha-antiga-123",
+    sessoes: ["outro-computador", "celular"],
+    sessaoDoLink: false,
+    cookie: null as string | null,
+    usados: new Set<string>(),
+  };
+  const deps: DepsTroca = {
+    async verificarLink(tokenHash) {
+      if (!linksValidos.includes(tokenHash) || estado.usados.has(tokenHash)) return false;
+      estado.usados.add(tokenHash);
+      estado.sessaoDoLink = true;
+      return true;
+    },
+    async trocarSenhaNoAuth(senha) {
+      if (!estado.sessaoDoLink) return false;
+      estado.senha = senha;
+      return true;
+    },
+    async sair(escopo) {
+      if (escopo === "others") estado.sessoes = [];
+      else estado.sessaoDoLink = false;
+    },
+    async gravarSessao(valor) {
+      estado.cookie = valor;
+    },
+    agora: () => AGORA,
+    segredo: SEGREDO,
+    redirecionar: (destino) => {
+      throw new Redirecionou(destino);
+    },
+  };
+  return { deps, estado };
+}
+
+async function trocar(deps: DepsTroca, campos: Record<string, string>) {
+  try {
+    return { estado: await trocarSenha(IDLE_TROCA, formulario(campos), deps), destino: null };
+  } catch (e) {
+    if (e instanceof Redirecionou) return { estado: null, destino: e.destino };
+    throw e;
+  }
+}
+
+describe("trocarSenha", () => {
+  it("changes the password signs out other sessions and goes to the agenda", async () => {
+    const t = trocaSimulada(["hash-bom"]);
+    const r = await trocar(t.deps, {
+      token_hash: "hash-bom",
+      type: "recovery",
+      senha: "nova-senha-123",
+      repetir: "nova-senha-123",
+    });
+    expect(r.destino).toBe("/admin/agenda");
+    expect(t.estado.senha).toBe("nova-senha-123");
+    expect(t.estado.sessoes).toEqual([]);
+    expect(t.estado.sessaoDoLink).toBe(true);
+    expect(lerSessao(t.estado.cookie ?? undefined, AGORA, SEGREDO).estado).toBe("ok");
+  });
+
+  it("with an invalid link shows that it no longer works", async () => {
+    const t = trocaSimulada(["hash-bom"]);
+    const campos = { type: "recovery", senha: "nova-senha-123", repetir: "nova-senha-123" };
+    // Usado uma vez, o mesmo link não vale mais; um link desconhecido ou ausente também não.
+    await trocar(t.deps, { ...campos, token_hash: "hash-bom" });
+    for (const token_hash of ["hash-bom", "hash-vencido", ""]) {
+      const r = await trocar(t.deps, {
+        ...campos,
+        token_hash,
+        senha: "outra-senha-456",
+        repetir: "outra-senha-456",
+      });
+      expect(r.estado, token_hash).toEqual({
+        status: "link",
+        mensagem: "Este link não vale mais. Peça um novo.",
+      });
+    }
+    expect(t.estado.senha).toBe("nova-senha-123");
+  });
+
+  it("refuses different or short passwords next to the field", async () => {
+    const t = trocaSimulada(["hash-bom"]);
+    const curta = await trocar(t.deps, {
+      token_hash: "hash-bom",
+      senha: "123456789",
+      repetir: "123456789",
+    });
+    expect(curta.estado).toEqual({
+      status: "campos",
+      erros: { senha: "A senha precisa ter pelo menos 10 caracteres." },
+    });
+    const diferentes = await trocar(t.deps, {
+      token_hash: "hash-bom",
+      senha: "nova-senha-123",
+      repetir: "nova-senha-124",
+    });
+    expect(diferentes.estado).toEqual({
+      status: "campos",
+      erros: { repetir: "As duas senhas precisam ser iguais." },
+    });
+    expect(t.estado.senha).toBe("senha-antiga-123");
+    // O link não foi gasto: a troca certa ainda passa.
+    const certa = await trocar(t.deps, {
+      token_hash: "hash-bom",
+      senha: "nova-senha-123",
+      repetir: "nova-senha-123",
+    });
+    expect(certa.destino).toBe("/admin/agenda");
   });
 });

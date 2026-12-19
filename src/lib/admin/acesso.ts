@@ -136,3 +136,109 @@ export async function sair(deps: DepsAcesso): Promise<never> {
   await deps.apagarSessao();
   return deps.redirecionar("/admin/login?motivo=saiu");
 }
+
+// Recuperar e redefinir a senha (AU-02) ------------------------------------------------
+
+export const MENSAGENS_SENHA = {
+  enviado: "Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha.",
+  semEmail: "Informe o seu e-mail.",
+  curta: "A senha precisa ter pelo menos 10 caracteres.",
+  diferentes: "As duas senhas precisam ser iguais.",
+  linkInvalido: "Este link não vale mais. Peça um novo.",
+  naoTrocou: "Não conseguimos trocar a senha agora. Peça um novo link.",
+} as const;
+
+/** Mais de 3 pedidos de link em 15 minutos do mesmo e-mail não mandam outro (AU-02, AC 6). */
+export const LIMITE_DE_PEDIDOS = 3;
+export const SENHA_MINIMA = 10;
+export const chaveDaRecuperacao = (email: string) => `recuperar:${email}`;
+
+export type EstadoPedido =
+  | { status: "idle" }
+  | { status: "enviado"; mensagem: string }
+  | { status: "invalido"; erro: string };
+
+export type DepsPedido = {
+  /** Conta o pedido e diz se ainda está no limite (`checkRateLimit`). */
+  contarPedido(chave: string): Promise<boolean>;
+  /** `resetPasswordForEmail` com o link para `/admin/redefinir-senha`. */
+  enviarLink(email: string): Promise<void>;
+};
+
+/**
+ * Pedir o link (AU-02, AC 1 e 6): responde sempre a mesma frase, exista a conta ou não;
+ * acima de 3 pedidos em 15 minutos, não manda outro. Uma falha no envio também não muda a
+ * resposta (não revela se a conta existe).
+ */
+export async function pedirLink(
+  _anterior: EstadoPedido,
+  formData: FormData,
+  deps: DepsPedido,
+): Promise<EstadoPedido> {
+  const email = texto(formData, "email").trim().toLowerCase();
+  if (!email) return { status: "invalido", erro: MENSAGENS_SENHA.semEmail };
+  const resposta: EstadoPedido = { status: "enviado", mensagem: MENSAGENS_SENHA.enviado };
+  if (!(await deps.contarPedido(chaveDaRecuperacao(email)))) return resposta;
+  try {
+    await deps.enviarLink(email);
+  } catch (e) {
+    console.error("recuperação: o link não saiu", e);
+  }
+  return resposta;
+}
+
+export type TipoDoLink = "recovery" | "invite";
+
+export type EstadoTroca =
+  | { status: "idle" }
+  | { status: "campos"; erros: { senha?: string; repetir?: string } }
+  | { status: "link"; mensagem: string };
+
+export type DepsTroca = {
+  /** `verifyOtp` com o `token_hash` do e-mail: abre a sessão do link; `false` se não vale. */
+  verificarLink(tokenHash: string, tipo: TipoDoLink): Promise<boolean>;
+  /** `updateUser({ password })` com a sessão do link. */
+  trocarSenhaNoAuth(senha: string): Promise<boolean>;
+  sair(escopo?: "local" | "others"): Promise<void>;
+  gravarSessao(valor: string): Promise<void>;
+  agora(): Date;
+  segredo?: string;
+  redirecionar(destino: string): never;
+};
+
+/** As regras da senha nova (AU-02, AC 5), com o motivo junto do campo. */
+export function conferirSenhas(senha: string, repetir: string) {
+  const erros: { senha?: string; repetir?: string } = {};
+  if (senha.length < SENHA_MINIMA) erros.senha = MENSAGENS_SENHA.curta;
+  else if (senha !== repetir) erros.repetir = MENSAGENS_SENHA.diferentes;
+  return erros;
+}
+
+/**
+ * Trocar a senha pelo link do e-mail (AU-02, AC 3 a 5), também o do convite: confere as
+ * senhas antes de usar o link (um erro de digitação não gasta o link); o link que não vale
+ * mais mostra o aviso; a troca encerra as outras sessões, cria o cookie do prazo e vai à
+ * Agenda.
+ */
+export async function trocarSenha(
+  _anterior: EstadoTroca,
+  formData: FormData,
+  deps: DepsTroca,
+): Promise<EstadoTroca> {
+  const senha = texto(formData, "senha");
+  const erros = conferirSenhas(senha, texto(formData, "repetir"));
+  if (erros.senha || erros.repetir) return { status: "campos", erros };
+
+  const tokenHash = texto(formData, "token_hash");
+  const tipo: TipoDoLink = texto(formData, "type") === "invite" ? "invite" : "recovery";
+  const link: EstadoTroca = { status: "link", mensagem: MENSAGENS_SENHA.linkInvalido };
+  if (!tokenHash) return link;
+  if (!(await deps.verificarLink(tokenHash, tipo))) return link;
+  if (!(await deps.trocarSenhaNoAuth(senha))) {
+    await deps.sair();
+    return { status: "link", mensagem: MENSAGENS_SENHA.naoTrocou };
+  }
+  await deps.sair("others");
+  await deps.gravarSessao(criarSessao(deps.agora(), deps.segredo));
+  return deps.redirecionar(INICIO_DO_PAINEL);
+}

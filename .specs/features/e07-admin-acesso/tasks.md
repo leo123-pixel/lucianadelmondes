@@ -160,16 +160,16 @@ T7 → T10
 ### T5: Recuperar e redefinir a senha
 
 **What**: `/admin/recuperar-senha` (e-mail e "Enviar link"; resposta sempre "Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha."; mais de 3 pedidos em 15 min do mesmo e-mail não mandam outro) e `/admin/redefinir-senha` (troca o código do link pela sessão; "Nova senha" e "Repita a nova senha", pelo menos 10 caracteres e iguais; troca, encerra as outras sessões, cria o cookie e vai a `/admin/agenda`; link vencido ou usado → "Este link não vale mais. Peça um novo.").
-**Where**: `src/app/admin/(acesso)/recuperar-senha/page.tsx`, `src/app/admin/(acesso)/redefinir-senha/page.tsx`, `src/lib/admin/acesso.ts`
+**Where**: `src/app/admin/(acesso)/recuperar-senha/page.tsx`, `src/app/admin/(acesso)/redefinir-senha/page.tsx`, `src/lib/admin/acesso.ts`, `src/lib/admin/acoes.ts`, `src/components/admin/form-senha.tsx`
 **Depends on**: T4
 **Reuses**: `checkRateLimit`
 **Requirement**: AU-02
 
 **Done when**:
 
-- [ ] Cobre C7, C9, C10, C11 e C12 (unit) em `src/lib/admin/acesso.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C7, C9, C10, C11 e C12 (unit) em `src/lib/admin/acesso.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
