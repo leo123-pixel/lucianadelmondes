@@ -13,7 +13,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Status**: Approved
 **Approved**: 2026-12-19 - user: "Aprovar e 2 sub-agentes" (resposta a "Aprova o design e as tarefas, e prefere 2 sub-agentes ou execução aqui?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
-**Run unit**: `pnpm exec vitest run src/lib/admin src/components/admin src/lib/seo src/lib/analytics src/components/site --reporter=verbose`
+**Run unit**: `pnpm exec vitest run src/lib/admin src/components/admin src/lib/seo src/lib/analytics src/components/site scripts --reporter=verbose`
 **Run db**: `pnpm db:test`
 **Run e2e**: `pnpm exec playwright test e2e/admin-acesso.spec.ts e2e/admin-senha.spec.ts e2e/admin-moldura.spec.ts --reporter=list`
 
@@ -381,7 +381,7 @@ Proof: run unit | ✓ exigirEquipe refuses an action with an expired session
 
 **C27** - O menu lateral bate com a captura, salvo as diferenças aprovadas (AU-06, AC 1)
 Proof: run e2e | ✓ admin moldura the side menu at 1440 px matches the capture
-Proof: picture | captures/admin-painel.running.png | `/admin/agenda` logado numa janela de 1440 × 1182, menu lateral
+Proof: browser captures/admin-painel.running.png
 
 **C28** - Só "Agenda", "Vitrine" e "Leads", com o item atual marcado e `aria-current` (AU-06, AC 2)
 Proof: run unit | ✓ MenuAdmin shows only agenda vitrine and leads and marks the current one
