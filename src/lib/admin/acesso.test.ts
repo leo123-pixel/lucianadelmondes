@@ -160,6 +160,24 @@ describe("entrar", () => {
     );
   });
 
+  it("keeps the block for 15 minutes from the sixth attempt after the errors leave the window", async () => {
+    const sb = supabaseSimulado([LUCIANA]);
+    for (let i = 0; i < 5; i++)
+      await enviar(sb.deps, { email: LUCIANA.email, senha: `errada-${i}` });
+    const sexta = await enviar(sb.deps, { email: LUCIANA.email, senha: "errada-6" });
+    expect(sexta.estado).toMatchObject({ mensagem: MENSAGENS.bloqueado });
+    // Os 5 erros saem da janela de 15 minutos; a marca do bloqueio, gravada na sexta, não.
+    sb.contagem.delete("login:luciana@teste.local");
+    const logo = await enviar(sb.deps, { email: LUCIANA.email, senha: LUCIANA.senha });
+    expect(logo.estado).toMatchObject({ mensagem: MENSAGENS.bloqueado });
+    expect(sb.estado.sessaoDoAuth).toBeNull();
+    // Passados os 15 minutos da marca, a senha certa entra.
+    sb.contagem.delete("bloqueio:login:luciana@teste.local");
+    expect((await enviar(sb.deps, { email: LUCIANA.email, senha: LUCIANA.senha })).destino).toBe(
+      "/admin/agenda",
+    );
+  });
+
   it("does not count a right password", async () => {
     const sb = supabaseSimulado([LUCIANA]);
     for (let i = 0; i < 6; i++) {

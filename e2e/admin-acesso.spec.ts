@@ -7,6 +7,7 @@ import {
   enviarLogin,
   entrar,
 } from "./admin";
+import { serviceClient } from "./db";
 import { interceptarFerramentas } from "./ferramentas";
 
 /**
@@ -19,6 +20,21 @@ const BLOQUEADO = "Muitas tentativas. Tente de novo em 15 minutos.";
 const SEM_ACESSO = "Esta conta não tem acesso ao painel.";
 const SAIU = "Você saiu do painel.";
 const EXPIROU = "Sua sessão expirou. Entre de novo.";
+
+/** Leva as marcas de uma chave do limite para `segundos` atrás, como se o tempo passasse. */
+async function envelhecer(chave: string, segundos: number) {
+  const db = serviceClient();
+  const { data, error } = await db.from("rate_limits").select("count").eq("key", chave);
+  if (error) throw error;
+  const total = (data ?? []).reduce((soma, linha) => soma + linha.count, 0);
+  expect(total).toBeGreaterThan(0);
+  await db.from("rate_limits").delete().eq("key", chave).throwOnError();
+  const quando = new Date(Date.now() - segundos * 1000).toISOString();
+  await db
+    .from("rate_limits")
+    .insert({ key: chave, window_start: quando, count: total })
+    .throwOnError();
+}
 
 const contas: ContaDeTeste[] = [];
 async function conta(opts?: Parameters<typeof criarConta>[0]) {
@@ -123,6 +139,17 @@ test.describe("admin acesso", () => {
     await expect(page).toHaveURL(/\/admin\/login$/);
     await page.goto("/admin/agenda");
     await expect(page).toHaveURL(/\/admin\/login\?/);
+
+    // Os 5 erros saem da janela de 15 minutos; o bloqueio conta da sexta tentativa e segue.
+    const email = luciana.email.toLowerCase();
+    await envelhecer(`login:${email}`, 16 * 60);
+    await page.goto("/admin/login");
+    await tentar(luciana.senha);
+    await expect(erro(page)).toHaveText(BLOQUEADO);
+    // Passados 15 minutos da sexta tentativa, a senha certa entra.
+    await envelhecer(`bloqueio:login:${email}`, 901);
+    await tentar(luciana.senha);
+    await expect(page).toHaveURL(/\/admin\/agenda$/);
   });
 
   test("an account without a profile cannot enter", async ({ page }) => {

@@ -486,6 +486,9 @@ isOneToOne: false
 "rate_limit_count":
 { Args: { "p_key": string,"p_window_seconds": number }; Returns: number
                            },
+"rate_limit_mark":
+{ Args: { "p_key": string }; Returns: undefined
+                           },
 "release_reminder":
 { Args: { "p_claimed_at": string,"p_id": string }; Returns: boolean
                            },

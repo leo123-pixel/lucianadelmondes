@@ -92,6 +92,21 @@ async function tentarEntrar(browser: Browser, email: string, senha: string) {
 const executar = promisify(execFile);
 
 /** `pnpm admin:criar` contra o Supabase local, com o site do e2e no link do convite. */
+/**
+ * Leva o envio do link de redefinição da conta para `minutos` atrás, como se o tempo
+ * passasse (o Auth confere `recovery_sent_at` mais o `otp_expiry` de 3600 s).
+ */
+async function envelhecerLink(email: string, minutos: number) {
+  const banco =
+    process.env.SUPABASE_DB_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
+  const { stdout } = await executar("psql", [
+    banco,
+    "-Atc",
+    `update auth.users set recovery_sent_at = now() - interval '${minutos} minutes' where email = '${email.replace(/'/g, "''")}' returning 1`,
+  ]);
+  expect(stdout.trim().split("\n")[0]).toBe("1");
+}
+
 async function adminCriar(nome: string, email: string, baseURL: string) {
   try {
     const { stdout, stderr } = await executar(
@@ -141,6 +156,42 @@ test.describe("admin senha", () => {
     await page.goto(link);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/criar nova senha/i);
     await expect(page.getByLabel("Nova senha", { exact: true })).toBeVisible();
+
+    // Válido por 1 hora: com o envio 61 minutos atrás, o link não vale mais.
+    await envelhecerLink(luciana.email, 61);
+    await salvarSenha(page, NOVA_SENHA);
+    await expect(page.getByText(LINK_INVALIDO)).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/redefinir-senha/);
+
+    // Com 59 minutos, ainda vale, mesmo com a senha no mínimo de 10 caracteres.
+    const outra = await conta();
+    await pedirLink(page, outra.email);
+    const { link: linkDaOutra } = await linkDoEmail(outra.email, "Criar nova senha");
+    await envelhecerLink(outra.email, 59);
+    await page.goto(linkDaOutra);
+    await salvarSenha(page, "dez-letras");
+    await expect(page).toHaveURL(/\/admin\/agenda$/);
+  });
+
+  test("the password reset works without javascript", async ({ browser }) => {
+    const contexto = await browser.newContext({ javaScriptEnabled: false });
+    const page = await contexto.newPage();
+    try {
+      const luciana = await conta();
+      await pedirLink(page, luciana.email);
+      const { link } = await linkDoEmail(luciana.email, "Criar nova senha");
+      await page.goto(link);
+      // A recusa da senha curta chega pelo envio do formulário, sem script.
+      await salvarSenha(page, "curta");
+      const nova = page.getByLabel("Nova senha", { exact: true });
+      await expect(nova).toHaveAttribute("aria-invalid", "true");
+      await expect(nova).toHaveAccessibleDescription(new RegExp(CURTA));
+      await salvarSenha(page, NOVA_SENHA);
+      await expect(page).toHaveURL(/\/admin\/agenda$/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(/agenda/i);
+    } finally {
+      await contexto.close();
+    }
   });
 
   test("a new password works and the old one no longer does", async ({ page, browser }) => {

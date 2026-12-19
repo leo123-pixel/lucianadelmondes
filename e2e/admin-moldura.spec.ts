@@ -348,3 +348,48 @@ test.describe("admin moldura", () => {
     }
   });
 });
+
+/** Um `next start` próprio, com a saída do servidor guardada para o teste ler. */
+async function servidorComLog(porta: number) {
+  const { spawn } = await import("node:child_process");
+  const processo = spawn("node_modules/.bin/next", ["start", "--port", String(porta)], {
+    env: { ...process.env, NODE_ENV: "production" },
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
+  });
+  const log = { texto: "" };
+  processo.stdout.on("data", (d) => (log.texto += String(d)));
+  processo.stderr.on("data", (d) => (log.texto += String(d)));
+  const base = `http://localhost:${porta}`;
+  await expect
+    .poll(async () => (await fetch(`${base}/admin/login`).catch(() => null))?.status ?? 0, {
+      timeout: 30_000,
+    })
+    .toBe(200);
+  const parar = () => {
+    if (processo.pid) process.kill(-processo.pid, "SIGTERM");
+  };
+  return { base, log, parar };
+}
+
+test("panel pages log no server error", async ({ browser }) => {
+  test.setTimeout(90_000);
+  const conta = await criarConta({ nome: "Luciana Log" });
+  contas.push(conta);
+  const servidor = await servidorComLog(3107);
+  try {
+    const contexto = await browser.newContext({ baseURL: servidor.base });
+    const page = await contexto.newPage();
+    await entrar(page, conta);
+    for (const { caminho, nome } of SECOES) {
+      await page.goto(caminho);
+      await expect(page.getByRole("heading", { level: 1, name: nome })).toBeVisible();
+    }
+    await contexto.close();
+    // Nenhum erro do servidor nas páginas do painel, como o `Date.now()` lido antes da
+    // requisição.
+    expect(servidor.log.texto).not.toMatch(/unstable value|Error:|⨯/);
+  } finally {
+    servidor.parar();
+  }
+});

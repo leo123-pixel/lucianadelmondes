@@ -22,11 +22,15 @@ export type DepsEquipe = {
 };
 
 async function depsReais(): Promise<DepsEquipe> {
-  const [{ cookies }, { redirect }, { createClient }] = await Promise.all([
+  const [{ cookies }, { redirect }, { connection }, { createClient }] = await Promise.all([
     import("next/headers"),
     import("next/navigation"),
+    import("next/server"),
     import("@/lib/supabase/server"),
   ]);
+  // Antes do cliente: o supabase-js lê `Date.now()`, que só vale numa requisição de verdade
+  // (sem isso, o Next acusa um valor instável ao pré-renderizar cada página do painel).
+  await connection();
   const supabase = await createClient();
   const loja = await cookies();
   return {

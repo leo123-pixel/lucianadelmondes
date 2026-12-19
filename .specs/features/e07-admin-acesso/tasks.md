@@ -291,6 +291,8 @@ Proof: run e2e | ✓ admin acesso a wrong password shows one message and keeps t
 Proof: run db | ok rate_limit_count reads the count without adding to it
 Proof: run unit | ✓ entrar refuses the email after five wrong passwords even with the right one
 Proof: run e2e | ✓ admin acesso six wrong passwords block the email even with the right one
+Proof: run unit | ✓ entrar keeps the block for 15 minutes from the sixth attempt after the errors leave the window
+Proof: run db | ok a mark 901 seconds old is outside the 15 minute window
 
 **C4** - Conta sem perfil não entra (AU-01, AC 4)
 Proof: run unit | ✓ entrar signs out an account without a profile
@@ -310,6 +312,7 @@ Proof: run e2e | ✓ admin senha the reset request answers the same with or with
 
 **C8** - E-mail em português com link para `/admin/redefinir-senha`, válido por 1 hora e de uso único (AU-02, AC 2)
 Proof: run e2e | ✓ admin senha the reset email is in portuguese and links to the reset page
+(O mesmo teste envelhece o envio do link: com 61 minutos ele é recusado, com 59 ainda vale.)
 
 **C9** - Senha nova válida troca a senha, encerra as outras sessões e leva à Agenda (AU-02, AC 3)
 Proof: run unit | ✓ trocarSenha changes the password signs out other sessions and goes to the agenda
@@ -412,11 +415,15 @@ Proof: run unit | ✓ exigirEquipe signs out a session whose profile was removed
 
 **C35** - Login, recuperação e "Sair" sem JavaScript (Edge Cases)
 Proof: run e2e | ✓ admin acesso the login and sair work without javascript
+Proof: run e2e | ✓ admin senha the password reset works without javascript
+
+**C36** - As páginas do painel não registram erro no servidor (achado F4 da verificação: o `Date.now()` do supabase-js antes da requisição)
+Proof: run e2e | ✓ admin moldura panel pages log no server error
 
 ---
 
 ## Handoff
 
 **Dispatched:** 2026-12-19 - lote 1 (fases 1 e 2, T1 a T6) para um sub-agente de execução: returned (T1 a T6 em 02bfe7e..61dda58; unit 561, e2e 228, db 143); 2026-12-19 - lote 2 (fases 3 e 4, T7 a T10) para um sub-agente de execução: returned (T7 a T10 em 043b38c..07c8849; unit 565, e2e 260, db 143); 2026-12-19 - Verifier (validate.md) sobre 1d1f495: sent; 2026-12-19 - sub-agente das telas (verify-screens.md, captures/admin-painel.png) sobre 1d1f495: sent
-**Settled mid-build:** 2026-12-19 - AU-02 AC 4: o link de redefinição só é gasto quando a senha nova é enviada (as duas senhas são conferidas antes do `verifyOtp`), então o aviso "Este link não vale mais" aparece no envio, e de imediato só quando falta o `token_hash`; assim um leitor de e-mail que abre o link não o gasta. Os links dos e-mails usam `{{ .RedirectTo }}` para seguir o site que pediu. 2026-12-19 - no T9, o proxy passou de `getClaims()` a `getUser()`, porque uma sessão encerrada em outro navegador ainda passava (registrado no design).
+**Settled mid-build:** 2026-12-19 - AU-02 AC 4: o link de redefinição só é gasto quando a senha nova é enviada (as duas senhas são conferidas antes do `verifyOtp`), então o aviso "Este link não vale mais" aparece no envio, e de imediato só quando falta o `token_hash`; assim um leitor de e-mail que abre o link não o gasta. Os links dos e-mails usam `{{ .RedirectTo }}` para seguir o site que pediu. 2026-12-19 - no T9, o proxy passou de `getClaims()` a `getUser()`, porque uma sessão encerrada em outro navegador ainda passava (registrado no design). 2026-12-19 - correção da verificação (F1): os erros do login e a marca do bloqueio passam a ser gravados no instante exato (`rate_limit_mark`, migração 0027), porque o `hit_rate_limit` arredonda para fatias de 900 s; o bloqueio vale 15 minutos contados da sexta tentativa (chave `bloqueio:login:<e-mail>`). F4: `exigirEquipe()` chama `connection()` antes do cliente do Supabase.
 **Walked:** 2026-12-19 - no navegador (build de produção, porta 3100): `pnpm admin:criar` criou a conta e mandou o convite; o link do e-mail abriu "Criar nova senha", a senha salva levou a /admin/agenda com o menu (Agenda ativa, Vitrine, Leads, nome e Sair); a 390 px o botão Menu abriu e fechou o menu; Vitrine navegou; Sair levou a /admin/login?motivo=saiu; /admin/leads sem sessão levou ao login com `voltar`. Nada fora do spec.

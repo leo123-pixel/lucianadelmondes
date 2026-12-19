@@ -34,7 +34,7 @@ async function depsReais(cliente?: Awaited<ReturnType<typeof createClient>>): Pr
     },
     async contarErro(chave) {
       const { error } = await createServiceClient()
-        .rpc("hit_rate_limit", { p_key: chave, p_window_seconds: 900, p_max_hits: 5 })
+        .rpc("rate_limit_mark", { p_key: chave })
         .abortSignal(AbortSignal.timeout(TEMPO_DO_BANCO));
       if (error) throw error;
     },

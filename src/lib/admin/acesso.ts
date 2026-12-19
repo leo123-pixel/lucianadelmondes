@@ -24,10 +24,14 @@ export function mensagemDoMotivo(motivo: string | undefined): string | null {
   return null;
 }
 
-/** 5 erros em 15 minutos bloqueiam o e-mail por 15 minutos (AD-043, 2). */
+/**
+ * 5 erros em 15 minutos: a sexta tentativa grava a marca do bloqueio, que vale 15 minutos a
+ * partir dela, mesmo que os erros saiam da janela antes (AD-043, 2).
+ */
 export const LIMITE_DE_ERROS = 5;
 export const JANELA_SEGUNDOS = 900;
 export const chaveDoLogin = (email: string) => `login:${email}`;
+export const chaveDoBloqueio = (email: string) => `bloqueio:login:${email}`;
 
 export type EstadoLogin = { status: "idle" } | { status: "erro"; mensagem: string; email: string };
 
@@ -35,9 +39,9 @@ export type ResultadoDoAuth =
   { ok: true; userId: string } | { ok: false; motivo: "credenciais" | "indisponivel" };
 
 export type DepsAcesso = {
-  /** Erros contados para a chave na janela, sem contar mais um (`rate_limit_count`). */
+  /** Marcas da chave nos últimos 15 minutos, sem contar mais uma (`rate_limit_count`). */
   contarErros(chave: string): Promise<number>;
-  /** Conta um erro (`hit_rate_limit`). */
+  /** Grava uma marca no instante exato (`rate_limit_mark`): um erro ou o bloqueio. */
   contarErro(chave: string): Promise<void>;
   /** `signInWithPassword`; a sessão do Auth fica aberta quando dá certo. */
   entrarNoAuth(email: string, senha: string): Promise<ResultadoDoAuth>;
@@ -76,8 +80,9 @@ const texto = (formData: FormData, campo: string) => {
 };
 
 /**
- * Entrar (AU-01): antes de tentar, lê os erros do e-mail nos últimos 15 minutos (5 ou mais
- * bloqueiam, mesmo com a senha certa); senha errada conta um erro e mostra a mensagem única
+ * Entrar (AU-01): antes de tentar, confere a marca do bloqueio (15 minutos desde a sexta
+ * tentativa) e os erros do e-mail nos últimos 15 minutos (com 5, esta tentativa grava o
+ * bloqueio e é recusada, mesmo com a senha certa); senha errada conta um erro e mostra a mensagem única
  * com o e-mail mantido; Auth ou banco fora mostram o aviso de indisponível sem contar nada;
  * conta sem perfil sai; o acerto cria o cookie do prazo e vai a `voltar` ou à Agenda.
  */
@@ -93,14 +98,17 @@ export async function entrar(
   if (!email || !senha) return erro(MENSAGENS.incorretos);
 
   const chave = chaveDoLogin(email);
-  let erros: number;
+  const bloqueio = chaveDoBloqueio(email);
   try {
-    erros = await deps.contarErros(chave);
+    if ((await deps.contarErros(bloqueio)) > 0) return erro(MENSAGENS.bloqueado);
+    if ((await deps.contarErros(chave)) >= LIMITE_DE_ERROS) {
+      await deps.contarErro(bloqueio);
+      return erro(MENSAGENS.bloqueado);
+    }
   } catch (e) {
     console.error("login: contagem de tentativas indisponível", e);
     return erro(MENSAGENS.indisponivel);
   }
-  if (erros >= LIMITE_DE_ERROS) return erro(MENSAGENS.bloqueado);
 
   const auth = await deps.entrarNoAuth(email, senha);
   if (!auth.ok) {
