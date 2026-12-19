@@ -282,6 +282,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F3, AC 2 e 3 (ui escala de fonte)
 - last seen: 2026-12-16T13:55:07Z
 
+### L-046 - Analytics mounted in the root layout must exclude routes whose URL carries a personal token (e.g. /agendamento/<token>); write that exclusion into the spec when adding page-view tracking.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `src/lib/analytics` · harmful: 0
+- features: e13-seo-analytics-lgpd
+- evidence: verification.md F2 / C42 (src/lib/analytics)
+- last seen: 2026-12-19T15:15:47Z
+
+### L-047 - E2E stubs of third-party tag scripts must also imitate their automatic sends (pushState page views, autoConfig), or consent and double-counting regressions stay invisible.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e13-seo-analytics-lgpd
+- evidence: verification.md F3 (e2e)
+- last seen: 2026-12-19T15:15:47Z
+
+### L-048 - Any fixed overlay (cookie notice, floating button) needs a test that scrolls to the page end and checks the footer's last line is not under it, at 390, 768 and 1440 px.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `src/components/site` · harmful: 0
+- features: e13-seo-analytics-lgpd
+- evidence: verification.md F1, F4 (src/components/site)
+- last seen: 2026-12-19T15:15:47Z
+
+### L-049 - For a health clinic, decide in the spec which conversion parameters go to ad platforms (Meta) versus analytics; appointment type or device model tied to an ad cookie can be health data.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `src/lib/analytics` · harmful: 0
+- features: e13-seo-analytics-lgpd
+- evidence: spec CV-01 AC 3, 4, 8 (src/lib/analytics)
+- last seen: 2026-12-19T15:15:47Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

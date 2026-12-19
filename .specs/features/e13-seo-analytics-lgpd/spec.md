@@ -195,14 +195,14 @@ O site está pronto para ser encontrado e medido, mas ainda não diz isso ao Goo
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| SE-01 | P1: Página bem apresentada no Google e no compartilhamento | - | Pending |
-| SE-02 | P1: Sitemap, robots e indexação | - | Pending |
-| SE-03 | P1: Dados estruturados da clínica | - | Pending |
-| CK-01 | P1: Aviso de cookies e escolha da pessoa | - | Pending |
-| CK-02 | P1: Ferramentas só depois do aceite | - | Pending |
-| CV-01 | P1: Conversões medidas | - | Pending |
+| SE-01 | P1: Página bem apresentada no Google e no compartilhamento | T1, T2, T3 | Verified |
+| SE-02 | P1: Sitemap, robots e indexação | T1, T2, T4 | Verified |
+| SE-03 | P1: Dados estruturados da clínica | T5 | Verified |
+| CK-01 | P1: Aviso de cookies e escolha da pessoa | T6, T7, T8 | Verified |
+| CK-02 | P1: Ferramentas só depois do aceite | T9, T12 | Verified |
+| CV-01 | P1: Conversões medidas | T9, T10, T11, T12 | Verified |
 
-**Coverage:** 6 total, 0 mapped to tasks, 6 unmapped (tarefas depois da aprovação).
+**Coverage:** 6 total, 6 mapped to tasks, 0 unmapped.
 
 ---
 

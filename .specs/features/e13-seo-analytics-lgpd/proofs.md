@@ -1,9 +1,9 @@
 # e13-seo-analytics-lgpd proofs
 
-**HEAD**: 92407cd
+**HEAD**: 7f73474
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 79 pass, 0 fail
+**Result**: 81 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -83,6 +83,8 @@
 | C40 | `run unit / ✓ ferramentas ignores a script that fails to load` | pass |
 | C40 | `run e2e / ✓ medicao a blocked tool script leaves the page working` | pass |
 | C41 | `run unit / ✓ sitemap lists only the fixed pages when the database fails` | pass |
+| C42 | `run unit / ✓ ferramentas loads no tool on a personal booking link` | pass |
+| C42 | `run e2e / ✓ medicao a booking link loads no tool and no request carries its token` | pass |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
@@ -92,37 +94,37 @@
 `Run e2e` - exit 0
 
 ```
-  ✓  23 [chromium] › e2e/schema.spec.ts:26:7 › schema › home and a clinica carry the medical business with the settings data (652ms)
-  ✓  21 [chromium] › e2e/medicao.spec.ts:331:7 › medicao › no request carries the name phone or email typed in the forms (1.8s)
-  ✓  24 [chromium] › e2e/schema.spec.ts:57:7 › schema › a clinica carries the founder person (437ms)
-  ✓  25 [chromium] › e2e/schema.spec.ts:69:7 › schema › duvidas carries every question and answer shown on the page (502ms)
-  ✓  27 [chromium] › e2e/seo.spec.ts:130:7 › seo › pages without metadata before use the titles and descriptions of the spec (2.5s)
-  ✓  26 [chromium] › e2e/seo.spec.ts:114:7 › seo › every public page has a unique title and description (5.6s)
-  ✓  28 [chromium] › e2e/seo.spec.ts:140:7 › seo › every public page has an absolute canonical without the query (5.3s)
-  ✓  30 [chromium] › e2e/seo.spec.ts:169:7 › seo › an article with a cover shares the cover and one without shares the default image (690ms)
-  ✓  29 [chromium] › e2e/seo.spec.ts:150:7 › seo › every public page has the open graph and twitter tags (6.1s)
-  ✓  32 [chromium] › e2e/seo.spec.ts:215:7 › seo › landings booking links the design system and the not found page are noindex (1.4s)
-  ✓  33 [chromium] › e2e/seo.spec.ts:235:7 › seo › the default share image is a 1200 by 630 png (478ms)
-  ✓  31 [chromium] › e2e/seo.spec.ts:208:7 › seo › every public page has a single h1 (4.9s)
-  ✓  34 [chromium] › e2e/seo.spec.ts:248:7 › seo › the tab icon is 32 px and the apple icon is 180 px (612ms)
+  ✓  27 [chromium] › e2e/schema.spec.ts:26:7 › schema › home and a clinica carry the medical business with the settings data (575ms)
+  ✓  28 [chromium] › e2e/schema.spec.ts:57:7 › schema › a clinica carries the founder person (272ms)
+  ✓  29 [chromium] › e2e/schema.spec.ts:69:7 › schema › duvidas carries every question and answer shown on the page (276ms)
+  ✓  26 [chromium] › e2e/medicao.spec.ts:394:7 › medicao › a booking link loads no tool and no request carries its token (1.8s)
+  ✓  31 [chromium] › e2e/seo.spec.ts:130:7 › seo › pages without metadata before use the titles and descriptions of the spec (2.1s)
+  ✓  30 [chromium] › e2e/seo.spec.ts:114:7 › seo › every public page has a unique title and description (4.5s)
+  ✓  32 [chromium] › e2e/seo.spec.ts:140:7 › seo › every public page has an absolute canonical without the query (4.8s)
+  ✓  34 [chromium] › e2e/seo.spec.ts:169:7 › seo › an article with a cover shares the cover and one without shares the default image (710ms)
+  ✓  33 [chromium] › e2e/seo.spec.ts:150:7 › seo › every public page has the open graph and twitter tags (5.9s)
+  ✓  36 [chromium] › e2e/seo.spec.ts:215:7 › seo › landings booking links the design system and the not found page are noindex (1.2s)
+  ✓  37 [chromium] › e2e/seo.spec.ts:235:7 › seo › the default share image is a 1200 by 630 png (545ms)
+  ✓  38 [chromium] › e2e/seo.spec.ts:248:7 › seo › the tab icon is 32 px and the apple icon is 180 px (783ms)
+  ✓  35 [chromium] › e2e/seo.spec.ts:208:7 › seo › every public page has a single h1 (5.2s)
 
-  34 passed (40.9s)
+  38 passed (42.3s)
 ```
 
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/consent/consentimento.test.ts > consentimento > reads a choice younger than 12 months 1ms
- ✓ src/lib/consent/consentimento.test.ts > consentimento > treats a choice of 12 months or more as no choice 1ms
- ✓ src/lib/consent/consentimento.test.ts > consentimento > with storage blocked there is no choice and no error 2ms
+ ✓ src/lib/seo/metadados.test.ts > metadadosDaPagina > uses the default share image when the page has none 0ms
+ ✓ src/lib/seo/metadados.test.ts > metadadosDaPagina > marks every page noindex outside production 0ms
+ ✓ src/lib/seo/metadados.test.ts > metadadosDaPagina > marks a page noindex when it is not to be indexed 0ms
  ✓ src/components/site/com-settings.test.ts > opening hours line > shows the hours from settings, or the marker while they are empty 2ms
 
  Test Files  46 passed (46)
-      Tests  166 passed (166)
-   Start at  00:33:42
-   Duration  15.48s (environment 53%, tests 24%, setup 16%, import 5%, transform 2%)
+      Tests  172 passed (172)
+   Start at  15:14:23
+   Duration  14.79s (environment 54%, tests 23%, setup 16%, import 5%, transform 2%)
 
-Environment  jsdom was created 46 times · 21.44s total, 53% of tracked time
+Environment  jsdom was created 46 times · 20.55s total, 54% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
