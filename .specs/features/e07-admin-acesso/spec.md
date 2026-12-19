@@ -1,6 +1,6 @@
 # E7 Admin: acesso (mínimo da Etapa 1) Specification
 
-**Approved**: [pendente]
+**Approved**: 2026-12-19 - user: "Aprovar o spec" (resposta a "Aprova a spec do E7?")
 
 ## Problem Statement
 
@@ -32,15 +32,15 @@ A clínica ainda não tem como entrar no site para cuidar da agenda, da vitrine 
 | Criação da conta | `pnpm admin:criar --nome "<nome>" --email "<e-mail>"` cria o usuário no Supabase Auth e a linha `profiles` com papel `admin`, e manda o e-mail para a pessoa definir a senha; o cadastro público fica desligado | AD-043, 1 | y - AD-043 |
 | Bloqueio por tentativas | 6ª tentativa errada em 15 minutos com o mesmo e-mail bloqueia por 15 minutos, mesmo com a senha certa; mensagem única "E-mail ou senha incorretos." | AD-043, 2; aceite do plano (E7-01) | y - AD-043 |
 | Recuperação | Link de uso único no e-mail, válido por 1 hora; resposta sempre "Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha." | AD-043, 3 | y - AD-043 |
-| Senha nova | Pelo menos 10 caracteres, digitada duas vezes | Padrão técnico; o Supabase exige pelo menos 6 | n |
+| Senha nova | Pelo menos 10 caracteres, digitada duas vezes | Padrão técnico; o Supabase exige pelo menos 6 | y - aprovação da spec |
 | Sessão | Expira com 2 horas sem uso e 12 horas depois do login; volta ao login com `?voltar=<caminho>` e, depois de entrar, à página | AD-043, 4 | y - AD-043 |
 | Menu lateral | Desenho da captura 11: grafite, logo oficial com "PAINEL", itens com ícone, item atual em ouro sobre fundo marcado, nome da pessoa e "Sair" embaixo; só Agenda, Vitrine e Leads; abaixo de 1024 px, botão "Menu" abre o menu por cima | AD-043, 5 | y - AD-043 |
 | `/admin` | Leva a `/admin/agenda` | AD-043, 6 | y - AD-043 |
 | Proteção | `X-Robots-Tag: noindex, nofollow` em toda resposta de `/admin`; anônimo vai a `/admin/login?voltar=<caminho>`; nenhuma ferramenta de medição nem aviso de cookies no admin (só cookies necessários) | AD-043, 7 | y - AD-043 |
-| Tela de login | Sem captura: fundo grafite, logo oficial, "Entrar no painel", e-mail, senha, "Entrar" e "Esqueci minha senha"; sem menu do site, sem WhatsApp flutuante | Padrão das telas escuras do E1; textos para a Luciana revisar | n |
-| Conta sem perfil | Usuário do Auth sem linha em `profiles` não entra: "Esta conta não tem acesso ao painel." e a sessão é encerrada | `is_staff()` decide o acesso, como nas políticas RLS | n |
+| Tela de login | Sem captura: fundo grafite, logo oficial, "Entrar no painel", e-mail, senha, "Entrar" e "Esqueci minha senha"; sem menu do site, sem WhatsApp flutuante | Padrão das telas escuras do E1; textos para a Luciana revisar | y - aprovação da spec |
+| Conta sem perfil | Usuário do Auth sem linha em `profiles` não entra: "Esta conta não tem acesso ao painel." e a sessão é encerrada | `is_staff()` decide o acesso, como nas políticas RLS | y - aprovação da spec |
 
-**Open questions:** none - as linhas marcadas n são confirmadas na aprovação desta spec.
+**Open questions:** none.
 
 ---
 
