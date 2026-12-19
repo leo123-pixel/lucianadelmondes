@@ -290,8 +290,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre as provas e2e de C1 a C17, C46, C49 e C50 (agenda)
-- [ ] Gate full passa
+- [x] Cobre as provas e2e de C1 a C17, C46, C49 e C50 (agenda)
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full

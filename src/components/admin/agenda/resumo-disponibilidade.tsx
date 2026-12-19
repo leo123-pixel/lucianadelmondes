@@ -75,11 +75,11 @@ export function ResumoDisponibilidade({
       aria-labelledby={titulo}
       data-surface="dark"
       data-resumo-disponibilidade=""
-      className={`rounded-[14px] bg-(--color-surface-raised) px-[18px] pt-5 pb-3 ${className ?? ""}`}
+      className={`rounded-[14px] bg-(--color-surface-raised) px-3.5 pt-5 pb-3 ${className ?? ""}`}
     >
       <h2
         id={titulo}
-        className="m-0 font-ui text-[1.125rem] font-normal tracking-[0.2em] text-accent uppercase"
+        className="m-0 font-ui text-[1.125rem] font-normal tracking-[0.08em] text-accent uppercase"
       >
         Disponibilidade
       </h2>

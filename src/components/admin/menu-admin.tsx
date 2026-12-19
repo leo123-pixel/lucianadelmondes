@@ -222,7 +222,7 @@ export function MenuAdmin({
           <Itens caminho={caminho} />
         </nav>
         {disponibilidade && ehAtual(caminho, "/admin/agenda") && (
-          <ResumoDisponibilidade regras={disponibilidade} className="mx-[18px] mt-7" />
+          <ResumoDisponibilidade regras={disponibilidade} className="mx-3 mt-7" />
         )}
         <div className="mt-auto pt-8">
           <Pessoa nome={nome} acaoSair={acaoSair} />

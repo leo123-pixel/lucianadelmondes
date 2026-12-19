@@ -8,6 +8,18 @@ import { MenuAdmin } from "./menu-admin";
 
 let pathname = "/admin/agenda";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+// A Agenda (E8) lê o banco e liga as Server Actions: aqui, só o título importa.
+vi.mock("next/server", () => ({ connection: async () => undefined }));
+vi.mock("@/lib/admin/agenda/acoes", () => ({ alterarStatusAction: vi.fn() }));
+vi.mock("@/lib/admin/agenda/leitura", () => ({
+  lerAgenda: async () => ({
+    linhas: [],
+    temAnteriores: false,
+    temProximos: false,
+    atendimento: undefined,
+    regras: null,
+  }),
+}));
 
 const menuLateral = () => screen.getByRole("navigation", { name: "Painel" });
 
@@ -178,13 +190,15 @@ describe("MenuAdmin", () => {
 });
 
 describe("secoes admin", () => {
-  it("each section has its h1", () => {
-    for (const [Pagina, titulo] of [
-      [Agenda, "Agenda"],
-      [Vitrine, "Vitrine"],
-      [Leads, "Leads"],
+  it("each section has its h1", async () => {
+    // A Agenda é um Server Component assíncrono (E8): renderiza o que ele devolve.
+    const agenda = await Agenda({ params: Promise.resolve({}), searchParams: Promise.resolve({}) });
+    for (const [pagina, titulo] of [
+      [agenda, "Agenda"],
+      [<Vitrine key="v" />, "Vitrine"],
+      [<Leads key="l" />, "Leads"],
     ] as const) {
-      const { unmount } = render(<Pagina />);
+      const { unmount } = render(pagina);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(titulo);
       unmount();
     }

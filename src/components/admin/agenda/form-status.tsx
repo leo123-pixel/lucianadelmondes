@@ -103,12 +103,12 @@ export function FormStatus({
           >
             Alterar status
           </label>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col items-start gap-3">
             <select
               id={campo}
               name="para"
               className={cx(
-                "min-h-[52px] min-w-0 flex-1 rounded-[12px] border border-(--color-border) bg-(--color-surface-sunken) px-4 font-ui text-[1.125rem] text-(--color-text)",
+                "min-h-[52px] w-full rounded-[12px] border border-(--color-border) bg-(--color-surface-sunken) px-4 font-ui text-[1.125rem] text-(--color-text)",
                 FOCO,
               )}
             >

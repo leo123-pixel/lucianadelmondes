@@ -19,6 +19,12 @@ export type EntradaAdmin = {
   busca?: string;
   temUsuario: boolean;
   sessao: EstadoSessao;
+  /**
+   * O pedido é de uma Server Action chamada pelo JavaScript (cabeçalho `Next-Action`): o
+   * navegador não segue um redirecionamento comum nela, então segue sem mudar nada, e a
+   * própria ação, que sempre começa por `exigirEquipe()`, leva ao login sem gravar (E8).
+   */
+  acao?: boolean;
 };
 
 /** O que o proxy faz: seguir ou redirecionar, encerrar a sessão, renovar o prazo. */
@@ -44,9 +50,11 @@ export function decidirAdmin({
   busca = "",
   temUsuario,
   sessao,
+  acao = false,
 }: EntradaAdmin): DecisaoAdmin {
   const seguir: DecisaoAdmin = { redirecionar: null, sair: false, renovar: false };
   const pagina = caminho.replace(/\/+$/, "") || "/";
+  if (acao && (!temUsuario || sessao !== "ok")) return seguir;
   if (!temUsuario) {
     if (ehTelaDeAcesso(pagina)) return seguir;
     return { ...seguir, redirecionar: comVoltar(caminho, busca) };
@@ -135,6 +143,7 @@ export async function adminProxy(request: NextRequest, deps: DepsProxy = depsRea
     busca: request.nextUrl.search,
     temUsuario,
     sessao: leitura.estado,
+    acao: request.method === "POST" && request.headers.has("next-action"),
   });
   if (decisao.sair) {
     await auth?.sair();

@@ -60,13 +60,13 @@ export function ListaAgendamentos({
                   href={urlDaAgenda(filtros, { id: linha.id })}
                   aria-current={escolhido ? "true" : undefined}
                   className={cx(
-                    "grid gap-x-6 gap-y-1 px-5 py-4 font-ui text-[1.125rem] text-(--color-text) no-underline hover:bg-(--color-border) sm:grid-cols-[9.5rem_1fr_auto]",
+                    "grid gap-x-6 gap-y-1 px-5 py-4 font-ui text-[1.125rem] text-(--color-text) no-underline hover:bg-(--color-border) sm:grid-cols-[10.5rem_1fr_auto]",
                     escolhido &&
                       "bg-(--color-border) shadow-[inset_4px_0_0_var(--color-accent-text)]",
                     FOCO,
                   )}
                 >
-                  <span data-quando="" className="tabular-nums">
+                  <span data-quando="" className="whitespace-nowrap tabular-nums">
                     {dia} · {hora}
                   </span>
                   <span className="flex min-w-0 flex-col gap-1">

@@ -55,6 +55,26 @@ describe("decidirAdmin", () => {
       expect(destino.searchParams.get("motivo")).toBe("expirou");
     }
   });
+
+  it("lets a server action through so the action goes to the login itself", () => {
+    // O JavaScript não segue o redirecionamento de uma Server Action: ela segue, sem sair
+    // nem renovar, e o `exigirEquipe()` da ação leva ao login sem gravar (E8).
+    for (const [temUsuario, sessao] of [
+      [false, "invalida"],
+      [true, "inativa"],
+      [true, "longa"],
+    ] as const) {
+      expect(decidirAdmin({ caminho: "/admin/agenda", temUsuario, sessao, acao: true })).toEqual({
+        redirecionar: null,
+        sair: false,
+        renovar: false,
+      });
+    }
+    // Com a sessão em dia, a ação renova o prazo como qualquer pedido.
+    expect(
+      decidirAdmin({ caminho: "/admin/agenda", temUsuario: true, sessao: "ok", acao: true }),
+    ).toEqual({ redirecionar: null, sair: false, renovar: true });
+  });
 });
 
 /** Auth simulado: com ou sem usuário; `sair` grava cookies vazios, como o Supabase. */
@@ -115,5 +135,16 @@ describe("adminProxy", () => {
     expect(registro).toEqual(["sair"]);
     expect(fim.cookies.get(COOKIE_SESSAO)?.value).toBe("");
     expect(fim.cookies.get("sb-auth-token")?.value).toBe("");
+
+    // A mesma sessão vencida numa Server Action do JavaScript segue para a ação.
+    const acao = await adminProxy(
+      new NextRequest("http://localhost:3100/admin/agenda", {
+        method: "POST",
+        headers: { cookie: `${COOKIE_SESSAO}=${vencido}`, "next-action": "abc" },
+      }),
+      deps(true, registro),
+    );
+    expect(acao.headers.get("location")).toBeNull();
+    expect(registro).toEqual(["sair"]);
   });
 });

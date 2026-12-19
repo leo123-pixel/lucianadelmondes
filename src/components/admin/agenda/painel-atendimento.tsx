@@ -37,7 +37,7 @@ export function PainelAtendimento({
       aria-labelledby="atendimento-selecionado"
       data-surface="dark"
       data-painel-atendimento=""
-      className="flex flex-col gap-5 rounded-[22px] p-[26px]"
+      className="flex flex-col gap-5 rounded-[22px] p-6"
     >
       <Link
         href={voltar}
@@ -50,7 +50,7 @@ export function PainelAtendimento({
       </Link>
       <h2
         id="atendimento-selecionado"
-        className="m-0 font-ui text-[1.125rem] font-normal tracking-[0.2em] text-accent uppercase"
+        className="m-0 font-ui text-[1.125rem] font-normal tracking-[0.08em] text-accent uppercase"
       >
         Atendimento selecionado
       </h2>

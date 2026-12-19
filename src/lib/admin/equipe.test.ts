@@ -52,6 +52,22 @@ describe("exigirEquipe", () => {
     expect(estado.saiu).toBe(true);
   });
 
+  it("sends an action to the login with voltar", async () => {
+    const vencido = criarSessao(new Date(AGORA.getTime() - 121 * 60_000), SEGREDO);
+    const expirou = montar({ cookie: vencido, perfil: PERFIL });
+    const erro = await exigirEquipe(expirou.deps, "/admin/agenda?id=1").catch((e: unknown) => e);
+    expect((erro as Redirecionou).destino).toBe(
+      "/admin/login?voltar=%2Fadmin%2Fagenda%3Fid%3D1&motivo=expirou",
+    );
+    expect(expirou.estado.saiu).toBe(true);
+
+    // Sem sessão do Auth: o login com `voltar`, sem motivo.
+    const semSessao = montar({ perfil: PERFIL });
+    semSessao.estado.sessaoAberta = false;
+    const semUsuario = await exigirEquipe(semSessao.deps, "/admin/agenda").catch((e: unknown) => e);
+    expect((semUsuario as Redirecionou).destino).toBe("/admin/login?voltar=%2Fadmin%2Fagenda");
+  });
+
   it("signs out a session whose profile was removed", async () => {
     const cookie = criarSessao(new Date(AGORA.getTime() - 60_000), SEGREDO);
     const { deps, estado } = montar({ cookie, perfil: null });

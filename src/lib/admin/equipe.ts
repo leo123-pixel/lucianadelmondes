@@ -61,20 +61,29 @@ async function depsReais(): Promise<DepsEquipe> {
   };
 }
 
+/** O login com `voltar` (a página onde a pessoa estava) e o motivo, como o proxy monta. */
+function login(voltar: string | undefined, motivo?: string): string {
+  if (!voltar) return motivo ? `/admin/login?motivo=${motivo}` : "/admin/login";
+  const params = new URLSearchParams({ voltar });
+  if (motivo) params.set("motivo", motivo);
+  return `/admin/login?${params.toString()}`;
+}
+
 /**
  * Guarda das páginas e das Server Actions do painel (AU-04 e AU-05): sem sessão do Auth,
  * vai ao login; com o prazo de 2 ou 12 horas vencido, encerra a sessão e o login diz que
  * expirou (a ação não roda); sem linha em `profiles` (perfil apagado com a sessão aberta),
- * encerra a sessão e o login diz que a conta não tem acesso.
+ * encerra a sessão e o login diz que a conta não tem acesso. `voltar`: a página de onde a
+ * Server Action veio, para o login levar de volta a ela (E8).
  */
-export async function exigirEquipe(deps?: DepsEquipe): Promise<Equipe> {
+export async function exigirEquipe(deps?: DepsEquipe, voltar?: string): Promise<Equipe> {
   const d = deps ?? (await depsReais());
   const usuario = await d.usuario();
-  if (!usuario) return d.redirecionar("/admin/login");
+  if (!usuario) return d.redirecionar(login(voltar));
   const sessao = lerSessao(await d.cookieSessao(), d.agora(), d.segredo);
   if (sessao.estado !== "ok") {
     await d.sair();
-    return d.redirecionar(LOGIN_EXPIROU);
+    return d.redirecionar(voltar ? login(voltar, "expirou") : LOGIN_EXPIROU);
   }
   const perfil = await d.perfil(usuario.id);
   if (!perfil) {
