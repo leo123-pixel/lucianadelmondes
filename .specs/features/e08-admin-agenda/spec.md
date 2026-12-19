@@ -1,6 +1,6 @@
 # E8 Admin: agenda (mínimo da Etapa 1) Specification
 
-**Approved**: -
+**Approved**: 2026-12-19 - user: "Aprovo o plano da etapa 8 (agenda no painel), pode seguir." (resposta a "Aprova o spec do E8?")
 
 ## Problem Statement
 
