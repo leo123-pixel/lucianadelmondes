@@ -146,8 +146,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C1, C3, C4 e C5 (unit), com relógio fixo perto da meia-noite de Campo Grande
-- [ ] Gate quick passa
+- [x] Cobre C1, C3, C4 e C5 (unit), com relógio fixo perto da meia-noite de Campo Grande
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
