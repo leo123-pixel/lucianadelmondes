@@ -267,9 +267,9 @@ T7 → T10
 
 **Done when**:
 
-- [ ] Cobre C27, C28, C29, C30, C31 e C32 (e2e) em `e2e/admin-moldura.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C27, C28, C29, C30, C31 e C32 (e2e) em `e2e/admin-moldura.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
