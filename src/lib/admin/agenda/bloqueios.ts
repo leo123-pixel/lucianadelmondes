@@ -162,7 +162,10 @@ export async function salvarBloqueio(data: FormData, deps: BloqueiosDeps): Promi
   return estado;
 }
 
-export async function apagarBloqueio(id: string, deps: BloqueiosDeps): Promise<EstadoBloqueio> {
+export async function apagarBloqueio(
+  id: string,
+  deps: Pick<BloqueiosDeps, "apagar">,
+): Promise<EstadoBloqueio> {
   try {
     await deps.apagar(id);
   } catch (error) {
@@ -170,4 +173,66 @@ export async function apagarBloqueio(id: string, deps: BloqueiosDeps): Promise<E
     return { status: "error", message: BLOQUEIO_MESSAGES.erro };
   }
   return { status: "deleted", message: BLOQUEIO_MESSAGES.apagado };
+}
+
+/** Um bloqueio gravado, como a lista mostra. */
+export type BloqueioGravado = {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  reason: string | null;
+};
+
+/**
+ * O período de um bloqueio em palavras, no relógio de Campo Grande: "quinta-feira, 14 de
+ * janeiro (dia inteiro)", "quinta-feira, 14 de janeiro a sábado, 16 de janeiro" ou
+ * "quinta-feira, 14 de janeiro, das 14:00 às 15:00".
+ */
+export function periodoDoBloqueio(startsAt: string, endsAt: string): string {
+  const inicio = new Date(startsAt);
+  const fim = new Date(endsAt);
+  const diaInicial = localDate(inicio);
+  const rotulo = (data: string) => formatDayChip(data).label;
+  if (formatTime(inicio) === "00:00" && formatTime(fim) === "00:00") {
+    const diaFinal = addDays(localDate(fim), -1);
+    return diaFinal === diaInicial
+      ? `${rotulo(diaInicial)} (dia inteiro)`
+      : `${rotulo(diaInicial)} a ${rotulo(diaFinal)}`;
+  }
+  const diaFinal = localDate(fim);
+  if (diaFinal === diaInicial) {
+    return `${rotulo(diaInicial)}, das ${formatTime(inicio)} às ${formatTime(fim)}`;
+  }
+  return `${rotulo(diaInicial)} às ${formatTime(inicio)} a ${rotulo(diaFinal)} às ${formatTime(fim)}`;
+}
+
+/** A pergunta antes de apagar (AL-04 AC 7). */
+export function perguntaApagar(bloqueio: BloqueioGravado): string {
+  return `Apagar o bloqueio de ${periodoDoBloqueio(bloqueio.startsAt, bloqueio.endsAt)}? Os horários voltam a aparecer no site.`;
+}
+
+export type EstadoLista =
+  | { status: "idle" }
+  | { status: "confirmar"; id: string }
+  | { status: "deleted"; message: string }
+  | { status: "error"; message: string };
+
+/**
+ * "Apagar", "Apagar bloqueio" e "Voltar" da lista (AL-04 AC 7 e 8), num formulário enviado
+ * ao servidor: "Apagar" (`acao=pedir`) só devolve a confirmação; "Voltar" a fecha; só
+ * "Apagar bloqueio" (`acao=apagar`) apaga.
+ */
+export async function apagarDoFormulario(
+  data: FormData,
+  deps: Pick<BloqueiosDeps, "apagar">,
+): Promise<EstadoLista> {
+  const id = texto(data, "id");
+  const acao = texto(data, "acao");
+  if (!UUID.test(id) || acao === "voltar") return { status: "idle" };
+  if (acao === "pedir") return { status: "confirmar", id };
+  if (acao !== "apagar") return { status: "idle" };
+  const estado = await apagarBloqueio(id, deps);
+  return estado.status === "deleted"
+    ? { status: "deleted", message: BLOQUEIO_MESSAGES.apagado }
+    : { status: "error", message: BLOQUEIO_MESSAGES.erro };
 }

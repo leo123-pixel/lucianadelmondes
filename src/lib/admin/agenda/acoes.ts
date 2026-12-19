@@ -14,6 +14,13 @@ import {
   type EstadoStatus,
   type RespostaMudanca,
 } from "./alterar-status";
+import {
+  apagarDoFormulario,
+  type BloqueiosDeps,
+  type EstadoBloqueio,
+  type EstadoLista,
+  salvarBloqueio,
+} from "./bloqueios";
 import { type EstadoDisponibilidade, salvarDisponibilidade } from "./disponibilidade";
 
 const TEMPO_DO_BANCO = 5000;
@@ -120,5 +127,76 @@ export async function salvarDisponibilidadeAction(
     agora: () => new Date(),
   });
   if (estado.status === "saved") revalidatePath("/admin", "layout");
+  return estado;
+}
+
+async function depsDosBloqueios(userId: string): Promise<BloqueiosDeps> {
+  const supabase = await createClient();
+  return {
+    async inserir({ id, startsAt, endsAt, reason }) {
+      const { error } = await supabase
+        .from("blocks")
+        .insert({
+          id,
+          starts_at: startsAt.toISOString(),
+          ends_at: endsAt.toISOString(),
+          reason,
+          created_by: userId,
+        })
+        .abortSignal(AbortSignal.timeout(TEMPO_DO_BANCO));
+      // O mesmo id outra vez: o formulário já foi salvo (envio duplo).
+      if (error?.code === "23505") return "duplicado";
+      if (error) throw error;
+      return "ok";
+    },
+    async agendamentosNoPeriodo(desde, ate) {
+      const { data, error } = await supabase
+        .from("appointments")
+        .select("starts_at, ends_at, status, patients(name)")
+        .lt("starts_at", ate.toISOString())
+        .gt("ends_at", desde.toISOString())
+        .order("starts_at");
+      if (error) throw error;
+      return data.map((a) => ({
+        startsAt: a.starts_at,
+        endsAt: a.ends_at,
+        status: a.status,
+        name: a.patients?.name ?? "",
+      }));
+    },
+    async apagar(id) {
+      const { error } = await supabase
+        .from("blocks")
+        .delete()
+        .eq("id", id)
+        .abortSignal(AbortSignal.timeout(TEMPO_DO_BANCO));
+      if (error) throw error;
+    },
+    agora: () => new Date(),
+  };
+}
+
+/**
+ * "Salvar bloqueio" (AL-04). Salvo, a lista mostra o bloqueio novo e a página dá ao
+ * formulário um id novo; o site já não oferece os horários na próxima consulta.
+ */
+export async function salvarBloqueioAction(
+  _anterior: EstadoBloqueio,
+  formData: FormData,
+): Promise<EstadoBloqueio> {
+  const equipe = await exigirEquipe(undefined, await paginaDeOrigem());
+  const estado = await salvarBloqueio(formData, await depsDosBloqueios(equipe.userId));
+  if (estado.status === "saved") revalidatePath("/admin/agenda/bloqueios");
+  return estado;
+}
+
+/** "Apagar", "Apagar bloqueio" e "Voltar" da lista de bloqueios (AL-04 AC 7 e 8). */
+export async function apagarBloqueioAction(
+  _anterior: EstadoLista,
+  formData: FormData,
+): Promise<EstadoLista> {
+  const equipe = await exigirEquipe(undefined, await paginaDeOrigem());
+  const estado = await apagarDoFormulario(formData, await depsDosBloqueios(equipe.userId));
+  if (estado.status === "deleted") revalidatePath("/admin/agenda/bloqueios");
   return estado;
 }
