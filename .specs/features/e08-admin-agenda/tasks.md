@@ -308,8 +308,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C22, C28 e C31 (unit)
-- [ ] Gate quick passa
+- [x] Cobre C22, C28 e C31 (unit)
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
