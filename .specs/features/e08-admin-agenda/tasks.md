@@ -362,8 +362,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre as provas e2e de C33 a C44 e C50 (bloqueios)
-- [ ] Gate full passa
+- [x] Cobre as provas e2e de C33 a C44 e C50 (bloqueios)
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full
