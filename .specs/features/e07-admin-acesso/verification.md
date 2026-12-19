@@ -43,6 +43,7 @@
 | C33 | `acesso.test.ts` `entrar with the auth down shows the unavailable message and counts nothing` | yes |
 | C34 | `equipe.test.ts` `exigirEquipe signs out a session whose profile was removed` | yes - also confirmed end to end (profile deleted with the session open: next page goes to the login with "Esta conta não tem acesso ao painel.", the one after asks to log in) |
 | C35 | `admin-acesso.spec.ts` `the login and sair work without javascript` | no - covers login and "Sair"; the recovery, named by the same edge case, is never run without JavaScript (see F3) |
+| C36 | `admin-moldura.spec.ts` `panel pages log no server error` | yes - its own `next start` on 3107 collects stdout and stderr; signed in, it opens Agenda, Vitrine and Leads and waits for each `<h1>`, then asserts the log has none of `unstable value`, `Error:` or `⨯`. The error seen before the fix (`Error: Route ... unstable value Date.now()`) hits both patterns. Judged by reading the code and 6eb7e24, not by running it. Small risk: the last page's log line could arrive after the assertion. |
 
 Criteria no check names, judged: the login screen has no site menu nor floating WhatsApp (the `(acesso)` layout sits outside `(site)`) - holds; `/admin` (no slash) is not matched by `Disallow: /admin/` but answers 303 with `X-Robots-Tag` - holds; a signed-in unknown `/admin/...` answers 404 with the header - holds; the new password at exactly 10 characters is accepted - holds (own example).
 

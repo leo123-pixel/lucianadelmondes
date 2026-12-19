@@ -306,6 +306,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: spec CV-01 AC 3, 4, 8 (src/lib/analytics)
 - last seen: 2026-12-19T15:15:47Z
 
+### L-050 - Um bloqueio que 'dura N minutos' precisa de teste que avance o tempo (envelhecer as linhas no banco) depois que os erros saem da janela; tentativas no mesmo segundo não pegam a janela de fatias fixas do hit_rate_limit. Para durações exatas, grave o instante (rate_limit_mark).
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `project` · harmful: 0
+- features: e07-admin-acesso
+- evidence: verification F1 (project)
+- last seen: 2026-12-19T16:50:52Z
+
+### L-051 - Validade de link (1 hora) se prova envelhecendo o envio no banco (recovery_sent_at por psql) e conferindo recusa depois e aceite antes do limite; a frase do e-mail não prova a regra.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `project` · harmful: 0
+- features: e07-admin-acesso
+- evidence: verification F2 (project)
+- last seen: 2026-12-19T16:50:52Z
+
+### L-052 - Com cacheComponents, um cliente do supabase-js criado antes de connection() registra 'unstable value Date.now()' no servidor sem quebrar a página; toda função que cria o cliente por requisição chama connection() antes, e um e2e sobe o próprio next start e lê o log.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `project` · harmful: 0
+- features: e07-admin-acesso
+- evidence: verification F4 (project)
+- last seen: 2026-12-19T16:50:52Z
+
+### L-053 - Um edge case que nomeia vários fluxos (login, recuperação e Sair sem JavaScript) precisa de um teste por fluxo; confira a lista da frase contra os testes antes de fechar a verificação.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `project` · harmful: 0
+- features: e07-admin-acesso
+- evidence: verification F3 (project)
+- last seen: 2026-12-19T16:50:52Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

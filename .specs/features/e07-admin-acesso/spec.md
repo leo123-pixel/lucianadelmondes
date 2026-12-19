@@ -168,14 +168,14 @@ A clínica ainda não tem como entrar no site para cuidar da agenda, da vitrine 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AU-01 | P1: Entrar e sair | - | Pending |
-| AU-02 | P1: Recuperar a senha | - | Pending |
-| AU-03 | P1: Criar a conta da clínica | - | Pending |
-| AU-04 | P1: Painel protegido | - | Pending |
-| AU-05 | P1: Sessão que expira | - | Pending |
-| AU-06 | P1: Moldura do painel | - | Pending |
+| AU-01 | P1: Entrar e sair | T1, T4, T8 | Verified |
+| AU-02 | P1: Recuperar a senha | T5, T9 | Verified |
+| AU-03 | P1: Criar a conta da clínica | T1, T6, T9 | Verified |
+| AU-04 | P1: Painel protegido | T1, T3, T7, T8 | Verified |
+| AU-05 | P1: Sessão que expira | T2, T3, T8 | Verified |
+| AU-06 | P1: Moldura do painel | T7, T10 | Verified |
 
-**Coverage:** 6 total, 0 mapped to tasks, 6 unmapped (tarefas depois da aprovação).
+**Coverage:** 6 total, 6 mapped to tasks, 0 unmapped. Verificado em 2026-12-19 (71 provas verdes em 61df50d).
 
 ---
 

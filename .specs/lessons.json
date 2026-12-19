@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 50,
+  "next_id": 54,
   "lessons": [
     {
       "id": "L-001",
@@ -894,6 +894,78 @@
       ],
       "created": "2026-12-19T15:15:47Z",
       "last_seen": "2026-12-19T15:15:47Z"
+    },
+    {
+      "id": "L-050",
+      "key": "weak_test::um bloqueio que dura n minutos precisa de teste que avance o tempo envelhecer as linhas no banco depois que os erros saem da janela tentativas no mesmo segundo nao pegam a janela de fatias fixas do hit rate limit para duracoes exatas grave o instante rate limit mark",
+      "text": "Um bloqueio que 'dura N minutos' precisa de teste que avance o tempo (envelhecer as linhas no banco) depois que os erros saem da janela; tentativas no mesmo segundo não pegam a janela de fatias fixas do hit_rate_limit. Para durações exatas, grave o instante (rate_limit_mark).",
+      "signal": "weak_test",
+      "scope": "project",
+      "status": "candidate",
+      "features": [
+        "e07-admin-acesso"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification F1 (project)"
+      ],
+      "created": "2026-12-19T16:50:52Z",
+      "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-051",
+      "key": "weak_test::validade de link 1 hora se prova envelhecendo o envio no banco recovery sent at por psql e conferindo recusa depois e aceite antes do limite a frase do e mail nao prova a regra",
+      "text": "Validade de link (1 hora) se prova envelhecendo o envio no banco (recovery_sent_at por psql) e conferindo recusa depois e aceite antes do limite; a frase do e-mail não prova a regra.",
+      "signal": "weak_test",
+      "scope": "project",
+      "status": "candidate",
+      "features": [
+        "e07-admin-acesso"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification F2 (project)"
+      ],
+      "created": "2026-12-19T16:50:52Z",
+      "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-052",
+      "key": "ac_gap::com cachecomponents um cliente do supabase js criado antes de connection registra unstable value date now no servidor sem quebrar a pagina toda funcao que cria o cliente por requisicao chama connection antes e um e2e sobe o proprio next start e le o log",
+      "text": "Com cacheComponents, um cliente do supabase-js criado antes de connection() registra 'unstable value Date.now()' no servidor sem quebrar a página; toda função que cria o cliente por requisição chama connection() antes, e um e2e sobe o próprio next start e lê o log.",
+      "signal": "ac_gap",
+      "scope": "project",
+      "status": "candidate",
+      "features": [
+        "e07-admin-acesso"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification F4 (project)"
+      ],
+      "created": "2026-12-19T16:50:52Z",
+      "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-053",
+      "key": "ac_gap::um edge case que nomeia varios fluxos login recuperacao e sair sem javascript precisa de um teste por fluxo confira a lista da frase contra os testes antes de fechar a verificacao",
+      "text": "Um edge case que nomeia vários fluxos (login, recuperação e Sair sem JavaScript) precisa de um teste por fluxo; confira a lista da frase contra os testes antes de fechar a verificação.",
+      "signal": "ac_gap",
+      "scope": "project",
+      "status": "candidate",
+      "features": [
+        "e07-admin-acesso"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification F3 (project)"
+      ],
+      "created": "2026-12-19T16:50:52Z",
+      "last_seen": "2026-12-19T16:50:52Z"
     }
   ]
 }
