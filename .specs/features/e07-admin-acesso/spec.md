@@ -187,9 +187,9 @@ A clínica ainda não tem como entrar no site para cuidar da agenda, da vitrine 
 | Captura 11: imagem quebrada ao lado de "PAINEL" | Logo oficial (`/brand/logo-plenitude.png`, variante do cabeçalho) ao lado de "PAINEL" em Cinzel caixa alta | A captura não tem o arquivo; AD-038 e AD-039 | y (AD-043) |
 | Captura 11: área principal com saudação, números, próximos atendimentos, ocupação, leads e artigos | Só o título da seção; o painel inicial é da Etapa 2 e a Agenda é do E8 | AD-043, 6 | y (AD-043) |
 | Captura 11: só desktop | Abaixo de 1024 px, botão "Menu" e menu por cima | E7-04 pede uso em 390 px | y (AD-043) |
-| Captura 11: itens do menu, nome e "Sair" com uns 13 a 15 px | 18 px | Texto de leitura de pelo menos 18 px (AU-06, CLAUDE.md); a posição e o passo dos itens são os da captura | y - 2026-12-19, user: "Aceitar as três"; confirmado: "Aceito as três diferenças do menu da etapa 7: texto de 18 px, logo de 44 px e ícones feitos à mão." |
-| Captura 11: caixa da imagem ao lado de "PAINEL" com 38 px de altura | Logo oficial com 44 px de altura, na mesma borda de cima e sem mudar o início do primeiro item | Variante do cabeçalho da logo oficial, sem alteração | y - 2026-12-19, user: "Aceitar as três"; confirmado: "Aceito as três diferenças do menu da etapa 7: texto de 18 px, logo de 44 px e ícones feitos à mão." |
-| Captura 11: ícones de calendário, ouvido e duas pessoas | Os mesmos motivos desenhados à mão, no mesmo traço e na mesma caixa de 18 px | A captura não traz os arquivos dos ícones | y - 2026-12-19, user: "Aceitar as três"; confirmado: "Aceito as três diferenças do menu da etapa 7: texto de 18 px, logo de 44 px e ícones feitos à mão." |
+| Captura 11: itens do menu, nome e "Sair" com uns 13 a 15 px | 18 px | Texto de leitura de pelo menos 18 px (AU-06, CLAUDE.md); a posição e o passo dos itens são os da captura | y (AD-044) |
+| Captura 11: caixa da imagem ao lado de "PAINEL" com 38 px de altura | Logo oficial com 44 px de altura, na mesma borda de cima e sem mudar o início do primeiro item | Variante do cabeçalho da logo oficial, sem alteração | y (AD-044) |
+| Captura 11: ícones de calendário, ouvido e duas pessoas | Os mesmos motivos desenhados à mão, no mesmo traço e na mesma caixa de 18 px | A captura não traz os arquivos dos ícones | y (AD-044) |
 
 ---
 
