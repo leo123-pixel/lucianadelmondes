@@ -9,7 +9,7 @@ import {
 } from "@/lib/admin/agenda/alterar-status";
 import type { Atendimento } from "@/lib/admin/agenda/apresentacao";
 import type { StatusAgendamento } from "@/lib/admin/agenda/periodo";
-import { mudancasValidas } from "@/lib/admin/agenda/status";
+import { mudancasValidas, ROTULOS_STATUS } from "@/lib/admin/agenda/status";
 import { FormStatus } from "./form-status";
 import { PainelAtendimento } from "./painel-atendimento";
 
@@ -67,10 +67,16 @@ function banco(inicial: StatusAgendamento, falhar = false) {
   return { acao, gravacoes, emails, mudar: (s: StatusAgendamento) => (status = s) };
 }
 
-const opcoes = () =>
-  [...screen.getByRole("combobox", { name: "Alterar status" }).querySelectorAll("option")].map(
-    (o) => o.textContent,
-  );
+const todasAsOpcoes = () => [
+  ...screen.getByRole("combobox", { name: "Alterar status" }).querySelectorAll("option"),
+];
+
+/** As mudanças que dá para escolher: as opções depois da primeira (o status atual). */
+const opcoes = () => todasAsOpcoes().map((o) => o.textContent);
+const mudancasOferecidas = () =>
+  todasAsOpcoes()
+    .filter((o) => o.value !== "")
+    .map((o) => o.textContent);
 
 describe("PainelAtendimento", () => {
   it("shows name type modality quando whatsapp status and the note", () => {
@@ -142,7 +148,9 @@ describe("FormStatus", () => {
           acao={nada}
         />,
       );
-      expect(opcoes(), status).toEqual(esperado);
+      // Só as mudanças válidas podem ser escolhidas, depois do status atual.
+      expect(mudancasOferecidas(), status).toEqual(esperado);
+      expect(opcoes(), status).toEqual([ROTULOS_STATUS[status], ...esperado]);
       // O status atual vai junto, para o banco recusar se ele mudou em outra janela.
       expect(document.querySelector('input[name="de"]')).toHaveValue(status);
       unmount();
@@ -151,6 +159,47 @@ describe("FormStatus", () => {
     render(<FormStatus id={ID} status="cancelado" mudancas={[]} acao={nada} />);
     expect(screen.queryByRole("combobox")).toBeNull();
     expect(screen.queryByRole("button", { name: "Salvar status" })).toBeNull();
+  });
+
+  it("shows the current status first", () => {
+    const casos: [StatusAgendamento, Date][] = [
+      ["pendente", ANTES],
+      ["confirmado", ANTES],
+      ["confirmado", DEPOIS],
+      ["realizado", DEPOIS],
+      ["faltou", DEPOIS],
+    ];
+    for (const [status, agora] of casos) {
+      const mudancas = mudancasValidas(status, new Date(INICIO), agora);
+      const { unmount } = render(
+        <FormStatus id={ID} status={status} mudancas={mudancas} acao={nada} />,
+      );
+      const select = screen.getByRole("combobox", { name: "Alterar status" });
+      // O select abre mostrando o status atual, numa primeira opção vazia, já escolhida.
+      const [primeira, ...resto] = todasAsOpcoes();
+      expect(primeira, status).toHaveTextContent(ROTULOS_STATUS[status]);
+      expect(primeira).toHaveValue("");
+      expect(primeira.selected).toBe(true);
+      expect(select).toHaveValue("");
+      expect(screen.getByRole("option", { selected: true })).toHaveTextContent(
+        ROTULOS_STATUS[status],
+      );
+      // Depois dela, só as mudanças válidas, cada uma com o seu valor.
+      expect(resto.map((o) => o.value)).toEqual(mudancas);
+      unmount();
+    }
+  });
+
+  it("saving without choosing a new status saves nothing", async () => {
+    const user = userEvent.setup();
+    const { acao, gravacoes } = banco("pendente");
+    render(
+      <FormStatus id={ID} status="pendente" mudancas={["confirmado", "cancelado"]} acao={acao} />,
+    );
+    await user.click(screen.getByRole("button", { name: "Salvar status" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Escolha o novo status.");
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(gravacoes).toEqual([]);
   });
 
   it("asks to confirm the cancellation with the name day and time", async () => {
@@ -199,6 +248,10 @@ describe("FormStatus", () => {
         acao={certo.acao}
       />,
     );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Alterar status" }),
+      "confirmado",
+    );
     await user.click(screen.getByRole("button", { name: "Salvar status" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Status atualizado.");
     expect(certo.gravacoes).toEqual(["confirmado"]);
@@ -214,6 +267,10 @@ describe("FormStatus", () => {
         mudancas={["confirmado", "cancelado"]}
         acao={outraJanela.acao}
       />,
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Alterar status" }),
+      "confirmado",
     );
     await user.click(screen.getByRole("button", { name: "Salvar status" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -231,6 +288,10 @@ describe("FormStatus", () => {
         mudancas={["confirmado", "cancelado"]}
         acao={fora.acao}
       />,
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Alterar status" }),
+      "confirmado",
     );
     await user.click(screen.getByRole("button", { name: "Salvar status" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(

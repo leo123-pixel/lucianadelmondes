@@ -31,6 +31,7 @@ const MSG = {
   mudou: "Este agendamento mudou enquanto você olhava. Confira o status atual.",
   erro: "Não foi possível salvar. Tente de novo.",
   naoEncontrado: "Agendamento não encontrado.",
+  escolha: "Escolha o novo status.",
 };
 
 /** Banco falso: guarda o status e responde como a RPC change_appointment_status. */
@@ -216,6 +217,27 @@ describe("alterarStatus", () => {
     ).resolves.toEqual({ status: "error", message: MSG.erro });
     expect(banco.atual()).toBe("pendente");
     expect(banco.avisos).toEqual([]);
+  });
+
+  it("with an empty choice saves nothing", async () => {
+    const banco = bancoFalso("pendente");
+    let chamadas = 0;
+    const mudar = banco.deps.mudarStatus;
+    banco.deps.mudarStatus = async (...args) => {
+      chamadas++;
+      return mudar(...args);
+    };
+    await expect(alterarStatus({ id: ID, de: "pendente", para: "" }, banco.deps)).resolves.toEqual({
+      status: "invalid",
+      message: MSG.escolha,
+    });
+    await expect(
+      alterarStatus({ id: ID, de: "pendente", para: "  ", confirmado: true }, banco.deps),
+    ).resolves.toEqual({ status: "invalid", message: MSG.escolha });
+    expect(chamadas).toBe(0);
+    expect(banco.gravacoes).toEqual([]);
+    expect(banco.avisos).toEqual([]);
+    expect(banco.atual()).toBe("pendente");
   });
 
   it("refuses an unknown status without touching the database", async () => {

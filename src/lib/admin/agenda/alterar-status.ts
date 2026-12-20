@@ -3,7 +3,7 @@ import { logEmail } from "@/lib/email/log";
 import type { CancelledByClinicNotice } from "@/lib/notifications/notify";
 import { STATUS, type StatusAgendamento } from "./periodo";
 
-/** Frases do spec (AL-02 e edge cases). */
+/** Frases do spec (AL-02 e edge cases). A da escolha vazia não está no spec: proposta. */
 export const STATUS_MESSAGES = {
   atualizado: "Status atualizado.",
   cancelado: "Atendimento cancelado. Avisamos o paciente por e-mail.",
@@ -11,6 +11,7 @@ export const STATUS_MESSAGES = {
   mudou: "Este agendamento mudou enquanto você olhava. Confira o status atual.",
   erro: "Não foi possível salvar. Tente de novo.",
   naoEncontrado: "Agendamento não encontrado.",
+  escolha: "Escolha o novo status.",
 } as const;
 
 /** Resposta da RPC `change_appointment_status` (migration 0028). */
@@ -35,6 +36,7 @@ export type EntradaStatus = { id: string; de: string; para: string; confirmado?:
 
 export type EstadoStatus =
   | { status: "idle" }
+  | { status: "invalid"; message: string }
   | { status: "confirmar"; message: string }
   | { status: "ok"; message: string; atual: StatusAgendamento }
   | { status: "changed"; message: string; atual: StatusAgendamento }
@@ -61,7 +63,10 @@ export async function alterarStatus(
   entrada: EntradaStatus,
   deps: AlterarStatusDeps,
 ): Promise<EstadoStatus> {
-  const { id, de, para } = entrada;
+  const { id, de } = entrada;
+  const para = entrada.para.trim();
+  // A primeira opção do select é o status atual, sem valor: nada a gravar.
+  if (para === "") return { status: "invalid", message: STATUS_MESSAGES.escolha };
   if (!ehStatus(de) || !ehStatus(para)) {
     return { status: "error", message: STATUS_MESSAGES.erro };
   }

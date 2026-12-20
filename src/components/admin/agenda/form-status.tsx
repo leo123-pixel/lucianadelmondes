@@ -25,8 +25,9 @@ const BOTAO_CONTORNO = cx(
 );
 
 /**
- * "Alterar status" do painel (AL-02): o select só com as mudanças válidas e "Salvar status"
- * (AD-046), sobre a Server Action com `useActionState`, que funciona sem JavaScript.
+ * "Alterar status" do painel (AL-02): o select abre no status atual (primeira opção, sem
+ * valor, que não grava nada), seguido só das mudanças válidas, e "Salvar status" (AD-046),
+ * sobre a Server Action com `useActionState`, que funciona sem JavaScript.
  * "Cancelado" volta pedindo confirmação com "Cancelar atendimento" e "Voltar".
  */
 export function FormStatus({
@@ -107,11 +108,14 @@ export function FormStatus({
             <select
               id={campo}
               name="para"
+              defaultValue=""
               className={cx(
                 "min-h-[52px] w-full rounded-[12px] border border-(--color-border) bg-(--color-surface-sunken) px-4 font-ui text-[1.125rem] text-(--color-text)",
                 FOCO,
               )}
             >
+              {/* Abre mostrando o status atual; escolhê-lo não grava nada. */}
+              <option value="">{ROTULOS_STATUS[status]}</option>
               {mudancas.map((proximo) => (
                 <option key={proximo} value={proximo}>
                   {ROTULOS_STATUS[proximo]}

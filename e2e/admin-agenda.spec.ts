@@ -461,17 +461,23 @@ test.describe("admin agenda", () => {
     const realizado = await inserir(p, { dia: -2, status: "realizado" });
     const cancelado = await inserir(p, { dia: 1, status: "cancelado" });
     const { page, contexto } = await painel(browser);
-    const opcoes = () =>
-      painelAberto(page).getByLabel("Alterar status").locator("option").allTextContents();
+    const select = () => painelAberto(page).getByLabel("Alterar status");
+    const opcoes = () => select().locator("option").allTextContents();
+    // As mudanças que dá para escolher: as opções com valor, depois do status atual.
+    const mudancas = () => select().locator('option:not([value=""])').allTextContents();
     await comContexto(contexto, async () => {
-      for (const [ag, esperado] of [
-        [pendente, ["Confirmado", "Cancelado"]],
-        [confirmadoFuturo, ["Cancelado"]],
-        [confirmadoPassado, ["Realizado", "Faltou", "Cancelado"]],
-        [realizado, ["Faltou"]],
+      for (const [ag, atual, esperado] of [
+        [pendente, "Pendente", ["Confirmado", "Cancelado"]],
+        [confirmadoFuturo, "Confirmado", ["Cancelado"]],
+        [confirmadoPassado, "Confirmado", ["Realizado", "Faltou", "Cancelado"]],
+        [realizado, "Realizado", ["Faltou"]],
       ] as const) {
         await page.goto(`/admin/agenda?id=${ag.id}`);
-        expect(await opcoes()).toEqual(esperado);
+        expect(await mudancas()).toEqual(esperado);
+        // O select abre mostrando o status atual, na primeira opção, sem valor.
+        expect(await opcoes()).toEqual([atual, ...esperado]);
+        await expect(select()).toHaveValue("");
+        await expect(select().locator("option:checked")).toHaveText(atual);
       }
       // Cancelado é final.
       await page.goto(`/admin/agenda?id=${cancelado.id}`);
@@ -494,10 +500,15 @@ test.describe("admin agenda", () => {
         "Confirmado",
       );
       expect(await statusNoBanco(ag.id)).toBe("confirmado");
-      // As opções seguem o status novo.
+      // As opções seguem o status novo: ele primeiro, e só "Cancelado" para escolher.
       await expect(painelAberto(page).getByLabel("Alterar status").locator("option")).toHaveText([
+        "Confirmado",
         "Cancelado",
       ]);
+      await expect(
+        painelAberto(page).getByLabel("Alterar status").locator('option:not([value=""])'),
+      ).toHaveText(["Cancelado"]);
+      await expect(painelAberto(page).getByLabel("Alterar status")).toHaveValue("");
     });
   });
 
