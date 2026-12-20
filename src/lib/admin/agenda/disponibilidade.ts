@@ -219,7 +219,11 @@ export async function salvarDisponibilidade(
     const fora = foraDoHorario(await deps.agendamentosFuturos(agora), faixas, agora);
     if (fora > 0) {
       estado.foraDoHorario = fora;
-      estado.aviso = `${fora} agendamentos futuros ficaram fora do novo horário. Eles continuam marcados.`;
+      // Singular com 1 (AD-047).
+      estado.aviso =
+        fora === 1
+          ? "1 agendamento futuro ficou fora do novo horário. Ele continua marcado."
+          : `${fora} agendamentos futuros ficaram fora do novo horário. Eles continuam marcados.`;
     }
   } catch (error) {
     // Já salvo: sem a contagem, a página só não mostra o aviso.

@@ -272,6 +272,33 @@ describe("foraDoHorario", () => {
     expect(foraDoHorario(ags, faixas, agora)).toBe(4);
   });
 
+  it("message uses the singular for one appointment", async () => {
+    // Sexta, sem faixas: um agendamento fora.
+    const um = await salvarDisponibilidade(
+      form(BASE),
+      depsFalsas([
+        { startsAt: "2027-01-22T13:00:00Z", endsAt: "2027-01-22T13:30:00Z", status: "pendente" },
+      ]).deps,
+    );
+    expect(um).toMatchObject({
+      status: "saved",
+      aviso: "1 agendamento futuro ficou fora do novo horário. Ele continua marcado.",
+      foraDoHorario: 1,
+    });
+    // Com 2 ou mais, o plural de sempre.
+    const dois = await salvarDisponibilidade(
+      form(BASE),
+      depsFalsas([
+        { startsAt: "2027-01-22T13:00:00Z", endsAt: "2027-01-22T13:30:00Z", status: "pendente" },
+        { startsAt: "2027-01-22T14:00:00Z", endsAt: "2027-01-22T14:30:00Z", status: "confirmado" },
+      ]).deps,
+    );
+    expect(dois).toMatchObject({
+      aviso: "2 agendamentos futuros ficaram fora do novo horário. Eles continuam marcados.",
+      foraDoHorario: 2,
+    });
+  });
+
   it("leaves out cancelled and past appointments", () => {
     const ags: AgendamentoHorario[] = [
       // Cancelado fora da faixa: não conta.

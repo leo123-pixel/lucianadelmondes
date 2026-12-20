@@ -138,7 +138,7 @@ describe("FormBloqueio", () => {
 
     const aviso = await screen.findByRole("status", {}, ESPERA);
     expect(aviso).toHaveTextContent("Bloqueio salvo.");
-    expect(aviso).toHaveTextContent("Este período tem 1 agendamentos. Eles continuam marcados:");
+    expect(aviso).toHaveTextContent("Este período tem 1 agendamento. Ele continua marcado:");
     expect(
       within(aviso)
         .getAllByRole("listitem")

@@ -37,7 +37,7 @@ export type EstadoBloqueio = {
   message?: string;
   form?: FormBloqueio;
   erros?: ErrosBloqueio;
-  /** "Este período tem <n> agendamentos. Eles continuam marcados:" (AL-04 AC 5). */
+  /** "Este período tem <n> agendamentos. Eles continuam marcados:" (AL-04 AC 5; singular com 1, AD-047). */
   aviso?: string;
   agendamentos?: AgendamentoListado[];
 };
@@ -157,7 +157,11 @@ export async function salvarBloqueio(data: FormData, deps: BloqueiosDeps): Promi
 
   const estado: EstadoBloqueio = { status: "saved", message: BLOQUEIO_MESSAGES.salvo };
   if (tocam.length > 0) {
-    estado.aviso = `Este período tem ${tocam.length} agendamentos. Eles continuam marcados:`;
+    // Singular com 1 (AD-047).
+    estado.aviso =
+      tocam.length === 1
+        ? "Este período tem 1 agendamento. Ele continua marcado:"
+        : `Este período tem ${tocam.length} agendamentos. Eles continuam marcados:`;
     estado.agendamentos = tocam.map((ag) => ({
       dia: formatDayChip(localDate(new Date(ag.startsAt))).label,
       hora: formatTime(ag.startsAt),

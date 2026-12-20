@@ -185,6 +185,32 @@ describe("salvarBloqueio", () => {
     expect(blocos.size).toBe(1);
   });
 
+  it("message uses the singular for one appointment", async () => {
+    const ana = {
+      startsAt: "2027-01-14T18:00:00Z",
+      endsAt: "2027-01-14T18:30:00Z",
+      status: "pendente" as const,
+      name: "Ana Souza",
+    };
+    const envio = { tipo: "horas", data: "2027-01-14", inicio: "14:00", fim: "15:00" };
+    const um = await salvarBloqueio(form({ id: ID, ...envio }), bancoFalso([ana]).deps);
+    expect(um).toMatchObject({
+      status: "saved",
+      message: MSG.salvo,
+      aviso: "Este período tem 1 agendamento. Ele continua marcado:",
+      agendamentos: [{ dia: "quinta-feira, 14 de janeiro", hora: "14:00", nome: "Ana Souza" }],
+    });
+    // Com 2 ou mais, o plural de sempre.
+    const dois = await salvarBloqueio(
+      form({ id: ID, ...envio }),
+      bancoFalso([
+        ana,
+        { ...ana, startsAt: "2027-01-14T18:30:00Z", endsAt: "2027-01-14T19:00:00Z", name: "Bruno" },
+      ]).deps,
+    );
+    expect(dois.aviso).toBe("Este período tem 2 agendamentos. Eles continuam marcados:");
+  });
+
   it("with the same form id saves once", async () => {
     const { deps, blocos } = bancoFalso();
     const envio = { id: ID, tipo: "horas", data: "2027-01-14", inicio: "14:00", fim: "15:00" };

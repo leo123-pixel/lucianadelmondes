@@ -261,8 +261,11 @@ test.describe("admin agenda bloqueios", () => {
       await bloquearHoras(page, dia, "02:00", "05:00", `${MOTIVO} ${palavra}`);
       const aviso = page.getByRole("status");
       await expect(aviso).toContainText("Bloqueio salvo.");
+      // Singular com 1 (AD-047).
       await expect(aviso).toContainText(
-        `Este período tem ${noPeriodo.length} agendamentos. Eles continuam marcados:`,
+        noPeriodo.length === 1
+          ? "Este período tem 1 agendamento. Ele continua marcado:"
+          : `Este período tem ${noPeriodo.length} agendamentos. Eles continuam marcados:`,
       );
       await expect(aviso.getByRole("listitem").filter({ hasText: palavra })).toHaveText(
         `${formatDayChip(dia).label}, 03:00, ${nome}`,
