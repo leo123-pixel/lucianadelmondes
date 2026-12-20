@@ -6,7 +6,12 @@ describe("logo", () => {
   it("shows the official logo image with its alt text and no text logotype", () => {
     const { container } = render(<Logo />);
     const img = screen.getByRole("img", { name: "Plenitude Centro Auditivo" });
-    expect(img).toHaveAttribute("src", "/brand/logo-plenitude.png");
+    // Entregue pelo next/image a partir do arquivo oficial, no tamanho em que aparece (AD-049).
+    const src = new URL(img.getAttribute("src")!, "http://localhost");
+    expect(src.pathname).toBe("/_next/image");
+    expect(src.searchParams.get("url")).toBe("/brand/logo-plenitude.png");
+    expect(img.getAttribute("srcset")).toMatch(/url=%2Fbrand%2Flogo-plenitude\.png/);
+    expect(img).toHaveAttribute("sizes", "(min-width: 1024px) 154px, 121px");
     expect(img).toHaveAttribute("width", "946");
     expect(img).toHaveAttribute("height", "345");
     // Nada do logotipo textual provisório (AD-019) fica visível.
@@ -33,5 +38,6 @@ describe("logo", () => {
     unmount();
     render(<Logo variant="rodape" />);
     expect(screen.getByRole("img")).toHaveClass("h-[72px]", "w-auto");
+    expect(screen.getByRole("img")).toHaveAttribute("sizes", "198px");
   });
 });

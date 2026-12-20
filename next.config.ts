@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // 90: a logo oficial (AD-049); 75: o padrão das demais imagens.
+  images: { qualities: [75, 90] },
   turbopack: {
     rules: {
       "*.css": {

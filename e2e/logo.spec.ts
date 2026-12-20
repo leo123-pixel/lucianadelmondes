@@ -7,6 +7,16 @@ const LANDING = "/lp/avaliacao-auditiva";
 const ALT = "Plenitude Centro Auditivo";
 const PROPORCAO = 946 / 345;
 
+/**
+ * A imagem vem do arquivo oficial, entregue pelo next/image no tamanho em que aparece
+ * (AD-049): o endereço é o do otimizador, com o PNG oficial como origem.
+ */
+async function deArquivoOficial(img: Locator, ctx: string) {
+  await expect(img, ctx).toHaveAttribute("src", /^\/_next\/image\?/);
+  const src = new URL((await img.getAttribute("src"))!, "http://localhost");
+  expect(src.searchParams.get("url"), ctx).toBe("/brand/logo-plenitude.png");
+}
+
 const cabecalho = (page: Page) => page.locator("header[data-cabecalho-site] [data-logo]");
 const rodape = (page: Page) => page.getByRole("contentinfo").locator("[data-logo]");
 const topoLanding = (page: Page) => page.locator("header [data-logo]").first();
@@ -22,7 +32,14 @@ async function caixa(logo: Locator) {
   await expect(async () => {
     await logo.scrollIntoViewIfNeeded();
     const img = logo.getByRole("img", { name: ALT });
-    expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(946);
+    // Carregada, na proporção do arquivo oficial (a cópia é reduzida, AD-049).
+    const natural = await img.evaluate((el: HTMLImageElement) => [
+      el.naturalWidth,
+      el.naturalHeight,
+    ]);
+    expect(natural[0]).toBeGreaterThan(0);
+    // Altura a menos de um pixel e meio da exata para a largura (arredondamento da cópia).
+    expect(Math.abs(natural[1]! - natural[0]! / PROPORCAO)).toBeLessThanOrEqual(1.5);
     medida = await img.boundingBox();
     expect(medida).not.toBeNull();
   }).toPass({ timeout: 10_000 });
@@ -37,17 +54,14 @@ test.describe("logo", () => {
       await page.goto(path);
       for (const logo of [cabecalho(page), rodape(page)]) {
         const img = logo.getByRole("img", { name: ALT });
-        await expect(img, path).toHaveAttribute("src", "/brand/logo-plenitude.png");
+        await deArquivoOficial(img, path);
         // Nenhum texto visível além da imagem: o logotipo textual (AD-019) saiu.
         await expect(logo, path).toHaveText("");
       }
     }
     await page.goto(LANDING);
     const logo = topoLanding(page);
-    await expect(logo.getByRole("img", { name: ALT })).toHaveAttribute(
-      "src",
-      "/brand/logo-plenitude.png",
-    );
+    await deArquivoOficial(logo.getByRole("img", { name: ALT }), LANDING);
     await expect(logo).toHaveText("");
   });
 
@@ -158,7 +172,11 @@ test.describe("logo", () => {
   });
 
   test("fits the alt text in its box when the image does not load", async ({ page }) => {
-    await page.route("**/brand/logo-plenitude.png", (rota) => rota.abort());
+    // O PNG oficial e as cópias do next/image feitas dele.
+    await page.route(
+      (url) => url.href.includes("logo-plenitude.png"),
+      (rota) => rota.abort(),
+    );
     for (const largura of [390, 1440]) {
       await page.setViewportSize({ width: largura, height: 900 });
       await page.goto("/");

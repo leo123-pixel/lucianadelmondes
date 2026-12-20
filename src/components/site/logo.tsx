@@ -17,6 +17,15 @@ const ALTURA = {
   rodape: "h-[72px]",
 } as const;
 
+/**
+ * Largura em que a logo aparece (altura × 946/345), para o `next/image` entregar uma cópia do
+ * arquivo oficial nesse tamanho, em vez do PNG de 946 px (AD-049, E14).
+ */
+const LARGURA_NA_TELA = {
+  cabecalho: "(min-width: 1024px) 154px, 121px",
+  rodape: "198px",
+} as const;
+
 type LogoProps = {
   className?: string;
   /** Sem link nas landings (PG-11 AC3). */
@@ -36,7 +45,9 @@ export function Logo({ className, link = true, variant = "cabecalho" }: LogoProp
       alt={LOGO_ALT}
       width={LOGO_LARGURA}
       height={LOGO_ALTURA}
-      unoptimized
+      sizes={LARGURA_NA_TELA[variant]}
+      // Qualidade alta: a cópia reduzida mantém o desenho e as cores da logo oficial.
+      quality={90}
       priority={variant === "cabecalho"}
       // Fonte pequena para o texto alternativo caber na caixa se a imagem não carregar.
       className={cx("w-auto max-w-none text-[11px] leading-tight", ALTURA[variant])}
