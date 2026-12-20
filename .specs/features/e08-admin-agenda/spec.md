@@ -180,6 +180,7 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 | Captura 12: cartão "Sincronizado com Google Agenda" | Sem o cartão | E8-09 é da Etapa 2 | y (AD-045) |
 | Captura 12: menu com Início, Blog, Pacientes e Configurações | Só Agenda, Vitrine e Leads, com o desenho do E7 | AD-043, 5; AD-044 | y (AD-043) |
 | Captura 12: select "Alterar status" sem botão | Botão "Salvar status" ao lado do select | Sem JavaScript a escolha não chega ao servidor | y (AD-046) |
+| Captura 12: painel "Atendimento selecionado" com uns 343 px | Painel de 25rem (400 px) a partir de 1280 px; abaixo disso o botão vai para a linha de baixo | O botão "Salvar status" cabe ao lado do select | y (AD-046, usuário em 2026-12-20: "Manter o painel mais largo (Recomendado)") |
 | Captura 12: cartão "Disponibilidade" com 4 linhas em uns 13 px | 18 px, cada regra em duas linhas | Texto de leitura de pelo menos 18 px (CLAUDE.md) | y (AD-047) |
 | Captura 12: só desktop | Abaixo de 1024 px, o painel abre abaixo da lista | Uso no celular (E7-04) | y (AD-045) |
 

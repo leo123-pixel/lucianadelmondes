@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 54,
+  "next_id": 60,
   "lessons": [
     {
       "id": "L-001",
@@ -212,16 +212,18 @@
       "status": "confirmed",
       "features": [
         "e02-paginas-institucionais",
-        "e03-vitrine-beltone"
+        "e03-vitrine-beltone",
+        "e08-admin-agenda"
       ],
-      "recurrence": 2,
-      "harmful": 0,
+      "recurrence": 3,
+      "harmful": 1,
       "evidence": [
         "verification.md F5, C26 (e2e)",
-        "verification.md F1 (C14) (e2e)"
+        "verification.md F1 (C14) (e2e)",
+        "verification.md finding 2, C47 (e2e)"
       ],
       "created": "2026-12-12T17:10:17Z",
-      "last_seen": "2026-12-14T10:46:12Z"
+      "last_seen": "2026-12-20T10:35:36Z"
     },
     {
       "id": "L-013",
@@ -966,6 +968,114 @@
       ],
       "created": "2026-12-19T16:50:52Z",
       "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-054",
+      "key": "ac_gap::um trigger que decide pelo valor de uma coluna confere o valor antigo e o novo e o teste muda essa coluna no mesmo update",
+      "text": "Um trigger que decide pelo valor de uma coluna confere o valor antigo e o novo, e o teste muda essa coluna no mesmo update.",
+      "signal": "ac_gap",
+      "scope": "db, triggers",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 1, supabase/migrations/0028_admin_status.sql:31 (db, triggers)"
+      ],
+      "created": "2026-12-20T10:35:33Z",
+      "last_seen": "2026-12-20T10:35:33Z"
+    },
+    {
+      "id": "L-055",
+      "key": "weak_test::o tratamento de um erro do banco como 23505 e testado contra o banco real nao contra um fake que ja devolve o resultado",
+      "text": "O tratamento de um erro do banco, como 23505, é testado contra o banco real, não contra um fake que já devolve o resultado.",
+      "signal": "weak_test",
+      "scope": "db, actions",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 3, C48 (db, actions)"
+      ],
+      "created": "2026-12-20T10:35:33Z",
+      "last_seen": "2026-12-20T10:35:33Z"
+    },
+    {
+      "id": "L-056",
+      "key": "weak_test::o valor esperado de um teste nunca e calculado pela funcao em teste",
+      "text": "O valor esperado de um teste nunca é calculado pela função em teste.",
+      "signal": "weak_test",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 4, C27 (tests)"
+      ],
+      "created": "2026-12-20T10:35:33Z",
+      "last_seen": "2026-12-20T10:35:33Z"
+    },
+    {
+      "id": "L-057",
+      "key": "ac_gap::cada erro de formulario aparece no campo que o causa com um teste por campo invalido ou vazio",
+      "text": "Cada erro de formulário aparece no campo que o causa, com um teste por campo inválido ou vazio.",
+      "signal": "ac_gap",
+      "scope": "forms",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 5, src/lib/admin/agenda/bloqueios.ts:106 (forms)"
+      ],
+      "created": "2026-12-20T10:35:33Z",
+      "last_seen": "2026-12-20T10:35:33Z"
+    },
+    {
+      "id": "L-058",
+      "key": "spec_precision_gap::todo texto novo da interface entra na lista de revisao do settled mid build no commit que o cria",
+      "text": "Todo texto novo da interface entra na lista de revisão do Settled mid-build no commit que o cria.",
+      "signal": "spec_precision_gap",
+      "scope": "copy",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 6, tasks.md Settled mid-build (copy)"
+      ],
+      "created": "2026-12-20T10:35:33Z",
+      "last_seen": "2026-12-20T10:35:33Z"
+    },
+    {
+      "id": "L-059",
+      "key": "spec_precision_gap::toda frase com contagem na spec traz a forma do singular e o teste cobre a contagem 1",
+      "text": "Toda frase com contagem na spec traz a forma do singular, e o teste cobre a contagem 1.",
+      "signal": "spec_precision_gap",
+      "scope": "copy",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 7, C52 (copy)"
+      ],
+      "created": "2026-12-20T10:35:33Z",
+      "last_seen": "2026-12-20T10:35:33Z"
     }
   ]
 }

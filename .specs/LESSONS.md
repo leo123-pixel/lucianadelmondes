@@ -9,10 +9,10 @@
 Corroborated across multiple features. Safe to apply as guidance.
 
 ### L-012 - Um critério sobre uma página é provado na página real, não só no componente com dados de teste.
-- signal: `weak_test` · recurrence: 2 feature(s) · scope: `e2e` · harmful: 0
-- features: e02-paginas-institucionais, e03-vitrine-beltone
-- evidence: verification.md F5, C26 (e2e) (+1 more)
-- last seen: 2026-12-14T10:46:12Z
+- signal: `weak_test` · recurrence: 3 feature(s) · scope: `e2e` · harmful: 1
+- features: e02-paginas-institucionais, e03-vitrine-beltone, e08-admin-agenda
+- evidence: verification.md F5, C26 (e2e) (+2 more)
+- last seen: 2026-12-20T10:35:36Z
 
 ### L-013 - Regra de filtragem que o usuário vê roda também no código e o teste inclui linhas que devem ser descartadas.
 - signal: `weak_test` · recurrence: 2 feature(s) · scope: `data, catalog` · harmful: 0
@@ -329,6 +329,42 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - features: e07-admin-acesso
 - evidence: verification F3 (project)
 - last seen: 2026-12-19T16:50:52Z
+
+### L-054 - Um trigger que decide pelo valor de uma coluna confere o valor antigo e o novo, e o teste muda essa coluna no mesmo update.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `db, triggers` · harmful: 0
+- features: e08-admin-agenda
+- evidence: verification.md finding 1, supabase/migrations/0028_admin_status.sql:31 (db, triggers)
+- last seen: 2026-12-20T10:35:33Z
+
+### L-055 - O tratamento de um erro do banco, como 23505, é testado contra o banco real, não contra um fake que já devolve o resultado.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `db, actions` · harmful: 0
+- features: e08-admin-agenda
+- evidence: verification.md finding 3, C48 (db, actions)
+- last seen: 2026-12-20T10:35:33Z
+
+### L-056 - O valor esperado de um teste nunca é calculado pela função em teste.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `tests` · harmful: 0
+- features: e08-admin-agenda
+- evidence: verification.md finding 4, C27 (tests)
+- last seen: 2026-12-20T10:35:33Z
+
+### L-057 - Cada erro de formulário aparece no campo que o causa, com um teste por campo inválido ou vazio.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `forms` · harmful: 0
+- features: e08-admin-agenda
+- evidence: verification.md finding 5, src/lib/admin/agenda/bloqueios.ts:106 (forms)
+- last seen: 2026-12-20T10:35:33Z
+
+### L-058 - Todo texto novo da interface entra na lista de revisão do Settled mid-build no commit que o cria.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `copy` · harmful: 0
+- features: e08-admin-agenda
+- evidence: verification.md finding 6, tasks.md Settled mid-build (copy)
+- last seen: 2026-12-20T10:35:33Z
+
+### L-059 - Toda frase com contagem na spec traz a forma do singular, e o teste cobre a contagem 1.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `copy` · harmful: 0
+- features: e08-admin-agenda
+- evidence: verification.md finding 7, C52 (copy)
+- last seen: 2026-12-20T10:35:33Z
 
 ## Quarantined (failed when applied - ignore)
 
