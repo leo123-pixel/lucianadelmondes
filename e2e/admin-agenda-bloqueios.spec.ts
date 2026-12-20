@@ -429,4 +429,33 @@ test.describe("admin agenda bloqueios", () => {
       expect(await bloqueiosNoBanco(motivo)).toEqual([]);
     });
   });
+
+  test("a block across midnight removes the times of both days", async ({ browser }) => {
+    // Terça e quarta abrem no seed e nas regras que `admin-agenda-regras.spec.ts` grava.
+    const terca = proximaTerca();
+    const quarta = addDays(terca, 1);
+    const motivo = `${MOTIVO} ${testWord()} dois dias`;
+    const { page, contexto } = await painel(browser);
+    await comContexto(contexto, async () => {
+      await esperarOferecido(page, terca, localToUtc(terca, "09:00").toISOString());
+      await esperarOferecido(page, quarta, localToUtc(quarta, "09:00").toISOString());
+
+      await page.goto("/admin/agenda/bloqueios");
+      await bloquearDias(page, terca, quarta, motivo);
+      await expect(page.getByRole("status")).toContainText("Bloqueio salvo.");
+
+      // Um bloqueio só, de 00:00 da terça às 24:00 da quarta em Campo Grande, cruzando a
+      // meia-noite entre os dois dias.
+      expect(await bloqueiosNoBanco(motivo)).toEqual([
+        {
+          id: expect.any(String),
+          startsAt: localToUtc(terca, "00:00").toISOString(),
+          endsAt: localToUtc(addDays(quarta, 1), "00:00").toISOString(),
+        },
+      ]);
+      const dias = await horariosDoSite(page);
+      expect(dias.find((d) => d.date === terca)?.times ?? []).toEqual([]);
+      expect(dias.find((d) => d.date === quarta)?.times ?? []).toEqual([]);
+    });
+  });
 });
