@@ -420,7 +420,7 @@ Proof: run unit | ✓ juntarUrl joins a base ending in a slash without a double 
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** T6 (medição no container, Supabase local, `pnpm lighthouse`, mediana de 3). Causas e correções: (1) T4 tirou o aviso de cookies do fim da carga: o LCP observado passou a ser a primeira pintura (cerca de 0,2 s), mas o LCP simulado do Lighthouse soma tudo o que é pedido antes dele. (2) CLS de 0,308 na home em 412 px: a fonte de reserva da Jost quebra o eyebrow em 2 linhas entre 409 e 421 px, e a web font em 1; a reserva de T5 não cobre esse caso. Correção sem mudança visível: Jost pré-carregada em `src/app/fonts.ts`; CLS caiu para 0,058 (resta o itálico da Cormorant no texto do topo). (3) LCP de 2,4 a 3,6 s: antes do LCP cada página baixa cerca de 155 KB de JavaScript, 77 a 141 KB de fontes e 270 a 390 KB de imagens, dos quais 270 KB são a logo `public/brand/logo-plenitude.png` (946 × 345, mostrada a 44 ou 56 px de altura). Recompressão sem perda não reduz a logo; reduzir a logo muda o arquivo oficial (AD-038) e o teste `src/components/site/logo.test.tsx`, e numa medição de experimento com a logo a 168 px (não versionada) as páginas continuaram oscilando entre 2,3 e 3,6 s. Pendente: decisão do usuário. Nada foi afrouxado.
 **Dispatched:** lote 1 (T1 a T6) em 889ab4b, sent
 **Walked:** none
 

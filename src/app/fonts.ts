@@ -1,6 +1,8 @@
 import { Cinzel, Cormorant_Garamond, Italianno, Jost } from "next/font/google";
 
-// Só os pesos que os componentes usam (design.md). A Cinzel, dos títulos, é a única pré-carregada.
+// Só os pesos que os componentes usam (design.md). Pré-carregadas: a Cinzel, dos títulos, e a
+// Jost, do eyebrow do topo da home: sem ela, a troca da fonte de reserva move a foto do topo
+// (E14, CLS 0,308 no Lighthouse em 412 px).
 // next/font exige literais nas opções: o teste fonts.test.ts lê estas chamadas.
 
 export const cinzel = Cinzel({
@@ -25,7 +27,7 @@ export const jost = Jost({
   weight: ["400", "500"],
   display: "swap",
   variable: "--font-jost",
-  preload: false,
+  preload: true,
 });
 
 export const italianno = Italianno({
