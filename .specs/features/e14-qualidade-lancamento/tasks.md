@@ -10,8 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e14-qualidade-lancamento/spec.md`
 **Design**: `.specs/features/e14-qualidade-lancamento/design.md`
-**Status**: Draft
-**Approved**: [aguardando o usuário]
+**Status**: Approved
+**Approved**: 2026-12-20 - user: "Aprovar e seguir (Recomendado)" e "2 sub-agentes (Recomendado)" (respostas a "Aprova o design e as tarefas?" e "Como prefere executar?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run scripts/lighthouse-veredito.test.mjs src/lib/qualidade tests/docs tests/ci --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test e2e/pages.spec.ts e2e/cookies.spec.ts e2e/home.spec.ts e2e/lancamento.spec.ts --project=chromium --reporter=list`
@@ -421,7 +421,7 @@ Proof: run unit | ✓ juntarUrl joins a base ending in a slash without a double 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** lote 1 (T1 a T6) em 889ab4b, sent
 **Walked:** none
 
 ---

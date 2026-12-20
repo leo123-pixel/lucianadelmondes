@@ -1,7 +1,7 @@
 # E14 Qualidade e lançamento (enxugado) Design
 
 **Spec**: `.specs/features/e14-qualidade-lancamento/spec.md`
-**Status**: Draft
+**Status**: Approved
 
 ## Medição de partida
 
