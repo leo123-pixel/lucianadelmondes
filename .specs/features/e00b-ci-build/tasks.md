@@ -57,9 +57,9 @@ T1
 
 **Done when**:
 
-- [ ] Cobre C1, C2 e C3
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check` e o `Run build`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C2 e C3
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check` e o `Run build`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: build
 **Gate**: Quick
