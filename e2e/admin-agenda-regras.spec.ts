@@ -1,5 +1,4 @@
 import { type Browser, type BrowserContext, expect, type Page, test } from "@playwright/test";
-import { foraDoHorario } from "../src/lib/admin/agenda/disponibilidade";
 import { addDays, localDate, localToUtc, localWeekday } from "../src/lib/booking/timezone";
 import { apagarContas, type ContaDeTeste, criarConta, entrar } from "./admin";
 import { serviceClient, testWhatsapp } from "./db";
@@ -146,6 +145,42 @@ async function novoPaciente() {
   if (error) throw error;
   pacientes.push(data.id);
   return data.id;
+}
+
+/** Dia, dia da semana e hora de um instante em Campo Grande, sem os helpers da aplicação. */
+const RELOGIO = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Campo_Grande",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const SEMANA = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function noRelogio(instante: string) {
+  const p = Object.fromEntries(
+    RELOGIO.formatToParts(new Date(instante)).map((x) => [x.type, x.value]),
+  );
+  return {
+    dia: `${p.year}-${p.month}-${p.day}`,
+    weekday: SEMANA.indexOf(p.weekday),
+    hora: `${p.hour}:${p.minute}`,
+  };
+}
+
+/** O atendimento cabe inteiro numa faixa do seed do seu dia. */
+function cabeNoSeed(inicio: string, fim: string) {
+  const de = noRelogio(inicio);
+  const ate = noRelogio(fim);
+  return (
+    de.dia === ate.dia &&
+    SEED_FAIXAS.some(
+      (f) => f.weekday === de.weekday && f.start_time <= de.hora && ate.hora <= f.end_time,
+    )
+  );
 }
 
 /** Um agendamento futuro de madrugada (fora de qualquer faixa), gravado pelo service role. */
@@ -326,19 +361,18 @@ test.describe("admin agenda regras", () => {
       await page.goto("/admin/agenda/disponibilidade");
       await page.getByLabel("Intervalo entre horários").selectOption({ label: "15 minutos" });
 
-      // Quantos ficam fora pelas regras do seed, contados como a tela conta.
+      // Quantos ficam fora pelas regras do seed, contados no próprio teste: os dois criados
+      // aqui (de madrugada, fora de qualquer faixa) mais os outros futuros não cancelados que
+      // não cabem inteiros numa faixa do seed no relógio de Campo Grande.
       const agora = new Date();
-      const { data: futuros, error } = await serviceClient()
+      const { data: outros, error } = await serviceClient()
         .from("appointments")
-        .select("starts_at, ends_at, status")
+        .select("id, starts_at, ends_at")
         .gte("starts_at", agora.toISOString())
-        .neq("status", "cancelado");
+        .neq("status", "cancelado")
+        .not("id", "in", `(${meus.join(",")})`);
       if (error) throw error;
-      const fora = foraDoHorario(
-        futuros.map((a) => ({ startsAt: a.starts_at, endsAt: a.ends_at, status: a.status })),
-        SEED_FAIXAS,
-        agora,
-      );
+      const fora = meus.length + outros.filter((a) => !cabeNoSeed(a.starts_at, a.ends_at)).length;
       expect(fora).toBeGreaterThanOrEqual(2);
 
       await salvar(page).click();
