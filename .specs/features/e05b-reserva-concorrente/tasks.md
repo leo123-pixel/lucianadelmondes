@@ -64,9 +64,9 @@ T2 → T3
 
 **Done when**:
 
-- [ ] Cobre C2 e C4 em `supabase/tests/0028_reserva_concorrente.test.sql`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C2 e C4 em `supabase/tests/0028_reserva_concorrente.test.sql`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: pgTAP
 **Gate**: Full
