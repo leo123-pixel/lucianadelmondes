@@ -458,4 +458,51 @@ test.describe("admin agenda bloqueios", () => {
       expect(dias.find((d) => d.date === quarta)?.times ?? []).toEqual([]);
     });
   });
+  test("the same form sent twice saves one block", async ({ browser }) => {
+    const dia = addDays(hoje(), 26);
+    const motivo = `${MOTIVO} ${testWord()} duas vezes`;
+    const { page, contexto } = await painel(browser, { javaScriptEnabled: false });
+    await comContexto(contexto, async () => {
+      await page.goto("/admin/agenda/bloqueios");
+      const id = await form(page).locator('input[name="id"]').inputValue();
+
+      // O primeiro envio, sem JavaScript, pelo navegador; o pedido é guardado como foi.
+      const enviado = page.waitForRequest(
+        (r) => r.method() === "POST" && new URL(r.url()).pathname === "/admin/agenda/bloqueios",
+      );
+      await bloquearHoras(page, dia, "02:00", "03:00", motivo);
+      const pedido = await enviado;
+      await expect(page.getByRole("status")).toContainText("Bloqueio salvo.");
+      expect(await bloqueiosNoBanco(motivo)).toEqual([
+        {
+          id,
+          startsAt: localToUtc(dia, "02:00").toISOString(),
+          endsAt: localToUtc(dia, "03:00").toISOString(),
+        },
+      ]);
+
+      // O mesmo formulário outra vez (o mesmo corpo, com o mesmo id), contra o banco de verdade.
+      const cabecalhos = pedido.headers();
+      const resposta = await page.request.post(pedido.url(), {
+        headers: {
+          "content-type": cabecalhos["content-type"],
+          ...(cabecalhos.origin ? { origin: cabecalhos.origin } : {}),
+        },
+        data: pedido.postDataBuffer()!,
+      });
+      expect(resposta.status()).toBe(200);
+      await page.setContent(await resposta.text());
+      await expect(page.getByRole("status")).toContainText("Bloqueio salvo.");
+      await expect(page.getByRole("alert")).toHaveCount(0);
+
+      // Um bloqueio só, o do primeiro envio.
+      expect(await bloqueiosNoBanco(motivo)).toEqual([
+        {
+          id,
+          startsAt: localToUtc(dia, "02:00").toISOString(),
+          endsAt: localToUtc(dia, "03:00").toISOString(),
+        },
+      ]);
+    });
+  });
 });
