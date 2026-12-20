@@ -1,6 +1,6 @@
 # E14 Qualidade e lançamento (enxugado) Specification
 
-**Approved**: [aguardando o usuário]
+**Approved**: 2026-12-20 - user: "Aprovar e seguir (Recomendado)"
 
 ## Problem Statement
 
@@ -36,8 +36,8 @@ O site está quase pronto para a Etapa 1, mas falta o que prova a qualidade ante
 | Alcance do lançamento | Checklist em `docs/` e smoke test de leitura; nenhuma ação remota | Usuário em 2026-12-20: "Só o checklist e o smoke test (Recomendado)" | y |
 | Conteúdo da clínica | Checklist CFFa e LGPD pronto para assinar; o checklist de lançamento lista as pendências da clínica (C-01 a C-13 do plano) ainda abertas | Usuário em 2026-12-20: "Preparar e deixar pendente (Recomendado)" | y |
 | Guia do painel (E14-07) | Um guia curto em `docs/guia-do-painel.md`, em pt-BR, para a equipe da clínica | Entrou no E14 enxugado (AD-048, "Enxugar") | y |
-| Onde o smoke test busca o endereço | Variável `SMOKE_URL`; sem ela, o endereço local dos e2e | Um só teste serve ao local e à produção | n |
-| Páginas do smoke test | `/`, `/aparelhos-auditivos`, um modelo, `/blog`, um artigo, `/agendar`, `/contato`, `/robots.txt`, `/sitemap.xml` e `/admin/login` | Uma por área pública e o painel; o modelo e o artigo saem do próprio sitemap, para servir à produção com conteúdo real | n |
+| Onde o smoke test busca o endereço | Variável `SMOKE_URL`; sem ela, o endereço local dos e2e | Um só teste serve ao local e à produção; aprovado com o spec | y |
+| Páginas do smoke test | `/`, `/aparelhos-auditivos`, um modelo, `/blog`, um artigo, `/agendar`, `/contato`, `/robots.txt`, `/sitemap.xml` e `/admin/login` | Uma por área pública e o painel; o modelo e o artigo saem do próprio sitemap, para servir à produção com conteúdo real; aprovado com o spec | y |
 
 **Open questions:** none - all resolved or logged above.
 
