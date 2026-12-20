@@ -370,6 +370,14 @@
 - **Date**: 2026-12-19
 - **Status**: active
 
+### AD-047 · active
+- **Decision**: No E8, o cartão "Disponibilidade" do menu mantém o texto de 18 px, com cada regra em duas linhas (8 linhas, a captura tem 4). As frases com número de agendamentos usam o singular quando há só 1: "Este período tem 1 agendamento. Ele continua marcado:" e "1 agendamento futuro ficou fora do novo horário. Ele continua marcado."
+- **Reason**: Diferença apontada pelo verificador de telas e achado 7 do Verifier da rodada 1. Perguntas: "Manter 18 px com 8 linhas ou letra menor com 4?" e "Usar o singular quando for 1?" Resposta do usuário em 2026-12-20: "18 px e singular".
+- **Trade-off**: O cartão fica mais alto que na captura.
+- **Scope**: e08-admin-agenda.
+- **Date**: 2026-12-20
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `e07-admin-acesso` fechado em 2026-12-19 (10 tarefas; Verifier FAIL com 4 achados, todos fechados em 6eb7e24: bloqueio do login de 15 minutos contado da sexta tentativa com `rate_limit_mark` (migração 0027), validade de 1 hora do link testada, recuperação sem JavaScript testada, `connection()` em `exigirEquipe()`; C36 novo, julgado "yes"; telas `matches` na rodada 1; 71 provas verdes em 61df50d; `validate_verification.py` 0; as três diferenças do menu, texto de 18 px, logo de 44 px e ícones à mão, aprovadas pelo usuário em 2026-12-19: "Aceitar as três"); `e13-seo-analytics-lgpd` fechado em 2026-12-19 (12 tarefas; Verifier FAIL com 3 achados Major e 4 Minor, todos fechados em 7f73474; C42 novo, julgado "yes"; 81 provas verdes em 7f73474; `validate_verification.py` 0); `e01b-logo-oficial` fechado em 2026-12-16 (3 tarefas; Verifier FAIL com 4 achados; F1 a F3 fechados em e2951d7; F4, o texto alternativo transparente do next/image, consertado em 96038da depois da rodada 2, sem terceira rodada: pergunta "Fecho a troca da logo e sigo para o E13?", resposta do usuário em 2026-12-16: "Fechar e seguir"; 18 provas verdes em 96038da); `e11-blog-publico` fechado em 2026-12-16 (32 tarefas; Verifier FAIL com 5 achados menores e 1 linha de telas, todos fechados em 82417aa; telas rodada 2 matches); `e06-notificacoes` fechado em 2026-12-15 (`validate_verification.py` 0, 81 provas verdes em fb5ee1d, 5 achados do Verifier fechados em fb5ee1d); `e05-agendamento` fechado em 2026-12-14 (`validate_verification.py` 0, 89 provas verdes em 658713a, telas `matches` na rodada 2); `e04-modelo-de-dados` fechado; `e03-vitrine-beltone` fechado (AD-030); `e02-paginas-institucionais` fechado (AD-026); `e01-design-system` fechado; `e00-fundacao` (fases 1 a 3)

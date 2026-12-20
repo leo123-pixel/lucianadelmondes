@@ -152,6 +152,7 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 - WHEN a equipe envia o mesmo formulário duas vezes (duplo clique ou recarregar) THEN the system SHALL gravar uma vez só o bloqueio e a mudança de status.
 - IF o agendamento escolhido não existe mais THEN the system SHALL mostrar "Agendamento não encontrado." e a lista.
 - The system SHALL funcionar sem JavaScript na lista, nos filtros, na mudança de status, na disponibilidade e nos bloqueios (formulários enviados ao servidor).
+- WHEN o número de agendamentos dos avisos de AL-03 AC 7 e AL-04 AC 5 é 1 THEN the system SHALL usar o singular: "1 agendamento futuro ficou fora do novo horário. Ele continua marcado." e "Este período tem 1 agendamento. Ele continua marcado:" (AD-047)
 - The system SHALL cumprir WCAG 2.1 AA nas três páginas, com texto de leitura de pelo menos 18 px e alvos de pelo menos 44 px.
 
 ---
@@ -179,6 +180,7 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 | Captura 12: cartão "Sincronizado com Google Agenda" | Sem o cartão | E8-09 é da Etapa 2 | y (AD-045) |
 | Captura 12: menu com Início, Blog, Pacientes e Configurações | Só Agenda, Vitrine e Leads, com o desenho do E7 | AD-043, 5; AD-044 | y (AD-043) |
 | Captura 12: select "Alterar status" sem botão | Botão "Salvar status" ao lado do select | Sem JavaScript a escolha não chega ao servidor | y (AD-046) |
+| Captura 12: cartão "Disponibilidade" com 4 linhas em uns 13 px | 18 px, cada regra em duas linhas | Texto de leitura de pelo menos 18 px (CLAUDE.md) | y (AD-047) |
 | Captura 12: só desktop | Abaixo de 1024 px, o painel abre abaixo da lista | Uso no celular (E7-04) | y (AD-045) |
 
 ## Sources
