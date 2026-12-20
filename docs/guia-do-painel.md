@@ -48,7 +48,7 @@ A lista mostra 50 agendamentos por vez; "Anteriores" e "Próximos" trocam de pá
 
 Ao tocar num agendamento, abre ao lado o quadro "Atendimento selecionado", com o nome, o tipo, a modalidade, "Quando", "WhatsApp" e "Status". O WhatsApp aparece mascarado, só com o DDD e o primeiro dígito. O botão "WhatsApp" abre a conversa com o paciente em outra aba. No celular, o quadro ocupa a tela, e "Voltar para a lista" volta para a lista.
 
-O sistema não guarda dados clínicos. O paciente recebe um lembrete por e-mail 24 horas antes do horário.
+O sistema não guarda dados clínicos. Na véspera do atendimento, às 10 h de Campo Grande, o paciente com agendamento confirmado recebe um lembrete por e-mail.
 
 ## Mudar o status
 

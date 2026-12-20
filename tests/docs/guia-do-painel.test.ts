@@ -122,6 +122,23 @@ describe("guia", () => {
     expect(fora).toMatch(/leads[^.]*chegam por e-mail/);
   });
 
+  it("says the reminder goes on the eve at 10 h for confirmed bookings", () => {
+    const lista = secoes.get("Lista de agendamentos") ?? "";
+    // O lembrete do E6 (AD-034): cron às 14:00 UTC, 10:00 de Campo Grande, para os
+    // agendamentos confirmados do dia seguinte.
+    const vercel = JSON.parse(readFileSync(path.join(raiz, "vercel.json"), "utf8")) as {
+      crons: { path: string; schedule: string }[];
+    };
+    expect(vercel.crons).toContainEqual({ path: "/api/cron/lembretes", schedule: "0 14 * * *" });
+    const lembretes = readFileSync(path.join(raiz, "src/lib/notifications/lembretes.ts"), "utf8");
+    expect(lembretes).toContain("addDays(localDate(now), 1)");
+    const sql = readFileSync(path.join(raiz, "supabase/migrations/0021_notificacoes.sql"), "utf8");
+    expect(sql).toContain("a.status = 'confirmado'");
+    expect(lista).toMatch(/Na véspera do atendimento, às 10 h de Campo Grande/);
+    expect(lista).toMatch(/agendamento confirmado recebe um lembrete por e-mail/);
+    expect(guia).not.toMatch(/24 horas antes/);
+  });
+
   it("every quoted label appears in the panel code", () => {
     expect(rotulos.length).toBeGreaterThan(30);
     for (const rotulo of rotulos) {
