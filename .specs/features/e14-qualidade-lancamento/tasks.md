@@ -282,8 +282,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C27, C28, C29, C30 e C31
-- [ ] Gate quick passa
+- [x] Cobre C27, C28, C29, C30 e C31
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
