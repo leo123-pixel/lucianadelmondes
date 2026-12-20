@@ -15,9 +15,11 @@ test.describe("agenda db", () => {
       .single();
     if (tipoError) throw tipoError;
 
-    // Um dia bem fora do horizonte da agenda, para não tirar horário dos outros testes.
-    const dia = 1 + Math.floor(Math.random() * 28);
-    const inicio = `2031-03-${String(dia).padStart(2, "0")}T13:00:00Z`;
+    // Bem fora do horizonte da agenda, para não tirar horário dos outros testes. Uma hora
+    // sorteada entre 100 mil (2031 a 2042): duas execuções em paralelo não disputam o mesmo
+    // instante, e quem perde a corrida perde só para a outra chamada deste teste.
+    const hora = Math.floor(Math.random() * 100_000);
+    const inicio = new Date(Date.UTC(2031, 0, 1) + hora * 3_600_000).toISOString();
     const whatsapps = [testWhatsapp(), testWhatsapp()];
     const sufixo = `${Date.now()}-${Math.random()}`;
 
