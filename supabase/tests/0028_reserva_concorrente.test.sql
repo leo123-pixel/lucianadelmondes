@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(4);
+select plan(6);
 
 -- A corrida em si só se prova com duas conexões (e2e/agenda-db.spec.ts). Aqui, numa
 -- transação só, prova-se que cada função toma a trava da agenda (AD-046, RC-01, RC-02).
@@ -59,6 +59,30 @@ select ok(
       'r-trava-28b', 'c-trava-28b')
   $sql$),
   'reschedule_appointment holds the agenda lock'
+);
+
+-- C2 e C4, a ordem (achado F2 do Verifier): no código das funções, a trava vem antes da
+-- trava por WhatsApp, de gravar paciente ou agendamento e de ler o token.
+create function pg_temp.antes(p_funcao text, p_primeiro text, p_depois text[]) returns boolean
+language sql as $$
+  select position(p_primeiro in p.prosrc) > 0
+     and bool_and(position(d in p.prosrc) > position(p_primeiro in p.prosrc))
+    from pg_proc p, unnest(p_depois) d
+   where p.oid = ('public.' || p_funcao)::regproc
+   group by p.prosrc
+$$;
+
+select ok(
+  pg_temp.antes('book_appointment', 'agenda:horarios',
+    array['patient:', 'from public.appointment_types', 'insert into public.patients',
+          'update public.patients', 'insert into public.appointments']),
+  'book_appointment takes the agenda lock before any read or write'
+);
+
+select ok(
+  pg_temp.antes('reschedule_appointment', 'agenda:horarios',
+    array['from public.booking_tokens', 'from public.appointments', 'update public.appointments']),
+  'reschedule_appointment takes the agenda lock before reading the token'
 );
 
 -- A trava não muda o resultado: um horário livre grava, o mesmo horário de novo é 'taken'.

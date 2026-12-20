@@ -14,7 +14,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run unit**: `pnpm exec vitest run src/lib/booking --reporter=verbose`
-**Run e2e**: `pnpm exec playwright test e2e/agenda-db.spec.ts --repeat-each=50 --workers=4 --reporter=list`
+**Run e2e**: `pnpm exec playwright test e2e/agenda-db.spec.ts --project chromium --repeat-each=50 --workers=4 --reporter=list`
+**Run trava**: `pnpm exec playwright test e2e/agenda-trava.spec.ts --project agenda-trava --no-deps --repeat-each=50 --workers=4 --reporter=list`
 
 Só banco local e código. Nada de push, deploy nem migration no banco remoto sem autorização própria.
 
@@ -29,6 +30,7 @@ Só banco local e código. Nada de push, deploy nem migration no banco remoto se
 | Funções SQL (`book_appointment`, `reschedule_appointment`) | pgTAP | A trava é tomada pelas duas; comportamento anterior intacto | `supabase/tests/0028_reserva_concorrente.test.sql` | `pnpm db:test` |
 | Nova tentativa no servidor | unit (Vitest) | `40P01` e `40001` uma vez, duas vezes, outro código, sucesso de primeira | `src/lib/booking/retry.test.ts`, `src/lib/booking/book.test.ts` | `pnpm test` |
 | Concorrência real | e2e (Playwright, banco local) | Lote simultâneo de agendar e reagendar, 50 repetições em paralelo | `e2e/agenda-db.spec.ts` | `pnpm test:e2e` |
+| Ordem e espera na trava | e2e (Playwright, banco local, `psql` segurando a trava) | Chamadas param na trava antes de tocar tabela; soltando, um `ok` e três `taken` (achado F1) | `e2e/agenda-trava.spec.ts`, projeto `agenda-trava` | `pnpm test:e2e` |
 
 ## Gate Check Commands
 
@@ -118,18 +120,25 @@ T2 → T3
 
 **C1** - Oito agendamentos simultâneos sobrepostos gravam um, sete `taken`, nenhum `40P01` (RC-01, AC 1)
 Proof: run e2e | ✓ eight overlapping bookings at once save exactly one without deadlock
+Proof: run trava | ✓ bookings and a reschedule wait for the agenda lock before any row and then exactly one saves
 
 **C2** - `book_appointment` toma a trava `agenda:horarios` (RC-01, AC 2)
 Proof: run db | ok 1 - book_appointment holds the agenda lock
+Proof: run db | ok 3 - book_appointment takes the agenda lock before any read or write
+Proof: run trava | ✓ bookings and a reschedule wait for the agenda lock before any row and then exactly one saves
 
 **C3** - Reagendar e agendar ao mesmo tempo gravam um, os outros `taken`, sem `40P01` (RC-02, AC 3)
 Proof: run e2e | ✓ a reschedule racing three bookings saves exactly one without deadlock
+Proof: run trava | ✓ bookings and a reschedule wait for the agenda lock before any row and then exactly one saves
 
 **C4** - `reschedule_appointment` toma a mesma trava (RC-02, AC 4)
 Proof: run db | ok 2 - reschedule_appointment holds the agenda lock
+Proof: run db | ok 4 - reschedule_appointment takes the agenda lock before reading the token
+Proof: run trava | ✓ bookings and a reschedule wait for the agenda lock before any row and then exactly one saves
 
 **C5** - `40P01` ou `40001` uma vez: nova chamada única, e o resultado dela vale (RC-03, AC 5)
 Proof: run unit | ✓ retries once on 40P01 and returns the second result
+Proof: run unit | ✓ retries once on 40001 and returns the second result
 
 **C6** - Duas falhas de concorrência seguidas viram `taken` e a mensagem de horário reservado (RC-03, AC 6)
 Proof: run unit | ✓ returns taken after two concurrency failures
@@ -150,4 +159,5 @@ Proof: run e2e | ✓ two simultaneous bookings save exactly one
 
 **Dispatched:** 2026-12-20 - Verifier (sub-agente independente) sobre a faixa 4835d4a..HEAD, com `check_proofs.py` 13 pass em 5ef7609; sem sub-agente de telas (nenhum critério cita captura)
 **Settled mid-build:** 2026-12-20 - T3: os inícios do lote de oito passaram de 15 em 15 para 5 em 5 minutos, porque com 40 minutos de avaliação 13:00 e 14:45 não se sobrepõem e o critério (só um fica) seria falso; não muda o que RC-01 pede.
+**Fixed after Verifier:** 2026-12-20 - F1: prova determinística em `e2e/agenda-trava.spec.ts` (projeto `agenda-trava`, depois dos outros; `psql` segura a trava, como `admin-senha.spec.ts` já usa o `psql`); `pg` como dependência foi tentado e desfeito, e `dblink` exige superusuário no Supabase local. F2: ordem conferida no pgTAP (`ok 3`, `ok 4`) e no mesmo e2e (quem espera a trava não tem trava em `patients`, `appointments` nem `booking_tokens`). F3: segunda prova em C5. Contraprova no banco local: com a trava no fim de `book_appointment`, o e2e da trava falha 5 de 5 e o pgTAP dá `not ok 3`; sem trava, o e2e da trava falha 5 de 5; depois `pnpm db:reset`.
 **Reproduced:** 2026-12-20, banco local com as funções de 0019 e 0021 (sem a trava) recriadas à mão: `--repeat-each=50 --workers=4` deu 149 passed e 1 failed, "eight overlapping bookings…" com `{"code": "40P01", "message": "deadlock detected"}` ("Process 795 waits for ShareLock on transaction 6010; blocked by process 801" e vice-versa); `pnpm db:test` deu `not ok 1` e `not ok 2` em 0028. Depois de `pnpm db:reset` com a 0028: 150 passed e pgTAP PASS.
