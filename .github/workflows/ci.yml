@@ -81,3 +81,35 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      # O Lighthouse usa o Chromium que o Playwright instala.
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Supabase local
+        run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector
+      - name: .env.local com as chaves locais (públicas, de demonstração)
+        run: |
+          eval "$(pnpm exec supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3200"
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "BOOKING_TOKEN_SECRET=$(openssl rand -hex 32)"
+            echo "MAILPIT_URL=$MAILPIT_URL"
+            echo "EMAIL_FROM=Plenitude Centro Auditivo <nao-responda@plenitudecentroauditivo.com.br>"
+            echo "CRON_SECRET=$(openssl rand -hex 32)"
+          } > .env.local
+      - run: pnpm build
+      # Mediana de 3 execuções por página; falha com nota abaixo de 90 ou LCP de 2,5 s ou mais.
+      - run: pnpm lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: lighthouse
+          retention-days: 14

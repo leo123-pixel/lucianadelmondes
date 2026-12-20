@@ -119,8 +119,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C5 (CI)
-- [ ] Gate quick passa
+- [x] Cobre C5 (CI)
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
