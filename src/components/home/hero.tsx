@@ -19,9 +19,15 @@ export function HomeHero() {
         <div className="flex flex-col gap-7">
           {/* Abaixo de 768 px a foto vem depois do texto. Cada bloco de texto reserva as linhas
               que ocupa com as web fonts naquela largura, para a foto não descer quando elas
-              chegam (E14, QA-01). Em `lh`, a reserva acompanha o A+. */}
+              chegam (E14, QA-01). Em `lh`, a reserva acompanha o A+. Onde a fonte de reserva
+              quebra numa linha a mais que a web font, o teto (`max-h`) segura a altura da web
+              font e a linha extra sobra por um instante, sem empurrar a foto. O teto vale só no
+              tamanho padrão: com o A+ as linhas mudam e ele cortaria o texto. */}
           {/* No celular a captura tira o fio do eyebrow. */}
-          <Eyebrow fio className="max-md:[&>[data-fio-dourado]]:hidden max-[409px]:min-h-[2lh]">
+          <Eyebrow
+            fio
+            className="max-md:[&>[data-fio-dourado]]:hidden max-[409px]:min-h-[2lh] [html:not([data-font-scale=lg])_&]:min-[409px]:max-md:max-h-[1lh]"
+          >
             Centro auditivo · Campo Grande, MS
           </Eyebrow>
           <h1
@@ -30,7 +36,7 @@ export function HomeHero() {
           >
             Ouvir bem é voltar ao que <span className="block text-accent">importa</span>
           </h1>
-          <p className="m-0 max-w-[35rem] text-lead text-muted max-md:min-h-[2lh] max-[502px]:min-h-[3lh] max-[367px]:min-h-[4lh]">
+          <p className="m-0 max-w-[35rem] text-lead text-muted max-md:min-h-[2lh] max-[502px]:min-h-[3lh] max-[367px]:min-h-[4lh] [html:not([data-font-scale=lg])_&]:min-[502px]:max-md:max-h-[2lh] [html:not([data-font-scale=lg])_&]:min-[367px]:max-[502px]:max-h-[3lh] [html:not([data-font-scale=lg])_&]:max-[367px]:max-h-[4lh]">
             Um exame mostra como está a sua audição. <em className="text-accent">A sua história</em>{" "}
             nos ajuda a entender o que você sente falta de ouvir.
           </p>

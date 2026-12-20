@@ -13,9 +13,18 @@ test.describe("home", () => {
   // E14 (QA-01): com as web fonts atrasadas, o texto do topo já reserva a altura que elas
   // ocupam; a foto do topo (só abaixo de 768 px) não muda de lugar quando elas chegam.
   test("the hero photo does not move when the fonts load", async ({ page }) => {
+    // As larguras cobrem cada faixa em que a fonte de reserva quebra diferente da web font
+    // (375, 412, 414 e 520 px moviam a foto antes da correção do achado 1 da verificação).
     for (const viewport of [
+      { width: 320, height: 640 },
       { width: 360, height: 800 },
+      { width: 375, height: 812 },
       { width: 390, height: 844 },
+      { width: 412, height: 915 },
+      { width: 414, height: 896 },
+      { width: 520, height: 900 },
+      { width: 600, height: 960 },
+      { width: 767, height: 1024 },
       { width: 1440, height: 900 },
     ]) {
       await page.setViewportSize(viewport);
