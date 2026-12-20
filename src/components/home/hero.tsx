@@ -17,14 +17,20 @@ export function HomeHero() {
         className="pt-12 pb-10 md:pt-20 md:pb-5"
       >
         <div className="flex flex-col gap-7">
+          {/* Abaixo de 768 px a foto vem depois do texto. Cada bloco de texto reserva as linhas
+              que ocupa com as web fonts naquela largura, para a foto não descer quando elas
+              chegam (E14, QA-01). Em `lh`, a reserva acompanha o A+. */}
           {/* No celular a captura tira o fio do eyebrow. */}
-          <Eyebrow fio className="max-md:[&>[data-fio-dourado]]:hidden">
+          <Eyebrow fio className="max-md:[&>[data-fio-dourado]]:hidden max-[409px]:min-h-[2lh]">
             Centro auditivo · Campo Grande, MS
           </Eyebrow>
-          <h1 id="home-titulo" className="m-0 text-h1 max-sm:text-[2.5rem]">
+          <h1
+            id="home-titulo"
+            className="m-0 text-h1 max-[704px]:min-h-[3lh] max-[365px]:min-h-[4lh] max-sm:text-[2.5rem]"
+          >
             Ouvir bem é voltar ao que <span className="block text-accent">importa</span>
           </h1>
-          <p className="m-0 max-w-[35rem] text-lead text-muted">
+          <p className="m-0 max-w-[35rem] text-lead text-muted max-md:min-h-[2lh] max-[502px]:min-h-[3lh] max-[367px]:min-h-[4lh]">
             Um exame mostra como está a sua audição. <em className="text-accent">A sua história</em>{" "}
             nos ajuda a entender o que você sente falta de ouvir.
           </p>

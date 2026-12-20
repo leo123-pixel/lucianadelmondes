@@ -156,8 +156,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] e2e: com as fontes atrasadas, a foto do topo não muda de posição quando elas chegam, em 390 px e 1440 px
-- [ ] Gate full passa
+- [x] e2e: com as fontes atrasadas, a foto do topo não muda de posição quando elas chegam, em 390 px e 1440 px
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full

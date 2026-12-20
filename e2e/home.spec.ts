@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Route, test } from "@playwright/test";
 
 const QUEIXAS = [
   "Escuto, mas não entendo o que as pessoas dizem.",
@@ -10,6 +10,49 @@ const QUEIXAS = [
 ];
 
 test.describe("home", () => {
+  // E14 (QA-01): com as web fonts atrasadas, o texto do topo já reserva a altura que elas
+  // ocupam; a foto do topo (só abaixo de 768 px) não muda de lugar quando elas chegam.
+  test("the hero photo does not move when the fonts load", async ({ page }) => {
+    for (const viewport of [
+      { width: 360, height: 800 },
+      { width: 390, height: 844 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      const presas: Route[] = [];
+      await page.route("**/_next/static/media/**", (rota) =>
+        rota.request().resourceType() === "font" ? presas.push(rota) : rota.continue(),
+      );
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      const ctx = `@${viewport.width}`;
+      await expect(page.getByRole("heading", { level: 1 }), ctx).toBeVisible();
+      // As fontes do topo foram pedidas e ainda não chegaram.
+      await expect.poll(() => presas.length, ctx).toBeGreaterThan(0);
+      const carregadas = () =>
+        page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").length);
+      expect(await carregadas(), ctx).toBe(0);
+      const foto = page.locator("[data-hero-foto]");
+      const antes = await foto.boundingBox();
+
+      for (const rota of presas) await rota.continue();
+      await page.unroute("**/_next/static/media/**");
+      await page.evaluate(() => document.fonts.ready);
+      await expect.poll(carregadas, ctx).toBeGreaterThan(0);
+      await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => ok(null))));
+      const depois = await foto.boundingBox();
+
+      if (viewport.width < 768) {
+        expect(antes, ctx).not.toBeNull();
+        expect(depois, ctx).toEqual(antes);
+      } else {
+        // A partir de 768 px a foto não aparece: nada a mover.
+        await expect(foto, ctx).toBeHidden();
+        expect(antes, ctx).toBeNull();
+        expect(depois, ctx).toBeNull();
+      }
+    }
+  });
+
   test("shows six complaint cards with the dark sixth linking to agendar", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
