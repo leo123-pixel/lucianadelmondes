@@ -727,6 +727,25 @@ T29 → T30
 **Gate**: Build
 **Commit**: `docs(e05): agenda pública no modelo de dados e nas rotas [E5-08/T30]`
 
+### T31: Deadlock na gravação simultânea responde taken
+
+**Approved**: 2026-12-20 - user: "Aprovo a correção" (pergunta: "Você aprova tratar o deadlock como 'horário tomado' em `book_appointment` (e também no reagendamento?) com uma migração local nova?"; só `book_appointment`)
+
+**What**: migration 0028 recria `book_appointment` tratando `deadlock_detected` como `exclusion_violation`: nada fica gravado e a resposta é `{"status": "taken"}` (AD-046). `reschedule_appointment` fica como está.
+**Where**: `supabase/migrations/0028_book_appointment_deadlock.sql`
+**Depends on**: T30
+**Reuses**: `0019_book_appointment.sql`
+**Requirement**: BK-07
+
+**Done when**:
+
+- [x] Duas chamadas simultâneas a `book_appointment` para o mesmo horário devolvem sempre um `ok` e um `taken`, sem erro 40P01
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm db:test && pnpm test && pnpm test:e2e`
+
+**Tests**: e2e (`e2e/agenda-db.spec.ts`, C56)
+**Gate**: Build
+**Commit**: `fix(e05): deadlock na gravação simultânea responde taken [E5/T31]`
+
 ---
 
 ## Checks
