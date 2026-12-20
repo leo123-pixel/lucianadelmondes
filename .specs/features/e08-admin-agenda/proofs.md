@@ -1,15 +1,15 @@
 # e08-admin-agenda proofs
 
-**HEAD**: 06cf6e7
+**HEAD**: 75c002d
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 101 pass, 1 fail
+**Result**: 102 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
 | C1 | `run unit / ✓ intervaloDoPeriodo starts the default period at midnight in Campo Grande` | pass |
 | C1 | `run e2e / ✓ admin agenda lists from today in start order and leaves yesterday out` | pass |
-| C1 | `browser captures/admin-agenda.running.png` | **not judged** (screens.md) |
+| C1 | `browser captures/admin-agenda.running.png` | pass |
 | C2 | `run unit / ✓ ListaAgendamentos shows day time name type modality status model and source` | pass |
 | C2 | `run e2e / ✓ admin agenda each row shows the appointment details` | pass |
 | C3 | `run unit / ✓ intervaloDoPeriodo gives today 7 days 30 days and past ranges` | pass |
@@ -115,10 +115,10 @@
 `Run unit` - exit 0
 
 ```
-    at startTransition (/home/user/lucianadelmondes/node_modules/.pnpm/react-dom@19.3.1_react@19.3.1/node_modules/react-dom/cjs/react-dom-client.development.js:9270:27)
     at startHostTransition (/home/user/lucianadelmondes/node_modules/.pnpm/react-dom@19.3.1_react@19.3.1/node_modules/react-dom/cjs/react-dom-client.development.js:9333:7)
     at listener (/home/user/lucianadelmondes/node_modules/.pnpm/react-dom@19.3.1_react@19.3.1/node_modules/react-dom/cjs/react-dom-client.development.js:20788:21)
 
+Not implemented: navigation to another Document
 stderr | src/lib/notifications/lembretes.test.ts > notifications lembretes > releases the claim when the send fails
 [email] lembrete recusado falhou: validation_error
 
@@ -135,21 +135,21 @@ stderr | src/lib/notifications/lembretes.test.ts > notifications lembretes > rel
 `Run e2e` - exit 0
 
 ```
-  ✓  289 [settings] › e2e/admin-agenda-regras.spec.ts:283:7 › admin agenda regras › adicionar faixa and remover work without javascript (1.3s)
-  ✓  290 [settings] › e2e/admin-agenda-bloqueios.spec.ts:188:7 › admin agenda bloqueios › an hours block removes the times it touches (1.3s)
-  ✓  291 [settings] › e2e/admin-agenda-regras.spec.ts:312:7 › admin agenda regras › the site offers only the new times (1.2s)
-  ✓  292 [settings] › e2e/admin-agenda-bloqueios.spec.ts:210:7 › admin agenda bloqueios › a block over an appointment lists it and keeps it (1.3s)
-  ✓  294 [settings] › e2e/admin-agenda-bloqueios.spec.ts:284:7 › admin agenda bloqueios › lists only blocks that have not ended (1.1s)
-  ✓  293 [settings] › e2e/admin-agenda-regras.spec.ts:353:7 › admin agenda regras › says how many future appointments are outside and keeps them (1.3s)
+  ✓  289 [settings] › e2e/admin-agenda-regras.spec.ts:283:7 › admin agenda regras › adicionar faixa and remover work without javascript (1.1s)
+  ✓  290 [settings] › e2e/admin-agenda-bloqueios.spec.ts:188:7 › admin agenda bloqueios › an hours block removes the times it touches (997ms)
+  ✓  291 [settings] › e2e/admin-agenda-regras.spec.ts:312:7 › admin agenda regras › the site offers only the new times (1.1s)
+  ✓  292 [settings] › e2e/admin-agenda-bloqueios.spec.ts:210:7 › admin agenda bloqueios › a block over an appointment lists it and keeps it (1.2s)
+  ✓  294 [settings] › e2e/admin-agenda-bloqueios.spec.ts:284:7 › admin agenda bloqueios › lists only blocks that have not ended (883ms)
+  ✓  293 [settings] › e2e/admin-agenda-regras.spec.ts:353:7 › admin agenda regras › says how many future appointments are outside and keeps them (1.2s)
   ✓  295 [settings] › e2e/admin-agenda-bloqueios.spec.ts:339:7 › admin agenda bloqueios › apagar brings the times back (1.2s)
-  ✓  296 [settings] › e2e/admin-agenda-regras.spec.ts:397:7 › admin agenda regras › a day without ranges has no times on the site (1.5s)
-  ✓  298 [settings] › e2e/admin-agenda-regras.spec.ts:419:7 › admin agenda regras › saves without javascript (1.6s)
-  ✓  297 [settings] › e2e/admin-agenda-bloqueios.spec.ts:365:7 › admin agenda bloqueios › the reason never reaches the public site (2.1s)
-  ✓  299 [settings] › e2e/admin-agenda-bloqueios.spec.ts:389:7 › admin agenda bloqueios › saves and deletes without javascript (1.6s)
-  ✓  300 [settings] › e2e/admin-agenda-bloqueios.spec.ts:436:7 › admin agenda bloqueios › a block across midnight removes the times of both days (1.3s)
-  ✓  301 [settings] › e2e/admin-agenda-bloqueios.spec.ts:464:7 › admin agenda bloqueios › the same form sent twice saves one block (873ms)
+  ✓  296 [settings] › e2e/admin-agenda-regras.spec.ts:397:7 › admin agenda regras › a day without ranges has no times on the site (1.3s)
+  ✓  298 [settings] › e2e/admin-agenda-regras.spec.ts:419:7 › admin agenda regras › saves without javascript (1.4s)
+  ✓  297 [settings] › e2e/admin-agenda-bloqueios.spec.ts:365:7 › admin agenda bloqueios › the reason never reaches the public site (2.0s)
+  ✓  299 [settings] › e2e/admin-agenda-bloqueios.spec.ts:389:7 › admin agenda bloqueios › saves and deletes without javascript (1.5s)
+  ✓  300 [settings] › e2e/admin-agenda-bloqueios.spec.ts:436:7 › admin agenda bloqueios › a block across midnight removes the times of both days (807ms)
+  ✓  301 [settings] › e2e/admin-agenda-bloqueios.spec.ts:464:7 › admin agenda bloqueios › the same form sent twice saves one block (802ms)
 
-  301 passed (4.9m)
+  301 passed (4.0m)
 ```
 
 `Run db` - exit 0
