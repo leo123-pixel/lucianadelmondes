@@ -96,7 +96,7 @@ T2 → T3
 
 ### T3: Lote concorrente no e2e
 
-**What**: Em `e2e/agenda-db.spec.ts`, dois testes novos: oito `book_appointment` simultâneos para inícios que se sobrepõem (13:00, 13:15, … 14:45) gravam exatamente um, os outros sete recebem `taken`, nenhum devolve erro; e um `reschedule_appointment` disputando com três `book_appointment` o mesmo intervalo grava exatamente um. O dia de cada teste vem de `testInfo.repeatEachIndex` (ano 2032 em diante), para as repetições em paralelo não pedirem o mesmo dia; o teste existente passa a usar a mesma regra em 2031, sem mudar o que confere. Registrar no Handoff uma execução com a 0028 revertida localmente mostrando o `40P01`.
+**What**: Em `e2e/agenda-db.spec.ts`, dois testes novos: oito `book_appointment` simultâneos para inícios que se sobrepõem dois a dois (13:00, 13:05, … 13:35; a avaliação dura 40 minutos) gravam exatamente um, os outros sete recebem `taken`, nenhum devolve erro; e um `reschedule_appointment` disputando com três `book_appointment` o mesmo intervalo grava exatamente um. O dia de cada teste vem de `testInfo.repeatEachIndex` (ano 2032 em diante), para as repetições em paralelo não pedirem o mesmo dia; o teste existente passa a usar a mesma regra em 2031, sem mudar o que confere. Registrar no Handoff uma execução com a 0028 revertida localmente mostrando o `40P01`.
 **Where**: `e2e/agenda-db.spec.ts`
 **Depends on**: T1, T2
 **Reuses**: `serviceClient`, `testWhatsapp` de `e2e/db.ts`
@@ -104,9 +104,9 @@ T2 → T3
 
 **Done when**:
 
-- [ ] Cobre C1, C3 e C9 em `e2e/agenda-db.spec.ts`, com `--repeat-each=50 --workers=4`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C3 e C9 em `e2e/agenda-db.spec.ts`, com `--repeat-each=50 --workers=4`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
@@ -149,3 +149,5 @@ Proof: run e2e | ✓ two simultaneous bookings save exactly one
 ## Handoff
 
 **Dispatched:** -
+**Settled mid-build:** 2026-12-20 - T3: os inícios do lote de oito passaram de 15 em 15 para 5 em 5 minutos, porque com 40 minutos de avaliação 13:00 e 14:45 não se sobrepõem e o critério (só um fica) seria falso; não muda o que RC-01 pede.
+**Reproduced:** 2026-12-20, banco local com as funções de 0019 e 0021 (sem a trava) recriadas à mão: `--repeat-each=50 --workers=4` deu 149 passed e 1 failed, "eight overlapping bookings…" com `{"code": "40P01", "message": "deadlock detected"}` ("Process 795 waits for ShareLock on transaction 6010; blocked by process 801" e vice-versa); `pnpm db:test` deu `not ok 1` e `not ok 2` em 0028. Depois de `pnpm db:reset` com a 0028: 150 passed e pgTAP PASS.
