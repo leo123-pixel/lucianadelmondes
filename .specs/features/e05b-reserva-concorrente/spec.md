@@ -8,8 +8,8 @@ O e2e `e2e/agenda-db.spec.ts` ("two simultaneous bookings save exactly one") fal
 
 ## Goals
 
-- [ ] Nenhum envio concorrente de agendamento ou de reagendamento termina na mensagem genérica de erro: um grava, os outros recebem `taken`.
-- [ ] Nenhum `40P01` em 50 repetições, em paralelo, de um lote de envios simultâneos que disputam horários sobrepostos.
+- [x] Nenhum envio concorrente de agendamento ou de reagendamento termina na mensagem genérica de erro: um grava, os outros recebem `taken`.
+- [x] Nenhum `40P01` em 50 repetições, em paralelo, de um lote de envios simultâneos que disputam horários sobrepostos.
 
 ## Out of Scope
 
@@ -74,11 +74,11 @@ O e2e `e2e/agenda-db.spec.ts` ("two simultaneous bookings save exactly one") fal
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| RC-01 | P1: Envios simultâneos | T1, T3 | Pending |
-| RC-02 | P1: Envios simultâneos | T1, T3 | Pending |
-| RC-03 | P1: Envios simultâneos | T2 | Pending |
+| RC-01 | P1: Envios simultâneos | T1, T3 | Verified |
+| RC-02 | P1: Envios simultâneos | T1, T3 | Verified |
+| RC-03 | P1: Envios simultâneos | T2 | Verified |
 
-**Coverage:** 3 total, 3 mapped to tasks, 0 unmapped.
+**Coverage:** 3 total, 3 mapped to tasks, 0 unmapped; verificado em 2026-12-20.
 
 ---
 
@@ -92,5 +92,5 @@ O e2e `e2e/agenda-db.spec.ts` ("two simultaneous bookings save exactly one") fal
 
 ## Success Criteria
 
-- [ ] 50 repetições em paralelo do lote concorrente sem nenhum `40P01` e sem erro genérico.
-- [ ] Suíte e2e inteira verde.
+- [x] 50 repetições em paralelo do lote concorrente sem nenhum `40P01` e sem erro genérico.
+- [x] Suíte e2e inteira verde.
