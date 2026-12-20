@@ -8,7 +8,7 @@ O job `build` do CI (`.github/workflows/ci.yml`) roda `pnpm build` sem `.env.loc
 
 ## Goals
 
-- [ ] O job `build` passa em todo PR cujo código compila, sem segredo real nenhum no CI.
+- [x] O job `build` passa em todo PR cujo código compila, sem segredo real nenhum no CI.
 
 ## Out of Scope
 
@@ -53,7 +53,7 @@ O job `build` do CI (`.github/workflows/ci.yml`) roda `pnpm build` sem `.env.loc
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| CI-01 | P1: CI verde no build | T1 | Pending |
+| CI-01 | P1: CI verde no build | T1 | Verified |
 
 **Coverage:** 1 total, 1 mapped to tasks, 0 unmapped.
 
