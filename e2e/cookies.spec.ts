@@ -431,43 +431,50 @@ test.describe("cookies", () => {
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expect(aviso(page)).toHaveCount(0);
         const ctx = `${path} @${width}`;
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         const whatsapp = page.locator("[data-whatsapp]").filter({ visible: true });
-        await expect(whatsapp, ctx).toBeVisible();
         const preferencias = page
           .getByRole("contentinfo")
           .getByRole("button", { name: "Preferências de cookies" });
-        await expect(preferencias, ctx).toBeInViewport({ ratio: 1 });
-        const w = (await whatsapp.boundingBox())!;
-        const p = (await preferencias.boundingBox())!;
-        const cruza =
-          w.x < p.x + p.width &&
-          p.x < w.x + w.width &&
-          w.y < p.y + p.height &&
-          p.y < w.y + w.height;
-        expect(cruza, ctx).toBe(false);
-        // E nada do rodapé fica sob o botão.
-        const sob = await page.evaluate(() => {
-          const botao = [...document.querySelectorAll("[data-whatsapp]")].find(
-            (el) => el.getClientRects().length > 0,
-          )!;
-          const b = botao.getBoundingClientRect();
-          const rodape = [...document.querySelectorAll("footer")].at(-1)!;
-          return [...rodape.querySelectorAll("p, a, button, span, address")]
-            .filter((el) => (el as HTMLElement).innerText?.trim())
-            .filter((el) => {
-              const r = el.getBoundingClientRect();
-              return (
-                r.width > 0 &&
-                r.left < b.right &&
-                b.left < r.right &&
-                r.top < b.bottom &&
-                b.top < r.bottom
-              );
-            })
-            .map((el) => (el as HTMLElement).innerText.trim().slice(0, 30));
-        });
-        expect(sob, ctx).toEqual([]);
+        // Logo depois do título, a página ainda pode trocar o conteúdo do streaming e crescer
+        // (o rodapé sai da tela, o botão medido é trocado): rola e mede de novo até assentar.
+        await expect(async () => {
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          await expect(whatsapp, ctx).toBeVisible({ timeout: 1_000 });
+          await expect(preferencias, ctx).toBeInViewport({ ratio: 1, timeout: 1_000 });
+          const w = await whatsapp.boundingBox();
+          const p = await preferencias.boundingBox();
+          expect(w, ctx).not.toBeNull();
+          expect(p, ctx).not.toBeNull();
+          if (!w || !p) return;
+          const cruza =
+            w.x < p.x + p.width &&
+            p.x < w.x + w.width &&
+            w.y < p.y + p.height &&
+            p.y < w.y + w.height;
+          expect(cruza, ctx).toBe(false);
+          // E nada do rodapé fica sob o botão.
+          const sob = await page.evaluate(() => {
+            const botao = [...document.querySelectorAll("[data-whatsapp]")].find(
+              (el) => el.getClientRects().length > 0,
+            )!;
+            const b = botao.getBoundingClientRect();
+            const rodape = [...document.querySelectorAll("footer")].at(-1)!;
+            return [...rodape.querySelectorAll("p, a, button, span, address")]
+              .filter((el) => (el as HTMLElement).innerText?.trim())
+              .filter((el) => {
+                const r = el.getBoundingClientRect();
+                return (
+                  r.width > 0 &&
+                  r.left < b.right &&
+                  b.left < r.right &&
+                  r.top < b.bottom &&
+                  b.top < r.bottom
+                );
+              })
+              .map((el) => (el as HTMLElement).innerText.trim().slice(0, 30));
+          });
+          expect(sob, ctx).toEqual([]);
+        }, ctx).toPass({ timeout: 15_000 });
       }
     }
   });
