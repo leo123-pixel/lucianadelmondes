@@ -83,8 +83,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C1, C2, C3, C4, C5 e C32 (unit)
-- [ ] Gate quick passa
+- [x] Cobre C1, C2, C3, C4, C5 e C32 (unit)
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
