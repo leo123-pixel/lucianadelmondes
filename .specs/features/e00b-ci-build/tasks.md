@@ -12,7 +12,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Status**: Approved
 **Approved**: 2026-12-20 - user: "Aprovar spec e tarefa" (resposta a "Aprova a spec e a tarefa do build do CI?")
 **Build**: `pnpm typecheck; pnpm lint`
-**Run build**: `sh -c 'env -i PATH="$PATH" HOME="$HOME" sh scripts/ci-env-build.sh && pnpm build && echo "build ok sem variáveis do ambiente"'`
+**Run build**: `env -i PATH="$PATH" HOME="$HOME" sh scripts/ci-env-build.check.sh`
+**Run pr**: `sh scripts/ci-build-pr.check.sh 2`
 **Run nosecret**: `sh -c '! grep -n "secrets\." .github/workflows/ci.yml && echo "ci sem secrets"'`
 
 Só o workflow do CI e um script. Nada de banco, deploy nem segredo.
@@ -25,7 +26,7 @@ Só o workflow do CI e um script. Nada de banco, deploy nem segredo.
 
 | Code Layer | Required Test Type | Coverage Expectation | Location Pattern | Run Command |
 | --- | --- | --- | --- | --- |
-| Configuração do CI | build local num ambiente sem variáveis, e o check `build` do PR | O build passa só com o `.env.local` que o script escreve | `scripts/ci-env-build.sh` | `Run build` |
+| Configuração do CI | build local sob `env -i`, e o check `build` do PR | As 7 chaves exatas; o build passa só com elas; o check do PR verde no head | `scripts/ci-env-build.check.sh`, `scripts/ci-build-pr.check.sh` | `Run build`, `Run pr` |
 
 ## Gate Check Commands
 
@@ -69,17 +70,19 @@ T1
 
 ## Checks
 
-**C1** - O build passa num ambiente sem nenhuma variável do site, só com o `.env.local` do script (CI-01, AC 1)
+**C1** - O script imprime exatamente as 7 variáveis de teste, e o build passa num ambiente sem nenhuma variável do site só com elas (CI-01, AC 1)
+Proof: run build | as 7 variáveis de teste
 Proof: run build | build ok sem variáveis do ambiente
 
 **C2** - O job `build` não usa `secrets.*` (CI-01, AC 2)
 Proof: run nosecret | ci sem secrets
 
-**C3** - O check `build` do PR fica verde (CI-01, AC 3); localmente, o mesmo script e o mesmo build passam
-Proof: run build | build ok sem variáveis do ambiente
+**C3** - O check `build` do PR fica verde no head atual dele (CI-01, AC 3)
+Proof: run pr | build do PR verde no head
 
 ---
 
 ## Handoff
 
+**Fixed after Verifier:** 2026-12-20 - achados 1 a 4: `ci-env-build.sh` passa a só imprimir (o CI grava com `> .env.local`), e `ci-env-build.check.sh` roda tudo sob `env -i`, recusa variáveis herdadas, confere as 7 chaves exatas e guarda e devolve um `.env.local` existente; `ci-build-pr.check.sh` lê o check `build` do head do PR. Controles negativos: sem `CRON_SECRET` no script a prova sai com 1; contra o PR #1 (build vermelho) a prova do PR sai com 1.
 **Dispatched:** 2026-12-20 - Verifier (sub-agente independente) sobre origin/main..bcc0fd8, `check_proofs.py` 5 pass; sem sub-agente de telas
