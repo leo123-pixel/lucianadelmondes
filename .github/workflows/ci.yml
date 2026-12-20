@@ -105,7 +105,7 @@ jobs:
             echo "CRON_SECRET=$(openssl rand -hex 32)"
           } > .env.local
       - run: pnpm build
-      # Mediana de 3 execuções por página; falha com nota abaixo de 90 ou LCP de 2,5 s ou mais.
+      # Mediana de 3 execuções por página; falha com nota abaixo de 90; LCP de 2,5 s ou mais só avisa (AD-050).
       - run: pnpm lighthouse
       - uses: actions/upload-artifact@v4
         if: always()
