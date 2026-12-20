@@ -1,6 +1,6 @@
 # e14-qualidade-lancamento proofs
 
-**HEAD**: 1eade15
+**HEAD**: 9b15327
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 55 pass, 0 fail
@@ -68,19 +68,19 @@
 `Run unit` - exit 0
 
 ```
- ✓ scripts/lighthouse-veredito.test.mjs > lighthouse > pages are the seven pages of the spec with three runs each 4ms
- ✓ scripts/lighthouse-veredito.test.mjs > lighthouse > keeps each report under the lighthouse folder 1ms
- ✓ scripts/lighthouse-veredito.test.mjs > veredito > fails a page whose median score is below 90 and names it 1ms
- ✓ scripts/lighthouse-veredito.test.mjs > veredito > passes a page whose median score is 90 1ms
- ✓ scripts/lighthouse-veredito.test.mjs > veredito > warns about a page whose median lcp is 2.5 s or more without failing and names it 1ms
+ ✓ scripts/lighthouse-veredito.test.mjs > lighthouse > pages are the seven pages of the spec with three runs each 3ms
+ ✓ scripts/lighthouse-veredito.test.mjs > lighthouse > keeps each report under the lighthouse folder 0ms
+ ✓ scripts/lighthouse-veredito.test.mjs > veredito > fails a page whose median score is below 90 and names it 0ms
+ ✓ scripts/lighthouse-veredito.test.mjs > veredito > passes a page whose median score is 90 0ms
+ ✓ scripts/lighthouse-veredito.test.mjs > veredito > warns about a page whose median lcp is 2.5 s or more without failing and names it 0ms
  ✓ scripts/lighthouse-veredito.test.mjs > veredito > passes a page whose median lcp is just under 2.5 s 0ms
  ✓ scripts/lighthouse-veredito.test.mjs > veredito > fails a page that did not answer 200 and names it 0ms
  ✓ scripts/lighthouse-veredito.test.mjs > veredito > fails a page lighthouse could not open and names it 0ms
 
  Test Files  6 passed (6)
-      Tests  39 passed (39)
-   Start at  21:10:04
-   Duration  769ms (setup 79%, transform 9%, import 6%, tests 5%, worker 2%)
+      Tests  41 passed (41)
+   Start at  21:36:10
+   Duration  727ms (setup 78%, transform 8%, import 7%, tests 5%, worker 2%)
 
 The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
 ```
@@ -88,39 +88,39 @@ The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths r
 `Run e2e` - exit 0
 
 ```
-  ✓  30 [chromium] › e2e/lancamento.spec.ts:76:7 › lancamento › sends only get requests (6.3s)
-  ✓  31 [chromium] › e2e/pages.spec.ts:270:7 › pages › site pages render header footer and whatsapp (6.4s)
-  ✓  33 [chromium] › e2e/pages.spec.ts:333:7 › pages › unknown path answers 404 with home link and cta (483ms)
-  ✓  32 [chromium] › e2e/pages.spec.ts:423:7 › pages › no first person outside the founder section (4.1s)
-  ✓  34 [chromium] › e2e/pages.spec.ts:352:7 › pages › every phone is a tel link in international format (3.9s)
-  ✓  36 [chromium] › e2e/pages.spec.ts:378:7 › pages › no page contains a forbidden term or Dra (8.9s)
-  ✓  35 [chromium] › e2e/pages.spec.ts:431:7 › pages › no horizontal overflow at 320px at both font scales (13.0s)
-  ✓  37 [chromium] › e2e/pages.spec.ts:399:7 › pages › every page shows the identification line (5.0s)
+  ✓  30 [chromium] › e2e/lancamento.spec.ts:76:7 › lancamento › sends only get requests (6.8s)
+  ✓  31 [chromium] › e2e/pages.spec.ts:270:7 › pages › site pages render header footer and whatsapp (7.4s)
+  ✓  33 [chromium] › e2e/pages.spec.ts:333:7 › pages › unknown path answers 404 with home link and cta (529ms)
+  ✓  32 [chromium] › e2e/pages.spec.ts:423:7 › pages › no first person outside the founder section (4.3s)
+  ✓  34 [chromium] › e2e/pages.spec.ts:352:7 › pages › every phone is a tel link in international format (4.5s)
+  ✓  36 [chromium] › e2e/pages.spec.ts:378:7 › pages › no page contains a forbidden term or Dra (9.0s)
+  ✓  35 [chromium] › e2e/pages.spec.ts:431:7 › pages › no horizontal overflow at 320px at both font scales (12.5s)
+  ✓  37 [chromium] › e2e/pages.spec.ts:399:7 › pages › every page shows the identification line (4.5s)
   ✓  39 [chromium] › e2e/pages.spec.ts:406:7 › pages › italianno appears at most once per page (4.0s)
   ✓  38 [chromium] › e2e/pages.spec.ts:454:7 › pages › every page passes axe (47.2s)
-  ✓  40 [chromium] › e2e/pages.spec.ts:477:7 › pages › the scan covers every path of the sitemap (37ms)
+  ✓  40 [chromium] › e2e/pages.spec.ts:477:7 › pages › the scan covers every path of the sitemap (53ms)
   ✓  41 [chromium] › e2e/pages.spec.ts:516:7 › pages › the scan keeps the views outside the sitemap (23ms)
-  ✓  42 [chromium] › e2e/pages.spec.ts:544:7 › pages › a new published article enters the scan (335ms)
+  ✓  42 [chromium] › e2e/pages.spec.ts:544:7 › pages › a new published article enters the scan (366ms)
 
-  42 passed (1.7m)
+  42 passed (1.8m)
 ```
 
 `pnpm lighthouse` - exit 0
 
 ```
-│ 4       │ '/lp/aparelhos-auditivos'                         │ 93   │ '3.20'  │
-│ 5       │ '/blog'                                           │ 95   │ '2.94'  │
-│ 6       │ '/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem' │ 91   │ '3.36'  │
+│ 4       │ '/lp/aparelhos-auditivos'                         │ 93   │ '3.18'  │
+│ 5       │ '/blog'                                           │ 95   │ '2.91'  │
+│ 6       │ '/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem' │ 92   │ '3.25'  │
 └─────────┴───────────────────────────────────────────────────┴──────┴─────────┘
 
 Todas as páginas com nota 90 ou mais.
 
 Aviso (LCP, não reprova):
-  - /: LCP 2,9 s (precisa ficar abaixo de 2,5 s)
-  - /aparelhos-auditivos: LCP 2,8 s (precisa ficar abaixo de 2,5 s)
-  - /aparelhos-auditivos/beltone-envision: LCP 2,6 s (precisa ficar abaixo de 2,5 s)
+  - /: LCP 3,4 s (precisa ficar abaixo de 2,5 s)
+  - /aparelhos-auditivos: LCP 2,7 s (precisa ficar abaixo de 2,5 s)
+  - /aparelhos-auditivos/beltone-envision: LCP 3,1 s (precisa ficar abaixo de 2,5 s)
   - /lp/avaliacao-auditiva: LCP 3,0 s (precisa ficar abaixo de 2,5 s)
   - /lp/aparelhos-auditivos: LCP 3,2 s (precisa ficar abaixo de 2,5 s)
   - /blog: LCP 2,9 s (precisa ficar abaixo de 2,5 s)
-  - /blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem: LCP 3,4 s (precisa ficar abaixo de 2,5 s)
+  - /blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem: LCP 3,3 s (precisa ficar abaixo de 2,5 s)
 ```
