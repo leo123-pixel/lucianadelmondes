@@ -217,9 +217,6 @@ Todo "Agende sua avaliação auditiva" do site leva a `/agendar`, que hoje respo
 - IF the visitor goes back from step 4 to step 1 and picks another type THEN the system SHALL clear the chosen modality and time.
 - IF a reschedule token is used twice in two tabs THEN the second change SHALL find the token invalid (AC 6 of the link story).
 - WHEN JavaScript is off THEN `/agendar` SHALL show the types and the line "Para agendar, ative o JavaScript ou fale com a clínica pelo WhatsApp." with the WhatsApp link.
-- WHEN two simultaneous saves for overlapping times end in a database deadlock (40P01) instead of a refusal THEN the save that lost SHALL be answered as a taken time (AC 5 of the booking story), not as the generic failure of AC 10 (AD-046, adicionado em 2026-12-20).
-
-**Approved**: 2026-12-20 - user: "Aprovo a correção" (pergunta: "Você aprova tratar o deadlock como 'horário tomado' em `book_appointment` (e também no reagendamento?) com uma migração local nova?"; só `book_appointment`, o reagendamento fica como está)
 
 ---
 

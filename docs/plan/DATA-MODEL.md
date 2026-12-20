@@ -92,7 +92,7 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 As três rodam com `security invoker` e só o `service_role` as executa (`revoke` de `public`, `anon` e `authenticated`); o site as chama pelas Server Actions, depois de conferir o horário no motor de slots. Todas devolvem `jsonb` com `status`.
 
-- **`book_appointment(p_type_id, p_modality, p_starts_at, p_name, p_whatsapp, p_email, p_consent_at, p_consent_version, p_interest_model_id, p_source, p_utm, p_reschedule_hash, p_cancel_hash)`** (0019): numa transação, reaproveita o paciente do mesmo WhatsApp (trava consultiva por WhatsApp; atualiza nome, e-mail e aceite) ou cria um, grava o agendamento `confirmado` com `ends_at = starts_at + duration_minutes + buffer_minutes` e os 2 tokens. Tipo inativo ou fora do online levanta `check_violation`. Se a trava de exclusão recusar o horário, ou duas gravações simultâneas terminarem em deadlock (0028, AD-046), nada fica gravado, nem o paciente, e a resposta é `{"status": "taken"}`; senão, `{"status": "ok", "appointment_id", "ends_at"}`.
+- **`book_appointment(p_type_id, p_modality, p_starts_at, p_name, p_whatsapp, p_email, p_consent_at, p_consent_version, p_interest_model_id, p_source, p_utm, p_reschedule_hash, p_cancel_hash)`** (0019): numa transação, reaproveita o paciente do mesmo WhatsApp (trava consultiva por WhatsApp; atualiza nome, e-mail e aceite) ou cria um, grava o agendamento `confirmado` com `ends_at = starts_at + duration_minutes + buffer_minutes` e os 2 tokens. Tipo inativo ou fora do online levanta `check_violation`. Se a trava de exclusão recusar o horário, nada fica gravado, nem o paciente, e a resposta é `{"status": "taken"}`; senão, `{"status": "ok", "appointment_id", "ends_at"}`.
 - **`reschedule_appointment(p_token_hash, p_starts_at, p_reschedule_hash, p_cancel_hash)`** (0020): trava o token de reagendar e o agendamento (`for update`). Responde `invalid` sem token com esse hash e essa finalidade; `expired` com o token usado, vencido ou o agendamento cancelado; `deadline` a menos de `settings.reschedule_deadline_hours` do início; `taken` se o novo horário colide (nada muda). No `ok`, move o agendamento, marca os 2 tokens antigos como usados e grava 2 novos, que valem até o novo início.
 - **`cancel_appointment(p_token_hash)`** (0020): as mesmas checagens com o token de cancelar; no `ok`, deixa o agendamento `cancelado` e marca como usados os tokens dele que ainda valiam.
 - **`reschedule_appointment`** (0021, mesma assinatura): no `ok`, zera também `reminder_sent_at`, para o horário novo ganhar lembrete, e devolve `{"status": "ok", "starts_at", "sequence"}`, em que `sequence` é o número de reagendamentos (tokens de reagendar do agendamento menos 1), o `SEQUENCE` do `.ics` do e-mail.
@@ -196,7 +196,6 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0022_lead_aviso` | `insert_lead`, que devolve o id do lead e o nome do modelo; `insert_lead_unless_recent` passa a chamá-la |
 | `0023_blog_busca` | extensão `unaccent` (schema `extensions`), configuração `pt_unaccent`, `posts.search` refeita com ela e o índice GIN, `posts.cover_title` |
 | `0024_blog_listagem` | `list_published_posts` |
-| `0028_book_appointment_deadlock` | `book_appointment` que responde `taken` também no deadlock entre gravações simultâneas (AD-046) |
 
 ## Fora do modelo
 
