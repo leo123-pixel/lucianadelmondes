@@ -1,6 +1,6 @@
 # e05b-reserva-concorrente proofs
 
-**HEAD**: 52d24dd
+**HEAD**: 65f626c
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 20 pass, 0 fail
@@ -33,41 +33,41 @@
 `Run e2e` - exit 0
 
 ```
-  ✓  138 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (108ms)
-  ✓  137 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (127ms)
-  ✓  140 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (143ms)
-  ✓  141 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (95ms)
-  ✓  144 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (103ms)
-  ✓  142 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (135ms)
-  ✓  143 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (136ms)
-  ✓  145 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (104ms)
-  ✓  146 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (122ms)
-  ✓  148 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (113ms)
-  ✓  147 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (131ms)
-  ✓  149 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (78ms)
-  ✓  150 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (85ms)
+  ✓  137 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (116ms)
+  ✓  139 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (106ms)
+  ✓  140 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (114ms)
+  ✓  142 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (117ms)
+  ✓  141 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (127ms)
+  ✓  143 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (113ms)
+  ✓  144 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (100ms)
+  ✓  145 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (90ms)
+  ✓  146 [chromium] › e2e/agenda-db.spec.ts:21:7 › agenda db › two simultaneous bookings save exactly one (95ms)
+  ✓  147 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (127ms)
+  ✓  148 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (138ms)
+  ✓  149 [chromium] › e2e/agenda-db.spec.ts:56:7 › agenda db › eight overlapping bookings at once save exactly one without deadlock (60ms)
+  ✓  150 [chromium] › e2e/agenda-db.spec.ts:86:7 › agenda db › a reschedule racing three bookings saves exactly one without deadlock (66ms)
 
-  150 passed (30.3s)
+  150 passed (27.7s)
 ```
 
 `Run trava` - exit 0
 
 ```
-  ✓  38 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (571ms)
-  ✓  39 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (744ms)
-  ✓  40 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (571ms)
-  ✓  42 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (618ms)
-  ✓  41 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (852ms)
-  ✓  44 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (581ms)
-  ✓  43 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (617ms)
-  ✓  46 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (629ms)
-  ✓  45 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (663ms)
-  ✓  47 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (403ms)
-  ✓  48 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (575ms)
-  ✓  49 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (558ms)
-  ✓  50 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (505ms)
+  ✓  38 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (598ms)
+  ✓  39 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (559ms)
+  ✓  40 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (869ms)
+  ✓  41 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (681ms)
+  ✓  42 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (472ms)
+  ✓  43 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (782ms)
+  ✓  45 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (604ms)
+  ✓  44 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (653ms)
+  ✓  46 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (858ms)
+  ✓  47 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (593ms)
+  ✓  48 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (327ms)
+  ✓  49 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (528ms)
+  ✓  50 [agenda-trava] › e2e/agenda-trava.spec.ts:74:7 › agenda trava › bookings and a reschedule wait for the agenda lock before any row and then exactly one saves (316ms)
 
-  50 passed (20.3s)
+  50 passed (18.9s)
 ```
 
 `Run db` - exit 0
@@ -93,7 +93,7 @@ psql:/home/user/lucianadelmondes/supabase/tests/0028_reserva_concorrente.test.sq
 `Run unit` - exit 0
 
 ```
-             at least ~635ms faster with isolate: false — reuses workers across files instead of one per file
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
 
 The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
 stderr | src/lib/booking/link-exists.test.ts > link exists > a database failure leaves the decision to the page
