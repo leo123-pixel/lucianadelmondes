@@ -84,9 +84,9 @@ T2 → T3
 
 **Done when**:
 
-- [ ] Cobre C5, C6, C7 e C8 em `src/lib/booking/retry.test.ts` e C6 (tela) em `src/lib/booking/book.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C5, C6, C7 e C8 em `src/lib/booking/retry.test.ts` e C6 (tela) em `src/lib/booking/book.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
