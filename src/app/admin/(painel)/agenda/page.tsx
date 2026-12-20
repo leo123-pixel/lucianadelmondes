@@ -69,7 +69,10 @@ export default async function Agenda({ searchParams }: PageProps<"/admin/agenda"
       <div
         className={cx(
           "grid items-start gap-6",
-          escolhido && "lg:grid-cols-[minmax(0,1fr)_minmax(0,21.5rem)]",
+          // A partir de 1280 px o painel cresce para "Salvar status" caber ao lado do select
+          // (AD-046) com o texto em 18 px; entre 1024 e 1279 px, o botão desce.
+          escolhido &&
+            "lg:grid-cols-[minmax(0,1fr)_minmax(0,21.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]",
         )}
       >
         <div className={cx("flex min-w-0 flex-col gap-6", esconderLista && "max-lg:hidden")}>

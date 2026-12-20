@@ -774,6 +774,38 @@ test.describe("admin agenda", () => {
     });
   });
 
+  test("salvar status sits beside the select at 1440 px", async ({ browser }) => {
+    const p = await novoPaciente();
+    const ag = await inserir(p, { dia: 1, status: "pendente" });
+    const { page, contexto } = await painel(browser);
+    const larguraExtra = () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+    await comContexto(contexto, async () => {
+      // A 1440 px, o botão ao lado do select, na mesma linha (AD-046).
+      await page.goto(`/admin/agenda?id=${ag.id}`);
+      const select = painelAberto(page).getByLabel("Alterar status");
+      const botao = painelAberto(page).getByRole("button", { name: "Salvar status" });
+      const s = (await select.boundingBox())!;
+      const b = (await botao.boundingBox())!;
+      expect(b.x).toBeGreaterThanOrEqual(s.x + s.width);
+      expect(Math.abs(b.y + b.height / 2 - (s.y + s.height / 2))).toBeLessThanOrEqual(2);
+      expect(b.height).toBeGreaterThanOrEqual(44);
+      expect(s.height).toBeGreaterThanOrEqual(44);
+
+      // Em telas estreitas pode quebrar a linha, sem rolagem lateral e com alvos de 44 px.
+      for (const width of [390, 360]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(`/admin/agenda?id=${ag.id}`);
+        await expect(botao).toBeVisible();
+        expect(await larguraExtra(), `${width} px`).toBeLessThanOrEqual(0);
+        expect((await botao.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        expect((await select.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+    });
+  });
+
   test("the three pages have no axe violations", async ({ browser }) => {
     const p = await novoPaciente();
     const ag = await inserir(p, { dia: 1, status: "confirmado" });
