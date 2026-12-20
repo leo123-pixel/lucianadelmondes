@@ -101,8 +101,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `pnpm lighthouse` roda as 7 páginas e grava 21 relatórios (o resultado pode ser vermelho até T6)
-- [ ] Gate quick passa
+- [x] `pnpm lighthouse` roda as 7 páginas e grava 21 relatórios (o resultado pode ser vermelho até T6)
+- [x] Gate quick passa
 
 **Tests**: none
 **Gate**: quick

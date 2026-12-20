@@ -33,3 +33,6 @@ npm-debug.log*
 
 # python
 __pycache__/
+
+# lighthouse (relatórios do pnpm lighthouse)
+/lighthouse

@@ -10,3 +10,4 @@ docs
 supabase/.temp
 src/lib/supabase/types.ts
 supabase/config.jsonc
+lighthouse
