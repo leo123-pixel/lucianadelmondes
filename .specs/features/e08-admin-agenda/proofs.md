@@ -1,9 +1,9 @@
 # e08-admin-agenda proofs
 
-**HEAD**: a3c3f6e
+**HEAD**: 06cf6e7
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 99 pass, 2 fail
+**Result**: 101 pass, 1 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -102,9 +102,10 @@
 | C50 | `run e2e / ✓ admin agenda works without javascript` | pass |
 | C50 | `run e2e / ✓ admin agenda regras saves without javascript` | pass |
 | C50 | `run e2e / ✓ admin agenda bloqueios saves and deletes without javascript` | pass |
+| C52 | `run unit / ✓ foraDoHorario message uses the singular for one appointment` | pass |
+| C52 | `run unit / ✓ salvarBloqueio message uses the singular for one appointment` | pass |
 | C51 | `run e2e / ✓ admin agenda the three pages have no axe violations` | pass |
 | C51 | `run e2e / ✓ admin agenda the three pages have 44 px targets and 18 px text` | pass |
-| Run db | `pnpm db:test` | **fail** - exit 1 |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
@@ -134,24 +135,24 @@ stderr | src/lib/notifications/lembretes.test.ts > notifications lembretes > rel
 `Run e2e` - exit 0
 
 ```
-  ✓  286 [settings] › e2e/admin-agenda-regras.spec.ts:213:7 › admin agenda regras › the page shows the saved rules (941ms)
-  ✓  287 [settings] › e2e/admin-agenda-bloqueios.spec.ts:165:7 › admin agenda bloqueios › a whole day block empties that day on the site (1.2s)
-  ✓  288 [settings] › e2e/admin-agenda-regras.spec.ts:248:7 › admin agenda regras › adicionar faixa and remover work without javascript (1.2s)
-  ✓  289 [settings] › e2e/admin-agenda-bloqueios.spec.ts:188:7 › admin agenda bloqueios › an hours block removes the times it touches (1.3s)
-  ✓  290 [settings] › e2e/admin-agenda-regras.spec.ts:277:7 › admin agenda regras › the site offers only the new times (1.3s)
-  ✓  291 [settings] › e2e/admin-agenda-bloqueios.spec.ts:210:7 › admin agenda bloqueios › a block over an appointment lists it and keeps it (1.1s)
-  ✓  292 [settings] › e2e/admin-agenda-regras.spec.ts:318:7 › admin agenda regras › says how many future appointments are outside and keeps them (1.3s)
-  ✓  293 [settings] › e2e/admin-agenda-bloqueios.spec.ts:281:7 › admin agenda bloqueios › lists only blocks that have not ended (1.0s)
-  ✓  295 [settings] › e2e/admin-agenda-bloqueios.spec.ts:336:7 › admin agenda bloqueios › apagar brings the times back (1.2s)
-  ✓  294 [settings] › e2e/admin-agenda-regras.spec.ts:363:7 › admin agenda regras › a day without ranges has no times on the site (1.2s)
-  ✓  297 [settings] › e2e/admin-agenda-regras.spec.ts:385:7 › admin agenda regras › saves without javascript (1.5s)
-  ✓  296 [settings] › e2e/admin-agenda-bloqueios.spec.ts:362:7 › admin agenda bloqueios › the reason never reaches the public site (2.1s)
-  ✓  298 [settings] › e2e/admin-agenda-bloqueios.spec.ts:386:7 › admin agenda bloqueios › saves and deletes without javascript (1.5s)
+  ✓  289 [settings] › e2e/admin-agenda-regras.spec.ts:283:7 › admin agenda regras › adicionar faixa and remover work without javascript (1.3s)
+  ✓  290 [settings] › e2e/admin-agenda-bloqueios.spec.ts:188:7 › admin agenda bloqueios › an hours block removes the times it touches (1.3s)
+  ✓  291 [settings] › e2e/admin-agenda-regras.spec.ts:312:7 › admin agenda regras › the site offers only the new times (1.2s)
+  ✓  292 [settings] › e2e/admin-agenda-bloqueios.spec.ts:210:7 › admin agenda bloqueios › a block over an appointment lists it and keeps it (1.3s)
+  ✓  294 [settings] › e2e/admin-agenda-bloqueios.spec.ts:284:7 › admin agenda bloqueios › lists only blocks that have not ended (1.1s)
+  ✓  293 [settings] › e2e/admin-agenda-regras.spec.ts:353:7 › admin agenda regras › says how many future appointments are outside and keeps them (1.3s)
+  ✓  295 [settings] › e2e/admin-agenda-bloqueios.spec.ts:339:7 › admin agenda bloqueios › apagar brings the times back (1.2s)
+  ✓  296 [settings] › e2e/admin-agenda-regras.spec.ts:397:7 › admin agenda regras › a day without ranges has no times on the site (1.5s)
+  ✓  298 [settings] › e2e/admin-agenda-regras.spec.ts:419:7 › admin agenda regras › saves without javascript (1.6s)
+  ✓  297 [settings] › e2e/admin-agenda-bloqueios.spec.ts:365:7 › admin agenda bloqueios › the reason never reaches the public site (2.1s)
+  ✓  299 [settings] › e2e/admin-agenda-bloqueios.spec.ts:389:7 › admin agenda bloqueios › saves and deletes without javascript (1.6s)
+  ✓  300 [settings] › e2e/admin-agenda-bloqueios.spec.ts:436:7 › admin agenda bloqueios › a block across midnight removes the times of both days (1.3s)
+  ✓  301 [settings] › e2e/admin-agenda-bloqueios.spec.ts:464:7 › admin agenda bloqueios › the same form sent twice saves one block (873ms)
 
-  298 passed (4.5m)
+  301 passed (4.9m)
 ```
 
-`Run db` - exit 1
+`Run db` - exit 0
 
 ```
 psql:/home/user/lucianadelmondes/supabase/tests/0023_blog_listagem.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
@@ -168,5 +169,5 @@ psql:/home/user/lucianadelmondes/supabase/tests/0026_rate_limit_leitura.test.sql
 psql:/home/user/lucianadelmondes/supabase/tests/0027_rate_limit_instante.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/lucianadelmondes/supabase/tests/0028_admin_status.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 psql:/home/user/lucianadelmondes/supabase/tests/0029_admin_disponibilidade.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
-error running container: exit 1
+psql:/home/user/lucianadelmondes/supabase/tests/0030_admin_status_inicio.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
 ```
