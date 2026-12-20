@@ -228,8 +228,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C12, C13, C14, C15 e C16 (e2e)
-- [ ] Gate full passa
+- [x] Cobre C12, C13, C14, C15 e C16 (e2e)
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full
