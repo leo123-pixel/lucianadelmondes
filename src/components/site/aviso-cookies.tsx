@@ -25,12 +25,21 @@ type Vista = "inicio" | "escolher";
 
 const SEM_ESCOLHA: Categorias = { estatistica: false, marketing: false };
 
-/** "sem" quando não há escolha válida guardada. No servidor, "com": o aviso só nasce no navegador. */
+/**
+ * "sem" quando não há escolha válida guardada. No servidor, "sem": o aviso vem no primeiro HTML,
+ * escondido por CSS até o script do `<head>` dizer que não há escolha (E14, QA-01); depois da
+ * hidratação, a escolha guardada decide.
+ */
 function subscribe(onChange: () => void) {
   return assinarConsentimento(() => onChange());
 }
 const temEscolha = () => (lerConsentimento() ? "com" : "sem");
-const temEscolhaNoServidor = () => "com" as const;
+const temEscolhaNoServidor = () => "sem" as const;
+
+/** `false` no HTML do servidor e durante a hidratação; `true` depois. */
+const semAssinatura = () => () => {};
+const noNavegador = () => true;
+const noServidor = () => false;
 
 /** Leva o foco ao início do conteúdo (o `<main id="conteudo">`), sem rolar a página. */
 function focarConteudo() {
@@ -83,6 +92,7 @@ const botao = "w-full motion-reduce:transition-none motion-reduce:hover:translat
  */
 export function AvisoCookies() {
   const estado = useSyncExternalStore(subscribe, temEscolha, temEscolhaNoServidor);
+  const hidratado = useSyncExternalStore(semAssinatura, noNavegador, noServidor);
   // Fechado nesta página mesmo quando o navegador não guarda a escolha.
   const [dispensado, setDispensado] = useState(false);
   const [reaberto, setReaberto] = useState(0);
@@ -125,7 +135,7 @@ export function AvisoCookies() {
   // O painel (`/admin`) só usa cookies necessários: nenhum aviso ali (AU-04, AC 3).
   const noPainel = pathname === "/admin" || !!pathname?.startsWith("/admin/");
   const aberto = !noPainel && !dispensado && (estado === "sem" || reaberto > 0);
-  useEspacoDoAviso(regiao, aberto);
+  useEspacoDoAviso(regiao, aberto && hidratado);
   if (!aberto) return null;
 
   function salvar(categorias: Categorias) {
@@ -154,6 +164,8 @@ export function AvisoCookies() {
       aria-describedby={tituloId}
       data-surface="dark"
       data-aviso-cookies=""
+      // Até a hidratação, o CSS esconde o aviso quando o script do <head> achou uma escolha.
+      data-aviso-inicial={hidratado ? undefined : ""}
       className="fixed inset-x-3 bottom-[5.75rem] z-40 max-h-[60dvh] overflow-y-auto rounded-card border border-ouro/35 bg-(--color-surface-raised) p-5 shadow-raised md:right-[7.5rem] md:bottom-7 md:left-7 md:max-h-[calc(100dvh-4rem)] md:max-w-[56rem] md:p-7"
     >
       <p

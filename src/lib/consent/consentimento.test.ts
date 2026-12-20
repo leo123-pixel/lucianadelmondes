@@ -3,6 +3,7 @@ import {
   assinarConsentimento,
   CHAVE_CONSENTIMENTO,
   lerConsentimento,
+  SCRIPT_AVISO_COOKIES,
   salvarConsentimento,
 } from "./consentimento";
 
@@ -99,5 +100,59 @@ describe("consentimento", () => {
     });
     expect(lerConsentimento(agora)).toBeNull();
     expect(salvarConsentimento({ estatistica: true, marketing: false }, agora)).toBeNull();
+  });
+});
+
+describe("script do aviso de cookies", () => {
+  /** Roda o script do <head> e devolve a marca que ele deixou no <html>. */
+  function marca() {
+    delete document.documentElement.dataset.avisoCookies;
+    new Function(SCRIPT_AVISO_COOKIES)();
+    return document.documentElement.dataset.avisoCookies;
+  }
+
+  it("marks the notice exactly when lerConsentimento finds no valid choice", () => {
+    const hoje = new Date();
+    const doze = new Date(hoje);
+    doze.setMonth(doze.getMonth() - 12);
+    const quase = new Date(doze.getTime() + 24 * 3600_000);
+    const casos: (string | null)[] = [
+      null,
+      "isto não é json",
+      "null",
+      JSON.stringify({ versao: 1, estatistica: true, marketing: false, data: hoje.toISOString() }),
+      JSON.stringify({ versao: 2, estatistica: true, marketing: false, data: hoje.toISOString() }),
+      JSON.stringify({ versao: 1, estatistica: "sim", marketing: false, data: hoje.toISOString() }),
+      JSON.stringify({ versao: 1, estatistica: true, marketing: false, data: "ontem" }),
+      JSON.stringify({ versao: 1, estatistica: true, marketing: false, data: doze.toISOString() }),
+      JSON.stringify({ versao: 1, estatistica: false, marketing: true, data: quase.toISOString() }),
+    ];
+    const marcas = casos.map((valor) => {
+      window.localStorage.clear();
+      if (valor !== null) window.localStorage.setItem(CHAVE_CONSENTIMENTO, valor);
+      return { mostrar: marca() === "mostrar", semEscolha: lerConsentimento() === null };
+    });
+    for (const m of marcas) expect(m.mostrar).toBe(m.semEscolha);
+    expect(marcas.map((m) => m.mostrar)).toEqual([
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  it("marks the notice when the storage is blocked", () => {
+    salvarConsentimento({ estatistica: true, marketing: true });
+    expect(marca()).toBeUndefined();
+    vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
+      throw new DOMException("bloqueado", "SecurityError");
+    });
+    expect(marca()).toBe("mostrar");
+    expect(lerConsentimento()).toBeNull();
   });
 });

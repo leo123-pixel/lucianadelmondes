@@ -15,6 +15,13 @@ const VIEWPORTS = [
 const aviso = (page: Page) => page.getByRole("region", { name: "Aviso de cookies" });
 const BOTOES = ["Aceitar todos", "Só os necessários", "Escolher"];
 
+/** Bloqueia os scripts do Next (o CSS, que mora na mesma pasta, continua). */
+async function semScriptsDaPagina(page: Page) {
+  await page.route("**/_next/static/chunks/**", (rota) =>
+    rota.request().resourceType() === "script" ? rota.abort() : rota.continue(),
+  );
+}
+
 async function guardado(page: Page) {
   return page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), CHAVE);
 }
@@ -27,6 +34,91 @@ test.describe("cookies", () => {
   // Com "Aceitar todos" as ferramentas carregam: nada sai para o Google nem para o Meta.
   test.beforeEach(async ({ page }) => {
     await interceptarFerramentas(page);
+  });
+
+  // E14 (QA-01): o aviso vem no primeiro HTML e o script do <head> decide antes da pintura.
+  test("the notice is in the first html without a saved choice", async ({ page }) => {
+    for (const path of PAGINAS) {
+      const html = await (await page.request.get(path)).text();
+      expect(html, path).toContain('aria-label="Aviso de cookies"');
+      expect(html, path).toContain("Usamos cookies necessários para o site funcionar.");
+    }
+    // Antes do JavaScript da página: com os scripts do Next bloqueados, o aviso aparece.
+    await semScriptsDaPagina(page);
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(aviso(page), path).toBeVisible();
+      for (const nome of BOTOES)
+        await expect(aviso(page).getByRole("button", { name: nome }), path).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.dataset.avisoCookies)).toBe(
+        "mostrar",
+      );
+    }
+  });
+
+  test("with a saved choice the notice never paints", async ({ page }) => {
+    const escolha = JSON.stringify({
+      versao: 1,
+      estatistica: false,
+      marketing: false,
+      data: new Date().toISOString(),
+    });
+    // Desde o início do documento, a cada mudança e a cada quadro: o aviso alguma vez ocupou
+    // a tela?
+    await page.addInitScript(
+      ([k, v]) => {
+        localStorage.setItem(k!, v!);
+        const w = window as unknown as { avisoApareceu: boolean };
+        w.avisoApareceu = false;
+        const olhar = () => {
+          const el = document.querySelector("div[data-aviso-cookies]");
+          if (el && el.getClientRects().length > 0) w.avisoApareceu = true;
+        };
+        new MutationObserver(olhar).observe(document, {
+          subtree: true,
+          childList: true,
+          attributes: true,
+        });
+        const quadro = () => {
+          olhar();
+          requestAnimationFrame(quadro);
+        };
+        requestAnimationFrame(quadro);
+      },
+      [CHAVE, escolha],
+    );
+    const apareceu = () =>
+      page.evaluate(() => (window as unknown as { avisoApareceu: boolean }).avisoApareceu);
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await expect(aviso(page), path).toHaveCount(0);
+      expect(await apareceu(), path).toBe(false);
+    }
+    // Sem o JavaScript da página, o aviso está no HTML, mas não aparece.
+    await semScriptsDaPagina(page);
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.locator("div[data-aviso-cookies]"), path).toHaveCount(1);
+      await expect(page.locator("div[data-aviso-cookies]"), path).toBeHidden();
+      expect(await apareceu(), path).toBe(false);
+    }
+  });
+
+  test("without javascript the notice stays hidden", async ({ browser }) => {
+    const contexto = await browser.newContext({
+      javaScriptEnabled: false,
+      baseURL: test.info().project.use.baseURL,
+    });
+    const page = await contexto.newPage();
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+      await expect(page.locator("div[data-aviso-cookies]"), path).toHaveCount(1);
+      await expect(page.locator("div[data-aviso-cookies]"), path).toBeHidden();
+    }
+    await contexto.close();
   });
 
   test("the notice shows on the site a landing and the booking page with three equal buttons", async ({

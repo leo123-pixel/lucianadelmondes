@@ -137,9 +137,9 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] e2e: o aviso está no primeiro HTML sem escolha; com escolha guardada nunca é pintado; sem JavaScript fica escondido
-- [ ] `e2e/cookies.spec.ts` inteiro segue verde
-- [ ] Gate full passa
+- [x] e2e: o aviso está no primeiro HTML sem escolha; com escolha guardada nunca é pintado; sem JavaScript fica escondido
+- [x] `e2e/cookies.spec.ts` inteiro segue verde
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full

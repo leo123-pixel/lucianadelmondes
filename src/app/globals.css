@@ -178,3 +178,10 @@
     }
   }
 }
+
+/* Aviso de cookies vindo no HTML do servidor (E14, QA-01): até o JavaScript da página assumir,
+   só aparece quando o script do <head> marcou que não há escolha válida. Sem JavaScript, fica
+   escondido, como antes. */
+html:not([data-aviso-cookies="mostrar"]) [data-aviso-inicial] {
+  display: none;
+}

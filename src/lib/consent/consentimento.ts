@@ -48,6 +48,16 @@ export function lerConsentimento(agora: Date = new Date()): Escolha | null {
   }
 }
 
+/**
+ * Script do `<head>` (E14, QA-01): roda antes da primeira pintura e marca
+ * `<html data-aviso-cookies="mostrar">` quando não há escolha válida, com a mesma chave, versão
+ * e validade de `lerConsentimento`. O aviso já vem no HTML do servidor, escondido por CSS; a
+ * marca o mostra antes do JavaScript da página, e quem já escolheu nunca o vê piscar.
+ */
+export const SCRIPT_AVISO_COOKIES = `(function(){var h=document.documentElement,ok=false;try{var b=localStorage.getItem(${JSON.stringify(
+  CHAVE_CONSENTIMENTO,
+)}),o=b?JSON.parse(b):null;if(o&&typeof o==="object"&&o.versao===${VERSAO}&&typeof o.estatistica==="boolean"&&typeof o.marketing==="boolean"&&typeof o.data==="string"){var f=new Date(o.data);if(!isNaN(f.getTime())){f.setMonth(f.getMonth()+${VALIDADE_MESES});ok=Date.now()<f.getTime()}}}catch(e){}if(!ok)h.dataset.avisoCookies="mostrar"})()`;
+
 type Ouvinte<T> = (valor: T) => void;
 const ouvintesEscolha = new Set<Ouvinte<Escolha | null>>();
 const ouvintesPreferencias = new Set<Ouvinte<void>>();
