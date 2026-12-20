@@ -342,31 +342,38 @@ test.describe("cookies", () => {
             await aviso(page).getByRole("button", { name: "Escolher" }).click();
           const whatsapp = page.locator("[data-whatsapp]").filter({ visible: true });
           await expect(whatsapp, ctx).toBeVisible();
-          const caixaW = (await whatsapp.boundingBox())!;
-          const caixaA = (await aviso(page).boundingBox())!;
-          const cruza =
-            caixaW.x < caixaA.x + caixaA.width &&
-            caixaA.x < caixaW.x + caixaW.width &&
-            caixaW.y < caixaA.y + caixaA.height &&
-            caixaA.y < caixaW.y + caixaW.height;
-          expect(cruza, `${ctx} ${vista}`).toBe(false);
-          // Nada por cima do botão: o clique chega nele.
-          await whatsapp.click({ trial: true });
-          // A leitura segue: não é um modal, não há fundo escuro sobre a página, o aviso
-          // ocupa no máximo 60% da altura e o que está acima dele é a própria página.
-          await expect(page.getByRole("dialog"), ctx).toHaveCount(0);
-          expect(caixaA.height, `${ctx} ${vista}`).toBeLessThanOrEqual(viewport.height * 0.6 + 1);
-          const acima = await page.evaluate(
-            ([x, y]) => {
-              const el = document.elementFromPoint(x!, y!);
-              return {
-                noAviso: !!el?.closest('[aria-label="Aviso de cookies"]'),
-                naPagina: !!el?.closest("main, header, footer"),
-              };
-            },
-            [viewport.width / 2, caixaA.y - 12],
-          );
-          expect(acima, `${ctx} ${vista}`).toEqual({ noAviso: false, naPagina: true });
+          // Logo depois de abrir, a página ainda pode trocar o conteúdo do streaming (o botão
+          // medido é trocado por outro igual): mede de novo até assentar.
+          await expect(async () => {
+            const caixaW = await whatsapp.boundingBox();
+            const caixaA = await aviso(page).boundingBox();
+            expect(caixaW, ctx).not.toBeNull();
+            expect(caixaA, ctx).not.toBeNull();
+            if (!caixaW || !caixaA) return;
+            const cruza =
+              caixaW.x < caixaA.x + caixaA.width &&
+              caixaA.x < caixaW.x + caixaW.width &&
+              caixaW.y < caixaA.y + caixaA.height &&
+              caixaA.y < caixaW.y + caixaW.height;
+            expect(cruza, `${ctx} ${vista}`).toBe(false);
+            // Nada por cima do botão: o clique chega nele.
+            await whatsapp.click({ trial: true, timeout: 1_000 });
+            // A leitura segue: não é um modal, não há fundo escuro sobre a página, o aviso
+            // ocupa no máximo 60% da altura e o que está acima dele é a própria página.
+            await expect(page.getByRole("dialog"), ctx).toHaveCount(0, { timeout: 1_000 });
+            expect(caixaA.height, `${ctx} ${vista}`).toBeLessThanOrEqual(viewport.height * 0.6 + 1);
+            const acima = await page.evaluate(
+              ([x, y]) => {
+                const el = document.elementFromPoint(x!, y!);
+                return {
+                  noAviso: !!el?.closest('[aria-label="Aviso de cookies"]'),
+                  naPagina: !!el?.closest("main, header, footer"),
+                };
+              },
+              [viewport.width / 2, caixaA.y - 12],
+            );
+            expect(acima, `${ctx} ${vista}`).toEqual({ noAviso: false, naPagina: true });
+          }, ctx).toPass({ timeout: 15_000 });
           // A página continua rolando com o aviso aberto.
           const antes = await page.evaluate(() => window.scrollY);
           await page.mouse.wheel(0, 300);
