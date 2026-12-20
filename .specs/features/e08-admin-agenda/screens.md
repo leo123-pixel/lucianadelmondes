@@ -9,7 +9,7 @@ Round 2: outro verificador refez só `captures/admin-agenda.running.png` (a úni
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
-| `captures/admin-agenda.running.png` (retomada pelo verificador) | `captures/admin-agenda.png` | matches | rodada 2: as 3 linhas reabertas passaram a `same` |
+| `captures/admin-agenda.running.png` | `captures/admin-agenda.png` | matches | foto retomada pelo verificador; rodada 2: as 3 linhas reabertas passaram a `same` |
 
 ### `captures/admin-agenda.running.png`
 
