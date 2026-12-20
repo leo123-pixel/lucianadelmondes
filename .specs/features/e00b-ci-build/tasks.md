@@ -82,4 +82,4 @@ Proof: run build | build ok sem variáveis do ambiente
 
 ## Handoff
 
-**Dispatched:** -
+**Dispatched:** 2026-12-20 - Verifier (sub-agente independente) sobre origin/main..bcc0fd8, `check_proofs.py` 5 pass; sem sub-agente de telas
