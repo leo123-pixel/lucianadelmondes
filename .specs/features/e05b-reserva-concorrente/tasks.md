@@ -148,6 +148,6 @@ Proof: run e2e | ✓ two simultaneous bookings save exactly one
 
 ## Handoff
 
-**Dispatched:** -
+**Dispatched:** 2026-12-20 - Verifier (sub-agente independente) sobre a faixa 4835d4a..HEAD, com `check_proofs.py` 13 pass em 5ef7609; sem sub-agente de telas (nenhum critério cita captura)
 **Settled mid-build:** 2026-12-20 - T3: os inícios do lote de oito passaram de 15 em 15 para 5 em 5 minutos, porque com 40 minutos de avaliação 13:00 e 14:45 não se sobrepõem e o critério (só um fica) seria falso; não muda o que RC-01 pede.
 **Reproduced:** 2026-12-20, banco local com as funções de 0019 e 0021 (sem a trava) recriadas à mão: `--repeat-each=50 --workers=4` deu 149 passed e 1 failed, "eight overlapping bookings…" com `{"code": "40P01", "message": "deadlock detected"}` ("Process 795 waits for ShareLock on transaction 6010; blocked by process 801" e vice-versa); `pnpm db:test` deu `not ok 1` e `not ok 2` em 0028. Depois de `pnpm db:reset` com a 0028: 150 passed e pgTAP PASS.
