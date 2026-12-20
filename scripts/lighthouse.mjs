@@ -90,7 +90,7 @@ async function main() {
         console.log(`${pagina} #${execucao}: erro ${erro}`);
       }
     }
-    const { ok, falhas, tabela } = veredito(resultados);
+    const { ok, falhas, avisos, tabela } = veredito(resultados);
     console.log("\nMediana de 3 execuções (Lighthouse mobile):");
     console.table(
       tabela.map(({ pagina, nota, lcp }) => ({
@@ -99,11 +99,14 @@ async function main() {
         "LCP (s)": lcp == null ? "-" : (lcp / 1000).toFixed(2),
       })),
     );
+    if (avisos.length) {
+      console.warn(`\nAviso (LCP, não reprova):\n${avisos.map((a) => `  - ${a}`).join("\n")}`);
+    }
     if (!ok) {
       console.error(`\nReprovado:\n${falhas.map((f) => `  - ${f}`).join("\n")}`);
       process.exitCode = 1;
     } else {
-      console.log("\nTodas as páginas com nota 90 ou mais e LCP abaixo de 2,5 s.");
+      console.log("\nTodas as páginas com nota 90 ou mais.");
     }
   } finally {
     parar();

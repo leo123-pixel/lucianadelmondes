@@ -68,21 +68,28 @@ describe("veredito", () => {
 
   it("passes a page whose median score is 90", () => {
     const r = veredito(tres("/blog", [{ nota: 0.9 }, { nota: 0.89 }, { nota: 0.99 }]));
-    expect(r).toEqual({ ok: true, falhas: [], tabela: [{ pagina: "/blog", nota: 90, lcp: 1800 }] });
+    expect(r).toEqual({
+      ok: true,
+      falhas: [],
+      avisos: [],
+      tabela: [{ pagina: "/blog", nota: 90, lcp: 1800 }],
+    });
   });
 
-  it("fails a page whose median lcp is 2.5 s or more and names it", () => {
+  it("warns about a page whose median lcp is 2.5 s or more without failing and names it", () => {
     const r = veredito([
       ...tres("/lp/avaliacao-auditiva", [{ lcp: 2400 }, { lcp: 2500 }, { lcp: 2600 }]),
       ...tres("/blog", [{ lcp: 2400 }, { lcp: 2600 }, { lcp: 2499 }]),
     ]);
-    expect(r.ok).toBe(false);
-    expect(r.falhas).toEqual(["/lp/avaliacao-auditiva: LCP 2,5 s (precisa ficar abaixo de 2,5 s)"]);
+    expect(r.ok).toBe(true);
+    expect(r.falhas).toEqual([]);
+    expect(r.avisos).toEqual(["/lp/avaliacao-auditiva: LCP 2,5 s (precisa ficar abaixo de 2,5 s)"]);
   });
 
   it("passes a page whose median lcp is just under 2.5 s", () => {
     const r = veredito(tres("/", [{ lcp: 2499 }, { lcp: 3000 }, { lcp: 1000 }]));
     expect(r.ok).toBe(true);
+    expect(r.avisos).toEqual([]);
     expect(r.tabela).toEqual([{ pagina: "/", nota: 95, lcp: 2499 }]);
   });
 

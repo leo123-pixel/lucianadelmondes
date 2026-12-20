@@ -8,7 +8,7 @@ O site está quase pronto para a Etapa 1, mas falta o que prova a qualidade ante
 
 ## Goals
 
-- [ ] A CI falha quando uma página medida fica abaixo de 90 de performance no Lighthouse mobile ou passa de 2,5 s de LCP.
+- [ ] A CI falha quando uma página medida fica abaixo de 90 de performance no Lighthouse mobile; LCP de 2,5 s ou mais vira aviso (AD-050).
 - [ ] A varredura de conformidade e de acessibilidade cobre toda URL do sitemap, de modo que modelo ou artigo novo entra sem mudar o teste.
 - [ ] Um smoke test de leitura roda contra qualquer endereço, inclusive o de produção, sem gravar nada.
 - [ ] O checklist CFFa e LGPD, o guia do painel e o checklist de lançamento estão em `docs/`, prontos para a Luciana e para quem lançar.
@@ -31,6 +31,7 @@ O site está quase pronto para a Etapa 1, mas falta o que prova a qualidade ante
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | Como o Lighthouse roda | Job próprio na CI, contra o build de produção local (`next start`) com o Supabase local, perfil mobile padrão do Lighthouse, 3 execuções por página; a mediana decide | Usuário em 2026-12-20: "Na CI, barrando abaixo de 90 (Recomendado)" | y |
+| LCP de 2,5 s ou mais | Aviso no log do job, sem falhar; a nota abaixo de 90 continua barrando | Depois da logo otimizada, a máquina do GitHub mediu notas de 90 a 99 e LCP de 2,2 a 3,4 s; descer o LCP pediria mudar o carregamento das fontes ou do JavaScript. Usuário em 2026-12-20: "Nota barra, LCP vira aviso (Recomendado)" (AD-050) | y |
 | Páginas medidas | `/`, `/aparelhos-auditivos`, `/aparelhos-auditivos/beltone-envision`, `/lp/avaliacao-auditiva`, `/lp/aparelhos-auditivos`, `/blog` e `/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem` | São as do E14-03 no plano (Home, Vitrine, Modelo, Landings, Blog, Artigo), com um modelo e um artigo do seed | y |
 | Fonte das páginas da varredura | Toda URL de `/sitemap.xml`, convertida em caminho, mais as vistas fora do sitemap que a varredura já cobre (busca e categoria do blog, 404, link inválido, landings, passos do `/agendar` e páginas do link) | Usuário em 2026-12-20: "Ler as páginas do sitemap (Recomendado)" | y |
 | Alcance do lançamento | Checklist em `docs/` e smoke test de leitura; nenhuma ação remota | Usuário em 2026-12-20: "Só o checklist e o smoke test (Recomendado)" | y |
@@ -55,7 +56,7 @@ O site está quase pronto para a Etapa 1, mas falta o que prova a qualidade ante
 
 1. WHEN a CI roda em um push THEN o sistema SHALL medir com o Lighthouse mobile cada uma das 7 páginas listadas nas Assumptions, 3 vezes cada, no build de produção local
 2. IF a mediana da nota de performance de alguma página ficar abaixo de 90 THEN o sistema SHALL falhar o job e nomear a página e a nota
-3. IF a mediana do LCP de alguma página for de 2,5 s ou mais THEN o sistema SHALL falhar o job e nomear a página e o LCP
+3. IF a mediana do LCP de alguma página for de 2,5 s ou mais THEN o sistema SHALL registrar um aviso no log que nomeia a página e o LCP, sem falhar o job (AD-050)
 4. IF uma página medida não responder 200 THEN o sistema SHALL falhar o job e nomear a página
 5. WHEN o job termina THEN o sistema SHALL guardar os relatórios do Lighthouse como artefato da execução
 
@@ -190,7 +191,7 @@ O site está quase pronto para a Etapa 1, mas falta o que prova a qualidade ante
 
 ## Success Criteria
 
-- [ ] O job de Lighthouse passa na CI com as 7 páginas em 90 ou mais e LCP abaixo de 2,5 s.
+- [ ] O job de Lighthouse passa na CI com as 7 páginas em 90 ou mais; o LCP de cada uma aparece no relatório e, quando chega a 2,5 s, como aviso (AD-050).
 - [ ] A varredura cobre todas as URLs do sitemap e falha num artigo de teste com termo proibido.
 - [ ] O smoke test passa contra o build local com `SMOKE_URL`.
 - [ ] Os três documentos estão em `docs/`, com cada teste, rótulo e variável citados existindo no repositório.

@@ -174,8 +174,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `pnpm lighthouse` sai com 0
-- [ ] Gate full passa
+- [x] `pnpm lighthouse` sai com 0 (LCP como aviso, AD-050)
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full
@@ -305,8 +305,8 @@ Proof: run e2e | ✓ cookies with a saved choice the notice never paints
 Proof: run e2e | ✓ cookies without javascript the notice stays hidden
 Proof: pnpm lighthouse
 
-**C3** - Mediana do LCP de 2,5 s ou mais falha o job e nomeia a página e o LCP (QA-01, AC 3)
-Proof: run unit | ✓ veredito fails a page whose median lcp is 2.5 s or more and names it
+**C3** - Mediana do LCP de 2,5 s ou mais gera um aviso que nomeia a página e o LCP, sem falhar o job (QA-01, AC 3, AD-050)
+Proof: run unit | ✓ veredito warns about a page whose median lcp is 2.5 s or more without failing and names it
 Proof: run unit | ✓ veredito passes a page whose median lcp is just under 2.5 s
 Proof: run e2e | ✓ home the hero photo does not move when the fonts load
 Proof: pnpm lighthouse
@@ -420,7 +420,7 @@ Proof: run unit | ✓ juntarUrl joins a base ending in a slash without a double 
 
 ## Handoff
 
-**Settled mid-build:** T6 (medição no container, Supabase local, `pnpm lighthouse`, mediana de 3). Causas e correções: (1) T4 tirou o aviso de cookies do fim da carga: o LCP observado passou a ser a primeira pintura (cerca de 0,2 s), mas o LCP simulado do Lighthouse soma tudo o que é pedido antes dele. (2) CLS de 0,308 na home em 412 px: a fonte de reserva da Jost quebra o eyebrow em 2 linhas entre 409 e 421 px, e a web font em 1; a reserva de T5 não cobre esse caso. Correção sem mudança visível: Jost pré-carregada em `src/app/fonts.ts`; CLS caiu para 0,058 (resta o itálico da Cormorant no texto do topo). (3) LCP de 2,4 a 3,6 s: antes do LCP cada página baixa cerca de 155 KB de JavaScript, 77 a 141 KB de fontes e 270 a 390 KB de imagens, dos quais 270 KB são a logo `public/brand/logo-plenitude.png` (946 × 345, mostrada a 44 ou 56 px de altura). Recompressão sem perda não reduz a logo; reduzir a logo muda o arquivo oficial (AD-038) e o teste `src/components/site/logo.test.tsx`, e numa medição de experimento com a logo a 168 px (não versionada) as páginas continuaram oscilando entre 2,3 e 3,6 s. Decisão do usuário (AD-049): "Logo otimizada e mais ajustes (Recomendado)". (4) Logo pelo `next/image` otimizado no tamanho da tela (8edcb77): imagens antes do LCP caíram para 19 a 137 KB; notas de 91 a 97 em todas as páginas. (5) Cormorant pré-carregada, testada e descartada: piorou o LCP (2,7 a 3,5 s), porque soma bytes antes da primeira pintura. Depois de 8edcb77, duas rodadas finais (mediana de 3): LCP de 2,27 a 3,24 s e de 2,45 a 3,29 s; passam só `/lp/avaliacao-auditiva` e `/aparelhos-auditivos/beltone-envision` numa rodada e `/lp/avaliacao-auditiva` e `/blog` na outra. O que resta antes do LCP é cerca de 155 KB de JavaScript do Next, 77 a 116 KB de fontes e o documento; o artigo fica em 3,2 a 3,3 s nas duas. T6 segue aberta; a decisão volta ao usuário. Nada foi afrouxado. 2026-12-20, usuário: "Logo otimizada e mais ajustes (Recomendado)" (AD-049): logo pelo `next/image` otimizado, mesma arte; meta do RT-04 mantida.
+**Settled mid-build:** T6 (medição no container, Supabase local, `pnpm lighthouse`, mediana de 3). Causas e correções: (1) T4 tirou o aviso de cookies do fim da carga: o LCP observado passou a ser a primeira pintura (cerca de 0,2 s), mas o LCP simulado do Lighthouse soma tudo o que é pedido antes dele. (2) CLS de 0,308 na home em 412 px: a fonte de reserva da Jost quebra o eyebrow em 2 linhas entre 409 e 421 px, e a web font em 1; a reserva de T5 não cobre esse caso. Correção sem mudança visível: Jost pré-carregada em `src/app/fonts.ts`; CLS caiu para 0,058 (resta o itálico da Cormorant no texto do topo). (3) LCP de 2,4 a 3,6 s: antes do LCP cada página baixa cerca de 155 KB de JavaScript, 77 a 141 KB de fontes e 270 a 390 KB de imagens, dos quais 270 KB são a logo `public/brand/logo-plenitude.png` (946 × 345, mostrada a 44 ou 56 px de altura). Recompressão sem perda não reduz a logo; reduzir a logo muda o arquivo oficial (AD-038) e o teste `src/components/site/logo.test.tsx`, e numa medição de experimento com a logo a 168 px (não versionada) as páginas continuaram oscilando entre 2,3 e 3,6 s. Decisão do usuário (AD-049): "Logo otimizada e mais ajustes (Recomendado)". (4) Logo pelo `next/image` otimizado no tamanho da tela (8edcb77): imagens antes do LCP caíram para 19 a 137 KB; notas de 91 a 97 em todas as páginas. (5) Cormorant pré-carregada, testada e descartada: piorou o LCP (2,7 a 3,5 s), porque soma bytes antes da primeira pintura. Depois de 8edcb77, duas rodadas finais (mediana de 3): LCP de 2,27 a 3,24 s e de 2,45 a 3,29 s; passam só `/lp/avaliacao-auditiva` e `/aparelhos-auditivos/beltone-envision` numa rodada e `/lp/avaliacao-auditiva` e `/blog` na outra. O que resta antes do LCP é cerca de 155 KB de JavaScript do Next, 77 a 116 KB de fontes e o documento; o artigo fica em 3,2 a 3,3 s nas duas. T6 segue aberta; a decisão volta ao usuário. Nada foi afrouxado. 2026-12-20, usuário: "Logo otimizada e mais ajustes (Recomendado)" (AD-049): logo pelo `next/image` otimizado, mesma arte; meta do RT-04 mantida. Depois da logo otimizada, a CI do GitHub mediu notas de 90 a 99 e LCP de 2,2 a 3,4 s (só `/blog` abaixo de 2,5 s); usuário em 2026-12-20: "Nota barra, LCP vira aviso (Recomendado)" (AD-050). O teste do veredito do LCP passou de "fails" para "warns ... without failing", por essa decisão.
 **Dispatched:** lote 1 (T1 a T6) em 889ab4b, returned (T1 61a2a4e a T5 597bad7, T6 parcial 9dae5f8; unit 657, e2e 306; T6 parado no LCP); T6 retomado em 9dae5f8 com o AD-049, sent
 **Walked:** none
 
