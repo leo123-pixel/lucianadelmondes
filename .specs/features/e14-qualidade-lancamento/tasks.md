@@ -246,8 +246,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C18, C19, C20 e C21
-- [ ] Gate quick passa
+- [x] Cobre C18, C19, C20 e C21
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
