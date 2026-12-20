@@ -65,7 +65,7 @@ Também antes do lançamento: o checklist `docs/checklist-cffa-lgpd.md` assinado
 
 **Autorização:** precisa de autorização explícita do responsável antes de ser feito. Mexe no banco de produção.
 
-- [ ] A CI da `main` verde: lint, tipos, testes, e2e, testes de RLS e Lighthouse.
+- [ ] A CI verde no pull request (ou no branch) que vai para a `main`, antes do merge: lint, tipos, testes, e2e, testes de RLS e Lighthouse. A CI não roda no push à `main`: ali só roda o deploy.
 - [ ] Deploy pelo workflow "Produção" (`.github/workflows/deploy.yml`): primeiro as migrations no Supabase de produção (prévia e aplicação), depois a Vercel, só se as migrations passarem.
 - [ ] O seed de conteúdo real (modelos e artigos) entra só com o material da clínica (C-04, C-12).
 

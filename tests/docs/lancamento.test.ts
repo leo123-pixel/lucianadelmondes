@@ -131,6 +131,18 @@ describe("lancamento doc", () => {
     expect(doc.indexOf("C-01:")).toBeLessThan(doc.indexOf("## 1. "));
   });
 
+  it("asks for the ci of the pull request before the merge to main", () => {
+    // A CI roda nos pull requests e nos branches, nunca no push à `main`.
+    const ci = ler(".github/workflows/ci.yml");
+    expect(ci).toMatch(/^on:\s*\n\s*pull_request:\s*\n\s*push:\s*\n\s*branches-ignore: \[main\]/m);
+    const deploy = passo(/^Migrations e deploy$/);
+    expect(deploy).toMatch(
+      /A CI verde no pull request \(ou no branch\) que vai para a `main`, antes do merge/,
+    );
+    expect(deploy).toMatch(/A CI não roda no push à `main`: ali só roda o deploy\./);
+    expect(doc).not.toMatch(/CI da `main`/);
+  });
+
   it("marks every remote step as needing authorization", () => {
     const marca = "**Autorização:** precisa de autorização explícita do responsável";
     for (const p of passos.filter((p) => p.numero <= 8)) {
