@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Spec**: `.specs/features/e00b-ci-build/spec.md` (sem design: uma mudança de configuração)
-**Status**: Draft
-**Approved**: (aguardando o usuário)
+**Status**: Approved
+**Approved**: 2026-12-20 - user: "Aprovar spec e tarefa" (resposta a "Aprova a spec e a tarefa do build do CI?")
 **Build**: `pnpm typecheck; pnpm lint`
 **Run build**: `sh -c 'env -i PATH="$PATH" HOME="$HOME" sh scripts/ci-env-build.sh && pnpm build && echo "build ok sem variáveis do ambiente"'`
 **Run nosecret**: `sh -c '! grep -n "secrets\." .github/workflows/ci.yml && echo "ci sem secrets"'`

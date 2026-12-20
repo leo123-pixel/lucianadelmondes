@@ -1,6 +1,6 @@
 # E0b Build do CI com variáveis de teste Specification
 
-**Approved**: (aguardando o usuário)
+**Approved**: 2026-12-20 - user: "Aprovar spec e tarefa" (resposta a "Aprova a spec e a tarefa do build do CI?")
 
 ## Problem Statement
 
@@ -24,10 +24,10 @@ O job `build` do CI (`.github/workflows/ci.yml`) roda `pnpm build` sem `.env.loc
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Como dar as variáveis ao build | O job `build` escreve um `.env.local` com valores de teste (endereços locais, chaves fictícias e segredos gerados com `openssl rand -hex 32`) antes do `pnpm build` | Mesmo padrão do job `e2e`; nenhuma mudança no código do site | n - pergunta 1 |
-| Alternativa descartada | Ler o cabeçalho antes de `getServerEnv()` na rota, para o prerender parar antes de validar | Mexeria no código do site para acomodar o CI e deixaria outras rotas sujeitas ao mesmo problema no futuro | n - pergunta 1 |
+| Como dar as variáveis ao build | O job `build` escreve um `.env.local` com valores de teste (endereços locais, chaves fictícias e segredos gerados com `openssl rand -hex 32`) antes do `pnpm build` | Mesmo padrão do job `e2e`; nenhuma mudança no código do site | y - pergunta 1, recomendação aceita |
+| Alternativa descartada | Ler o cabeçalho antes de `getServerEnv()` na rota, para o prerender parar antes de validar | Mexeria no código do site para acomodar o CI e deixaria outras rotas sujeitas ao mesmo problema no futuro | y - pergunta 1, recomendação aceita |
 
-**Open questions:** pergunta 1 acima, com a recomendação.
+**Open questions:** none - a pergunta 1 foi respondida com a recomendação.
 
 ---
 
