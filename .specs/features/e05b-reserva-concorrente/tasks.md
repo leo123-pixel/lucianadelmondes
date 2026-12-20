@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Spec**: `.specs/features/e05b-reserva-concorrente/spec.md` (sem design: mudança pequena, decisão em AD-046)
-**Status**: Draft
-**Approved**: (aguardando o usuário)
+**Status**: Approved
+**Approved**: 2026-12-20 - user: "Aprovar spec e tarefas" (resposta a "Aprova a spec e as 3 tarefas com as recomendações?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:test`
 **Run unit**: `pnpm exec vitest run src/lib/booking --reporter=verbose`

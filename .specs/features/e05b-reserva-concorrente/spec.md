@@ -1,6 +1,6 @@
 # E5b Reserva concorrente sem erro genérico Specification
 
-**Approved**: (aguardando o usuário)
+**Approved**: 2026-12-20 - user: "Aprovar spec e tarefas" (resposta a "Aprova a spec e as 3 tarefas com as recomendações?")
 
 ## Problem Statement
 
@@ -27,15 +27,15 @@ O e2e `e2e/agenda-db.spec.ts` ("two simultaneous bookings save exactly one") fal
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Abordagem (pergunta 1) | As duas: trava no banco (opção 1) como correção e nova tentativa no servidor (opção 2) como rede de segurança | A trava remove a causa; a nova tentativa cobre qualquer `40P01`/`40001` que ainda escape, sem custo para o caminho normal | n - pergunta 1 |
-| Alcance da trava (pergunta 2) | Uma trava só para a agenda inteira (`pg_advisory_xact_lock` sobre `hashtextextended('agenda:horarios', 0)`), não uma por instante de início | O fim inclui a folga do tipo: 13:00 e 13:30 se sobrepõem com inícios diferentes, e uma trava por início deixaria essa corrida aberta. A clínica tem uma agenda só e cada gravação leva milissegundos | n - pergunta 2 |
-| Reagendamento junto (pergunta 3) | Sim: `reschedule_appointment` toma a mesma trava e o servidor aplica a mesma nova tentativa | Mesma corrida, mesma restrição; ficar de fora deixaria o erro genérico no reagendar | n - pergunta 3 |
+| Abordagem (pergunta 1) | As duas: trava no banco (opção 1) como correção e nova tentativa no servidor (opção 2) como rede de segurança | A trava remove a causa; a nova tentativa cobre qualquer `40P01`/`40001` que ainda escape, sem custo para o caminho normal | y - AD-046 (pergunta 1, recomendação aceita) |
+| Alcance da trava (pergunta 2) | Uma trava só para a agenda inteira (`pg_advisory_xact_lock` sobre `hashtextextended('agenda:horarios', 0)`), não uma por instante de início | O fim inclui a folga do tipo: 13:00 e 13:30 se sobrepõem com inícios diferentes, e uma trava por início deixaria essa corrida aberta. A clínica tem uma agenda só e cada gravação leva milissegundos | y - AD-046 (pergunta 2, recomendação aceita) |
+| Reagendamento junto (pergunta 3) | Sim: `reschedule_appointment` toma a mesma trava e o servidor aplica a mesma nova tentativa | Mesma corrida, mesma restrição; ficar de fora deixaria o erro genérico no reagendar | y - AD-046 (pergunta 3, recomendação aceita) |
 | Ordem das travas | A trava da agenda é a primeira coisa que as duas funções fazem; a trava por WhatsApp (`patient:`) de `book_appointment` vem depois | Com a da agenda sempre antes, nenhuma ordem inversa entre as duas pode formar ciclo | y (decorre da abordagem) |
 | Quantas novas tentativas | Uma. Se a segunda chamada também falhar com `40P01` ou `40001`, o servidor devolve `taken` | Pedido no enunciado | y (enunciado) |
 | Outros códigos de erro | Continuam no erro genérico, como hoje | Só conflito de concorrência significa "alguém pegou o horário" | y (enunciado) |
 | Prova da concorrência | e2e com chamadas reais e simultâneas ao banco; o pgTAP roda numa transação só e prova apenas que a trava é tomada | Comentário de `e2e/agenda-db.spec.ts` | y (código) |
 
-**Open questions:** perguntas 1, 2 e 3 acima, com a recomendação de cada uma.
+**Open questions:** none - as perguntas 1, 2 e 3 foram respondidas com as recomendações (AD-046).
 
 ---
 
