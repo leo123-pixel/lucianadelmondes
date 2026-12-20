@@ -210,8 +210,8 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Cobre C6, C7 e C8 (e2e)
-- [ ] Gate full passa
+- [x] Cobre C6, C7 e C8 (e2e)
+- [x] Gate full passa
 
 **Tests**: e2e
 **Gate**: full

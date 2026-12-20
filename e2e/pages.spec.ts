@@ -1,10 +1,19 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { bookWithLinks, serviceClient, testIp, testWhatsapp } from "./db";
+import { type APIRequestContext, expect, type Page, test } from "@playwright/test";
+import {
+  bookWithLinks,
+  deleteTestPosts,
+  insertTestPosts,
+  serviceClient,
+  testIp,
+  testWhatsapp,
+} from "./db";
 import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findFirstPerson } from "../src/lib/compliance/first-person";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappMessageFor } from "../src/content/whatsapp";
+import { lerSitemap } from "../src/lib/qualidade/sitemap";
+import { PAGINAS_FIXAS } from "../src/lib/seo/indexacao";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
 export const SITE_PAGES = [
@@ -119,10 +128,46 @@ const VISTAS_DA_AGENDA: Vista[] = [
   })),
 ];
 
-/** As páginas e as vistas da varredura de termos, de 320 px e do axe (C63, C64, C65). */
+/** As páginas e as vistas da varredura de 320 px (C63, C64, C65). */
 const VISTAS: Vista[] = [...ALL_PAGES, ...VISTAS_DA_AGENDA];
 
 const nomeDa = (v: Vista) => (typeof v === "string" ? v : v.nome);
+
+/**
+ * Vistas que a varredura de termos e de axe cobre fora do sitemap (QA-02, AC 2): busca e
+ * categoria do blog, a 404, o link inválido, as landings, os passos do `/agendar` e as
+ * páginas do link. O resto vem de `/sitemap.xml` (QA-02, AC 1).
+ */
+const FORA_DO_SITEMAP: Vista[] = [
+  "/blog?q=zumbido",
+  "/blog?categoria=perda-auditiva",
+  "/pagina-que-nao-existe",
+  "/agendamento/link-invalido",
+  ...LANDING_PAGES,
+  ...VISTAS_DA_AGENDA,
+];
+
+/** Os caminhos de `/sitemap.xml`; falha sem 200, sem URL ou com URL de outro host. */
+async function caminhosDoSitemap(request: APIRequestContext, baseURL: string) {
+  const resposta = await request.get("/sitemap.xml");
+  return lerSitemap({
+    status: resposta.status(),
+    xml: await resposta.text(),
+    host: new URL(baseURL).host,
+  });
+}
+
+/** A varredura de termos e de axe: cada caminho do sitemap e as vistas fora dele, uma vez. */
+function vistasDaVarredura(caminhos: string[]): Vista[] {
+  const vistas: Vista[] = [...caminhos];
+  for (const v of FORA_DO_SITEMAP) {
+    if (!vistas.some((x) => nomeDa(x) === nomeDa(v))) vistas.push(v);
+  }
+  return vistas;
+}
+
+/** Caminhos do sitemap lidos no `beforeAll` de cada worker. */
+let caminhosDoWorker: string[] = [];
 const abrirVista = async (page: Page, v: Vista) =>
   typeof v === "string" ? void (await page.goto(v)) : v.abrir(page);
 
@@ -177,6 +222,7 @@ test.describe("pages", () => {
 
   test.beforeAll(async ({ playwright }, info) => {
     const api = await playwright.request.newContext({ baseURL: info.project.use.baseURL });
+    caminhosDoWorker = await caminhosDoSitemap(api, info.project.use.baseURL!);
     const resposta = await api.get("/api/horarios?tipo=avaliacao-auditiva");
     const { days } = (await resposta.json()) as { days: { times: string[] }[] };
     await api.dispose();
@@ -331,7 +377,7 @@ test.describe("pages", () => {
 
   test("no page contains a forbidden term or Dra", async ({ page }) => {
     test.setTimeout(120_000);
-    for (const vista of VISTAS) {
+    for (const vista of vistasDaVarredura(caminhosDoWorker)) {
       const path = nomeDa(vista);
       await abrirVista(page, vista);
       const text = await visibleText(page);
@@ -413,7 +459,7 @@ test.describe("pages", () => {
       { width: 390, height: 844 },
     ]) {
       await page.setViewportSize(viewport);
-      for (const vista of VISTAS) {
+      for (const vista of vistasDaVarredura(caminhosDoWorker)) {
         const path = nomeDa(vista);
         await abrirVista(page, vista);
         await page.evaluate(() => document.fonts.ready);
@@ -426,6 +472,106 @@ test.describe("pages", () => {
           `${path} @${viewport.width}`,
         ).toEqual([]);
       }
+    }
+  });
+  test("the scan covers every path of the sitemap", async ({ request, baseURL }) => {
+    // O que o banco publica hoje, fora os dados de teste de outros arquivos (prefixo e2e-).
+    const db = serviceClient();
+    const { data: modelos, error } = await db
+      .from("hearing_aid_models")
+      .select("slug")
+      .eq("is_active", true)
+      .not("slug", "like", "e2e-%");
+    if (error) throw error;
+    const { data: posts, error: erroPosts } = await db
+      .from("posts")
+      .select("slug")
+      .eq("status", "published")
+      .lte("published_at", new Date().toISOString())
+      .not("slug", "like", "e2e-%");
+    if (erroPosts) throw erroPosts;
+    expect(modelos.length).toBeGreaterThan(0);
+    expect(posts.length).toBeGreaterThan(0);
+    const esperados = [
+      ...PAGINAS_FIXAS,
+      ...modelos.map((m) => `/aparelhos-auditivos/${m.slug}`),
+      ...posts.map((p) => `/blog/${p.slug}`),
+    ];
+
+    // A lista que os testes de termos e de axe varrem neste worker.
+    const varridos = vistasDaVarredura(caminhosDoWorker).map(nomeDa);
+    for (const caminho of esperados) expect(varridos, caminho).toContain(caminho);
+
+    // E cada caminho do sitemap de agora, uma vez só.
+    const agora = await caminhosDoSitemap(request, baseURL!);
+    const varredura = vistasDaVarredura(agora).map(nomeDa);
+    for (const caminho of agora) {
+      expect(
+        varredura.filter((v) => v === caminho),
+        caminho,
+      ).toHaveLength(1);
+    }
+  });
+
+  test("the scan keeps the views outside the sitemap", async ({ request, baseURL }) => {
+    const sitemap = await caminhosDoSitemap(request, baseURL!);
+    const varredura = vistasDaVarredura(sitemap).map(nomeDa);
+    const fora = [
+      "/blog?q=zumbido",
+      "/blog?categoria=perda-auditiva",
+      "/pagina-que-nao-existe",
+      "/agendamento/link-invalido",
+      "/lp/avaliacao-auditiva",
+      "/lp/aparelhos-auditivos",
+      "/agendar passo 2",
+      "/agendar passo 3",
+      "/agendar passo 4",
+      "/agendar passo 5",
+      "/agendamento (reagendar)",
+      "/agendamento (cancelar)",
+      "/agendamento (vencido)",
+      "/agendamento (prazo)",
+    ];
+    for (const vista of fora) {
+      expect(sitemap, vista).not.toContain(vista);
+      expect(varredura, vista).toContain(vista);
+    }
+    // O /agendar está no sitemap e nas landings: entra uma vez.
+    expect(sitemap).toContain("/agendar");
+    expect(varredura.filter((v) => v === "/agendar")).toHaveLength(1);
+  });
+
+  test("a new published article enters the scan", async ({ page, request, baseURL }) => {
+    const prefixo = `e2e-varredura-${test.info().workerIndex}-`;
+    const slug = `${prefixo}${Date.now()}`;
+    const marca = `Marca da varredura ${slug}`;
+    await deleteTestPosts(prefixo);
+    try {
+      // Data antiga e sem categoria: fica fora do topo da listagem e das categorias que outros
+      // testes leem.
+      await insertTestPosts([
+        {
+          slug,
+          title: "Artigo novo da varredura",
+          content_html: `<p>${marca}</p>`,
+          status: "published",
+          published_at: "2018-01-03T12:00:00Z",
+        },
+      ]);
+      const caminho = `/blog/${slug}`;
+      const vista = vistasDaVarredura(await caminhosDoSitemap(request, baseURL!)).find(
+        (v) => nomeDa(v) === caminho,
+      );
+      expect(vista, caminho).toBeDefined();
+
+      // A varredura abre a página do artigo e lê o texto dele.
+      await abrirVista(page, vista!);
+      const texto = await visibleText(page);
+      expect(texto).toContain(marca);
+      expect(findForbiddenTerms(texto), caminho).toEqual([]);
+      expect(await page.content(), caminho).not.toMatch(/\bDra\b\.?/);
+    } finally {
+      await deleteTestPosts(prefixo);
     }
   });
 });
