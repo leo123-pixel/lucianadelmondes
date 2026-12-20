@@ -65,6 +65,20 @@ const codigoDoPainel = ["src/components/admin", "src/app/admin"]
   )
   .join("\n");
 
+/**
+ * Os textos inteiros da tela no código do painel: cada literal de string ("…", '…' ou `…`
+ * sem `${}`) e cada texto de JSX entre `>` e `<`, sem as pontas e com os espaços juntos.
+ * Um rótulo do guia precisa ser igual a um deles, não só parte de um texto maior.
+ */
+const textosDoPainel = new Set(
+  [
+    ...[...codigoDoPainel.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]!),
+    ...[...codigoDoPainel.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)].map((m) => m[1]!),
+    ...[...codigoDoPainel.matchAll(/`([^`$]*)`/g)].map((m) => m[1]!),
+    ...[...codigoDoPainel.matchAll(/>([^<>{}]+)</g)].map((m) => m[1]!),
+  ].map((t) => t.replace(/\s+/g, " ").trim()),
+);
+
 /** Os textos entre aspas do guia: os rótulos da tela. */
 const rotulos = [...guia.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
 
@@ -142,7 +156,7 @@ describe("guia", () => {
   it("every quoted label appears in the panel code", () => {
     expect(rotulos.length).toBeGreaterThan(30);
     for (const rotulo of rotulos) {
-      expect(codigoDoPainel.includes(rotulo), rotulo).toBe(true);
+      expect(textosDoPainel.has(rotulo), rotulo).toBe(true);
     }
   });
 
