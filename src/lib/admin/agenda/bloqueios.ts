@@ -1,11 +1,12 @@
 import { addDays, formatDayChip, formatTime, localDate, localToUtc } from "@/lib/booking/timezone";
 import type { StatusAgendamento } from "./periodo";
 
-/** Frases do spec (AL-04 e edge cases). A da data não está no spec: proposta. */
+/** Frases do spec (AL-04 e edge cases). As da data e do início não estão no spec: propostas. */
 export const BLOQUEIO_MESSAGES = {
   salvo: "Bloqueio salvo.",
   apagado: "Bloqueio apagado.",
   fim: "O fim precisa ser depois do início.",
+  inicio: "Informe o horário de início.",
   futuro: "O bloqueio precisa terminar no futuro.",
   motivo: "Use até 200 caracteres.",
   data: "Informe uma data válida.",
@@ -103,7 +104,11 @@ function periodo(form: FormBloqueio): { desde: Date; ate: Date } | ErrosBloqueio
     };
   }
   if (!dataValida(form.data)) return { data: BLOQUEIO_MESSAGES.data };
-  if (!HORA.test(form.inicio) || !HORA.test(form.fim)) return { fim: BLOQUEIO_MESSAGES.fim };
+  // Sem início válido, o erro fica no "Início"; sem fim válido, no "Fim".
+  const erros: ErrosBloqueio = {};
+  if (!HORA.test(form.inicio)) erros.inicio = BLOQUEIO_MESSAGES.inicio;
+  if (!HORA.test(form.fim)) erros.fim = BLOQUEIO_MESSAGES.fim;
+  if (Object.keys(erros).length > 0) return erros;
   return { desde: localToUtc(form.data, form.inicio), ate: localToUtc(form.data, form.fim) };
 }
 

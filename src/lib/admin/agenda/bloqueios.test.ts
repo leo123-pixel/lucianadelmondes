@@ -15,6 +15,7 @@ const MSG = {
   salvo: "Bloqueio salvo.",
   apagado: "Bloqueio apagado.",
   fim: "O fim precisa ser depois do início.",
+  inicio: "Informe o horário de início.",
   futuro: "O bloqueio precisa terminar no futuro.",
   motivo: "Use até 200 caracteres.",
   erro: "Não foi possível salvar. Tente de novo.",
@@ -205,6 +206,20 @@ describe("salvarBloqueio", () => {
       const estado = await salvarBloqueio(form({ id: ID, ...campos }), deps);
       expect(estado.status).toBe("invalid");
       expect(estado.erros).toEqual({ fim: MSG.fim });
+    }
+    expect(blocos.size).toBe(0);
+  });
+
+  it("an hours block without a valid start says informe o horario de inicio", async () => {
+    const { deps, blocos } = bancoFalso();
+    for (const inicio of ["", "25:00", "9h", "ab:cd"]) {
+      const estado = await salvarBloqueio(
+        form({ id: ID, tipo: "horas", data: "2027-01-14", inicio, fim: "10:00" }),
+        deps,
+      );
+      expect(estado.status).toBe("invalid");
+      // O erro fica no "Início", não no "Fim".
+      expect(estado.erros).toEqual({ inicio: MSG.inicio });
     }
     expect(blocos.size).toBe(0);
   });

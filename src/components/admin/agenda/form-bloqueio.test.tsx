@@ -94,6 +94,29 @@ describe("FormBloqueio", () => {
     expect(salvos).toEqual([]);
   }, 20_000);
 
+  it("shows informe o horario de inicio next to inicio", async () => {
+    const user = userEvent.setup();
+    const { acao, salvos } = acaoFalsa();
+    render(<FormBloqueio id={ID} acao={acao} />);
+
+    // Algumas horas sem início.
+    await user.click(screen.getByLabelText("Algumas horas"));
+    const horas = within(grupo("horas"));
+    await user.type(horas.getByLabelText("Data"), "2027-01-14");
+    await user.type(horas.getByLabelText("Fim"), "10:00");
+    await user.click(screen.getByRole("button", { name: "Salvar bloqueio" }));
+
+    const inicio = await within(grupo("horas")).findByLabelText("Início", {}, ESPERA);
+    await vi.waitFor(() => expect(inicio).toHaveAttribute("aria-invalid", "true"), ESPERA);
+    expect(inicio).toHaveAccessibleDescription("Atenção: Informe o horário de início.");
+    const fim = within(grupo("horas")).getByLabelText("Fim");
+    expect(fim).not.toHaveAttribute("aria-invalid");
+    expect(fim).toHaveValue("10:00");
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.queryByText(/O fim precisa ser depois do início/)).toBeNull();
+    expect(salvos).toEqual([]);
+  }, 20_000);
+
   it("saves and lists the appointments that stay in the period", async () => {
     const user = userEvent.setup();
     const { acao, salvos } = acaoFalsa([
