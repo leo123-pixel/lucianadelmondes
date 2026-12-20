@@ -366,6 +366,36 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md finding 7, C52 (copy)
 - last seen: 2026-12-20T10:35:33Z
 
+### L-060 - Um teste de layout que depende da largura varre a faixa inteira de larguras, não só alguns pontos.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e, layout` · harmful: 0
+- features: e14-qualidade-lancamento
+- evidence: verification.md finding 1, e2e/home.spec.ts (e2e, layout)
+- last seen: 2026-12-20T21:41:11Z
+
+### L-061 - Todo fato de um documento sobre o comportamento do sistema é conferido no código por um teste, não só os rótulos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `docs` · harmful: 0
+- features: e14-qualidade-lancamento
+- evidence: verification.md finding 2, docs/guia-do-painel.md (docs)
+- last seen: 2026-12-20T21:41:11Z
+
+### L-062 - Um passo de documento que cita a CI é conferido contra os gatilhos do workflow.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `docs, ci` · harmful: 0
+- features: e14-qualidade-lancamento
+- evidence: verification.md finding 3, docs/lancamento.md (docs, ci)
+- last seen: 2026-12-20T21:41:11Z
+
+### L-063 - Quando uma decisão muda uma regra, os comentários que descrevem a regra mudam no mesmo commit.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `ci` · harmful: 0
+- features: e14-qualidade-lancamento
+- evidence: verification.md finding 4, .github/workflows/ci.yml (ci)
+- last seen: 2026-12-20T21:41:11Z
+
+### L-064 - Um teste de que um texto cita o código compara a string inteira, não uma busca por trecho.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `docs` · harmful: 0
+- features: e14-qualidade-lancamento
+- evidence: verification.md finding 5, C25 (docs)
+- last seen: 2026-12-20T21:41:11Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

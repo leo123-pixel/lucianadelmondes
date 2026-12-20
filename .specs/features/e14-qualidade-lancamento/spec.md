@@ -169,12 +169,12 @@ O site está quase pronto para a Etapa 1, mas falta o que prova a qualidade ante
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| QA-01 | P1: Performance medida na CI | Execute | Implementing |
-| QA-02 | P1: Varredura que acompanha o conteúdo | Execute | Implementing |
-| QA-03 | P1: Smoke test de lançamento | Execute | Implementing |
-| QA-04 | P2: Checklist CFFa e LGPD | Execute | Implementing |
-| QA-05 | P2: Guia do painel | Execute | Implementing |
-| QA-06 | P2: Checklist de lançamento | Execute | Implementing |
+| QA-01 | P1: Performance medida na CI | Execute | Verified |
+| QA-02 | P1: Varredura que acompanha o conteúdo | Execute | Verified |
+| QA-03 | P1: Smoke test de lançamento | Execute | Verified |
+| QA-04 | P2: Checklist CFFa e LGPD | Execute | Verified |
+| QA-05 | P2: Guia do painel | Execute | Verified |
+| QA-06 | P2: Checklist de lançamento | Execute | Verified |
 
 **Coverage:** 6 total, 6 mapped to tasks, 0 unmapped
 

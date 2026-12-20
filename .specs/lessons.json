@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 60,
+  "next_id": 65,
   "lessons": [
     {
       "id": "L-001",
@@ -1076,6 +1076,96 @@
       ],
       "created": "2026-12-20T10:35:33Z",
       "last_seen": "2026-12-20T10:35:33Z"
+    },
+    {
+      "id": "L-060",
+      "key": "weak_test::um teste de layout que depende da largura varre a faixa inteira de larguras nao so alguns pontos",
+      "text": "Um teste de layout que depende da largura varre a faixa inteira de larguras, não só alguns pontos.",
+      "signal": "weak_test",
+      "scope": "e2e, layout",
+      "status": "candidate",
+      "features": [
+        "e14-qualidade-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 1, e2e/home.spec.ts (e2e, layout)"
+      ],
+      "created": "2026-12-20T21:41:11Z",
+      "last_seen": "2026-12-20T21:41:11Z"
+    },
+    {
+      "id": "L-061",
+      "key": "ac_gap::todo fato de um documento sobre o comportamento do sistema e conferido no codigo por um teste nao so os rotulos",
+      "text": "Todo fato de um documento sobre o comportamento do sistema é conferido no código por um teste, não só os rótulos.",
+      "signal": "ac_gap",
+      "scope": "docs",
+      "status": "candidate",
+      "features": [
+        "e14-qualidade-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 2, docs/guia-do-painel.md (docs)"
+      ],
+      "created": "2026-12-20T21:41:11Z",
+      "last_seen": "2026-12-20T21:41:11Z"
+    },
+    {
+      "id": "L-062",
+      "key": "ac_gap::um passo de documento que cita a ci e conferido contra os gatilhos do workflow",
+      "text": "Um passo de documento que cita a CI é conferido contra os gatilhos do workflow.",
+      "signal": "ac_gap",
+      "scope": "docs, ci",
+      "status": "candidate",
+      "features": [
+        "e14-qualidade-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 3, docs/lancamento.md (docs, ci)"
+      ],
+      "created": "2026-12-20T21:41:11Z",
+      "last_seen": "2026-12-20T21:41:11Z"
+    },
+    {
+      "id": "L-063",
+      "key": "spec_deviation::quando uma decisao muda uma regra os comentarios que descrevem a regra mudam no mesmo commit",
+      "text": "Quando uma decisão muda uma regra, os comentários que descrevem a regra mudam no mesmo commit.",
+      "signal": "spec_deviation",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "e14-qualidade-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 4, .github/workflows/ci.yml (ci)"
+      ],
+      "created": "2026-12-20T21:41:11Z",
+      "last_seen": "2026-12-20T21:41:11Z"
+    },
+    {
+      "id": "L-064",
+      "key": "weak_test::um teste de que um texto cita o codigo compara a string inteira nao uma busca por trecho",
+      "text": "Um teste de que um texto cita o código compara a string inteira, não uma busca por trecho.",
+      "signal": "weak_test",
+      "scope": "docs",
+      "status": "candidate",
+      "features": [
+        "e14-qualidade-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 5, C25 (docs)"
+      ],
+      "created": "2026-12-20T21:41:11Z",
+      "last_seen": "2026-12-20T21:41:11Z"
     }
   ]
 }
