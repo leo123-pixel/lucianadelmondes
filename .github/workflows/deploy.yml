@@ -26,10 +26,23 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
+      # O endereço direto do banco só tem IPv6 e o runner do GitHub só tem IPv4: a conexão
+      # vai pelo pooler do Supabase em modo sessão (porta 5432), lido da API de gestão.
+      - name: Endereço do banco pelo pooler
+        run: |
+          pooler=$(curl -fsS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/config/database/pooler")
+          host=$(jq -r '[.[] | select(.database_type == "PRIMARY")][0].db_host' <<<"$pooler")
+          user=$(jq -r '[.[] | select(.database_type == "PRIMARY")][0].db_user' <<<"$pooler")
+          test -n "$host" -a "$host" != null -a -n "$user" -a "$user" != null
+          password=$(jq -rn --arg p "$SUPABASE_DB_PASSWORD" '$p | @uri')
+          db_url="postgresql://$user:$password@$host:5432/postgres"
+          echo "::add-mask::$db_url"
+          echo "SUPABASE_DB_URL=$db_url" >> "$GITHUB_ENV"
       - name: Migrations pendentes (prévia)
-        run: pnpm exec supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --dry-run
+        run: pnpm exec supabase db push --remote="$SUPABASE_DB_URL" --dry-run
       - name: Aplicar migrations
-        run: pnpm exec supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
+        run: pnpm exec supabase db push --remote="$SUPABASE_DB_URL" --yes
 
   vercel:
     needs: migrations
