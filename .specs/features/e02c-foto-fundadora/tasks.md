@@ -110,4 +110,4 @@ Proof: run unit | ✓ founder photo declares its size and loads lazily
 
 **Dispatched:** none
 **Settled mid-build:** 2026-12-21 - user: "remove essa moldura arredondada, deixa mais natural, a foto precisa incorporar o projeto nao pode ficar deslocado do projeto". A moldura em arco sai; a foto fica sem borda nem cantos, com as bordas em degradê para o fundo grafite. FF-01 AC 1 ganhou "sem moldura, borda nem cantos arredondados" (C6). 2026-12-21 - user: "estou mandando outra foto sem fundo": o arquivo da foto passou a ser essa versão, com transparência, no mesmo caminho e tamanho.
-**Walked:** none
+**Walked:** 2026-12-21, servidor de produção local (`pnpm build`, `next start --port 3100`, `.env.local` com valores locais, sem Supabase), movimento reduzido. `/` a 1440 px: rolando até a fundadora, a foto da Luciana com o aparelho na coluna da esquerda, sem moldura, as bordas se apagando no grafite, o "24" e "Anos de experiência da fundadora" abaixo, a citação, a assinatura, a biografia e "Conheça a clínica" à direita. `/` a 390 px: foto, depois o "24", depois a citação e o resto, sem rolagem lateral.
