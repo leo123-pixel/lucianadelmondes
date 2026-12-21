@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/section";
 /**
  * Seção da fundadora (PG-02 AC14). É o único lugar da Home onde cabe a voz da Luciana
  * (`data-founder`). A biografia não cita palestras em empresas (AD-024, Q22).
- * A foto da Luciana (E2c) fica em arco acima do "24": a mesma moldura do arco do herói.
+ * A foto da Luciana (E2c) fica acima do "24", sem moldura, fundida ao fundo.
  */
 export function HomeFundadora() {
   return (
@@ -20,9 +20,10 @@ export function HomeFundadora() {
         <div className="reveal flex flex-col justify-center gap-4 md:border-r md:border-surface md:py-24 md:pr-14 md:pl-[100px]">
           <div
             data-founder-foto=""
-            className="relative mx-auto mb-4 aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-t-full rounded-b-[1.25rem] border border-ouro/30 md:mx-0"
+            className="relative mx-auto mb-2 aspect-[4/5] w-full max-w-[26rem] [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent),linear-gradient(to_bottom,transparent,black_10%,black_78%,transparent)] [mask-composite:intersect] md:mx-0"
           >
-            {/* Foto real enviada pela clínica (2026-12-21), sem corte nem retoque no arquivo. */}
+            {/* Foto real enviada pela clínica (2026-12-21), sem corte nem retoque no arquivo. Sem
+                moldura: as bordas se dissolvem no grafite da seção (pedido do usuário, E2c). */}
             <Image
               src="/img/fundadora/luciana-aparelho.webp"
               alt="Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal"
@@ -30,7 +31,7 @@ export function HomeFundadora() {
               height={1199}
               loading="lazy"
               unoptimized
-              sizes="(min-width: 768px) 22rem, 100vw"
+              sizes="(min-width: 768px) 26rem, 100vw"
               className="h-full w-full object-cover object-[50%_40%]"
             />
           </div>

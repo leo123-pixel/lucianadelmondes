@@ -63,6 +63,100 @@ test.describe("home", () => {
     await expect(section.locator("[data-audiograma]")).toBeVisible();
   });
 
+  const FOTO_ALT =
+    "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal";
+
+  test("founder photo loads in the founder section", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const foto = page
+      .locator("[data-home-section='fundadora']")
+      .getByRole("img", { name: FOTO_ALT });
+    await foto.scrollIntoViewIfNeeded();
+    await expect(foto).toBeVisible();
+    await expect(foto).toHaveAttribute("src", "/img/fundadora/luciana-aparelho.webp");
+    // A imagem carregou de verdade, não só a tag.
+    await expect
+      .poll(() => foto.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+      .toBe(800);
+  });
+
+  test("founder photo has no frame border or rounded corners and fades into the background", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const foto = page
+      .locator("[data-home-section='fundadora']")
+      .getByRole("img", { name: FOTO_ALT });
+    await foto.scrollIntoViewIfNeeded();
+    // A foto e a caixa que a recorta: nenhuma borda, nenhum canto arredondado. O fio vertical
+    // entre as colunas da seção é anterior à foto e não a emoldura.
+    const molduras = await foto.evaluate((img) => {
+      const achados: string[] = [];
+      for (const el of [img, img.closest("[data-founder-foto]")!]) {
+        const cs = getComputedStyle(el);
+        for (const lado of ["Top", "Right", "Bottom", "Left"] as const) {
+          const largura = parseFloat(cs.getPropertyValue(`border-${lado.toLowerCase()}-width`));
+          if (largura > 0 && cs.getPropertyValue(`border-${lado.toLowerCase()}-style`) !== "none")
+            achados.push(`borda ${lado} em ${el.tagName}`);
+        }
+        for (const canto of ["top-left", "top-right", "bottom-left", "bottom-right"])
+          if (parseFloat(cs.getPropertyValue(`border-${canto}-radius`)) > 0)
+            achados.push(`canto ${canto} em ${el.tagName}`);
+      }
+      return achados;
+    });
+    expect(molduras).toEqual([]);
+    // As bordas da foto se dissolvem no fundo: há uma máscara em degradê na foto ou na caixa dela.
+    const mascara = await foto.evaluate((img) => {
+      const caixa = img.parentElement!;
+      const de = (el: Element) => {
+        const cs = getComputedStyle(el);
+        return cs.getPropertyValue("mask-image") || cs.getPropertyValue("-webkit-mask-image");
+      };
+      return [de(img), de(caixa)].join(" ");
+    });
+    expect(mascara).toMatch(/gradient/);
+  });
+
+  test("founder photo sits in the left column above the 24 on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // Mede o arranjo final, sem a animação de entrada da seção.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const section = page.locator("[data-home-section='fundadora']");
+    await section.scrollIntoViewIfNeeded();
+    const foto = (await section.getByRole("img", { name: FOTO_ALT }).boundingBox())!;
+    const numero = (await section.getByText("24", { exact: true }).boundingBox())!;
+    const citacao = (await section.locator("blockquote").boundingBox())!;
+    // Coluna da esquerda: a foto termina antes da citação começar, e o "24" vem logo abaixo dela.
+    expect(foto.x + foto.width).toBeLessThanOrEqual(citacao.x);
+    expect(foto.y + foto.height).toBeLessThanOrEqual(numero.y);
+    expect(numero.x + numero.width).toBeLessThanOrEqual(citacao.x);
+    expect(foto.x).toBeLessThan(720);
+  });
+
+  test("founder photo comes before the 24 and the quote on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Mede o arranjo final, sem a animação de entrada da seção.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const section = page.locator("[data-home-section='fundadora']");
+    await section.scrollIntoViewIfNeeded();
+    const foto = (await section.getByRole("img", { name: FOTO_ALT }).boundingBox())!;
+    const numero = (await section.getByText("24", { exact: true }).boundingBox())!;
+    const citacao = (await section.locator("blockquote").boundingBox())!;
+    expect(foto.y + foto.height).toBeLessThanOrEqual(numero.y);
+    expect(numero.y).toBeLessThan(citacao.y);
+    expect(foto.x).toBeGreaterThanOrEqual(0);
+    expect(foto.x + foto.width).toBeLessThanOrEqual(390);
+    // Sem rolagem lateral.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390,
+    );
+  });
+
   test("founder shows the bio without corporate talks", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("[data-home-section='fundadora']");

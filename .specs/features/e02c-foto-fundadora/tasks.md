@@ -74,8 +74,8 @@ T1 → T2
 
 **Done when**:
 
-- [ ] Cobre C1, C2 e C3 em `e2e/home.spec.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Cobre C1, C2 e C3 em `e2e/home.spec.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
 
 **Tests**: e2e
 **Gate**: Full
@@ -88,6 +88,9 @@ T1 → T2
 **C1** - A imagem `/img/fundadora/luciana-aparelho.webp` com o texto alternativo "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal" na seção da fundadora (FF-01, AC 1)
 Proof: run unit | ✓ founder shows the photo of Luciana with its alt text
 Proof: run e2e | ✓ founder photo loads in the founder section
+
+**C6** - A foto sem moldura, borda nem cantos arredondados, com as bordas dissolvidas no fundo (FF-01, AC 1, mudança do usuário em 2026-12-21)
+Proof: run e2e | ✓ founder photo has no frame border or rounded corners and fades into the background
 
 **C2** - A 1440 px, a foto na coluna da esquerda, acima do "24", e a citação na coluna da direita (FF-01, AC 2)
 Proof: run e2e | ✓ founder photo sits in the left column above the 24 on desktop
@@ -106,5 +109,5 @@ Proof: run unit | ✓ founder photo declares its size and loads lazily
 ## Handoff
 
 **Dispatched:** none
-**Settled mid-build:** none
+**Settled mid-build:** 2026-12-21 - user: "remove essa moldura arredondada, deixa mais natural, a foto precisa incorporar o projeto nao pode ficar deslocado do projeto". A moldura em arco sai; a foto fica sem borda nem cantos, com as bordas em degradê para o fundo grafite. FF-01 AC 1 ganhou "sem moldura, borda nem cantos arredondados" (C6).
 **Walked:** none
