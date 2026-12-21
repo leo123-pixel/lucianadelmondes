@@ -1,44 +1,23 @@
 # e02c-foto-fundadora proofs
 
-**HEAD**: fcdd04c
+**HEAD**: 02fcf4c
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 10 pass, 0 fail
+**Result**: 9 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
-| C1 | `run unit / ✓ founder shows the photo of Luciana with its alt text` | pass |
-| C1 | `run e2e / ✓ founder photo loads in the founder section` | pass |
-| C6 | `run e2e / ✓ founder photo has no frame border or rounded corners and fades into the background` | pass |
-| C2 | `run e2e / ✓ founder photo sits in the left column above the 24 on desktop` | pass |
-| C3 | `run e2e / ✓ founder photo comes before the 24 and the quote on mobile` | pass |
+| C1 | `run e2e / ✓ a clinica shows the photo of Luciana in the frame of the capture` | pass |
+| C2 | `run e2e / ✓ a clinica photo fills the frame and loads first` | pass |
+| C3 | `run e2e / ✓ a clinica photo fills the frame and loads first` | pass |
+| C4 | `run unit / ✓ founder on the home shows no photo` | pass |
 | C4 | `run unit / ✓ founder keeps the 24 the quote the signature the bio and the button` | pass |
-| C5 | `run unit / ✓ founder photo declares its size and loads lazily` | pass |
+| C4 | `run e2e / ✓ home founder section shows no photo` | pass |
 | Build | `pnpm build` | pass |
 | Build | `pnpm typecheck` | pass |
 | Build | `pnpm lint` | pass |
 
 ## Output
-
-`Run unit` - exit 0
-
-```
- ✓ src/components/home/fundadora.test.tsx > home fundadora > founder photo declares its size and loads lazily 8ms
- ✓ src/components/home/fundadora.test.tsx > home fundadora > founder keeps the 24 the quote the signature the bio and the button 14ms
- ✓ src/components/home/blog.test.tsx > home blog > renders nothing without posts 3ms
- ✓ src/components/home/blog.test.tsx > home blog > shows the three most recent with category reading time and the blog link 88ms
- ✓ src/components/home/modelos.test.tsx > home models > shows up to three featured models linking to their pages 88ms
- ✓ src/components/home/modelos.test.tsx > home models > shows the placeholders when the catalogue fails 9ms
- ✓ src/components/home/depoimentos.test.tsx > home testimonials > renders nothing without testimonials 3ms
- ✓ src/components/home/depoimentos.test.tsx > home testimonials > shows up to three with first name and city under quem já passou por aqui 77ms
-
- Test Files  4 passed (4)
-      Tests  9 passed (9)
-   Start at  12:39:15
-   Duration  1.83s (environment 57%, setup 16%, tests 11%, import 11%, transform 4%)
-
-The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
-```
 
 `Run e2e` - exit 0
 
@@ -58,4 +37,20 @@ The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths r
 [WebServer]   hint: '',
 [WebServer]   code: ''
 [WebServer] }
+```
+
+`Run unit` - exit 0
+
+```
+RUN  v5.1.2 /home/user/lucianadelmondes
+
+ ✓ src/components/home/fundadora.test.tsx > home fundadora > founder on the home shows no photo 35ms
+ ✓ src/components/home/fundadora.test.tsx > home fundadora > founder keeps the 24 the quote the signature the bio and the button 62ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:55:22
+   Duration  1.01s (environment 65%, setup 17%, tests 11%, import 3%, transform 3%)
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
 ```
