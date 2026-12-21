@@ -85,39 +85,69 @@ test.describe("home", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    const foto = page
-      .locator("[data-home-section='fundadora']")
-      .getByRole("img", { name: FOTO_ALT });
+    const section = page.locator("[data-home-section='fundadora']");
+    const foto = section.getByRole("img", { name: FOTO_ALT });
     await foto.scrollIntoViewIfNeeded();
-    // A foto e a caixa que a recorta: nenhuma borda, nenhum canto arredondado. O fio vertical
-    // entre as colunas da seção é anterior à foto e não a emoldura.
+    await expect
+      .poll(() => foto.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+      .toBe(800);
+    // A foto e cada caixa que a envolve, até a coluna que também guarda o "24": nenhuma borda,
+    // canto arredondado, contorno, sombra ou recorte. A coluna em si só tem o fio vertical entre
+    // as colunas, anterior à foto, que não a emoldura.
     const molduras = await foto.evaluate((img) => {
       const achados: string[] = [];
-      for (const el of [img, img.closest("[data-founder-foto]")!]) {
+      const numero = [...img.closest("[data-home-section]")!.querySelectorAll("p")].find(
+        (p) => p.textContent?.trim() === "24",
+      )!;
+      for (let el: Element | null = img; el && !el.contains(numero); el = el.parentElement) {
         const cs = getComputedStyle(el);
-        for (const lado of ["Top", "Right", "Bottom", "Left"] as const) {
-          const largura = parseFloat(cs.getPropertyValue(`border-${lado.toLowerCase()}-width`));
-          if (largura > 0 && cs.getPropertyValue(`border-${lado.toLowerCase()}-style`) !== "none")
+        for (const lado of ["top", "right", "bottom", "left"]) {
+          if (
+            parseFloat(cs.getPropertyValue(`border-${lado}-width`)) > 0 &&
+            cs.getPropertyValue(`border-${lado}-style`) !== "none"
+          )
             achados.push(`borda ${lado} em ${el.tagName}`);
         }
         for (const canto of ["top-left", "top-right", "bottom-left", "bottom-right"])
           if (parseFloat(cs.getPropertyValue(`border-${canto}-radius`)) > 0)
             achados.push(`canto ${canto} em ${el.tagName}`);
+        if (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0)
+          achados.push(`contorno em ${el.tagName}`);
+        if (cs.boxShadow !== "none") achados.push(`sombra em ${el.tagName}`);
+        if (cs.clipPath !== "none") achados.push(`recorte em ${el.tagName}`);
       }
       return achados;
     });
     expect(molduras).toEqual([]);
-    // As bordas da foto se dissolvem no fundo: há uma máscara em degradê na foto ou na caixa dela.
-    const mascara = await foto.evaluate((img) => {
-      const caixa = img.parentElement!;
-      const de = (el: Element) => {
-        const cs = getComputedStyle(el);
-        return cs.getPropertyValue("mask-image") || cs.getPropertyValue("-webkit-mask-image");
+    // As bordas se dissolvem: na tela, o pixel junto de cada borda tem a cor do fundo da seção,
+    // e o interior da foto não.
+    const caixa = (await section.locator("[data-founder-foto]").boundingBox())!;
+    const png = (await page.screenshot({ clip: caixa })).toString("base64");
+    const fundo = await section.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const amostras = await page.evaluate(async (dados) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${dados}`;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const px = (x: number, y: number) => [...ctx.getImageData(x, y, 1, 1).data.slice(0, 3)];
+      const w = img.width;
+      const h = img.height;
+      return {
+        bordas: [px(1, h / 2), px(w - 2, h / 2), px(w / 2, 1), px(w / 2, h - 2)],
+        // Pontos internos da foto (30, 50 e 70% em cada eixo): rosto, mão e aparelho.
+        interior: [0.3, 0.5, 0.7].flatMap((fx) => [0.3, 0.5, 0.7].map((fy) => px(w * fx, h * fy))),
       };
-      return [de(img), de(caixa)].join(" ");
-    });
-    expect(mascara).toMatch(/gradient/);
+    }, png);
+    const rgb = fundo.match(/\d+/g)!.slice(0, 3).map(Number);
+    const distancia = (c: number[]) => Math.max(...c.map((v, i) => Math.abs(v - rgb[i])));
+    for (const borda of amostras.bordas) expect(distancia(borda)).toBeLessThanOrEqual(6);
+    expect(Math.max(...amostras.interior.map(distancia))).toBeGreaterThan(40);
   });
 
   test("founder photo sits in the left column above the 24 on desktop", async ({ page }) => {
@@ -135,6 +165,8 @@ test.describe("home", () => {
     expect(foto.y + foto.height).toBeLessThanOrEqual(numero.y);
     expect(numero.x + numero.width).toBeLessThanOrEqual(citacao.x);
     expect(foto.x).toBeLessThan(720);
+    // Recorte 4 : 5 da foto.
+    expect(foto.width / foto.height).toBeCloseTo(0.8, 2);
   });
 
   test("founder photo comes before the 24 and the quote on mobile", async ({ page }) => {
@@ -151,6 +183,9 @@ test.describe("home", () => {
     expect(numero.y).toBeLessThan(citacao.y);
     expect(foto.x).toBeGreaterThanOrEqual(0);
     expect(foto.x + foto.width).toBeLessThanOrEqual(390);
+    // Recorte 4 : 5, com até 22 rem de largura no celular.
+    expect(foto.width / foto.height).toBeCloseTo(0.8, 2);
+    expect(foto.width).toBeLessThanOrEqual(352);
     // Sem rolagem lateral.
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,

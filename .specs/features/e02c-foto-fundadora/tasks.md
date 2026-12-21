@@ -92,10 +92,10 @@ Proof: run e2e | ✓ founder photo loads in the founder section
 **C6** - A foto sem moldura, borda nem cantos arredondados, com as bordas dissolvidas no fundo (FF-01, AC 1, mudança do usuário em 2026-12-21)
 Proof: run e2e | ✓ founder photo has no frame border or rounded corners and fades into the background
 
-**C2** - A 1440 px, a foto na coluna da esquerda, acima do "24", e a citação na coluna da direita (FF-01, AC 2)
+**C2** - A 1440 px, a foto na coluna da esquerda, acima do "24", com recorte 4 : 5, e a citação na coluna da direita (FF-01, AC 2; linha "Recorte" da spec)
 Proof: run e2e | ✓ founder photo sits in the left column above the 24 on desktop
 
-**C3** - A 390 px, a foto antes do "24" e da citação, sem rolagem lateral (FF-01, AC 3)
+**C3** - A 390 px, a foto antes do "24" e da citação, com recorte 4 : 5 e até 22 rem de largura, sem rolagem lateral (FF-01, AC 3; linhas "Recorte" e "Arranjo no celular" da spec)
 Proof: run e2e | ✓ founder photo comes before the 24 and the quote on mobile
 
 **C4** - O "24", "Anos de experiência da fundadora", a citação, a assinatura, a biografia e o botão "Conheça a clínica" continuam (FF-01, AC 4)
