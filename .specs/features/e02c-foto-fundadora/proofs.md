@@ -1,6 +1,6 @@
 # e02c-foto-fundadora proofs
 
-**HEAD**: f844ef4
+**HEAD**: 4c80390
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 10 pass, 0 fail
@@ -23,19 +23,19 @@
 `Run unit` - exit 0
 
 ```
- ✓ src/components/home/blog.test.tsx > home blog > shows the three most recent with category reading time and the blog link 125ms
- ✓ src/components/home/modelos.test.tsx > home models > shows up to three featured models linking to their pages 116ms
- ✓ src/components/home/modelos.test.tsx > home models > shows the placeholders when the catalogue fails 13ms
+ ✓ src/components/home/fundadora.test.tsx > home fundadora > founder photo declares its size and loads lazily 11ms
+ ✓ src/components/home/fundadora.test.tsx > home fundadora > founder keeps the 24 the quote the signature the bio and the button 15ms
+ ✓ src/components/home/modelos.test.tsx > home models > shows up to three featured models linking to their pages 93ms
+ ✓ src/components/home/blog.test.tsx > home blog > renders nothing without posts 4ms
+ ✓ src/components/home/modelos.test.tsx > home models > shows the placeholders when the catalogue fails 12ms
+ ✓ src/components/home/blog.test.tsx > home blog > shows the three most recent with category reading time and the blog link 103ms
  ✓ src/components/home/depoimentos.test.tsx > home testimonials > renders nothing without testimonials 3ms
- ✓ src/components/home/depoimentos.test.tsx > home testimonials > shows up to three with first name and city under quem já passou por aqui 104ms
+ ✓ src/components/home/depoimentos.test.tsx > home testimonials > shows up to three with first name and city under quem já passou por aqui 82ms
 
  Test Files  4 passed (4)
       Tests  9 passed (9)
-   Start at  12:37:24
-   Duration  2.25s (environment 58%, setup 17%, import 12%, tests 11%, transform 2%)
-
-    Isolate  4 workers spawned · ~764ms startup each (spawn + environment, per file)
-             at least ~255ms faster with isolate: false — reuses workers across files instead of one per file
+   Start at  12:38:24
+   Duration  2.04s (environment 57%, setup 16%, tests 12%, import 12%, transform 3%)
 
 The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
 ```
