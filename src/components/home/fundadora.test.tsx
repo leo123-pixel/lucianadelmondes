@@ -2,21 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HomeFundadora } from "./fundadora";
 
-const ALT = "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal";
-
 describe("home fundadora", () => {
-  it("founder shows the photo of Luciana with its alt text", () => {
+  it("founder on the home shows no photo", () => {
     render(<HomeFundadora />);
-    const foto = screen.getByRole("img", { name: ALT });
-    expect(foto).toHaveAttribute("src", "/img/fundadora/luciana-aparelho.webp");
-  });
-
-  it("founder photo declares its size and loads lazily", () => {
-    render(<HomeFundadora />);
-    const foto = screen.getByRole("img", { name: ALT });
-    expect(foto).toHaveAttribute("width", "800");
-    expect(foto).toHaveAttribute("height", "1199");
-    expect(foto).toHaveAttribute("loading", "lazy");
+    expect(screen.queryByRole("img")).toBeNull();
   });
 
   it("founder keeps the 24 the quote the signature the bio and the button", () => {

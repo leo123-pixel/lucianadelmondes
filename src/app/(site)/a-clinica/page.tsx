@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ComSettings, enderecoLinha } from "@/components/site/com-settings";
 import { PhoneLink } from "@/components/site/phone-link";
@@ -72,16 +73,21 @@ export default function AClinica() {
         className="pt-10 pb-section-sm md:pt-20 md:pb-section"
       >
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-[4.5rem] lg:grid-cols-[39rem_1fr]">
-          {/* Foto do ensaio, ainda não feita: o quadro em arco da captura. */}
+          {/* Foto real da Luciana enviada pela clínica (2026-12-21), no quadro da captura. */}
           <div
-            aria-hidden="true"
             data-clinica-foto=""
-            className="relative flex aspect-[624/780] w-full items-end overflow-hidden rounded-card rounded-br-[60%] border border-surface bg-radial-[90%_70%_at_40%_25%] from-grafite-medio to-grafite p-7"
+            className="relative aspect-[624/780] w-full overflow-hidden rounded-card rounded-br-[60%] border border-surface bg-grafite"
           >
-            <span className="pointer-events-none absolute inset-[5%_0_15%_20%] border border-cinza-nevoa/15" />
-            <span className="relative max-w-[85%] font-ui text-[0.6875rem] tracking-[0.14em] text-cinza-nevoa uppercase">
-              [Foto: recepção da Plenitude ou Luciana em atendimento]
-            </span>
+            <Image
+              src="/img/fundadora/luciana-aparelho.webp"
+              alt="Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal"
+              width={800}
+              height={1199}
+              priority
+              unoptimized
+              sizes="(min-width: 1024px) 39rem, (min-width: 768px) 26rem, 100vw"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+            />
           </div>
           <div className="flex flex-col items-start gap-6">
             <Eyebrow>A clínica</Eyebrow>
