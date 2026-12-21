@@ -330,6 +330,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification F3 (project)
 - last seen: 2026-12-19T16:50:52Z
 
+### L-054 - Para provar que uma imagem não tem moldura e se funde ao fundo, medir os pixels da tela nas bordas contra a cor da seção e olhar borda, canto, contorno, sombra e recorte de cada caixa até a coluna; checar só a string da máscara passa com um degradê que não apaga nada.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e02c-foto-fundadora
+- evidence: C6 (e2e)
+- last seen: 2026-12-21T12:40:04Z
+
+### L-055 - Caixa com aspect-ratio e imagem com width e height declarados: a imagem precisa de absolute inset-0, senão a altura da imagem estica a caixa e a proporção pedida não vale.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `components` · harmful: 0
+- features: e02c-foto-fundadora
+- evidence: spec Recorte (components)
+- last seen: 2026-12-21T12:40:05Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

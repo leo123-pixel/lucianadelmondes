@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 54,
+  "next_id": 56,
   "lessons": [
     {
       "id": "L-001",
@@ -966,6 +966,42 @@
       ],
       "created": "2026-12-19T16:50:52Z",
       "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-054",
+      "key": "weak_test::para provar que uma imagem nao tem moldura e se funde ao fundo medir os pixels da tela nas bordas contra a cor da secao e olhar borda canto contorno sombra e recorte de cada caixa ate a coluna checar so a string da mascara passa com um degrade que nao apaga nada",
+      "text": "Para provar que uma imagem não tem moldura e se funde ao fundo, medir os pixels da tela nas bordas contra a cor da seção e olhar borda, canto, contorno, sombra e recorte de cada caixa até a coluna; checar só a string da máscara passa com um degradê que não apaga nada.",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e02c-foto-fundadora"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C6 (e2e)"
+      ],
+      "created": "2026-12-21T12:40:04Z",
+      "last_seen": "2026-12-21T12:40:04Z"
+    },
+    {
+      "id": "L-055",
+      "key": "spec_precision_gap::caixa com aspect ratio e imagem com width e height declarados a imagem precisa de absolute inset 0 senao a altura da imagem estica a caixa e a proporcao pedida nao vale",
+      "text": "Caixa com aspect-ratio e imagem com width e height declarados: a imagem precisa de absolute inset-0, senão a altura da imagem estica a caixa e a proporção pedida não vale.",
+      "signal": "spec_precision_gap",
+      "scope": "components",
+      "status": "candidate",
+      "features": [
+        "e02c-foto-fundadora"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "spec Recorte (components)"
+      ],
+      "created": "2026-12-21T12:40:05Z",
+      "last_seen": "2026-12-21T12:40:05Z"
     }
   ]
 }
