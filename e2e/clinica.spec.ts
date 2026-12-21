@@ -71,8 +71,8 @@ test.describe("a clinica", () => {
     await expect
       .poll(() => foto.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
       .toBe(800);
-    // O aviso do placeholder saiu.
-    await expect(page.locator("main")).not.toContainText("[Foto:");
+    // O aviso do placeholder saiu da página inteira.
+    await expect(page.locator("body")).not.toContainText("[Foto:");
   });
 
   test("a clinica photo fills the frame and loads first", async ({ page }) => {
@@ -90,6 +90,12 @@ test.describe("a clinica", () => {
       expect(Math.abs(f.width - q.width)).toBeLessThanOrEqual(2);
       expect(Math.abs(f.height - q.height)).toBeLessThanOrEqual(2);
       expect(q.width / q.height).toBeCloseTo(624 / 780, 2);
+      // A foto desenhada cobre a caixa (sem faixas vazias), com o foco combinado na spec.
+      const ajuste = await foto.evaluate((img) => {
+        const cs = getComputedStyle(img);
+        return [cs.objectFit, cs.objectPosition];
+      });
+      expect(ajuste).toEqual(["cover", "50% 40%"]);
       // Foto do topo da página: carrega de imediato, com largura e altura declaradas.
       await expect(foto).not.toHaveAttribute("loading", "lazy");
       await expect(foto).toHaveAttribute("width", "800");

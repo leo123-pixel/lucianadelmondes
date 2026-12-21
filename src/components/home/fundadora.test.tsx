@@ -4,8 +4,12 @@ import { HomeFundadora } from "./fundadora";
 
 describe("home fundadora", () => {
   it("founder on the home shows no photo", () => {
-    render(<HomeFundadora />);
-    expect(screen.queryByRole("img")).toBeNull();
+    const { container } = render(<HomeFundadora />);
+    // Nenhuma imagem, nem decorativa, e nenhuma foto de fundo.
+    expect(container.querySelector("img, picture, svg image")).toBeNull();
+    for (const el of container.querySelectorAll<HTMLElement>("*"))
+      expect(el.style.backgroundImage).toBe("");
+    expect(container.innerHTML).not.toMatch(/bg-\[url|luciana-aparelho/);
   });
 
   it("founder keeps the 24 the quote the signature the bio and the button", () => {
