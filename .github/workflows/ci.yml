@@ -51,6 +51,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
+      - name: .env.local de teste (sem segredo; a Vercel usa as variáveis do projeto)
+        run: sh scripts/ci-env-build.sh > .env.local
       - run: pnpm build
 
   e2e:

@@ -330,6 +330,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification F3 (project)
 - last seen: 2026-12-19T16:50:52Z
 
+### L-054 - Uma prova de ambiente vazio roda todo o comando sob env -i e confere as chaves exatas, não só o passo que escreve o arquivo.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `ci` · harmful: 0
+- features: e00b-ci-build
+- evidence: verification.md achados 1 e 2 (C1) (ci)
+- last seen: 2026-12-20T11:35:08Z
+
+### L-055 - Um critério sobre o check do PR é provado lendo o check no head do PR, não repetindo o build local.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `ci` · harmful: 0
+- features: e00b-ci-build
+- evidence: verification.md achado 3 (C3) (ci)
+- last seen: 2026-12-20T11:35:08Z
+
+### L-056 - Um script que a prova roda na árvore de trabalho não sobrescreve arquivos locais do desenvolvedor.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `ci` · harmful: 0
+- features: e00b-ci-build
+- evidence: verification.md achado 4 (ci)
+- last seen: 2026-12-20T11:35:08Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

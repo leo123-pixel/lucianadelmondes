@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 54,
+  "next_id": 57,
   "lessons": [
     {
       "id": "L-001",
@@ -966,6 +966,60 @@
       ],
       "created": "2026-12-19T16:50:52Z",
       "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-054",
+      "key": "weak_test::uma prova de ambiente vazio roda todo o comando sob env i e confere as chaves exatas nao so o passo que escreve o arquivo",
+      "text": "Uma prova de ambiente vazio roda todo o comando sob env -i e confere as chaves exatas, não só o passo que escreve o arquivo.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "e00b-ci-build"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achados 1 e 2 (C1) (ci)"
+      ],
+      "created": "2026-12-20T11:35:08Z",
+      "last_seen": "2026-12-20T11:35:08Z"
+    },
+    {
+      "id": "L-055",
+      "key": "weak_test::um criterio sobre o check do pr e provado lendo o check no head do pr nao repetindo o build local",
+      "text": "Um critério sobre o check do PR é provado lendo o check no head do PR, não repetindo o build local.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "e00b-ci-build"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achado 3 (C3) (ci)"
+      ],
+      "created": "2026-12-20T11:35:08Z",
+      "last_seen": "2026-12-20T11:35:08Z"
+    },
+    {
+      "id": "L-056",
+      "key": "weak_test::um script que a prova roda na arvore de trabalho nao sobrescreve arquivos locais do desenvolvedor",
+      "text": "Um script que a prova roda na árvore de trabalho não sobrescreve arquivos locais do desenvolvedor.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "e00b-ci-build"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md achado 4 (ci)"
+      ],
+      "created": "2026-12-20T11:35:08Z",
+      "last_seen": "2026-12-20T11:35:08Z"
     }
   ]
 }
