@@ -11,6 +11,8 @@ export type FeaturedModelRow = {
   summary: string;
   is_active: boolean;
   is_featured: boolean;
+  /** Fotos do modelo; o cartão usa a primeira pela ordem (AD-028). */
+  hearing_aid_media?: { storage_path: string; alt: string; sort_order: number }[] | null;
 };
 
 export type FeaturedModelsFetcher = () => Promise<FeaturedModelRow[]>;
@@ -28,7 +30,9 @@ const fetchFromDatabase: FeaturedModelsFetcher = async () => {
   );
   const { data, error } = await supabase
     .from("hearing_aid_models")
-    .select("slug, name, label, summary, is_active, is_featured")
+    .select(
+      "slug, name, label, summary, is_active, is_featured, hearing_aid_media (storage_path, alt, sort_order)",
+    )
     .eq("is_active", true)
     .eq("is_featured", true)
     .order("sort_order")
@@ -37,6 +41,16 @@ const fetchFromDatabase: FeaturedModelsFetcher = async () => {
   if (error) throw error;
   return (data ?? []) as FeaturedModelRow[];
 };
+
+/** Primeira foto pela ordem. Caminho relativo a `public/` vira endereço do site. */
+function primeiraFoto(row: FeaturedModelRow): { src: string; alt: string } | undefined {
+  const [foto] = [...(row.hearing_aid_media ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+  if (!foto) return undefined;
+  const src = /^https?:\/\//.test(foto.storage_path)
+    ? foto.storage_path
+    : `/${foto.storage_path.replace(/^\/+/, "")}`;
+  return { src, alt: foto.alt };
+}
 
 /**
  * Até 3 modelos em destaque para a Home. Sem banco ou sem destaque, os 3 placeholders
@@ -49,12 +63,16 @@ export async function getFeaturedModels(
     // A consulta já filtra; o código filtra de novo para a regra valer onde os testes chegam.
     const rows = (await fetcher()).filter((row) => row.is_active && row.is_featured);
     if (rows.length === 0) return MODELOS_PLACEHOLDER;
-    return rows.slice(0, MAX_FEATURED).map((row) => ({
-      slug: row.slug,
-      nome: row.name,
-      ...(row.label ? { rotulo: row.label } : {}),
-      resumo: row.summary,
-    }));
+    return rows.slice(0, MAX_FEATURED).map((row) => {
+      const foto = primeiraFoto(row);
+      return {
+        slug: row.slug,
+        nome: row.name,
+        ...(row.label ? { rotulo: row.label } : {}),
+        resumo: row.summary,
+        ...(foto ? { foto } : {}),
+      };
+    });
   } catch (error) {
     console.warn("catálogo: usando os modelos de exemplo porque o banco falhou", error);
     return MODELOS_PLACEHOLDER;
