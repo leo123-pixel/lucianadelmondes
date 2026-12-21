@@ -51,6 +51,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
+      # O build pré-renderiza rotas que validam o ambiente (src/env.ts), como /api/cron/lembretes.
+      # Valores locais de demonstração, sem banco: as leituras caem no fallback (AD-024).
+      - name: .env.local com valores locais (de demonstração)
+        run: |
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=ci-build-sem-banco"
+            echo "SUPABASE_SERVICE_ROLE_KEY=ci-build-sem-banco"
+            echo "BOOKING_TOKEN_SECRET=$(openssl rand -hex 32)"
+          } > .env.local
       - run: pnpm build
 
   e2e:
