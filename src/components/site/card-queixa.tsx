@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { externalLinkProps, isExternalHref } from "@/content/agendamento";
 import { cx } from "@/lib/cx";
 
 type CardQueixaProps = {
@@ -50,6 +51,8 @@ export function CardQueixa({
       {link && (
         <Link
           href={link.href}
+          {...externalLinkProps(link.href)}
+          prefetch={isExternalHref(link.href) ? false : null}
           data-card-link=""
           className={cx(
             "group inline-flex min-h-11 basis-full items-center gap-2.5 font-ui text-ui tracking-[0.2em] text-accent uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-text) md:mt-auto md:basis-auto",

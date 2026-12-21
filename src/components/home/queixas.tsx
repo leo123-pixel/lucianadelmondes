@@ -1,6 +1,7 @@
 import { CardQueixa } from "@/components/site/card-queixa";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /** As seis queixas da seção "Você se identifica?", com as frases da captura do desktop. */
 export const QUEIXAS_HOME = [
@@ -38,7 +39,7 @@ export function HomeQueixas() {
                 numero={String(i + 1).padStart(2, "0")}
                 frase={frase}
                 tone={ultima ? "dark" : "light"}
-                link={ultima ? { href: "/agendar", label: "Vamos entender juntos" } : undefined}
+                link={ultima ? { href: AGENDAR_HREF, label: "Vamos entender juntos" } : undefined}
                 linkNoCelular
                 className="reveal"
               />

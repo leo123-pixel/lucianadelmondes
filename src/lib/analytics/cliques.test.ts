@@ -37,6 +37,11 @@ describe("cliques", () => {
     ]);
   });
 
+  it("a click on the booking shortcut counts as whatsapp_click", () => {
+    clicar("/whatsapp", "/servicos");
+    expect(window.dataLayer).toEqual([{ event: "whatsapp_click", path: "/servicos" }]);
+  });
+
   it("the share on whatsapp link is not a contact", () => {
     // O "Compartilhar no WhatsApp" do artigo: wa.me sem número.
     clicar("https://wa.me/?text=Um%20artigo%20https%3A%2F%2Fexemplo.com", "/blog/um-artigo");

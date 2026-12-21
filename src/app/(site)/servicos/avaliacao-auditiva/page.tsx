@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { FAQ_AVALIACAO } from "@/content/faq";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -146,7 +147,7 @@ export default function AvaliacaoAuditiva() {
       </Section>
 
       <ServicoChamada titulo="Vamos entender juntos o que está acontecendo">
-        <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+        <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
           Escolher dia e horário
         </Button>
       </ServicoChamada>

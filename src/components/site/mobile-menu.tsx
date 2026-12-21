@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { externalLinkProps, isExternalHref } from "@/content/agendamento";
 import { cx } from "@/lib/cx";
 
 export type NavItem = { href: string; label: string };
@@ -123,6 +124,8 @@ export function MobileMenu({ items, cta, className }: MobileMenuProps) {
           </ul>
           <Link
             href={cta.href}
+            {...externalLinkProps(cta.href)}
+            prefetch={isExternalHref(cta.href) ? false : null}
             onClick={() => setOpen(false)}
             className="mt-10 inline-flex min-h-[54px] w-full items-center justify-center rounded-pill bg-ouro px-[30px] font-ui text-ui font-medium tracking-[0.2em] text-grafite uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro"
           >

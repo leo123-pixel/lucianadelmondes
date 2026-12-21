@@ -71,4 +71,20 @@ describe("button", () => {
     const primary = screen.getByRole("link", { name: "Agende sua avaliação auditiva" });
     expect(primary.lastElementChild).toHaveAttribute("data-arrow");
   });
+
+  it("opens the whatsapp booking shortcut and outside links in a new tab", () => {
+    render(
+      <>
+        <Button href="/whatsapp">Agendar avaliação</Button>
+        <Button href="https://wa.me/5567991272015">WhatsApp</Button>
+        <Button href="/contato">Contato</Button>
+      </>,
+    );
+    for (const name of ["Agendar avaliação", "WhatsApp"]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(screen.getByRole("link", { name: "Contato" })).not.toHaveAttribute("target");
+  });
 });

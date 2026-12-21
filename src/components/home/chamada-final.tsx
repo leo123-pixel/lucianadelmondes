@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { SITE } from "@/content/site";
 import { getPublicSettings } from "@/lib/settings";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /** Celular de `settings`, lido na requisição. */
 async function Telefone() {
@@ -51,7 +52,7 @@ export function HomeChamadaFinal() {
           e-mail.
         </p>
         <div className="flex w-full flex-wrap justify-center gap-3.5">
-          <Button href="/agendar" className="w-full sm:w-auto">
+          <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
             <span className="sm:hidden">Agende sua avaliação</span>
             <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>

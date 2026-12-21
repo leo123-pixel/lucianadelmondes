@@ -15,7 +15,7 @@ describe("blog chamada artigo", () => {
     const links = within(chamada).getAllByRole("link");
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveTextContent(/^Agendar avaliação$/);
-    expect(links[0]).toHaveAttribute("href", "/agendar?tipo=avaliacao-auditiva");
+    expect(links[0]).toHaveAttribute("href", "/whatsapp");
     // Quadro grafite: o botão ouro fica sobre o escuro, nunca sobre o claro.
     expect(chamada).toHaveAttribute("data-surface", "dark");
   });

@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/section";
 import { GradeModelos } from "@/components/vitrine/grade-modelos";
 import { type AppWithModels, listActiveAppsWithModels } from "@/lib/catalog/apps";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Lê o banco na requisição e devolve a lista no HTML.
 export const instant = false;
@@ -113,7 +114,7 @@ export default async function AppsEAcessorios() {
         )}
       </Section>
       <ServicoChamada titulo="Venha conhecer os aparelhos de perto" arco={false}>
-        <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+        <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
           Agende sua avaliação auditiva
         </Button>
       </ServicoChamada>

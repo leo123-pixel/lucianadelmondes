@@ -32,7 +32,7 @@ describe("header", () => {
 
     expect(screen.getByRole("link", { name: "Agendar avaliação" })).toHaveAttribute(
       "href",
-      "/agendar",
+      "/whatsapp",
     );
     const nav = within(header).getByRole("navigation", { name: "Principal" });
     expect(within(nav).getByRole("link", { name: "Blog" })).toHaveAttribute("aria-current", "page");

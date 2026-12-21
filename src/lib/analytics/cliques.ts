@@ -24,7 +24,9 @@ export function eventoDoLink(
   href: string,
   path: string,
 ): { evento: AnalyticsEvent; params: AnalyticsParams } | null {
-  if (WHATSAPP.test(href)) return { evento: "whatsapp_click", params: { path } };
+  // `/whatsapp` é o atalho de agendar, que redireciona para o WhatsApp da clínica.
+  if (WHATSAPP.test(href) || href === "/whatsapp")
+    return { evento: "whatsapp_click", params: { path } };
   if (/^tel:/i.test(href)) {
     const line = linhaDoTelefone(href);
     return { evento: "phone_click", params: line ? { path, line } : { path } };

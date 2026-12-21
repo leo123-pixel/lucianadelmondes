@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /** Herói da Home (captura home-desktop): título, texto e os dois botões, e a faixa de queixas. */
 export function HomeHero() {
@@ -40,7 +41,7 @@ export function HomeHero() {
             </span>
           </div>
           <div className="mt-2 flex flex-wrap gap-3.5">
-            <Button href="/agendar" arrow="sm" className="w-full sm:w-auto">
+            <Button href={AGENDAR_HREF} arrow="sm" className="w-full sm:w-auto">
               <span className="sm:hidden">Agende sua avaliação</span>
               <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
             </Button>

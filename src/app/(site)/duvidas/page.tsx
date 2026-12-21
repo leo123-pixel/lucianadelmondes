@@ -10,6 +10,7 @@ import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
 import { JsonLd } from "@/components/site/json-ld";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
 import { duvidasSchema } from "@/lib/seo/schema";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -72,7 +73,7 @@ export default function Duvidas() {
       </Section>
 
       <ServicoChamada titulo="Ainda com dúvida? Conversamos com você">
-        <Button href="/agendar" className="w-full sm:w-auto">
+        <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
           <span className="sm:hidden">Agende sua avaliação</span>
           <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
         </Button>

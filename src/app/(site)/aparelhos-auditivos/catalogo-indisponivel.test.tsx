@@ -46,7 +46,7 @@ const MENSAGEM = "Não conseguimos carregar os aparelhos agora.";
 function saidas(area: HTMLElement) {
   expect(within(area).getByRole("link", { name: /Agende sua avaliação auditiva/ })).toHaveAttribute(
     "href",
-    "/agendar?tipo=avaliacao-auditiva",
+    "/whatsapp",
   );
   expect(within(area).getByRole("link", { name: /Falar no WhatsApp/ })).toHaveAttribute(
     "href",

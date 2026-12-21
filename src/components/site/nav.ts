@@ -1,4 +1,5 @@
 import type { NavItem } from "./mobile-menu";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /** Menu principal, na ordem da captura (DS-02, AC 5). */
 export const MAIN_NAV: NavItem[] = [
@@ -10,4 +11,4 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/contato", label: "Contato" },
 ];
 
-export const BOOKING_CTA: NavItem = { href: "/agendar", label: "Agendar avaliação" };
+export const BOOKING_CTA: NavItem = { href: AGENDAR_HREF, label: "Agendar avaliação" };

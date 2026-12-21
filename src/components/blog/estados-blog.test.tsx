@@ -39,7 +39,7 @@ describe("blog estados", () => {
     expect(screen.getByText("Não conseguimos carregar os artigos agora.")).toBeVisible();
     expect(screen.getByRole("link", { name: /Agende sua avaliação auditiva/ })).toHaveAttribute(
       "href",
-      "/agendar?tipo=avaliacao-auditiva",
+      "/whatsapp",
     );
     const whatsapp = screen.getByRole("link", { name: /Falar no WhatsApp/ });
     expect(whatsapp).toHaveAttribute("href", whatsappHref(SITE.whatsapp, DEFAULT_WHATSAPP_MESSAGE));

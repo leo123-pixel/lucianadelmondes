@@ -9,6 +9,7 @@ import {
   COOKIES_CATEGORIAS,
 } from "@/content/privacidade";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -188,7 +189,7 @@ export default function Privacidade() {
       <Section surface="dark" spacing="compact" aria-label="Agendar">
         <div className="flex flex-col items-center gap-6 text-center">
           <p className="m-0 text-lead text-muted">Ficou alguma dúvida? Fale com a gente.</p>
-          <Button href="/agendar" className="w-full sm:w-auto">
+          <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
             <span className="sm:hidden">Agende sua avaliação</span>
             <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>

@@ -1,6 +1,7 @@
 import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 export const ESTADOS_COPY = {
   vazio: "Ainda não há artigos publicados.",
@@ -39,7 +40,7 @@ export function EstadoBlog({ tipo }: EstadoBlogProps) {
     <div data-estado="indisponivel" className="flex flex-col gap-6">
       <p className="m-0 text-lead">{ESTADOS_COPY.indisponivel}</p>
       <div className="flex flex-wrap gap-4">
-        <Button href="/agendar?tipo=avaliacao-auditiva">Agende sua avaliação auditiva</Button>
+        <Button href={AGENDAR_HREF}>Agende sua avaliação auditiva</Button>
         <WhatsAppLink message={DEFAULT_WHATSAPP_MESSAGE} variant="outline">
           Falar no WhatsApp
         </WhatsAppLink>

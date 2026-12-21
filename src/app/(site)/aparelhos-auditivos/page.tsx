@@ -17,6 +17,7 @@ import { listActiveAppsWithModels } from "@/lib/catalog/apps";
 import { applyFiltro, parseFiltro } from "@/lib/catalog/filters";
 import { type CatalogModel, listActiveModels } from "@/lib/catalog/models";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 export const instant = false;
 
@@ -55,7 +56,7 @@ function Hero() {
             avaliação auditiva.
           </p>
           <div className="flex w-full flex-wrap items-center gap-3.5">
-            <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+            <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
               <span className="sm:hidden">Agende sua avaliação</span>
               <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
             </Button>
@@ -145,7 +146,7 @@ export default async function Vitrine({ searchParams }: { searchParams: SearchPa
       {apps}
       <ComoEscolher />
       <ServicoChamada titulo="Venha conhecer os aparelhos de perto" arco={false}>
-        <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+        <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
           Agende sua avaliação auditiva
         </Button>
       </ServicoChamada>

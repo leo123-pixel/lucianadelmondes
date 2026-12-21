@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isExternalHref } from "@/content/agendamento";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
@@ -87,6 +88,23 @@ export function Button(props: ButtonProps) {
 
   if (props.href !== undefined) {
     const { variant: _v, children: _c, className: _cn, arrow: _a, href, ...rest } = props;
+    // Fora do site (o WhatsApp): nova aba, sem levar a página junto.
+    if (isExternalHref(href)) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes}
+          data-variant={variant}
+          {...rest}
+        >
+          <Content variant={variant} arrow={arrow}>
+            {children}
+          </Content>
+        </a>
+      );
+    }
     return (
       <Link href={href} className={classes} data-variant={variant} {...rest}>
         <Content variant={variant} arrow={arrow}>

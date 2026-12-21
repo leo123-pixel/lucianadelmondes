@@ -10,6 +10,7 @@ import type { PublicSettings } from "@/content/site";
 import { ClinicaJsonLd, JsonLd } from "@/components/site/json-ld";
 import { metadadosDaPagina, urlDoSite } from "@/lib/seo/metadados";
 import { fundadoraSchema } from "@/lib/seo/schema";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -233,7 +234,7 @@ export default function AClinica() {
               </li>
             ))}
           </ul>
-          <Button href="/agendar" className="w-full sm:w-auto">
+          <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
             Agende sua avaliação auditiva
           </Button>
         </div>

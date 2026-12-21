@@ -3,6 +3,7 @@ import { WhatsAppLink } from "@/components/site/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/content/whatsapp";
 import type { CatalogModel } from "@/lib/catalog/models";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 export const GRADE_COPY = {
   vazio: "Nenhum aparelho com esse filtro.",
@@ -24,7 +25,7 @@ type GradeModelosProps =
 function Saidas() {
   return (
     <div className="flex flex-wrap gap-4">
-      <Button href="/agendar?tipo=avaliacao-auditiva">Agende sua avaliação auditiva</Button>
+      <Button href={AGENDAR_HREF}>Agende sua avaliação auditiva</Button>
       <WhatsAppLink message={DEFAULT_WHATSAPP_MESSAGE} variant="outline">
         Falar no WhatsApp
       </WhatsAppLink>

@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { whatsappMessageFor } from "@/content/whatsapp";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -71,7 +72,7 @@ export default function TampoesPersonalizados() {
         >
           Conversar no WhatsApp
         </WhatsAppLink>
-        <Button href="/agendar" variant="outline" className="w-full sm:w-auto">
+        <Button href={AGENDAR_HREF} variant="outline" className="w-full sm:w-auto">
           <span className="sm:hidden">Agende sua avaliação</span>
           <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
         </Button>

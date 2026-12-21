@@ -13,6 +13,7 @@ import { serviceAgendaReader } from "@/lib/booking/repository";
 import { UTM_KEYS } from "@/lib/leads/form";
 import { getPublicSettings } from "@/lib/settings";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -171,11 +172,7 @@ export default async function LandingAvaliacao({ searchParams }: { searchParams:
           <Suspense fallback={null}>
             <LandingDepoimento />
           </Suspense>
-          <Button
-            href="/agendar?tipo=avaliacao-auditiva"
-            className="w-full sm:w-auto"
-            data-lp-final=""
-          >
+          <Button href={AGENDAR_HREF} className="w-full sm:w-auto" data-lp-final="">
             Agendar minha avaliação
           </Button>
         </div>

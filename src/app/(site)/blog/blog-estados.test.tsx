@@ -74,7 +74,7 @@ describe("blog page", () => {
     expect(within(estado).getByText("Não conseguimos carregar os artigos agora.")).toBeVisible();
     expect(
       within(estado).getByRole("link", { name: /Agende sua avaliação auditiva/ }),
-    ).toHaveAttribute("href", "/agendar?tipo=avaliacao-auditiva");
+    ).toHaveAttribute("href", "/whatsapp");
     const whatsapp = within(estado).getByRole("link", { name: /Falar no WhatsApp/ });
     const href = new URL(whatsapp.getAttribute("href") ?? "");
     expect(href.origin + href.pathname).toBe(`https://wa.me/${SITE.whatsapp}`);

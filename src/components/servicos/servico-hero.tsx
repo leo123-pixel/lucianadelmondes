@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { whatsappMessageFor } from "@/content/whatsapp";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 type ServicoHeroProps = {
   /** Caminho da página: dá o último nível do breadcrumb e a mensagem do WhatsApp. */
@@ -46,7 +47,7 @@ export function ServicoHero({ path, titulo, destaque, children, foto }: ServicoH
             <em className="text-accent">{destaque}</em> {children}
           </p>
           <div className="flex w-full flex-wrap gap-3.5">
-            <Button href="/agendar" className="w-full sm:w-auto">
+            <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
               <span className="sm:hidden">Agende sua avaliação</span>
               <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
             </Button>

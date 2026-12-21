@@ -12,6 +12,7 @@ import { type CatalogModel, listActiveModels } from "@/lib/catalog/models";
 import { landingModels } from "@/lib/catalog/selection";
 import { UTM_KEYS } from "@/lib/leads/form";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Lê o banco na requisição e devolve tudo no HTML: o formulário funciona sem JavaScript.
 export const instant = false;
@@ -79,7 +80,7 @@ export default async function LandingAparelhos({ searchParams }: { searchParams:
             e o modelo certo é escolhido a partir da sua avaliação auditiva.
           </p>
           <div className="flex w-full flex-wrap gap-3.5">
-            <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+            <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
               Agende sua avaliação auditiva
             </Button>
             <WhatsAppLink
@@ -158,7 +159,7 @@ export default async function LandingAparelhos({ searchParams }: { searchParams:
       >
         <div className={`${conteudo} flex flex-col items-center gap-7`}>
           <h2 className="m-0 text-h2">Venha conhecer os aparelhos de perto</h2>
-          <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+          <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
             Agende sua avaliação auditiva
           </Button>
         </div>

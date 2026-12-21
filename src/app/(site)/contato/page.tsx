@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/section";
 import type { PublicSettings } from "@/content/site";
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/content/whatsapp";
 import { metadadosDaPagina } from "@/lib/seo/metadados";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 // Título e descrição da tabela do E13 (SE-01).
 export const metadata = metadadosDaPagina({
@@ -116,7 +117,7 @@ export default function Contato() {
           <p className="m-0 text-lead text-muted">
             Atendemos em Campo Grande, no Jardim dos Estados, e por teleconsulta para todo o MS.
           </p>
-          <Button href="/agendar" className="w-full sm:w-auto" data-contato-cta="">
+          <Button href={AGENDAR_HREF} className="w-full sm:w-auto" data-contato-cta="">
             <span className="sm:hidden">Agende sua avaliação</span>
             <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>
@@ -135,7 +136,7 @@ export default function Contato() {
       </Section>
 
       <ServicoChamada titulo="Escolha o melhor dia para a sua avaliação">
-        <Button href="/agendar" className="w-full sm:w-auto">
+        <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
           <span className="sm:hidden">Agende sua avaliação</span>
           <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
         </Button>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /**
  * Conteúdo do 404 (PG-01 AC3): um H1, link para a Home e o CTA. Serve ao 404 do site e
@@ -17,7 +18,7 @@ export function NotFoundContent() {
           avaliação auditiva.
         </p>
         <div className="flex w-full flex-wrap gap-3.5">
-          <Button href="/agendar" arrow="sm" className="w-full sm:w-auto">
+          <Button href={AGENDAR_HREF} arrow="sm" className="w-full sm:w-auto">
             <span className="sm:hidden">Agende sua avaliação</span>
             <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>

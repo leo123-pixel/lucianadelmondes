@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /**
  * Chamada no fim do texto, como a captura (BP-04, AC 7): o quadro grafite com "Antes de
@@ -20,7 +21,7 @@ export function ChamadaArtigo() {
           Agende uma avaliação e saia sabendo o que acontece.
         </p>
       </div>
-      <Button href="/agendar?tipo=avaliacao-auditiva" className="w-full sm:w-auto">
+      <Button href={AGENDAR_HREF} className="w-full sm:w-auto">
         Agendar avaliação
       </Button>
     </aside>

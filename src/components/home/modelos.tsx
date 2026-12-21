@@ -7,6 +7,7 @@ import { Eyebrow, FioDourado } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import { MODELOS_PLACEHOLDER } from "@/content/modelos-placeholder";
 import { type FeaturedModelsFetcher, getFeaturedModels } from "@/lib/catalog/featured";
+import { AGENDAR_HREF } from "@/content/agendamento";
 
 /**
  * Grade de modelos: três colunas a partir de 768 px; no celular, uma fileira com rolagem
@@ -71,7 +72,7 @@ export function HomeModelos() {
           <Button href="/aparelhos-auditivos" variant="outline" className="w-full md:hidden">
             Ver todos os aparelhos
           </Button>
-          <Button href="/agendar" variant="outline" className="w-full sm:w-auto">
+          <Button href={AGENDAR_HREF} variant="outline" className="w-full sm:w-auto">
             <span className="sm:hidden">Agende sua avaliação</span>
             <span className="hidden sm:inline">Agende sua avaliação auditiva</span>
           </Button>
