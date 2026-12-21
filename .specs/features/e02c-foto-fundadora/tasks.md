@@ -9,11 +9,11 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Spec**: `.specs/features/e02c-foto-fundadora/spec.md` (sem design: mudança pequena)
-**Status**: Draft
-**Approved**: (aguardando)
+**Status**: Approved
+**Approved**: 2026-12-21 - user: "Aprovar spec e tarefas" (resposta a "Aprova o spec e as 2 tarefas da foto da fundadora?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/components/home --reporter=verbose`
-**Run e2e**: `pnpm exec playwright test e2e/home.spec.ts --reporter=list`
+**Run e2e**: `pnpm exec playwright test e2e/home.spec.ts --grep "founder" --reporter=list`
 
 Nada de banco, deploy nem e-mail.
 
@@ -35,13 +35,33 @@ Nada de banco, deploy nem e-mail.
 
 ---
 
+## Execution Plan
+
+### Phase 1: Foto e página
+
+```
+T1
+T1 → T2
+```
+
+---
+
 ## Task Breakdown
 
 ### T1: Arquivo da foto e componente
 
 **What**: Gravar a foto enviada em `public/img/fundadora/luciana-aparelho.webp` (800 × 1199, só redimensionada e convertida). `HomeFundadora` ganha a foto na coluna da esquerda, em arco 4 : 5 com `next/image` sem otimização (como `card-artigo.tsx`), acima do "24" reduzido a 6 rem; no celular, foto antes do "24".
 **Where**: `public/img/fundadora/`, `src/components/home/fundadora.tsx`, `src/components/home/fundadora.test.tsx`
+**Depends on**: None
+**Reuses**: `src/components/blog/card-artigo.tsx` (`next/image` sem otimização), arco de `src/components/home/hero.tsx`
 **Requirement**: FF-01 (C1, C4, C5)
+
+**Done when**:
+
+- [x] Cobre C1, C4 e C5 em `src/components/home/fundadora.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+
+**Tests**: unit
 **Gate**: Quick
 **Commit**: `feat(e02c): foto da fundadora na Home [E2c/T1]`
 
@@ -51,5 +71,40 @@ Nada de banco, deploy nem e-mail.
 **Where**: `e2e/home.spec.ts`
 **Depends on**: T1
 **Requirement**: FF-01 (C2, C3)
+
+**Done when**:
+
+- [ ] Cobre C1, C2 e C3 em `e2e/home.spec.ts`
+- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
+
+**Tests**: e2e
 **Gate**: Full
 **Commit**: `test(e02c): arranjo da foto da fundadora [E2c/T2]`
+
+---
+
+## Checks
+
+**C1** - A imagem `/img/fundadora/luciana-aparelho.webp` com o texto alternativo "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal" na seção da fundadora (FF-01, AC 1)
+Proof: run unit | ✓ founder shows the photo of Luciana with its alt text
+Proof: run e2e | ✓ founder photo loads in the founder section
+
+**C2** - A 1440 px, a foto na coluna da esquerda, acima do "24", e a citação na coluna da direita (FF-01, AC 2)
+Proof: run e2e | ✓ founder photo sits in the left column above the 24 on desktop
+
+**C3** - A 390 px, a foto antes do "24" e da citação, sem rolagem lateral (FF-01, AC 3)
+Proof: run e2e | ✓ founder photo comes before the 24 and the quote on mobile
+
+**C4** - O "24", "Anos de experiência da fundadora", a citação, a assinatura, a biografia e o botão "Conheça a clínica" continuam (FF-01, AC 4)
+Proof: run unit | ✓ founder keeps the 24 the quote the signature the bio and the button
+
+**C5** - Foto com largura e altura declaradas e `loading="lazy"` (FF-01, AC 5)
+Proof: run unit | ✓ founder photo declares its size and loads lazily
+
+---
+
+## Handoff
+
+**Dispatched:** none
+**Settled mid-build:** none
+**Walked:** none

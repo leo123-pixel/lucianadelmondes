@@ -1,6 +1,6 @@
 # E2c Foto da fundadora na Home Specification
 
-**Approved**: (aguardando)
+**Approved**: 2026-12-21 - user: "Aprovar spec e tarefas" (resposta a "Aprova o spec e as 2 tarefas da foto da fundadora?")
 
 ## Problem Statement
 
@@ -25,13 +25,13 @@ Em 2026-12-21 o usuário enviou uma foto real da Luciana segurando um aparelho a
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Arquivo | `public/img/fundadora/luciana-aparelho.webp`, 800 × 1199, a foto enviada só redimensionada e convertida, sem corte, filtro nem retoque | Foto real da clínica, nada de banco de imagens (CLAUDE.md) | n |
-| Arranjo no desktop (≥ 768 px) | Coluna da esquerda: a foto em moldura de arco (topo arredondado, borda ouro/30, como o arco do herói), com o "24" e "Anos de experiência da fundadora" logo abaixo, em tamanho menor (6 rem); coluna da direita igual a hoje | A foto ganha o lugar de destaque sem tirar o número | n |
-| Arranjo no celular | Foto primeiro (largura total, até 22 rem, centrada), depois o "24", depois a citação e o resto | Mesma ordem do desktop | n |
-| Recorte | `object-cover` com o foco no aparelho e no rosto (`object-position: 50% 40%`), proporção 4 : 5 | A foto vertical cabe no arco sem cortar o aparelho | n |
-| Texto alternativo | "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal" | Descreve a cena sem promessa nem marca | n |
-| Carregamento | `loading="lazy"` (a seção está abaixo da dobra), largura e altura declaradas para não deslocar a página | RT-04, LCP | n |
-| Marca no aparelho | A palavra "microRIE" impressa no aparelho fica como está; não há logo Beltone visível na foto | Não alterar a foto | n |
+| Arquivo | `public/img/fundadora/luciana-aparelho.webp`, 800 × 1199, a foto enviada só redimensionada e convertida, sem corte, filtro nem retoque | Foto real da clínica, nada de banco de imagens (CLAUDE.md) | y - aprovado com o spec |
+| Arranjo no desktop (≥ 768 px) | Coluna da esquerda: a foto em moldura de arco (topo arredondado, borda ouro/30, como o arco do herói), com o "24" e "Anos de experiência da fundadora" logo abaixo, em tamanho menor (6 rem); coluna da direita igual a hoje | A foto ganha o lugar de destaque sem tirar o número | y - aprovado com o spec |
+| Arranjo no celular | Foto primeiro (largura total, até 22 rem, centrada), depois o "24", depois a citação e o resto | Mesma ordem do desktop | y - aprovado com o spec |
+| Recorte | `object-cover` com o foco no aparelho e no rosto (`object-position: 50% 40%`), proporção 4 : 5 | A foto vertical cabe no arco sem cortar o aparelho | y - aprovado com o spec |
+| Texto alternativo | "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal" | Descreve a cena sem promessa nem marca | y - aprovado com o spec |
+| Carregamento | `loading="lazy"` (a seção está abaixo da dobra), largura e altura declaradas para não deslocar a página | RT-04, LCP | y - aprovado com o spec |
+| Marca no aparelho | A palavra "microRIE" impressa no aparelho fica como está; não há logo Beltone visível na foto | Não alterar a foto | y - aprovado com o spec |
 
 **Open questions:** none - all logged above.
 

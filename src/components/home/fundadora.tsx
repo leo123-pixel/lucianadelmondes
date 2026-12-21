@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Assinatura } from "@/components/ui/assinatura";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -5,6 +6,7 @@ import { Section } from "@/components/ui/section";
 /**
  * Seção da fundadora (PG-02 AC14). É o único lugar da Home onde cabe a voz da Luciana
  * (`data-founder`). A biografia não cita palestras em empresas (AD-024, Q22).
+ * A foto da Luciana (E2c) fica em arco acima do "24": a mesma moldura do arco do herói.
  */
 export function HomeFundadora() {
   return (
@@ -15,10 +17,24 @@ export function HomeFundadora() {
       data-founder=""
     >
       <div className="grid gap-10 md:grid-cols-2 md:gap-0">
-        <div className="reveal flex flex-col justify-center gap-4 md:border-r md:border-surface md:py-24 md:pl-[100px]">
-          <p className="m-0 font-body text-[9.5rem] leading-[0.9] text-accent lining-nums md:text-[15rem]">
-            24
-          </p>
+        <div className="reveal flex flex-col justify-center gap-4 md:border-r md:border-surface md:py-24 md:pr-14 md:pl-[100px]">
+          <div
+            data-founder-foto=""
+            className="relative mx-auto mb-4 aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-t-full rounded-b-[1.25rem] border border-ouro/30 md:mx-0"
+          >
+            {/* Foto real enviada pela clínica (2026-12-21), sem corte nem retoque no arquivo. */}
+            <Image
+              src="/img/fundadora/luciana-aparelho.webp"
+              alt="Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal"
+              width={800}
+              height={1199}
+              loading="lazy"
+              unoptimized
+              sizes="(min-width: 768px) 22rem, 100vw"
+              className="h-full w-full object-cover object-[50%_40%]"
+            />
+          </div>
+          <p className="m-0 font-body text-[6rem] leading-[0.9] text-accent lining-nums">24</p>
           <p className="m-0 font-ui text-eyebrow tracking-[0.34em] text-muted uppercase">
             Anos de experiência da fundadora
           </p>
