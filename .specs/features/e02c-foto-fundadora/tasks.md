@@ -109,5 +109,5 @@ Proof: run unit | ✓ founder photo declares its size and loads lazily
 ## Handoff
 
 **Dispatched:** none
-**Settled mid-build:** 2026-12-21 - user: "remove essa moldura arredondada, deixa mais natural, a foto precisa incorporar o projeto nao pode ficar deslocado do projeto". A moldura em arco sai; a foto fica sem borda nem cantos, com as bordas em degradê para o fundo grafite. FF-01 AC 1 ganhou "sem moldura, borda nem cantos arredondados" (C6).
+**Settled mid-build:** 2026-12-21 - user: "remove essa moldura arredondada, deixa mais natural, a foto precisa incorporar o projeto nao pode ficar deslocado do projeto". A moldura em arco sai; a foto fica sem borda nem cantos, com as bordas em degradê para o fundo grafite. FF-01 AC 1 ganhou "sem moldura, borda nem cantos arredondados" (C6). 2026-12-21 - user: "estou mandando outra foto sem fundo": o arquivo da foto passou a ser essa versão, com transparência, no mesmo caminho e tamanho.
 **Walked:** none
