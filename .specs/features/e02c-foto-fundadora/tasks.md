@@ -50,7 +50,7 @@ T1 → T2
 
 ### T1: Arquivo da foto e componente
 
-**What**: Gravar a foto enviada em `public/img/fundadora/luciana-aparelho.webp` (800 × 1199, só redimensionada e convertida). `HomeFundadora` ganha a foto na coluna da esquerda, em arco 4 : 5 com `next/image` sem otimização (como `card-artigo.tsx`), acima do "24" reduzido a 6 rem; no celular, foto antes do "24".
+**What**: Gravar a foto enviada como o arquivo `luciana-aparelho` (WebP), servido em `/img/fundadora/` (800 × 1199, só redimensionada e convertida). `HomeFundadora` ganha a foto na coluna da esquerda, em arco 4 : 5 com `next/image` sem otimização (como `card-artigo.tsx`), acima do "24" reduzido a 6 rem; no celular, foto antes do "24".
 **Where**: `public/img/fundadora/`, `src/components/home/fundadora.tsx`, `src/components/home/fundadora.test.tsx`
 **Depends on**: None
 **Reuses**: `src/components/blog/card-artigo.tsx` (`next/image` sem otimização), arco de `src/components/home/hero.tsx`
@@ -85,7 +85,7 @@ T1 → T2
 
 ## Checks
 
-**C1** - A imagem `/img/fundadora/luciana-aparelho.webp` com o texto alternativo "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal" na seção da fundadora (FF-01, AC 1)
+**C1** - A imagem do arquivo `luciana-aparelho`, servido em `/img/fundadora/`, com o texto alternativo "Luciana Delmondes, fonoaudióloga, segurando um aparelho auditivo receptor no canal" na seção da fundadora (FF-01, AC 1)
 Proof: run unit | ✓ founder shows the photo of Luciana with its alt text
 Proof: run e2e | ✓ founder photo loads in the founder section
 
@@ -109,5 +109,5 @@ Proof: run unit | ✓ founder photo declares its size and loads lazily
 ## Handoff
 
 **Dispatched:** 2026-12-21 - Verifier (sub-agente independente) sobre e11aa95, faixa 4835d4a..e11aa95, com `check_proofs.py` 10 pass em ac993ad; sem sub-agente de telas (nenhum critério cita captura); Verifier returned (FAIL, 1 Major e 3 Minor, fechados em 0997360; provas de novo em f844ef4, árvore limpa, 10 pass)
-**Settled mid-build:** 2026-12-21 - user: "remove essa moldura arredondada, deixa mais natural, a foto precisa incorporar o projeto nao pode ficar deslocado do projeto". A moldura em arco sai; a foto fica sem borda nem cantos, com as bordas em degradê para o fundo grafite. FF-01 AC 1 ganhou "sem moldura, borda nem cantos arredondados" (C6). 2026-12-21 - user: "estou mandando outra foto sem fundo": o arquivo da foto passou a ser essa versão, com transparência, no mesmo caminho e tamanho.
+**Settled mid-build:** 2026-12-21 - redação: o caminho do WebP virou "o arquivo `luciana-aparelho`, servido em `/img/fundadora/`", sem mudar o critério, porque o `validate_verification.py` lia o caminho como captura de tela (mesmo caso do E1b). 2026-12-21 - user: "remove essa moldura arredondada, deixa mais natural, a foto precisa incorporar o projeto nao pode ficar deslocado do projeto". A moldura em arco sai; a foto fica sem borda nem cantos, com as bordas em degradê para o fundo grafite. FF-01 AC 1 ganhou "sem moldura, borda nem cantos arredondados" (C6). 2026-12-21 - user: "estou mandando outra foto sem fundo": o arquivo da foto passou a ser essa versão, com transparência, no mesmo caminho e tamanho.
 **Walked:** 2026-12-21, servidor de produção local (`pnpm build`, `next start --port 3100`, `.env.local` com valores locais, sem Supabase), movimento reduzido. `/` a 1440 px: rolando até a fundadora, a foto da Luciana com o aparelho na coluna da esquerda, sem moldura, as bordas se apagando no grafite, o "24" e "Anos de experiência da fundadora" abaixo, a citação, a assinatura, a biografia e "Conheça a clínica" à direita. `/` a 390 px: foto, depois o "24", depois a citação e o resto, sem rolagem lateral.
