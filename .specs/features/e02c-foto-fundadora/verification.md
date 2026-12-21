@@ -1,27 +1,25 @@
-# E2c Foto da fundadora na Home verification
+# E2c Foto da fundadora verification
 
 **Verdict**: FAIL
-**Proofs**: `proofs.md` at ac993ad
+**Proofs**: `proofs.md` at 12dfed3
 **Verifier**: independent sub-agent (author != verifier)
 
 ## Checks
 
 | Check | Test | Holds |
 | --- | --- | --- |
-| C1 | `fundadora.test.tsx` `founder shows the photo of Luciana with its alt text`; `home.spec.ts` `founder photo loads in the founder section` | yes - finds the image by its exact alt inside the section, asserts the `src` and that the file loaded with `naturalWidth` 800 |
-| C6 | `home.spec.ts` `founder photo has no frame border or rounded corners and fades into the background` | no - looks only at the `img` and `[data-founder-foto]`, and the mask assertion is `toMatch(/gradient/)`; a rounded gold border on a wrapper and a flat `linear-gradient(black,black)` mask pass (tried at HEAD) |
-| C2 | `home.spec.ts` `founder photo sits in the left column above the 24 on desktop` | yes - at 1440 px the photo ends left of the quote, above the "24", and starts in the left half |
-| C3 | `home.spec.ts` `founder photo comes before the 24 and the quote on mobile` | yes - at 390 px the photo ends above the "24", the "24" is above the quote, and `scrollWidth` stays within 390 |
-| C4 | `fundadora.test.tsx` `founder keeps the 24 the quote the signature the bio and the button` | yes - exact text for the "24", the label, the whole quote and the bio, the signature, and the button's `href` |
-| C5 | `fundadora.test.tsx` `founder photo declares its size and loads lazily` | yes - asserts `width` 800, `height` 1199 and `loading="lazy"` |
+| C1 | `clinica.spec.ts` `a clinica shows the photo of Luciana in the frame of the capture` | yes - finds the image by its exact alt inside `[data-clinica-foto]`, asserts the `src` and that the file loaded with `naturalWidth` 800, and that no "[Foto:" is left (only inside `main`, where the placeholder was) |
+| C2 | `clinica.spec.ts` `a clinica photo fills the frame and loads first` | no - compares the `img` element's box with the frame's, not the drawn picture; with `object-contain` the picture leaves bands on both sides and the test passes (tried at HEAD) |
+| C3 | `clinica.spec.ts` `a clinica photo fills the frame and loads first` | yes - at 1440 and 390 px asserts no `loading="lazy"`, `width` 800 and `height` 1199 on the image |
+| C4 | `fundadora.test.tsx` `founder on the home shows no photo`; `fundadora.test.tsx` `founder keeps the 24 the quote the signature the bio and the button`; `clinica.spec.ts` `home founder section shows no photo` | yes - the e2e counts every `img` in the Home founder section (0) and the unit asserts the exact "24", label, quote, signature, bio and the button's `href`; `fundadora.tsx` is byte-identical to its state before E2c (`760e7af~1`). The unit "no photo" test alone is looser (see findings) |
 
 ## Findings
 
 | Finding | Evidence | Fix | Closed |
 | --- | --- | --- | --- |
-| Major: C6 passes with a visible frame around the photo and with no fade at all | Throwaway mutation at HEAD: wrapped `[data-founder-foto]` in `<div className="rounded-3xl border-2 border-accent p-3">` and replaced the mask with `[mask-image:linear-gradient(black,black)]`; the C6 test passed. The loop checks two elements only and ignores `outline`, `box-shadow` (Tailwind `ring`) and `clip-path`; `/gradient/` matches any gradient | Check every ancestor up to the left column (the column's own `border-right` excepted) for border, radius, outline, box-shadow and `clip-path`; assert the mask has a `transparent` stop on each edge, or sample the rendered pixels at the photo's edges against the section's background | 0997360 |
-| Minor: the 4 : 5 crop with `object-position: 50% 40%` does not apply at most widths | Own example: the image box measures 201.9 x 302.6 at 768 px, 325.8 x 488.3 at 1024 px and 280 x 419.6 at 320 px (2 : 3, the file's ratio); only at 767 px, where `max-w-[26rem]` caps it, is it 416 x 520 (4 : 5). The spec's confirmed "Recorte" row fixes 4 : 5; no check covers it | Make the box hold 4 : 5 (for example `min-h-0` or an explicit height on the flex item) and assert the ratio in the C2 and C3 tests, or record the change in the spec | 0997360 |
-| Minor: on the phone the photo can grow to 26 rem, not the 22 rem the spec fixes | `fundadora.tsx` `max-w-[26rem]`; the spec's "Arranjo no celular" row says "até 22 rem"; at 767 px the photo is 416 px wide | Use `max-w-[22rem] md:max-w-[26rem]`, or record 26 rem in the spec | 0997360 |
-| Minor: `proofs.md` was written on a dirty tree at ac993ad, not at HEAD | `proofs.md` header: `HEAD: ac993ad`, `Tree: dirty - ...lean_config.cpython-313.pyc`; HEAD is 20ce46d | Rerun `check_proofs.py` on a clean tree at the fixing commit | 1e41629 |
+| Major: C2 passes when the photo does not cover the frame | Throwaway mutation at HEAD: `object-cover` to `object-contain` in `src/app/(site)/a-clinica/page.tsx`; the three photo tests passed. The file is 800 x 1199 (0.667) and the frame 624 : 780 (0.8), so `contain` leaves side bands of the `bg-grafite` background. The test measures only the `img` box, which `inset-0 h-full w-full` makes equal to the frame whatever `object-fit` is | Assert the drawn picture covers the frame: `getComputedStyle(img).objectFit` is `cover` (and `objectPosition` `50% 40%`, the confirmed "Recorte" row), or sample rendered pixels at the frame's left and right edges against the frame background | 8459c8f |
+| Minor: the unit "no photo" test passes with a decorative photo in the Home founder section | Throwaway mutation at HEAD: added `<img src="/img/fundadora/luciana-aparelho.webp" alt="" />` above the "24" in `fundadora.tsx`; `founder on the home shows no photo` passed, because `queryByRole("img")` skips `alt=""` (role presentation). The e2e `home founder section shows no photo` counts `img` elements and would catch it; neither catches a photo set as CSS `background-image` | Assert `container.querySelector("img, picture, svg image")` is null in the unit test, or rely on the e2e and drop the claim from the unit | 8459c8f |
+| Minor: C1's "nenhum aviso [Foto:" is asserted only inside `main`, not on the page | `clinica.spec.ts` `await expect(page.locator("main")).not.toContainText("[Foto:")`; AC 1 says "nenhum aviso \"[Foto:\" na página". At HEAD the body holds none (checked with `document.body.innerText`) | Assert on `body`, or record that the criterion means `main` | 8459c8f |
+| Pre-existing: `/a-clinica` scrolls sideways at 1024 px | Own example: `scrollWidth` 1047 at a 1024 px viewport, at HEAD and with the page at `ee6c40e`; the `lg:grid-cols-[39rem_1fr]` frame is 624 px from 1024 px. Not a 1440 or 390 width, so outside AC 2 | Record as a separate task (for example make the `lg` column `minmax(0,39rem)`), not in this feature | fora desta funcionalidade: proposta como tarefa separada ao usuário |
 
-Own examples that held: desktop arrangement at 768 and 1024 px (photo left of the quote and above the "24"), phone arrangement at 320 and 767 px (photo, then "24", then quote; `scrollWidth` equal to the viewport). The founder unit and e2e tests passed at HEAD.
+Own examples that held at HEAD: at 320, 767, 768, 1023, 1024 and 1920 px the frame keeps 624 : 780 (0.8000), the image box covers the frame to within the 1 px border, the file loads (`naturalWidth` 800) and computed `object-fit` is `cover` with `object-position` `50% 40%`; no horizontal scroll at any of these widths except 1024 (pre-existing, above). `clinica.spec.ts` (7 tests) and `fundadora.test.tsx` (2 tests) passed at HEAD. `proofs.md` in the tree is from fcdd04c with the old checks; it is to be rerun at HEAD.
