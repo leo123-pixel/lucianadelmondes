@@ -11,6 +11,8 @@ export type FeaturedModelRow = {
   summary: string;
   is_active: boolean;
   is_featured: boolean;
+  /** Fotos oficiais do modelo (AD-028); a Home usa a primeira. */
+  hearing_aid_media?: { storage_path: string; alt: string; sort_order: number }[] | null;
 };
 
 export type FeaturedModelsFetcher = () => Promise<FeaturedModelRow[]>;
@@ -28,7 +30,9 @@ const fetchFromDatabase: FeaturedModelsFetcher = async () => {
   );
   const { data, error } = await supabase
     .from("hearing_aid_models")
-    .select("slug, name, label, summary, is_active, is_featured")
+    .select(
+      "slug, name, label, summary, is_active, is_featured, hearing_aid_media (storage_path, alt, sort_order)",
+    )
     .eq("is_active", true)
     .eq("is_featured", true)
     .order("sort_order")
@@ -37,6 +41,16 @@ const fetchFromDatabase: FeaturedModelsFetcher = async () => {
   if (error) throw error;
   return (data ?? []) as FeaturedModelRow[];
 };
+
+/** A primeira foto por `sort_order`; caminho relativo a `public/` vira endereço do site. */
+function fotoPrincipal(row: FeaturedModelRow): Pick<CardModeloProps, "foto"> {
+  const [primeira] = [...(row.hearing_aid_media ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+  if (!primeira) return {};
+  const src = /^https?:\/\//.test(primeira.storage_path)
+    ? primeira.storage_path
+    : `/${primeira.storage_path.replace(/^\/+/, "")}`;
+  return { foto: { src, alt: primeira.alt } };
+}
 
 /**
  * Até 3 modelos em destaque para a Home. Sem banco ou sem destaque, os 3 placeholders
@@ -54,6 +68,7 @@ export async function getFeaturedModels(
       nome: row.name,
       ...(row.label ? { rotulo: row.label } : {}),
       resumo: row.summary,
+      ...fotoPrincipal(row),
     }));
   } catch (error) {
     console.warn("catálogo: usando os modelos de exemplo porque o banco falhou", error);
