@@ -1,12 +1,12 @@
 # E9 Admin: vitrine e leads screens
 
 **Verifier**: independent sub-agent (author != verifier)
-**Round**: 1
+**Round**: 2
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
-| `captures/admin-vitrine-e-leads.running.png` | `captures/admin-vitrine-e-leads.png` | diverges | 3 rows differ |
-| `captures/admin-leads.running.png` | `captures/admin-vitrine-e-leads.png` | diverges | 1 row differs |
+| `captures/admin-vitrine-e-leads.running.png` | `captures/admin-vitrine-e-leads.png` | matches | 3 rows fixed since round 1; none differs |
+| `captures/admin-leads.running.png` | `captures/admin-vitrine-e-leads.png` | matches | 1 row fixed since round 1; none differs |
 
 Pictures taken by the verifier: app on port 3100, Chromium window 1440 x 1000 at 1x, staff account and
 three leads made for the pictures (deleted after). `/admin/vitrine` listed only the 8 seed models, all
@@ -27,7 +27,7 @@ difference, AD-048), so each inventory covers its own part of it. Names and date
 | button "Exportar leads (CSV)" | same | absent (approved difference) |
 | models card: light, large rounded corners, thin border | same | Note: off-white fill against white, border slightly darker |
 | card heading "MODELOS NA VITRINE" in Cinzel, left | same | Note: uniform caps where the capture has small caps (brand rule) |
-| card notice: "Sem campo de preço. Termos como "grátis", "promoção" e "R$" são bloqueados ao salvar.", one line, ending at the right edge of the card's padding | differs | same copy, but on two lines, left-aligned from x 780 in a narrow block, with an empty strip on its right (first line ends at x 1306; the capture's ends at x 1372), and the card head grows to 90 px from 71 px. The approved difference is the 18 px size only; at that size the sentence is about 700 px and there are about 830 px free beside the heading |
+| card notice: "Sem campo de preço. Termos como "grátis", "promoção" e "R$" são bloqueados ao salvar.", one line, ending at the right edge of the card's padding | same | Round 2: one line, ending at x 1372, the right edge of the padding; card head back to 71 px. Note: 18 px (approved difference) |
 | line under the card head, across the card | same | |
 | column heads "MODELO", "RÓTULO", "STATUS", "HOME" and an unlabelled last column, in spaced caps | same | |
 | rows separated by thin lines, 73 px each | same | 8 seed models in catalogue order, against 5 examples |
@@ -35,9 +35,9 @@ difference, AD-048), so each inventory covers its own part of it. Names and date
 | label cell: plain text ("Lançamento", "Discreto", "Essencial"...) | same | Note: 18 px |
 | badge "Ativo": filled pill, no border | same | light gold fill (approved difference). Note: larger, 18 px text |
 | badge "Oculto": grey filled pill | same | not in this state: every seed model is active. Not judged in this picture |
-| badge "Destaque": filled pill in light cream, no border, bronze text | differs | outlined pill: thin bronze border, no fill, dark text. The approved difference changes the badge colours, not a filled badge into an outlined one |
+| badge "Destaque": filled pill in light cream, no border, bronze text | same | Round 2: light cream fill, no border, bronze text. Note: larger, 18 px text |
 | "Destaque" only on Envision, Serene and Rely; the cell empty on the others | same | |
-| link "Editar": bronze text at the end of each row, no underline | differs | bronze text with a line under it |
+| link "Editar": bronze text at the end of each row, no underline | same | Round 2: bronze text, no underline. Note: 18 px |
 | leads card under the models card | same | on its own page, `/admin/leads` (approved difference) |
 | render: nothing overlapping, cut off or outside the window | same | the whole page fits in 1440 x 1000 |
 
@@ -66,6 +66,6 @@ difference, AD-048), so each inventory covers its own part of it. Names and date
 | date cell | same | not in the capture; date with the hour under it (approved difference) |
 | badge "Novo": filled pill on one line, no border | same | light gold fill (approved difference on colour) |
 | badge "Em contato": filled pill on one line, no border | same | grey fill (approved difference on colour) |
-| badge "Avaliação agendada": filled pill on one line, no border | differs | the text breaks after "Avaliação", and the badge becomes a two-line rounded block, 122 x 58 px, with the text left-aligned and empty space on its right, unlike the one-line pills above it |
+| badge "Avaliação agendada": filled pill on one line, no border | same | Round 2: one-line pill, 177 x 31 px, no border; grey fill (approved difference on colour) |
 | button "WHATSAPP" on each row | same | not in the capture; white pill with a thin border (approved difference), the same outlined button the capture draws in its top row |
 | render: nothing overlapping, cut off or outside the window | same | |
