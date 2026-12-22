@@ -86,7 +86,8 @@ select is(
 );
 
 -- C14 (DB-03 AC2): dado pessoal fica só como nome de campo, sem valor algum,
--- no update, no insert (os campos preenchidos) e no delete (nenhum campo).
+-- no update, no insert (os campos preenchidos) e no delete (nenhum campo). A exceção é o
+-- status do agendamento, anterior e novo (E8, AL-02 AC 10).
 select set_config('teste.marco2', (select max(id) from public.audit_log)::text, true);
 set local role authenticated;
 select set_config('request.jwt.claims',
@@ -107,7 +108,8 @@ reset role;
 
 select ok(
   (select diff from novas where entity = 'patients') = '{"columns": ["email"]}'::jsonb
-  and (select diff from novas where entity = 'appointments') = '{"columns": ["status"]}'::jsonb
+  and (select diff from novas where entity = 'appointments')
+      = '{"columns": ["status"], "status": {"before": "pendente", "after": "confirmado"}}'::jsonb
   and (select diff from novas where entity = 'leads') = '{"columns": ["notes", "status"]}'::jsonb
   and (select string_agg(entity || ':' || action || ':' || diff::text, ' ' order by id)
          from public.audit_log where id > current_setting('teste.marco2')::bigint)
@@ -117,7 +119,7 @@ select ok(
         || 'appointments:delete:{"columns": []} '
         || 'patients:delete:{"columns": []} '
         || 'leads:delete:{"columns": []}'
-  and (select bool_and(diff::text !~ '(sigilo|Sigilo|9999|confirmado|em_contato)')
+  and (select bool_and((case when entity = 'appointments' then diff - 'status' else diff end)::text !~ '(sigilo|Sigilo|9999|confirmado|em_contato)')
          from public.audit_log
         where id > current_setting('teste.marco')::bigint
           and entity in ('patients', 'appointments', 'leads')),

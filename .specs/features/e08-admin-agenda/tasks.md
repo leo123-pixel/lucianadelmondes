@@ -10,7 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e08-admin-agenda/spec.md`
 **Design**: `.specs/features/e08-admin-agenda/design.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-22 - user: "Aprovar tarefas do E8" (resposta a "Você aprova o design e as 16 tarefas do E8, para eu executar aqui mesmo, uma por vez?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib/admin src/components/admin src/lib/notifications src/components/ui --reporter=verbose`
 **Run db**: `pnpm db:test`
@@ -89,9 +90,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C19 e C20 (db)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C19 e C20 (db)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: db
 **Gate**: Full
