@@ -126,6 +126,39 @@ describe("MenuAdmin", () => {
   });
 });
 
+describe("o cartão da disponibilidade", () => {
+  const mostrar = (caminho: string) => {
+    pathname = caminho;
+    return render(
+      <MenuAdmin
+        nome="Luciana Delmondes"
+        acaoSair={vi.fn()}
+        disponibilidade={<a href="#regras">Editar regras</a>}
+      />,
+    );
+  };
+
+  it("shows in both menus only on the agenda and the pages under it", () => {
+    for (const [caminho, vezes] of [
+      ["/admin/agenda", 2],
+      ["/admin/agenda/bloqueios", 2],
+      ["/admin/leads", 0],
+    ] as const) {
+      const { unmount } = mostrar(caminho);
+      expect(screen.queryAllByText("Editar regras"), caminho).toHaveLength(vezes);
+      unmount();
+    }
+  });
+
+  it("closes the mobile menu when its link is chosen", async () => {
+    mostrar("/admin/agenda");
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const dialogo = screen.getByRole("dialog", { name: "Menu" });
+    await userEvent.click(within(dialogo).getByText("Editar regras"));
+    expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
 describe("secoes admin", () => {
   it("each section has its h1", async () => {
     for (const [pagina, titulo] of [

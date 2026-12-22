@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/site/logo";
 import { cx } from "@/lib/cx";
 
@@ -148,10 +148,20 @@ const FOCAVEIS = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"
  * "PAINEL", itens com ícone, o item atual em ouro sobre fundo marcado, a pessoa e "Sair"
  * embaixo), só com Agenda, Vitrine e Leads. Abaixo de 1024 px, o botão "Menu" abre o mesmo
  * conteúdo por cima da página; fecha com "Fechar", Esc ou ao escolher um item, e o foco
- * volta ao botão.
+ * volta ao botão. `disponibilidade` é o cartão da agenda (E8), pronto do servidor: aparece
+ * só na Agenda e nas páginas abaixo dela.
  */
-export function MenuAdmin({ nome, acaoSair }: { nome: string; acaoSair: AcaoSair }) {
+export function MenuAdmin({
+  nome,
+  acaoSair,
+  disponibilidade,
+}: {
+  nome: string;
+  acaoSair: AcaoSair;
+  disponibilidade?: ReactNode;
+}) {
   const caminho = usePathname() ?? "";
+  const cartao = ehAtual(caminho, "/admin/agenda") ? disponibilidade : null;
   const [aberto, setAberto] = useState(false);
   const botaoRef = useRef<HTMLButtonElement>(null);
   const celularRef = useRef<HTMLDivElement>(null);
@@ -209,6 +219,7 @@ export function MenuAdmin({ nome, acaoSair }: { nome: string; acaoSair: AcaoSair
         <nav aria-label="Painel" className="mt-7 px-[18px]">
           <Itens caminho={caminho} />
         </nav>
+        {cartao && <div className="mt-8 px-[18px]">{cartao}</div>}
         <div className="mt-auto pt-8">
           <Pessoa nome={nome} acaoSair={acaoSair} />
         </div>
@@ -256,6 +267,17 @@ export function MenuAdmin({ nome, acaoSair }: { nome: string; acaoSair: AcaoSair
           <nav aria-label="Painel, celular" className="px-[18px]">
             <Itens caminho={caminho} aoEscolher={fechar} />
           </nav>
+          {cartao && (
+            // Um link do cartão também fecha o menu, como os itens.
+            <div
+              className="mt-8 px-[18px]"
+              onClick={(evento) => {
+                if ((evento.target as HTMLElement).closest("a")) fechar();
+              }}
+            >
+              {cartao}
+            </div>
+          )}
           <div className="mt-auto pt-8">
             <Pessoa nome={nome} acaoSair={acaoSair} />
           </div>
