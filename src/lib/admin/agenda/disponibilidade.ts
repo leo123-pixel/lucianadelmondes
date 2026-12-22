@@ -219,3 +219,52 @@ export function foraDasFaixas<T extends { inicio: string; fim: string }>(
     );
   });
 }
+
+export const FALHA_AO_SALVAR = "Não foi possível salvar. Tente de novo.";
+
+/** O que o formulário mostra: o que foi digitado, os erros e a falha geral. */
+export type EstadoDisponibilidade = {
+  /** Muda a cada resposta do servidor: os campos são desenhados de novo com os valores. */
+  versao: number;
+  valores: Valores;
+  erros: Erros | null;
+  falha: string | null;
+};
+
+export const estadoInicial = (regras: Regras): EstadoDisponibilidade => ({
+  versao: 0,
+  valores: valoresDasRegras(regras),
+  erros: null,
+  falha: null,
+});
+
+/**
+ * Trata o envio do formulário. "Adicionar faixa" e "Remover" chegam aqui só sem JavaScript.
+ * `null` quer dizer gravado.
+ */
+export async function salvarDisponibilidade(
+  dados: FormData,
+  versaoAnterior: number,
+  deps: { gravar(regras: Regras): Promise<void> },
+): Promise<EstadoDisponibilidade | null> {
+  const intencao = texto(dados.get("intencao"));
+  const valores = alterarFaixas(lerDisponibilidade(dados), intencao);
+  const estado = { versao: versaoAnterior + 1, valores, erros: null, falha: null };
+  if (intencao) return estado;
+
+  const conferido = validar(valores);
+  if (!conferido.ok) return { ...estado, erros: conferido.erros };
+  try {
+    await deps.gravar(conferido.regras);
+    return null;
+  } catch (error) {
+    console.error("agenda: disponibilidade não gravada", error);
+    return { ...estado, falha: FALHA_AO_SALVAR };
+  }
+}
+
+/** O aviso dos agendamentos que ficaram fora do horário salvo (AL-03, AC 7). */
+export const avisoForaDoHorario = (n: number) =>
+  n === 1
+    ? "1 agendamento futuro ficou fora do novo horário. Ele continua marcado."
+    : `${n} agendamentos futuros ficaram fora do novo horário. Eles continuam marcados.`;

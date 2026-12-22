@@ -1,29 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useFormStatus } from "react-dom";
-import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/field";
 import { ROTULO_STATUS, type StatusAgendamento } from "@/lib/admin/agenda/status";
+import { BotaoEnviar } from "./botao-enviar";
 import { LINK } from "./estilos";
 
 export type AcaoDeFormulario = (dados: FormData) => void | Promise<void>;
-
-/** O envio desligado enquanto a gravação corre: o segundo clique não manda de novo. */
-export function BotaoEnviar({
-  children,
-  variant = "primary",
-}: {
-  children: string;
-  variant?: "primary" | "outline";
-}) {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" variant={variant} disabled={pending} className="justify-self-start">
-      {children}
-    </Button>
-  );
-}
 
 type Alvo = {
   acao: AcaoDeFormulario;

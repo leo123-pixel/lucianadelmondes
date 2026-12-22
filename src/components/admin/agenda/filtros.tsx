@@ -6,7 +6,7 @@ import {
   PERIODOS,
 } from "@/lib/admin/agenda/periodo";
 import { ROTULO_STATUS, STATUS } from "@/lib/admin/agenda/status";
-import { FOCO } from "./estilos";
+import { FOCO, TEXTO } from "./estilos";
 
 function Opcao({ href, atual, children }: { href: string; atual: boolean; children: string }) {
   return (
@@ -67,6 +67,7 @@ export function Filtros({ filtros }: { filtros: FiltrosDaUrl }) {
           ))}
         </ul>
       </nav>
+      {fora && <p className={TEXTO}>Só os agendamentos futuros fora do horário de atendimento.</p>}
     </div>
   );
 }

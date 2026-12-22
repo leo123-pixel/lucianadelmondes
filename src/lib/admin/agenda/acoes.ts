@@ -8,6 +8,7 @@ import { createMailer } from "@/lib/email/mailer";
 import { notifyCancelledByClinic } from "@/lib/notifications/notify";
 import { emailSettings } from "@/lib/notifications/settings";
 import { createClient } from "@/lib/supabase/server";
+import { type EstadoDisponibilidade, salvarDisponibilidade } from "./disponibilidade";
 import { lerAgendamento, prazoDoBanco } from "./leitura";
 import { mudarStatus } from "./mudar-status";
 import { enderecoDaAgenda, lerFiltros } from "./periodo";
@@ -80,4 +81,35 @@ export async function mudarStatusAction(dados: FormData) {
         : { aviso: resultado }),
     })}#atendimento`,
   );
+}
+
+/** "Salvar disponibilidade" (AL-03): faixas e regras numa transação do banco. */
+export async function salvarDisponibilidadeAction(
+  anterior: EstadoDisponibilidade,
+  dados: FormData,
+): Promise<EstadoDisponibilidade> {
+  await exigirEquipe();
+  const supabase = await createClient();
+  const estado = await salvarDisponibilidade(dados, anterior.versao, {
+    async gravar(regras) {
+      const { error } = await supabase
+        .rpc("save_availability", {
+          p_rules: regras.faixas.map((f) => ({
+            weekday: f.dia,
+            start_time: f.inicio,
+            end_time: f.fim,
+          })),
+          p_min_notice: regras.antecedencia,
+          p_deadline: regras.prazo,
+          p_step: regras.passo,
+        })
+        .abortSignal(prazoDoBanco());
+      if (error) throw error;
+    },
+  });
+  if (estado) return estado;
+  // O cartão do menu mostra as regras: o layout também é lido de novo.
+  revalidatePath("/admin", "layout");
+  // O valor muda a cada gravação: a página abre o formulário de novo com o que foi salvo.
+  redirect(`/admin/agenda/disponibilidade?salva=${Date.now().toString(36)}`);
 }
