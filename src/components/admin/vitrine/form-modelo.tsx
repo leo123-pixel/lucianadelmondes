@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { CheckboxField, TextAreaField, TextField } from "@/components/ui/field";
 import type { AppDaVitrine } from "@/lib/admin/vitrine/leitura";
 import {
@@ -58,23 +58,22 @@ function Grupo({
   );
 }
 
+type Props = { acao: Acao; inicial: EstadoModelo; apps: AppDaVitrine[] };
+
 /**
- * Os textos e as características do modelo (VL-02), sem campo de preço (AD-002). `versao` é
- * a do modelo que a tela abriu; vazia, o modelo é novo.
+ * Os textos e as características do modelo (VL-02), sem campo de preço (AD-002). `vez` muda
+ * a cada gravação e abre o formulário com o que foi salvo. Fora isso, a página pode ser lida
+ * de novo (outra janela, uma foto enviada) sem trocar o que a pessoa está digitando.
  */
-export function FormModelo({
-  acao,
-  inicial,
-  versao,
-  apps,
-}: {
-  acao: Acao;
-  inicial: EstadoModelo;
-  versao: string;
-  apps: AppDaVitrine[];
-}) {
+export function FormModelo({ vez, ...props }: Props & { vez: string }) {
+  const [aberta, setAberta] = useState(vez);
+  if (vez && vez !== aberta) setAberta(vez);
+  return <Formulario key={aberta} {...props} />;
+}
+
+function Formulario({ acao, inicial, apps }: Props) {
   const [estado, enviar] = useActionState(acao, inicial);
-  const { valores, erros, falha, rodada } = estado;
+  const { valores, erros, falha, rodada, versao } = estado;
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {

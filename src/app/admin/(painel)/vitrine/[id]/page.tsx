@@ -110,10 +110,9 @@ export default async function EditarModelo({
         />
       </section>
       <FormModelo
-        key={modelo.versao}
+        vez={parametro(busca, "vez")}
         acao={salvarModeloAction}
-        inicial={estadoInicial(modelo.valores)}
-        versao={modelo.versao}
+        inicial={estadoInicial(modelo.valores, modelo.versao)}
         apps={apps}
       />
     </Pagina>

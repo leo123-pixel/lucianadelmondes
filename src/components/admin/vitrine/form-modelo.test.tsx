@@ -24,7 +24,7 @@ const abrir = (
     <FormModelo
       acao={acao}
       inicial={estadoInicial({ ...modeloVazio(ID), ...valores })}
-      versao=""
+      vez=""
       apps={[APP]}
     />,
   );
@@ -103,5 +103,31 @@ describe("FormModelo", () => {
       "Não foi possível salvar. Tente de novo.",
     );
     expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Beltone Teste");
+  });
+
+  it("opens again only after a saving", async () => {
+    const form = (resumo: string, versao: string, vez: string) => (
+      <FormModelo
+        acao={vi.fn()}
+        inicial={estadoInicial({ ...modeloVazio(ID), resumo }, versao)}
+        vez={vez}
+        apps={[]}
+      />
+    );
+    const { container, rerender } = render(form("Antigo.", "v1", ""));
+    const resumo = () => screen.getByRole("textbox", { name: "Resumo" });
+    const versao = () => container.querySelector('[name="versao"]');
+    await userEvent.type(resumo(), " Digitado.");
+    // Outra janela gravou e a página foi lida de novo: a versão aberta continua a mesma.
+    rerender(form("De outra janela.", "v2", ""));
+    expect(resumo()).toHaveValue("Antigo. Digitado.");
+    expect(versao()).toHaveValue("v1");
+    rerender(form("Salvo.", "v3", "x"));
+    expect(resumo()).toHaveValue("Salvo.");
+    expect(versao()).toHaveValue("v3");
+    // Uma foto enviada tira o valor do endereço, e o texto digitado fica.
+    await userEvent.type(resumo(), " Digitado.");
+    rerender(form("Salvo.", "v3", ""));
+    expect(resumo()).toHaveValue("Salvo. Digitado.");
   });
 });

@@ -77,6 +77,7 @@ describe("salvarModelo", () => {
   it("refuses an old version", async () => {
     deps.gravar.mockResolvedValue("mudou");
     expect(await salvarModelo(envio({ versao: VERSAO }), 0, deps)).toMatchObject({
+      versao: VERSAO,
       valores: { nome: "Beltone Teste" },
       falha:
         "Este modelo mudou enquanto você editava. Recarregue a página para ver a versão atual.",

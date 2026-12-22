@@ -32,6 +32,9 @@ const idDe = (dados: FormData, nome: string) => {
   return typeof valor === "string" && ehUuid(valor) ? valor : null;
 };
 
+/** Um valor novo a cada gravação: a página abre o formulário de novo com o que foi salvo. */
+const novaVez = () => Date.now().toString(36);
+
 /** Apaga um arquivo enviado pelo painel; `caminho` é o `storage_path`. */
 async function apagarArquivo(supabase: Cliente, caminho: string) {
   const { error } = await supabase.storage.from(BUCKET).remove([caminho.slice(BUCKET.length + 1)]);
@@ -67,7 +70,7 @@ export async function salvarModeloAction(
   });
   if (!("salvo" in resultado)) return resultado;
   revalidatePath(VITRINE, "layout");
-  redirect(enderecoDaEdicao(resultado.salvo, { aviso: resultado.aviso }));
+  redirect(enderecoDaEdicao(resultado.salvo, { aviso: resultado.aviso, vez: novaVez() }));
 }
 
 /** Muda se o modelo aparece no site e volta à edição com o resultado. */
@@ -90,7 +93,7 @@ async function mudarNoSite(dados: FormData, mudar: typeof mostrarModelo) {
   };
   const aviso = await mudar(id, deps);
   revalidatePath(VITRINE, "layout");
-  redirect(enderecoDaEdicao(id, { aviso }));
+  redirect(enderecoDaEdicao(id, { aviso, vez: novaVez() }));
 }
 
 /** "Mostrar no site" (VL-02, AC 12 e 13). */
@@ -187,9 +190,7 @@ export async function salvarDescricaoAction(
   });
   if (resultado) return resultado;
   revalidatePath(VITRINE, "layout");
-  // O valor muda a cada gravação: só o formulário desta foto abre de novo.
-  const salva = `${foto}.${Date.now().toString(36)}`;
-  redirect(enderecoDasFotos(modelo, { fotos: "descrita", salva }));
+  redirect(enderecoDasFotos(modelo, { fotos: "descrita", salva: `${foto}.${novaVez()}` }));
 }
 
 /** "Remover foto", depois da confirmação (VL-03, AC 8 e 9). */

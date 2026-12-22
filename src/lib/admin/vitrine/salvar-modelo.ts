@@ -13,13 +13,16 @@ export const FALHA_AO_SALVAR = "Não foi possível salvar. Tente de novo.";
 export type EstadoModelo = {
   /** Muda a cada resposta do servidor: os campos são desenhados de novo com os valores. */
   rodada: number;
+  /** A do modelo que a tela abriu; vazia, o modelo é novo. */
+  versao: string;
   valores: ValoresModelo;
   erros: ErrosModelo | null;
   falha: string | null;
 };
 
-export const estadoInicial = (valores: ValoresModelo): EstadoModelo => ({
+export const estadoInicial = (valores: ValoresModelo, versao = ""): EstadoModelo => ({
   rodada: 0,
+  versao,
   valores,
   erros: null,
   falha: null,
@@ -62,7 +65,7 @@ export async function salvarModelo(
   const enviada = dados.get("versao");
   const versao = typeof enviada === "string" && enviada ? enviada : null;
   const conferido = validarModelo(valores, { novo: versao === null });
-  const estado = { rodada: rodada + 1, valores, erros: null, falha: null };
+  const estado = { rodada: rodada + 1, versao: versao ?? "", valores, erros: null, falha: null };
   if (!conferido.ok) return { ...estado, erros: conferido.erros };
 
   try {

@@ -36,7 +36,7 @@ export default async function NovoModelo() {
         <FormModelo
           acao={salvarModeloAction}
           inicial={estadoInicial(modeloVazio(randomUUID()))}
-          versao=""
+          vez=""
           apps={apps}
         />
       ) : (

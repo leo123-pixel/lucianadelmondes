@@ -44,7 +44,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(settings|admin-agenda-regras)\.spec\.ts/,
+      testIgnore: /(settings|admin-agenda-regras|admin-vitrine)\.spec\.ts/,
     },
     // Testes que alteram a linha única de settings rodam depois de todos os outros, para
     // não trocar dados da clínica que as demais páginas conferem em paralelo.
@@ -61,6 +61,13 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       testMatch: /admin-agenda-regras\.spec\.ts/,
       dependencies: ["settings"],
+    },
+    // O cadastro (E9) muda a vitrine e a Home que os outros testes conferem: depois de todos.
+    {
+      name: "vitrine-admin",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /admin-vitrine\.spec\.ts/,
+      dependencies: ["agenda-regras"],
     },
   ],
   webServer: {

@@ -125,9 +125,10 @@ export async function abrirPainel(
     contas: ContaDeTeste[];
     viewport?: { width: number; height: number };
     semJs?: boolean;
+    papel?: "admin" | "recepcao";
   },
 ) {
-  const conta = await criarConta({ nome: "Luciana Agenda" });
+  const conta = await criarConta({ nome: "Luciana Agenda", papel: opts.papel });
   opts.contas.push(conta);
   const contexto = await browser.newContext({
     viewport: opts.viewport ?? DESKTOP,
