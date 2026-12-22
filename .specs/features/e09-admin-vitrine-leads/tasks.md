@@ -243,9 +243,9 @@ T16 → T17
 
 **Done when**:
 
-- [ ] Cobre C4, C8, C12, C13, C15 e C50 (unit)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C4, C8, C12, C13, C15 e C50 (unit)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

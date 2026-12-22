@@ -1,0 +1,71 @@
+import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import EditarModelo from "@/app/admin/(painel)/vitrine/[id]/page";
+import { lerModeloGravado, type ModeloGravado } from "@/lib/admin/vitrine/leitura";
+import { modeloVazio } from "@/lib/admin/vitrine/modelo";
+
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/admin/equipe", () => ({
+  exigirEquipe: async () => ({ userId: "u1", nome: "Luciana", papel: "admin" }),
+}));
+vi.mock("@/lib/admin/vitrine/acoes", () => ({ salvarModeloAction: vi.fn() }));
+vi.mock("@/lib/admin/vitrine/leitura", () => ({
+  lerModeloGravado: vi.fn(),
+  listarApps: async () => [{ id: "a1", nome: "App de teste" }],
+}));
+
+const ID = "11111111-1111-4111-8111-111111111111";
+const SERENE: ModeloGravado = {
+  valores: {
+    ...modeloVazio(ID),
+    nome: "Beltone Serene",
+    resumo: "Um resumo.",
+    recursos: "Um\nDois",
+    graus: ["leve"],
+    recarregavel: true,
+    apps: ["a1"],
+  },
+  versao: "2026-12-22T10:00:00.123456+00:00",
+  slug: "beltone-serene",
+  ativo: true,
+  fotos: [],
+};
+const abrir = async () => render(await EditarModelo({ params: Promise.resolve({ id: ID }) }));
+
+describe("EditarModelo", () => {
+  beforeEach(() => {
+    vi.mocked(lerModeloGravado).mockResolvedValue(SERENE);
+  });
+
+  it("fills the form with the saved model", async () => {
+    const { container } = await abrir();
+    expect(lerModeloGravado).toHaveBeenCalledWith(ID);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Beltone Serene");
+    expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Beltone Serene");
+    expect(screen.getByRole("textbox", { name: "Recursos" })).toHaveValue("Um\nDois");
+    for (const nome of ["Leve", "Recarregável", "App de teste"])
+      expect(screen.getByRole("checkbox", { name: nome })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Severa" })).not.toBeChecked();
+    expect(container.querySelector('[name="versao"]')).toHaveValue(SERENE.versao);
+  });
+
+  it("shows not found and the way back", async () => {
+    vi.mocked(lerModeloGravado).mockResolvedValue(null);
+    await abrir();
+    expect(screen.getByText("Modelo não encontrado.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Voltar para a vitrine" })).toHaveAttribute(
+      "href",
+      "/admin/vitrine",
+    );
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("shows the notice when the database is out", async () => {
+    vi.mocked(lerModeloGravado).mockRejectedValue(new Error("banco fora"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await abrir();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Não foi possível carregar. Tente de novo.",
+    );
+  });
+});
