@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { type DepsEnviarFoto, enviarFoto } from "./fotos";
+import { type DepsEnviarFoto, enviarFoto, removerFoto, salvarDescricao, UNICA } from "./fotos";
 
 const MODELO = "11111111-1111-4111-8111-111111111111";
 const ID = "22222222-2222-4222-8222-222222222222";
@@ -111,5 +111,77 @@ describe("enviarFoto", () => {
     expect(deps.gravarArquivo).not.toHaveBeenCalled();
     expect(await enviar(envio("Outra foto."))).toBeNull();
     expect(deps.gravarLinha.mock.calls[0][0].id).toBe("novo");
+  });
+});
+
+describe("salvarDescricao", () => {
+  const com = (descricao: string) => {
+    const dados = new FormData();
+    dados.set("descricao", descricao);
+    return dados;
+  };
+
+  it("saves the description", async () => {
+    const gravar = vi.fn(async () => {});
+    expect(await salvarDescricao(com(" Na mão. "), 0, { gravar })).toBeNull();
+    expect(gravar).toHaveBeenCalledExactlyOnceWith("Na mão.");
+  });
+
+  it("keeps the text of a refused description", async () => {
+    const gravar = vi.fn(async () => {});
+    expect(await salvarDescricao(com(" "), 0, { gravar })).toEqual({
+      rodada: 1,
+      descricao: " ",
+      erro: { mensagem: "Descreva a foto para quem não pode ver." },
+    });
+    expect(gravar).not.toHaveBeenCalled();
+    gravar.mockRejectedValue(new Error("banco fora"));
+    expect(await salvarDescricao(com("Na mão."), 0, { gravar })).toMatchObject({
+      descricao: "Na mão.",
+      erro: { mensagem: "Não foi possível salvar. Tente de novo." },
+    });
+  });
+});
+
+describe("removerFoto", () => {
+  it("deletes the row and then the sent file", async () => {
+    const passos: string[] = [];
+    const resultado = await removerFoto({
+      apagarLinha: async () => {
+        passos.push("linha");
+        return CAMINHO;
+      },
+      apagarArquivo: async (caminho) => {
+        passos.push(caminho);
+      },
+    });
+    expect(resultado).toBe("removida");
+    expect(passos).toEqual(["linha", CAMINHO]);
+  });
+
+  it("keeps the files of the site", async () => {
+    const apagarArquivo = vi.fn(async () => {});
+    for (const caminho of ["beltone/modelos/beltone-serene/01.webp", null])
+      expect(await removerFoto({ apagarLinha: async () => caminho, apagarArquivo })).toBe(
+        "removida",
+      );
+    expect(apagarArquivo).not.toHaveBeenCalled();
+  });
+
+  it("explains the only photo of an active model", async () => {
+    const apagarArquivo = vi.fn(async () => {});
+    expect(await removerFoto({ apagarLinha: async () => UNICA, apagarArquivo })).toBe("unica");
+    expect(apagarArquivo).not.toHaveBeenCalled();
+  });
+
+  it("tells a failed row from a file that stayed", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const falha = async () => {
+      throw new Error("fora");
+    };
+    expect(await removerFoto({ apagarLinha: falha, apagarArquivo: falha })).toBe("falha");
+    expect(await removerFoto({ apagarLinha: async () => CAMINHO, apagarArquivo: falha })).toBe(
+      "removida",
+    );
   });
 });

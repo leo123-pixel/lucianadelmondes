@@ -24,6 +24,13 @@ export function enderecoDaEdicao(id: string, params: Record<string, string | und
 /** O resultado de uma ação sobre as fotos, mostrado na parte das fotos. */
 export const AVISOS_DAS_FOTOS: Record<string, { texto: string; erro?: boolean }> = {
   enviada: { texto: "Foto enviada." },
+  descrita: { texto: "Descrição salva." },
+  removida: { texto: "Foto removida." },
+  unica: {
+    texto: "Esta é a única foto do modelo no site. Envie outra foto ou oculte o modelo antes.",
+    erro: true,
+  },
+  falha: { texto: "Não foi possível salvar. Tente de novo.", erro: true },
 };
 
 /** A parte das fotos da edição, com o resultado da ação. */

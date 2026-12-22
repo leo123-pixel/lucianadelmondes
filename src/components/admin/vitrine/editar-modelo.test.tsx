@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import EditarModelo from "@/app/admin/(painel)/vitrine/[id]/page";
 import { lerModeloGravado, type ModeloGravado } from "@/lib/admin/vitrine/leitura";
@@ -13,6 +13,8 @@ vi.mock("@/lib/admin/vitrine/acoes", () => ({
   mostrarAction: vi.fn(),
   ocultarAction: vi.fn(),
   enviarFotoAction: vi.fn(),
+  salvarDescricaoAction: vi.fn(),
+  removerFotoAction: vi.fn(),
 }));
 vi.mock("@/lib/admin/vitrine/leitura", () => ({
   lerModeloGravado: vi.fn(),
@@ -90,6 +92,23 @@ describe("EditarModelo", () => {
     }
     await abrir({ aviso: "constructor" });
     expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("says what happened to the photos next to them", async () => {
+    for (const [fotos, texto] of [
+      ["enviada", "Foto enviada."],
+      ["descrita", "Descrição salva."],
+      ["removida", "Foto removida."],
+      [
+        "unica",
+        "Esta é a única foto do modelo no site. Envie outra foto ou oculte o modelo antes.",
+      ],
+    ]) {
+      const { unmount } = await abrir({ fotos });
+      const parte = screen.getByRole("region", { name: "Fotos do modelo" });
+      expect(within(parte).getByText(texto)).toBeInTheDocument();
+      unmount();
+    }
   });
 
   it("shows not found and the way back", async () => {

@@ -7,6 +7,7 @@ import { LINK } from "@/components/admin/estilos";
 import { Topo } from "@/components/admin/topo";
 import { FormFoto } from "@/components/admin/vitrine/form-foto";
 import { FormModelo } from "@/components/admin/vitrine/form-modelo";
+import { FotosDoModelo } from "@/components/admin/vitrine/fotos-do-modelo";
 import { MostrarNoSite } from "@/components/admin/vitrine/mostrar-no-site";
 import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { exigirAdminDaVitrine } from "@/lib/admin/vitrine/acesso";
@@ -14,6 +15,8 @@ import {
   enviarFotoAction,
   mostrarAction,
   ocultarAction,
+  removerFotoAction,
+  salvarDescricaoAction,
   salvarModeloAction,
 } from "@/lib/admin/vitrine/acoes";
 import { AVISOS_DAS_FOTOS, AVISOS_DO_MODELO, VITRINE } from "@/lib/admin/vitrine/enderecos";
@@ -90,6 +93,14 @@ export default async function EditarModelo({
           Fotos do modelo
         </h2>
         {avisoFotos && <Aviso erro={avisoFotos.erro}>{avisoFotos.texto}</Aviso>}
+        <FotosDoModelo
+          modelo={id}
+          fotos={modelo.fotos}
+          remover={parametro(busca, "remover")}
+          salva={parametro(busca, "salva")}
+          acaoDescricao={salvarDescricaoAction}
+          acaoRemover={removerFotoAction}
+        />
         <FormFoto
           // Depois de cada foto gravada, um formulário novo, com outro `id`.
           key={modelo.fotos.map((f) => f.id).join()}

@@ -8,7 +8,14 @@ import { ehUuid, prazoDoBanco } from "../banco";
 import { exigirAdminDaVitrine } from "./acesso";
 import { enderecoDaEdicao, enderecoDasFotos, VITRINE } from "./enderecos";
 import { prepararFoto } from "./foto";
-import { type EstadoFoto, enviarFoto } from "./fotos";
+import {
+  type EstadoDescricao,
+  type EstadoFoto,
+  enviarFoto,
+  removerFoto,
+  salvarDescricao,
+  UNICA,
+} from "./fotos";
 import { lerModeloGravado } from "./leitura";
 import { type DepsMostrar, mostrarModelo, ocultarModelo } from "./mostrar";
 import { type EstadoModelo, type ResultadoDoBanco, salvarModelo } from "./salvar-modelo";
@@ -155,4 +162,59 @@ export async function enviarFotoAction(anterior: EstadoFoto, dados: FormData): P
   if (resultado) return resultado;
   revalidatePath(VITRINE, "layout");
   redirect(enderecoDasFotos(modelo, { fotos: "enviada" }));
+}
+
+/** "Salvar descrição" (VL-03, AC 4 e 10). */
+export async function salvarDescricaoAction(
+  anterior: EstadoDescricao,
+  dados: FormData,
+): Promise<EstadoDescricao> {
+  await exigirAdminDaVitrine();
+  const supabase = await createClient();
+  const modelo = idDe(dados, "modelo");
+  const foto = idDe(dados, "foto");
+  if (!modelo || !foto) redirect(VITRINE);
+
+  const resultado = await salvarDescricao(dados, anterior.rodada, {
+    async gravar(descricao) {
+      const { error } = await supabase
+        .from("hearing_aid_media")
+        .update({ alt: descricao })
+        .eq("id", foto)
+        .abortSignal(prazoDoBanco());
+      if (error) throw error;
+    },
+  });
+  if (resultado) return resultado;
+  revalidatePath(VITRINE, "layout");
+  // O valor muda a cada gravação: só o formulário desta foto abre de novo.
+  const salva = `${foto}.${Date.now().toString(36)}`;
+  redirect(enderecoDasFotos(modelo, { fotos: "descrita", salva }));
+}
+
+/** "Remover foto", depois da confirmação (VL-03, AC 8 e 9). */
+export async function removerFotoAction(dados: FormData) {
+  await exigirAdminDaVitrine();
+  const supabase = await createClient();
+  const modelo = idDe(dados, "modelo");
+  const foto = idDe(dados, "foto");
+  if (!modelo || !foto) redirect(VITRINE);
+
+  const resultado = await removerFoto({
+    async apagarLinha() {
+      const { data, error } = await supabase
+        .from("hearing_aid_media")
+        .delete()
+        .eq("id", foto)
+        .select("storage_path")
+        .abortSignal(prazoDoBanco())
+        .maybeSingle();
+      if (error?.code === RECUSADA_PELO_BANCO) return UNICA;
+      if (error) throw error;
+      return data?.storage_path ?? null;
+    },
+    apagarArquivo: (caminho) => apagarArquivo(supabase, caminho),
+  });
+  revalidatePath(VITRINE, "layout");
+  redirect(enderecoDasFotos(modelo, { fotos: resultado }));
 }

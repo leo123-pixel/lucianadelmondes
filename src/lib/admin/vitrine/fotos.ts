@@ -1,4 +1,5 @@
 import { ARQUIVO_RECUSADO, validarDescricao } from "./regras-da-foto";
+import { FALHA_AO_SALVAR } from "./salvar-modelo";
 import type { ErroDeCampo } from "./termos";
 
 export const MAXIMO_DE_FOTOS = 8;
@@ -41,6 +42,62 @@ export type DepsEnviarFoto = {
   apagarArquivo(caminho: string): Promise<void>;
   novoId(): string;
 };
+
+/** O que "Salvar descrição" mostra junto da foto. */
+export type EstadoDescricao = {
+  rodada: number;
+  descricao: string;
+  erro: ErroDeCampo | null;
+};
+
+/** Grava a descrição de uma foto (VL-03, AC 4 e 10). `null` quer dizer gravada. */
+export async function salvarDescricao(
+  dados: FormData,
+  rodada: number,
+  deps: { gravar(descricao: string): Promise<void> },
+): Promise<EstadoDescricao | null> {
+  const descricao = texto(dados, "descricao");
+  const estado = { rodada: rodada + 1, descricao };
+  const erro = validarDescricao(descricao);
+  if (erro) return { ...estado, erro };
+  try {
+    await deps.gravar(descricao.trim());
+    return null;
+  } catch (error) {
+    console.error("vitrine: descrição não gravada", error);
+    return { ...estado, erro: { mensagem: FALHA_AO_SALVAR } };
+  }
+}
+
+/** O banco recusou: é a única foto de um modelo que está no site. */
+export const UNICA = "unica";
+
+/** O código do aviso depois de "Remover foto". */
+export type ResultadoRemover = "removida" | "unica" | "falha";
+
+/**
+ * Tira a foto do modelo e depois apaga o arquivo, só quando foi o painel que o enviou
+ * (VL-03, AC 8 e 9). Se o arquivo não apaga, a foto já saiu: a falha fica no registro.
+ */
+export async function removerFoto(deps: {
+  /** O `storage_path` da foto apagada, `null` se ela já não existia, ou `UNICA`. */
+  apagarLinha(): Promise<string | null>;
+  apagarArquivo(caminho: string): Promise<void>;
+}): Promise<ResultadoRemover> {
+  let caminho: string | null;
+  try {
+    caminho = await deps.apagarLinha();
+  } catch (error) {
+    console.error("vitrine: foto não removida", error);
+    return "falha";
+  }
+  if (caminho === UNICA) return UNICA;
+  if (caminho?.startsWith(DO_PAINEL))
+    await deps.apagarArquivo(caminho).catch((error) => {
+      console.error("vitrine: arquivo sem uso ficou no Storage", error);
+    });
+  return "removida";
+}
 
 const texto = (dados: FormData, nome: string) => {
   const valor = dados.get(nome);
