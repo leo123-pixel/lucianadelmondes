@@ -12,6 +12,7 @@ vi.mock("@/lib/admin/vitrine/acoes", () => ({
   salvarModeloAction: vi.fn(),
   mostrarAction: vi.fn(),
   ocultarAction: vi.fn(),
+  enviarFotoAction: vi.fn(),
 }));
 vi.mock("@/lib/admin/vitrine/leitura", () => ({
   lerModeloGravado: vi.fn(),

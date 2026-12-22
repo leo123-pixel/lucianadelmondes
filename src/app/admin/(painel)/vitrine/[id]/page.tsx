@@ -1,19 +1,31 @@
+import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Aviso } from "@/components/admin/aviso";
 import { LINK } from "@/components/admin/estilos";
 import { Topo } from "@/components/admin/topo";
+import { FormFoto } from "@/components/admin/vitrine/form-foto";
 import { FormModelo } from "@/components/admin/vitrine/form-modelo";
 import { MostrarNoSite } from "@/components/admin/vitrine/mostrar-no-site";
 import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { exigirAdminDaVitrine } from "@/lib/admin/vitrine/acesso";
-import { mostrarAction, ocultarAction, salvarModeloAction } from "@/lib/admin/vitrine/acoes";
-import { AVISOS_DO_MODELO, VITRINE } from "@/lib/admin/vitrine/enderecos";
+import {
+  enviarFotoAction,
+  mostrarAction,
+  ocultarAction,
+  salvarModeloAction,
+} from "@/lib/admin/vitrine/acoes";
+import { AVISOS_DAS_FOTOS, AVISOS_DO_MODELO, VITRINE } from "@/lib/admin/vitrine/enderecos";
+import { estadoDaFoto } from "@/lib/admin/vitrine/fotos";
 import { lerModeloGravado, listarApps } from "@/lib/admin/vitrine/leitura";
 import { estadoInicial } from "@/lib/admin/vitrine/salvar-modelo";
 
 export const metadata: Metadata = { title: "Editar modelo" };
+
+/** O aviso de um código da URL; um código desconhecido não mostra nada. */
+const avisoDe = (avisos: typeof AVISOS_DO_MODELO, codigo: string) =>
+  Object.hasOwn(avisos, codigo) ? avisos[codigo] : null;
 
 function Pagina({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -38,8 +50,9 @@ export default async function EditarModelo({
 }) {
   await exigirAdminDaVitrine();
   const { id } = await params;
-  const codigo = parametro(await searchParams, "aviso");
-  const aviso = Object.hasOwn(AVISOS_DO_MODELO, codigo) ? AVISOS_DO_MODELO[codigo] : null;
+  const busca = await searchParams;
+  const aviso = avisoDe(AVISOS_DO_MODELO, parametro(busca, "aviso"));
+  const avisoFotos = avisoDe(AVISOS_DAS_FOTOS, parametro(busca, "fotos"));
 
   let lido: [Awaited<ReturnType<typeof lerModeloGravado>>, Awaited<ReturnType<typeof listarApps>>];
   try {
@@ -68,6 +81,23 @@ export default async function EditarModelo({
         ativo={modelo.ativo}
         acao={modelo.ativo ? ocultarAction : mostrarAction}
       />
+      <section
+        id="fotos"
+        aria-labelledby="fotos-do-modelo"
+        className="grid min-w-0 scroll-mt-20 gap-6 rounded-card border border-(--color-border) bg-(--color-surface-raised) p-5 lg:p-6"
+      >
+        <h2 id="fotos-do-modelo" className="m-0 text-[1.5rem] leading-tight">
+          Fotos do modelo
+        </h2>
+        {avisoFotos && <Aviso erro={avisoFotos.erro}>{avisoFotos.texto}</Aviso>}
+        <FormFoto
+          // Depois de cada foto gravada, um formulário novo, com outro `id`.
+          key={modelo.fotos.map((f) => f.id).join()}
+          acao={enviarFotoAction}
+          modelo={id}
+          inicial={estadoDaFoto(randomUUID())}
+        />
+      </section>
       <FormModelo
         key={modelo.versao}
         acao={salvarModeloAction}

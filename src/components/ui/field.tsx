@@ -36,7 +36,7 @@ type TextFieldProps = {
   name: string;
   error?: ReactNode;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "id" | "className" | "type"> & {
-    type?: "text" | "tel" | "email" | "password" | "date" | "time" | "number";
+    type?: "text" | "tel" | "email" | "password" | "date" | "time" | "number" | "file";
   };
 
 export function TextField({ label, name, error, type = "text", ...input }: TextFieldProps) {
@@ -54,7 +54,11 @@ export function TextField({ label, name, error, type = "text", ...input }: TextF
         type={type}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={cx(controlClass, borderFor(error))}
+        className={cx(
+          controlClass,
+          type === "file" && "py-2.5 file:mr-4 file:cursor-pointer file:font-ui",
+          borderFor(error),
+        )}
       />
       {error && <FieldError id={errorId}>{error}</FieldError>}
     </div>

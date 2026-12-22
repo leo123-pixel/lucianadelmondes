@@ -6,13 +6,30 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ehUuid, prazoDoBanco } from "../banco";
 import { exigirAdminDaVitrine } from "./acesso";
-import { enderecoDaEdicao, VITRINE } from "./enderecos";
+import { enderecoDaEdicao, enderecoDasFotos, VITRINE } from "./enderecos";
+import { prepararFoto } from "./foto";
+import { type EstadoFoto, enviarFoto } from "./fotos";
 import { lerModeloGravado } from "./leitura";
 import { type DepsMostrar, mostrarModelo, ocultarModelo } from "./mostrar";
 import { type EstadoModelo, type ResultadoDoBanco, salvarModelo } from "./salvar-modelo";
 
 const RECUSADA_PELO_BANCO = "23514"; // check_violation dos triggers das fotos (0031)
-const NOME_JA_EXISTE = "23505"; // unique_violation do endereço (`slug`)
+const JA_EXISTE = "23505"; // unique_violation: o endereço (`slug`) ou o `id` da foto
+const BUCKET = "media";
+
+type Cliente = Awaited<ReturnType<typeof createClient>>;
+
+/** O `id` de um campo do formulário, ou `null` quando não é um. */
+const idDe = (dados: FormData, nome: string) => {
+  const valor = dados.get(nome);
+  return typeof valor === "string" && ehUuid(valor) ? valor : null;
+};
+
+/** Apaga um arquivo enviado pelo painel; `caminho` é o `storage_path`. */
+async function apagarArquivo(supabase: Cliente, caminho: string) {
+  const { error } = await supabase.storage.from(BUCKET).remove([caminho.slice(BUCKET.length + 1)]);
+  if (error) throw error;
+}
 
 /** "Salvar modelo" (VL-02): modelo novo ou edição. */
 export async function salvarModeloAction(
@@ -21,8 +38,7 @@ export async function salvarModeloAction(
 ): Promise<EstadoModelo> {
   await exigirAdminDaVitrine();
   const supabase = await createClient();
-  const enviado = dados.get("id");
-  if (typeof enviado !== "string" || !ehUuid(enviado)) dados.set("id", randomUUID());
+  if (!idDe(dados, "id")) dados.set("id", randomUUID());
 
   const resultado = await salvarModelo(dados, anterior.rodada, {
     async gravar(id, versao, modelo, apps) {
@@ -35,7 +51,7 @@ export async function salvarModeloAction(
           p_apps: apps,
         })
         .abortSignal(prazoDoBanco());
-      if (error?.code === NOME_JA_EXISTE) return "nome-repetido";
+      if (error?.code === JA_EXISTE) return "nome-repetido";
       if (error) throw error;
       return data as ResultadoDoBanco;
     },
@@ -51,8 +67,7 @@ export async function salvarModeloAction(
 async function mudarNoSite(dados: FormData, mudar: typeof mostrarModelo) {
   await exigirAdminDaVitrine();
   const supabase = await createClient();
-  const enviado = dados.get("id");
-  const id = typeof enviado === "string" && ehUuid(enviado) ? enviado : null;
+  const id = idDe(dados, "id");
   if (!id) redirect(VITRINE);
   const deps: DepsMostrar = {
     async ativar(alvo, ativo) {
@@ -79,4 +94,65 @@ export async function mostrarAction(dados: FormData) {
 /** "Ocultar do site" (VL-02, AC 14). */
 export async function ocultarAction(dados: FormData) {
   await mudarNoSite(dados, ocultarModelo);
+}
+
+/** "Enviar foto" (VL-03, AC 2 a 6 e 11). */
+export async function enviarFotoAction(anterior: EstadoFoto, dados: FormData): Promise<EstadoFoto> {
+  await exigirAdminDaVitrine();
+  const supabase = await createClient();
+  const modelo = idDe(dados, "modelo");
+  if (!modelo) redirect(VITRINE);
+  if (!idDe(dados, "id")) dados.set("id", randomUUID());
+
+  const resultado = await enviarFoto(modelo, dados, anterior.rodada, {
+    preparar: prepararFoto,
+    async gravadas() {
+      const { data, error } = await supabase
+        .from("hearing_aid_media")
+        .select("id, alt, sort_order")
+        .eq("model_id", modelo)
+        .abortSignal(prazoDoBanco());
+      if (error) throw error;
+      return data.map((f) => ({ id: f.id, descricao: f.alt, ordem: f.sort_order }));
+    },
+    async gravarArquivo(caminho, webp) {
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(caminho.slice(BUCKET.length + 1), webp, {
+          contentType: "image/webp",
+          cacheControl: "31536000",
+          upsert: true,
+        });
+      if (error) throw error;
+    },
+    async gravarLinha(foto) {
+      const { error } = await supabase
+        .from("hearing_aid_media")
+        .insert({
+          id: foto.id,
+          model_id: modelo,
+          storage_path: foto.caminho,
+          alt: foto.descricao,
+          sort_order: foto.ordem,
+        })
+        .abortSignal(prazoDoBanco());
+      if (error?.code === JA_EXISTE) return "repetida";
+      if (error?.code === RECUSADA_PELO_BANCO) return "cheio";
+      if (error) throw error;
+      return "gravada";
+    },
+    async apagarLinha(id) {
+      const { error } = await supabase
+        .from("hearing_aid_media")
+        .delete()
+        .eq("id", id)
+        .abortSignal(prazoDoBanco());
+      if (error) throw error;
+    },
+    apagarArquivo: (caminho) => apagarArquivo(supabase, caminho),
+    novoId: randomUUID,
+  });
+  if (resultado) return resultado;
+  revalidatePath(VITRINE, "layout");
+  redirect(enderecoDasFotos(modelo, { fotos: "enviada" }));
 }

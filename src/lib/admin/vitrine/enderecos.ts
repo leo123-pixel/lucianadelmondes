@@ -20,3 +20,12 @@ export function enderecoDaEdicao(id: string, params: Record<string, string | und
   ).toString();
   return `${VITRINE}/${id}${busca && `?${busca}`}`;
 }
+
+/** O resultado de uma ação sobre as fotos, mostrado na parte das fotos. */
+export const AVISOS_DAS_FOTOS: Record<string, { texto: string; erro?: boolean }> = {
+  enviada: { texto: "Foto enviada." },
+};
+
+/** A parte das fotos da edição, com o resultado da ação. */
+export const enderecoDasFotos = (id: string, params: Record<string, string | undefined> = {}) =>
+  `${enderecoDaEdicao(id, params)}#fotos`;
