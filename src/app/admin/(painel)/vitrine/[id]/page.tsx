@@ -32,7 +32,7 @@ const avisoDe = (avisos: typeof AVISOS_DO_MODELO, codigo: string) =>
 
 function Pagina({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <div className="grid max-w-[60rem] gap-7">
+    <div data-edicao="" className="grid max-w-[60rem] gap-7">
       <Topo titulo={titulo}>
         <Link href={VITRINE} className={LINK}>
           Voltar para a vitrine

@@ -8,7 +8,7 @@ const FOTOS = [
   { id: "f1", caminho: "beltone/1.webp", endereco: "/beltone/1.webp", descricao: "Na mão" },
   { id: "f2", caminho: "beltone/2.webp", endereco: "/beltone/2.webp", descricao: "Na orelha" },
 ];
-const gravar = vi.fn(async () => {});
+const gravar = vi.fn(async () => true);
 const mostrar = (remover = "") =>
   render(
     <FotosDoModelo
@@ -16,7 +16,10 @@ const mostrar = (remover = "") =>
       fotos={FOTOS}
       remover={remover}
       salva=""
-      acaoDescricao={async (e, dados) => (await salvarDescricao(dados, e.rodada, { gravar })) ?? e}
+      acaoDescricao={async (e, dados) => {
+        const resultado = await salvarDescricao(dados, e.rodada, { gravar });
+        return typeof resultado === "string" ? e : resultado;
+      }}
       acaoRemover={vi.fn()}
     />,
   );

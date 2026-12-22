@@ -1,3 +1,5 @@
+import { ARQUIVO_RECUSADO } from "./regras-da-foto";
+
 export const VITRINE = "/admin/vitrine";
 
 /** O resultado de uma ação sobre o modelo, mostrado no topo da edição. */
@@ -25,6 +27,7 @@ export function enderecoDaEdicao(id: string, params: Record<string, string | und
 export const AVISOS_DAS_FOTOS: Record<string, { texto: string; erro?: boolean }> = {
   enviada: { texto: "Foto enviada." },
   descrita: { texto: "Descrição salva." },
+  grande: { texto: ARQUIVO_RECUSADO, erro: true },
   removida: { texto: "Foto removida." },
   unica: {
     texto: "Esta é a única foto do modelo no site. Envie outra foto ou oculte o modelo antes.",

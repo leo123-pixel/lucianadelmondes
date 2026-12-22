@@ -50,19 +50,20 @@ export type EstadoDescricao = {
   erro: ErroDeCampo | null;
 };
 
-/** Grava a descrição de uma foto (VL-03, AC 4 e 10). `null` quer dizer gravada. */
+/** Grava a descrição de uma foto (VL-03, AC 4 e 10). O texto é o código do aviso. */
 export async function salvarDescricao(
   dados: FormData,
   rodada: number,
-  deps: { gravar(descricao: string): Promise<void> },
-): Promise<EstadoDescricao | null> {
+  /** `gravar` responde `false` quando a foto já não existe. */
+  deps: { gravar(descricao: string): Promise<boolean> },
+): Promise<EstadoDescricao | "descrita" | "falha"> {
   const descricao = texto(dados, "descricao");
   const estado = { rodada: rodada + 1, descricao };
   const erro = validarDescricao(descricao);
   if (erro) return { ...estado, erro };
   try {
-    await deps.gravar(descricao.trim());
-    return null;
+    // Outra janela removeu a foto: a página abre de novo, sem ela, com o aviso da falha.
+    return (await deps.gravar(descricao.trim())) ? "descrita" : "falha";
   } catch (error) {
     console.error("vitrine: descrição não gravada", error);
     return { ...estado, erro: { mensagem: FALHA_AO_SALVAR } };

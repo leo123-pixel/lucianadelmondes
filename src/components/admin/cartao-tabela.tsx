@@ -123,10 +123,10 @@ export function Selo({
   return (
     <span
       className={cx(
-        "inline-block rounded-pill px-3 py-0.5 text-grafite",
-        tom === "forte" && "bg-ouro-luz",
-        tom === "destaque" && "border border-bronze",
-        tom === "neutro" && "bg-cinza-nevoa/50",
+        "inline-block rounded-pill px-3 py-0.5 @min-[68rem]/tabela-larga:whitespace-nowrap",
+        tom === "forte" && "bg-ouro-luz text-grafite",
+        tom === "destaque" && "bg-ouro-luz/40 text-accent",
+        tom === "neutro" && "bg-cinza-nevoa/50 text-grafite",
       )}
     >
       {children}

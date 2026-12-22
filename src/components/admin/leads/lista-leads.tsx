@@ -9,12 +9,12 @@ import { BOTAO_CLARO } from "../estilos";
 import { Paginas } from "../paginas";
 
 const COLUNAS = [
-  { nome: "Nome", largura: "15%" },
-  { nome: "WhatsApp", largura: "16%" },
+  { nome: "Nome", largura: "13%" },
+  { nome: "WhatsApp", largura: "14%" },
   { nome: "Modelo", largura: "15%" },
-  { nome: "Origem", largura: "13%" },
+  { nome: "Origem", largura: "12%" },
   { nome: "Data", largura: "12%" },
-  { nome: "Status", largura: "14%" },
+  { nome: "Status", largura: "19%" },
   { nome: "Conversa", largura: "15%", oculto: true },
 ];
 

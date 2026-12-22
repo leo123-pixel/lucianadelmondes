@@ -197,6 +197,21 @@ test.describe("admin vitrine", () => {
     await expect(page.getByText("Modelo salvo.", { exact: true })).toBeVisible();
   });
 
+  test("a refused save takes the last success away", async ({ browser }) => {
+    const modelo = await criarModelo();
+    const page = await abrir(browser, edicao(modelo.id));
+    const salvo = page.getByText("Modelo salvo.", { exact: true });
+    await salvar(page);
+    await expect(salvo).toBeVisible();
+    await campo(page, "Resumo").fill("Teste grátis");
+    await salvar(page);
+    await expect(page.locator("mark")).toBeVisible();
+    await expect(salvo).toBeHidden();
+    await campo(page, "Resumo").fill("Um resumo corrigido.");
+    await salvar(page);
+    await expect(salvo).toBeVisible();
+  });
+
   test("an edit made in another window is refused", async ({ browser }) => {
     const modelo = await criarModelo();
     const page = await abrir(browser, edicao(modelo.id));
@@ -496,6 +511,51 @@ test.describe("admin fotos", () => {
     const quase = Buffer.concat([foto.buffer, Buffer.alloc(4 * 1024 * 1024 - foto.buffer.length)]);
     await enviarFoto(page, { ...foto, buffer: quase }, "Uma foto");
     await expect(page.getByText("Foto enviada.", { exact: true })).toBeVisible();
+  });
+
+  test("a big photo without javascript comes back with the reason", async ({ browser }) => {
+    const modelo = await criarModelo();
+    const page = await abrir(browser, edicao(modelo.id), { semJs: true });
+    const foto = await jpg();
+    const grande = Buffer.concat([foto.buffer, Buffer.alloc(6 * 1024 * 1024)]);
+    await enviarFoto(page, { ...foto, buffer: grande }, "Uma foto");
+    await expect(page.getByText("Envie uma foto JPG, PNG ou WebP de até 4 MB.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(modelo.nome);
+    expect(await arquivosDe(modelo.id)).toEqual([]);
+    await enviarFoto(page, foto, "Uma foto");
+    await expect(page.getByText("Foto enviada.", { exact: true })).toBeVisible();
+  });
+
+  for (const semJs of [false, true])
+    test(`a refused photo takes the last success away${semJs ? " without javascript" : ""}`, async ({
+      browser,
+    }) => {
+      const modelo = await criarModelo();
+      const page = await abrir(browser, edicao(modelo.id), { semJs });
+      const enviada = page.getByText("Foto enviada.", { exact: true });
+      await enviarFoto(page, await jpg(), "Uma foto");
+      await expect(enviada).toBeVisible();
+      await enviarFoto(page, await jpg(), " ");
+      await expect(page.getByText("Descreva a foto para quem não pode ver.")).toBeVisible();
+      await expect(enviada).toBeHidden();
+      await enviarFoto(page, await jpg(), "Outra foto");
+      await expect(enviada).toBeVisible();
+      await expect(itens(page)).toHaveCount(2);
+    });
+
+  test("the description of a photo removed elsewhere is not saved", async ({ browser }) => {
+    const modelo = await criarModelo({ fotos: 2 });
+    const page = await abrir(browser, edicao(modelo.id));
+    const { error } = await serviceClient()
+      .from("hearing_aid_media")
+      .delete()
+      .eq("id", modelo.fotos[1]);
+    if (error) throw error;
+    await itens(page).nth(1).getByLabel("Descrição").fill("Outra descrição");
+    await itens(page).nth(1).getByRole("button", { name: "Salvar descrição" }).click();
+    await expect(page.getByText("Não foi possível salvar. Tente de novo.")).toBeVisible();
+    await expect(page.getByText("Descrição salva.")).toHaveCount(0);
+    await expect(itens(page)).toHaveCount(1);
   });
 
   test("removing asks first", async ({ browser }) => {

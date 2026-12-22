@@ -129,6 +129,15 @@
   }
 }
 
+/*
+ * Edição do modelo (E9): o aviso de sucesso vem da URL e continua nela quando o envio
+ * seguinte é recusado. A recusa na mesma parte da página o tira, também sem JavaScript.
+ */
+[data-edicao]:has(> form :is([aria-invalid="true"], [data-aviso="erro"])) > [data-aviso="sucesso"],
+#fotos:has(form :is([aria-invalid="true"], [data-aviso="erro"])) > [data-aviso="sucesso"] {
+  display: none;
+}
+
 @utility text-accent {
   color: var(--color-accent-text);
 }

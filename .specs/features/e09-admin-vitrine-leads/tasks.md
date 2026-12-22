@@ -495,6 +495,7 @@ Proof: run e2e | ✓ admin vitrine a repeated name is refused
 Proof: run unit | ✓ validarModelo refuses a forbidden term in every text field
 Proof: run unit | ✓ FormModelo highlights the forbidden term and keeps the text
 Proof: run e2e | ✓ admin vitrine teste gratis is refused with the term highlighted
+Proof: run e2e | ✓ admin vitrine a refused save takes the last success away
 
 **C16** - Versão antiga não salva e mostra a frase do spec (VL-02, AC 9)
 Proof: run db | ok save_model: recusa a versão antiga
@@ -504,10 +505,16 @@ Proof: run e2e | ✓ admin vitrine an edit made in another window is refused
 **C17** - A recepção não grava pelo painel nem direto no banco (VL-02, AC 10)
 Proof: run db | ok save_model: a recepção não grava
 Proof: run unit | ✓ salvarModeloAction refuses the reception
+Proof: run unit | ✓ mostrarAction refuses the reception
+Proof: run unit | ✓ ocultarAction refuses the reception
+Proof: run unit | ✓ enviarFotoAction refuses the reception
+Proof: run unit | ✓ salvarDescricaoAction refuses the reception
+Proof: run unit | ✓ removerFotoAction refuses the reception
 Proof: run e2e | ✓ admin vitrine the reception cannot open the form
 
 **C18** - Criar e alterar ficam no `audit_log` com quem fez e a mudança (VL-02, AC 11)
 Proof: run db | ok save_model: o registro guarda quem fez e a mudança
+Proof: run db | ok save_model: os apps marcados ficam no registro
 
 **C19** - "Mostrar no site" ativa o modelo com foto, avisa e o põe na vitrine (VL-02, AC 12)
 Proof: run unit | ✓ mostrarModelo activates a model with a photo
@@ -542,6 +549,7 @@ Proof: run e2e | ✓ admin fotos a sent photo shows on the public page
 Proof: run unit | ✓ validarDescricao refuses an empty description
 Proof: run unit | ✓ FormFoto shows the missing description
 Proof: run e2e | ✓ admin fotos a photo without description is refused
+Proof: run e2e | ✓ admin fotos a refused photo takes the last success away
 
 **C27** - Descrição acima de 160 caracteres ou com termo proibido é recusada junto do campo (VL-03, AC 4)
 Proof: run unit | ✓ validarDescricao refuses a long text and a forbidden term
@@ -575,6 +583,8 @@ Proof: run e2e | ✓ admin fotos the only photo of an active model stays
 
 **C33** - "Descrição salva." (VL-03, AC 10)
 Proof: run unit | ✓ salvarDescricao saves the description
+Proof: run unit | ✓ salvarDescricao does not report a removed photo as saved
+Proof: run e2e | ✓ admin fotos the description of a photo removed elsewhere is not saved
 Proof: run e2e | ✓ admin fotos a new description is saved
 
 **C34** - A nona foto é recusada: "Use até 8 fotos por modelo." (VL-03, AC 11)
@@ -646,6 +656,9 @@ Proof: run e2e | ✓ admin vitrine a missing model shows not found
 
 **C51** - Listas, formulário, mostrar, ocultar e fotos funcionam sem JavaScript (Edge Cases)
 Proof: run e2e | ✓ admin vitrine the whole registration works without javascript
+Proof: run e2e | ✓ admin fotos a big photo without javascript comes back with the reason
+Proof: run e2e | ✓ admin fotos a refused photo takes the last success away without javascript
+Proof: run unit | ✓ adminProxy sends a photo over the server limit back to the model with the reason
 Proof: run e2e | ✓ admin leads the list works without javascript
 
 **C52** - WCAG 2.1 AA em todas as páginas do E9, texto de 18 px e alvos de 44 px (Edge Cases)

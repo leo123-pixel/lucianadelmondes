@@ -180,17 +180,19 @@ export async function salvarDescricaoAction(
 
   const resultado = await salvarDescricao(dados, anterior.rodada, {
     async gravar(descricao) {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("hearing_aid_media")
         .update({ alt: descricao })
         .eq("id", foto)
+        .select("id")
         .abortSignal(prazoDoBanco());
       if (error) throw error;
+      return data.length > 0;
     },
   });
-  if (resultado) return resultado;
+  if (typeof resultado !== "string") return resultado;
   revalidatePath(VITRINE, "layout");
-  redirect(enderecoDasFotos(modelo, { fotos: "descrita", salva: `${foto}.${novaVez()}` }));
+  redirect(enderecoDasFotos(modelo, { fotos: resultado, salva: `${foto}.${novaVez()}` }));
 }
 
 /** "Remover foto", depois da confirmação (VL-03, AC 8 e 9). */

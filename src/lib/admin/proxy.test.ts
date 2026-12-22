@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { adminProxy, decidirAdmin, type DepsProxy } from "./proxy";
 import { COOKIE_SESSAO, criarSessao, lerSessao } from "./sessao";
+import { LIMITE_DO_ENVIO } from "./vitrine/limite";
 
 const SEGREDO = "s".repeat(32);
 const AGORA = new Date("2026-12-19T15:00:00Z");
@@ -140,5 +141,27 @@ describe("adminProxy", () => {
     const semJs = await envio({});
     expect(semJs.status).toBe(303);
     expect(semJs.headers.get("location")).toBe(`http://localhost:3000${login}`);
+  });
+
+  it("sends a photo over the server limit back to the model with the reason", async () => {
+    const emDia = criarSessao(new Date(AGORA.getTime() - HORA), SEGREDO);
+    const modelo = "/admin/vitrine/32000000-0000-4000-8000-000000000001";
+    const enviar = (tamanho: number, caminho = modelo, usuario = true) =>
+      adminProxy(
+        new NextRequest(`http://localhost:3100${caminho}?aviso=salvo`, {
+          method: "POST",
+          headers: { cookie: `${COOKIE_SESSAO}=${emDia}`, "content-length": `${tamanho}` },
+        }),
+        deps(usuario),
+      );
+    const grande = await enviar(LIMITE_DO_ENVIO + 1);
+    expect(grande.status).toBe(303);
+    expect(grande.headers.get("location")).toBe(
+      `http://localhost:3100${modelo}?fotos=grande#fotos`,
+    );
+    // No limite, a ação decide; fora da edição e sem sessão, vale a regra de sempre.
+    expect((await enviar(LIMITE_DO_ENVIO)).headers.get("location")).toBeNull();
+    expect((await enviar(9e6, "/admin/vitrine/novo")).headers.get("location")).toBeNull();
+    expect((await enviar(9e6, modelo, false)).headers.get("location")).toContain("/admin/login");
   });
 });

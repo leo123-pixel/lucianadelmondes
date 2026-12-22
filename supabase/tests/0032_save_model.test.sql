@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(7);
+select plan(8);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000032a0', 'admin32@teste.local'),
@@ -99,10 +99,21 @@ select is(
   (select string_agg(concat_ws(' ', action, right(actor_id::text, 2),
                                diff #>> '{before,name}', '>', diff #>> '{after,name}'), ', ' order by id)
      from public.audit_log
-    where entity_id = '32000000-0000-0000-0000-000000000001' and actor_id is not null
+    where entity = 'hearing_aid_models'
+      and entity_id = '32000000-0000-0000-0000-000000000001' and actor_id is not null
       and (action = 'insert' or diff #>> '{before,name}' <> diff #>> '{after,name}')),
   'insert a0 > Modelo 32, update a0 Modelo 32 > Outro nome',
   'save_model: o registro guarda quem fez e a mudança'
+);
+-- O a1 veio na criação e deu lugar ao a2 na edição; as gravações recusadas não deixam nada.
+select is(
+  (select string_agg(concat_ws(' ', action, right(actor_id::text, 2),
+                               right(diff #>> '{before,app_accessory_id}', 2), '>',
+                               right(diff #>> '{after,app_accessory_id}', 2)), ', ' order by id)
+     from public.audit_log
+    where entity = 'model_apps' and entity_id = '32000000-0000-0000-0000-000000000001'),
+  'insert a0 > a1, delete a0 a1 >, insert a0 > a2',
+  'save_model: os apps marcados ficam no registro'
 );
 
 reset role;

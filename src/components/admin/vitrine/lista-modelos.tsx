@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ModeloNaLista } from "@/lib/admin/vitrine/leitura";
 import { CartaoTabela, Celula, Linha, Selo } from "../cartao-tabela";
-import { LINK, TEXTO } from "../estilos";
+import { LINK_NA_TABELA, TEXTO } from "../estilos";
 
 const QUADRO = "relative size-11 shrink-0 overflow-hidden rounded-[10px]";
 
@@ -34,7 +34,7 @@ export function ListaModelos({
       id="modelos"
       titulo="Modelos na vitrine"
       nota={
-        <p className={`${TEXTO} max-w-[37rem]`}>
+        <p className={TEXTO}>
           Sem campo de preço. Termos como &quot;grátis&quot;, &quot;promoção&quot; e &quot;R$&quot;
           são bloqueados ao salvar.
         </p>
@@ -70,7 +70,7 @@ export function ListaModelos({
               <Link
                 href={`/admin/vitrine/${m.id}`}
                 aria-label={`Editar ${m.nome}`}
-                className={LINK}
+                className={LINK_NA_TABELA}
               >
                 Editar
               </Link>

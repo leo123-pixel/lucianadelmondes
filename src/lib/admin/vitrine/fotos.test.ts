@@ -122,13 +122,17 @@ describe("salvarDescricao", () => {
   };
 
   it("saves the description", async () => {
-    const gravar = vi.fn(async () => {});
-    expect(await salvarDescricao(com(" Na mão. "), 0, { gravar })).toBeNull();
+    const gravar = vi.fn(async () => true);
+    expect(await salvarDescricao(com(" Na mão. "), 0, { gravar })).toBe("descrita");
     expect(gravar).toHaveBeenCalledExactlyOnceWith("Na mão.");
   });
 
+  it("does not report a removed photo as saved", async () => {
+    expect(await salvarDescricao(com("Na mão."), 0, { gravar: async () => false })).toBe("falha");
+  });
+
   it("keeps the text of a refused description", async () => {
-    const gravar = vi.fn(async () => {});
+    const gravar = vi.fn(async () => true);
     expect(await salvarDescricao(com(" "), 0, { gravar })).toEqual({
       rodada: 1,
       descricao: " ",

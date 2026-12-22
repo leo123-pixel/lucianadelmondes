@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 import { COOKIE_SESSAO, type EstadoSessao, lerSessao, opcoesDoCookie } from "./sessao";
+import { enderecoDasFotos } from "./vitrine/enderecos";
+import { LIMITE_DO_ENVIO } from "./vitrine/limite";
 
 /** As três telas de acesso: abrem sem sessão (AU-04, AC 1). */
 export const TELAS_DE_ACESSO = [
@@ -126,6 +128,18 @@ function redirecionar(request: NextRequest, destino: string) {
   return NextResponse.redirect(new URL(destino, request.url), 303);
 }
 
+/**
+ * Um envio acima do limite do servidor nem chega à ação: o Next responde com a página de
+ * erro. Na edição de um modelo só a foto pesa tanto, e a pessoa volta com a frase da recusa
+ * (VL-03, AC 5). Com JavaScript, a página confere o tamanho antes.
+ */
+function voltaDaFotoGrande(request: NextRequest) {
+  const modelo = /^\/admin\/vitrine\/([0-9a-f-]{36})\/?$/i.exec(request.nextUrl.pathname)?.[1];
+  const tamanho = Number(request.headers.get("content-length"));
+  if (request.method !== "POST" || !modelo || !(tamanho > LIMITE_DO_ENVIO)) return null;
+  return enderecoDasFotos(modelo, { fotos: "grande" });
+}
+
 const depsReais = (): DepsProxy => ({ auth: authDoSupabase, agora: () => new Date() });
 
 /**
@@ -154,9 +168,8 @@ export async function adminProxy(request: NextRequest, deps: DepsProxy = depsRea
     request.cookies.delete(COOKIE_SESSAO);
   }
 
-  const resposta = decisao.redirecionar
-    ? redirecionar(request, decisao.redirecionar)
-    : NextResponse.next({ request });
+  const destino = decisao.redirecionar ?? voltaDaFotoGrande(request);
+  const resposta = destino ? redirecionar(request, destino) : NextResponse.next({ request });
   for (const c of cookiesDoAuth) resposta.cookies.set(c.name, c.value, c.options);
   if (decisao.sair) {
     resposta.cookies.set(COOKIE_SESSAO, "", { ...opcoesDoCookie(), maxAge: 0 });

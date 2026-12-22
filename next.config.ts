@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LIMITE_DO_ENVIO } from "./src/lib/admin/vitrine/limite";
 
 /** O Storage do Supabase configurado: só as fotos da vitrine que o painel enviou (E9). */
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -24,8 +25,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: ["127.0.0.1", "localhost"].includes(supabase?.hostname ?? ""),
   },
   experimental: {
-    // A foto de até 4 MB e o resto do formulário, abaixo dos 4,5 MB que a Vercel aceita.
-    serverActions: { bodySizeLimit: "4.4mb" },
+    serverActions: { bodySizeLimit: LIMITE_DO_ENVIO },
   },
   async redirects() {
     return [
