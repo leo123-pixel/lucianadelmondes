@@ -8,6 +8,14 @@ import { MenuAdmin } from "./menu-admin";
 
 let pathname = "/admin/agenda";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
+// A Agenda lê o banco (E8); aqui só o título da seção importa.
+vi.mock("@/lib/admin/equipe", () => ({ exigirEquipe: vi.fn() }));
+vi.mock("@/lib/admin/agenda/leitura", () => ({
+  POR_PAGINA: 50,
+  listarAgendamentos: async () => ({ linhas: [], total: 0, pagina: 1 }),
+}));
 
 const menuLateral = () => screen.getByRole("navigation", { name: "Painel" });
 
@@ -118,13 +126,13 @@ describe("MenuAdmin", () => {
 });
 
 describe("secoes admin", () => {
-  it("each section has its h1", () => {
-    for (const [Pagina, titulo] of [
-      [Agenda, "Agenda"],
-      [Vitrine, "Vitrine"],
-      [Leads, "Leads"],
+  it("each section has its h1", async () => {
+    for (const [pagina, titulo] of [
+      [await Agenda({ searchParams: Promise.resolve({}) }), "Agenda"],
+      [<Vitrine key="vitrine" />, "Vitrine"],
+      [<Leads key="leads" />, "Leads"],
     ] as const) {
-      const { unmount } = render(<Pagina />);
+      const { unmount } = render(pagina);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(titulo);
       unmount();
     }
