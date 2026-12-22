@@ -77,6 +77,7 @@ test.afterEach(async () => {
 });
 
 const REGRAS = "/admin/agenda/disponibilidade";
+const BLOQUEIOS = "/admin/agenda/bloqueios";
 
 async function abrir(
   browser: Parameters<typeof abrirPainel>[0],
@@ -290,5 +291,191 @@ test.describe("admin regras", () => {
       [...site.keys()].filter((data) => localWeekday(data) === 3 && site.get(data)?.length),
     ).toEqual([]);
     expect(site.get(addDays(dataLocal(quarta), 1))?.length).toBeGreaterThan(0);
+  });
+});
+
+const cartaoDoBloqueio = (page: Page) =>
+  page.getByRole("region", { name: "Bloqueios marcados" }).getByRole("listitem").filter({
+    hasText: motivo,
+  });
+const salvo = (page: Page) => expect(page.getByText("Bloqueio salvo.")).toBeVisible();
+
+/** Preenche dias inteiros (de, até) ou horas de um dia, com o motivo deste teste. */
+async function preencherBloqueio(
+  page: Page,
+  periodo: { de: number; ate?: number } | { em: number; inicio: string; fim: string },
+) {
+  if ("de" in periodo) {
+    await page.getByLabel("Data inicial").fill(dataLocal(periodo.de));
+    await page.getByLabel("Data final").fill(dataLocal(periodo.ate ?? periodo.de));
+  } else {
+    await page.getByLabel("Algumas horas").check();
+    await page.getByLabel("Data", { exact: true }).fill(dataLocal(periodo.em));
+    await page.getByLabel("Início").fill(periodo.inicio);
+    await page.getByLabel("Fim").fill(periodo.fim);
+  }
+  await page.getByLabel(/^Motivo/).fill(motivo);
+}
+const salvarBloqueio = (page: Page) =>
+  page.getByRole("button", { name: "Salvar bloqueio" }).click();
+
+async function bloqueiosNoBanco() {
+  const { data } = await serviceClient()
+    .from("blocks")
+    .select("starts_at, ends_at")
+    .eq("reason", motivo)
+    .throwOnError();
+  return data.map((b) => [new Date(b.starts_at).toISOString(), new Date(b.ends_at).toISOString()]);
+}
+
+test.describe("admin regras", () => {
+  test("bloquear horario opens the blocks page", async ({ browser }) => {
+    const page = await abrir(browser, "/admin/agenda");
+    await page.getByRole("link", { name: "Bloquear horário" }).click();
+    await expect(page).toHaveURL(new RegExp(`${BLOQUEIOS}$`));
+    await expect(page.getByRole("form", { name: "Novo bloqueio" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Bloqueios marcados" })).toBeVisible();
+    // A escolha mostra só os campos dela.
+    await expect(page.getByLabel("Data inicial")).toBeVisible();
+    await expect(page.getByLabel("Início")).toBeHidden();
+    await page.getByLabel("Algumas horas").check();
+    await expect(page.getByLabel("Data inicial")).toBeHidden();
+    await expect(page.getByLabel("Início")).toBeVisible();
+  });
+
+  test("a blocked day has no times on the site", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    expect((await horariosDoSite(page)).get(dataLocal(terca))?.length).toBeGreaterThan(0);
+    await preencherBloqueio(page, { de: terca });
+    await salvarBloqueio(page);
+    await salvo(page);
+    expect(await bloqueiosNoBanco()).toEqual([[hora(terca, "00:00"), hora(terca + 1, "00:00")]]);
+    await expect(cartaoDoBloqueio(page)).toContainText("dia inteiro");
+    const site = await horariosDoSite(page);
+    expect(site.get(dataLocal(terca)) ?? []).toEqual([]);
+    expect(site.get(dataLocal(terca + 1))?.length).toBeGreaterThan(0);
+  });
+
+  test("blocked hours take only the times that touch them", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    const antes = (await horariosDoSite(page)).get(dataLocal(terca)) ?? [];
+    await preencherBloqueio(page, { em: terca, inicio: "14:00", fim: "15:00" });
+    await salvarBloqueio(page);
+    await salvo(page);
+    const [de, ate] = [hora(terca, "14:00"), hora(terca, "15:00")];
+    expect(await bloqueiosNoBanco()).toEqual([[de, ate]]);
+    const livres = antes.filter(
+      (t) => t >= ate || new Date(new Date(t).getTime() + DURACAO * 60_000).toISOString() <= de,
+    );
+    expect(livres.length).toBeLessThan(antes.length);
+    expect((await horariosDoSite(page)).get(dataLocal(terca))).toEqual(livres);
+  });
+
+  test("a block over an appointment saves and lists it", async ({ browser }) => {
+    const terca = diasAte(2);
+    const dentro = await agendamento({ dias: terca, hora: "14:00", minutos: 40 });
+    const fora = await agendamento({ dias: terca, hora: "15:00", minutos: 40 });
+    const cancelado = await agendamento({ dias: terca, hora: "14:40", status: "cancelado" });
+    const page = await abrir(browser, BLOQUEIOS);
+    await preencherBloqueio(page, { em: terca, inicio: "14:30", fim: "15:00" });
+    await salvarBloqueio(page);
+    await salvo(page);
+    const aviso = page
+      .getByRole("status")
+      .filter({ hasText: "Este período tem 1 agendamento. Ele continua marcado:" });
+    await expect(aviso.getByRole("listitem")).toHaveCount(1);
+    await expect(aviso).toContainText(`· 14:00 · ${dentro.nome}`);
+    await expect(aviso).not.toContainText(fora.nome);
+    await expect(aviso).not.toContainText(cancelado.nome);
+    expect(await statusNoBanco(dentro.id)).toBe("pendente");
+  });
+
+  test("voltar keeps the block", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    await preencherBloqueio(page, { de: terca });
+    await salvarBloqueio(page);
+    await salvo(page);
+    await cartaoDoBloqueio(page)
+      .getByRole("link", { name: /^Apagar/ })
+      .click();
+    const confirmacao = page.getByRole("form", { name: "Apagar bloqueio" });
+    const data = dataLocal(terca).split("-").reverse().join("/");
+    await expect(confirmacao).toContainText(
+      `Apagar o bloqueio de ${data}, dia inteiro? Os horários voltam a aparecer no site.`,
+    );
+    await confirmacao.getByRole("link", { name: "Voltar" }).click();
+    await expect(confirmacao).toHaveCount(0);
+    await expect(cartaoDoBloqueio(page)).toHaveCount(1);
+    expect(await bloqueiosNoBanco()).toHaveLength(1);
+  });
+
+  test("deleting a block brings the times back", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    const antes = (await horariosDoSite(page)).get(dataLocal(terca));
+    await preencherBloqueio(page, { de: terca });
+    await salvarBloqueio(page);
+    await salvo(page);
+    expect((await horariosDoSite(page)).get(dataLocal(terca)) ?? []).toEqual([]);
+    await cartaoDoBloqueio(page)
+      .getByRole("link", { name: /^Apagar/ })
+      .click();
+    await page.getByRole("button", { name: "Apagar bloqueio" }).click();
+    await expect(page.getByText("Bloqueio apagado.")).toBeVisible();
+    await expect(cartaoDoBloqueio(page)).toHaveCount(0);
+    expect(await bloqueiosNoBanco()).toEqual([]);
+    expect((await horariosDoSite(page)).get(dataLocal(terca))).toEqual(antes);
+  });
+
+  test("the reason never reaches the site", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    await preencherBloqueio(page, { de: terca });
+    await salvarBloqueio(page);
+    await salvo(page);
+    await expect(cartaoDoBloqueio(page)).toHaveCount(1);
+    const palavra = motivo.split(" ")[1];
+    for (const caminho of ["/api/horarios?tipo=avaliacao-auditiva", "/agendar", "/"])
+      expect(await (await page.request.get(caminho)).text(), caminho).not.toContain(palavra);
+  });
+
+  test("sending the same block twice saves one", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    await preencherBloqueio(page, { de: terca });
+    // Dois cliques seguidos, sem esperar a resposta.
+    await page.getByRole("button", { name: "Salvar bloqueio" }).dblclick();
+    await salvo(page);
+    expect(await bloqueiosNoBanco()).toHaveLength(1);
+
+    // Sem JavaScript, o navegador reenvia o mesmo formulário ao voltar e salvar de novo.
+    const semJs = await abrir(browser, BLOQUEIOS, { semJs: true });
+    await preencherBloqueio(semJs, { em: terca, inicio: "08:00", fim: "09:00" });
+    const id = await semJs.locator('input[name="id"]').inputValue();
+    await salvarBloqueio(semJs);
+    await salvo(semJs);
+    await semJs.goto(BLOQUEIOS);
+    await preencherBloqueio(semJs, { em: terca, inicio: "08:00", fim: "09:00" });
+    await semJs.locator('input[name="id"]').evaluate((el, v) => el.setAttribute("value", v), id);
+    await salvarBloqueio(semJs);
+    await salvo(semJs);
+    expect(await bloqueiosNoBanco()).toHaveLength(2);
+  });
+
+  test("a block over midnight takes times from both days", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, BLOQUEIOS);
+    await preencherBloqueio(page, { de: terca, ate: terca + 1 });
+    await salvarBloqueio(page);
+    await salvo(page);
+    expect(await bloqueiosNoBanco()).toEqual([[hora(terca, "00:00"), hora(terca + 2, "00:00")]]);
+    const site = await horariosDoSite(page);
+    expect(site.get(dataLocal(terca)) ?? []).toEqual([]);
+    expect(site.get(dataLocal(terca + 1)) ?? []).toEqual([]);
+    expect(site.get(dataLocal(terca - 1))?.length).toBeGreaterThan(0);
+    expect(site.get(dataLocal(terca + 2))?.length).toBeGreaterThan(0);
   });
 });
