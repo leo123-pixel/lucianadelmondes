@@ -13,6 +13,7 @@ import {
   testIp,
   testWhatsapp,
 } from "./db";
+import { larguraExtra, medir, violacoes } from "./medidas";
 import { apagarBuscas, enderecoDosAvisos, testWord } from "./mailpit";
 
 /**
@@ -23,6 +24,8 @@ import { apagarBuscas, enderecoDosAvisos, testWord } from "./mailpit";
 test.describe.configure({ mode: "default" });
 
 const LEADS = "/admin/leads";
+
+const FOTO = ".specs/features/e09-admin-vitrine-leads/captures/admin-leads.running.png";
 
 const contas: ContaDeTeste[] = [];
 const whatsapps: string[] = [];
@@ -68,6 +71,29 @@ const linha = (page: Page, nome: string) => linhas(page).filter({ hasText: nome 
 
 test.describe("admin leads", () => {
   test("lists from the newest to the oldest", async ({ browser }) => {
+    const serene = await modelBySlug("beltone-serene");
+    // A imagem que o verificador compara com a captura.
+    const exemplos = [
+      await criarLeads(["Ana R."], { source: "lp_aparelhos" }, Date.now()),
+      await criarLeads(["João P."], { utm: { utm_source: "google" } }, Date.now()),
+      await criarLeads(
+        ["Maria S."],
+        { utm: { utm_source: "instagram" }, model_id: serene.id },
+        Date.now(),
+      ),
+    ].flat();
+    const db = serviceClient();
+    await db
+      .from("leads")
+      .update({ status: "avaliacao_agendada" })
+      .eq("whatsapp", exemplos[0].whatsapp);
+    await db.from("leads").update({ status: "em_contato" }).eq("whatsapp", exemplos[1].whatsapp);
+    const tela = await abrir(browser);
+    await tela.setViewportSize({ width: 1440, height: 1000 });
+    await expect(linha(tela, "Maria S.")).toBeVisible();
+    await tela.evaluate(() => document.fonts.ready);
+    await tela.screenshot({ path: FOTO });
+
     const palavra = testWord();
     const nomes = ["Um", "Dois", "Tres"].map((n) => `${n} ${palavra}`);
     await criarLeads(nomes);
@@ -172,5 +198,51 @@ test.describe("admin leads", () => {
     expect(await resposta.text()).not.toContain(nome);
     await page.goto(LEADS);
     await expect(page).toHaveURL(/\/admin\/login\?voltar=/);
+  });
+
+  test("fits 360 px without side scroll", async ({ browser }) => {
+    const palavra = testWord();
+    const longo = `Maximiliana Aparecida dos Santos Albuquerque ${palavra}`;
+    const [lead] = await criarLeads([longo], { source: "vitrine_modelo" });
+    const page = await abrir(browser);
+    for (const width of [360, 1023, 1024, 1366, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await larguraExtra(page), `${width}`).toBeLessThanOrEqual(0);
+      const l = linha(page, palavra);
+      for (const texto of [
+        longo,
+        `(67) 9····-${lead.whatsapp.slice(-4)}`,
+        "Sem modelo",
+        "Página do modelo",
+        `${formatarDataComAno(lead.created_at)} ${formatTime(lead.created_at)}`,
+        "Novo",
+        "WhatsApp",
+      ]) {
+        const parte = l.getByText(texto).last();
+        await expect(parte).toBeVisible();
+        const caixa = (await parte.boundingBox())!;
+        expect(caixa.x + caixa.width, `${texto} ${width}`).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
+  test("the list works without javascript", async ({ browser }) => {
+    const palavra = testWord();
+    await criarLeads(Array.from({ length: 51 }, (_, i) => `Pessoa ${i + 1} ${palavra}`));
+    const page = await abrir(browser, { semJs: true });
+    await expect(linha(page, palavra)).toHaveCount(50);
+    await page.getByRole("link", { name: "Próximos" }).click();
+    await expect(linha(page, palavra)).toHaveCount(1);
+  });
+
+  test("has no axe violations 44 px targets and 18 px text", async ({ browser }) => {
+    await criarLeads([`Maria ${testWord()}`]);
+    const page = await abrir(browser);
+    for (const width of [1440, 360]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.reload();
+      expect(await medir(page), `${width}`).toEqual({ alvos: [], textos: [] });
+      expect((await violacoes(page)).violations, `${width}`).toEqual([]);
+    }
   });
 });

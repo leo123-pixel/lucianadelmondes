@@ -23,7 +23,11 @@ export default async function Vitrine() {
   return (
     <div className="grid gap-7">
       <Topo titulo="Vitrine">
-        {admin && <Button href="/admin/vitrine/novo">+ Novo modelo</Button>}
+        {admin && (
+          <Button href="/admin/vitrine/novo" className="min-h-[46px]! px-[19px]!">
+            + Novo modelo
+          </Button>
+        )}
       </Topo>
       {modelos ? (
         <ListaModelos modelos={modelos} editavel={admin} />

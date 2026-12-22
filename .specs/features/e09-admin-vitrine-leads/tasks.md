@@ -423,9 +423,9 @@ T16 → T17
 
 **Done when**:
 
-- [ ] Cobre C1, C7, C36, C44, C51 e C52 (e2e)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C7, C36, C44, C51 e C52 (e2e)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

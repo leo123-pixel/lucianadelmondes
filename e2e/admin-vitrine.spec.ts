@@ -2,6 +2,7 @@ import { type Browser, expect, type Page, test } from "@playwright/test";
 import { type ContaDeTeste, cookieDoPrazo } from "./admin";
 import { abrirPainel, apagarContas } from "./agenda-admin";
 import { serviceClient } from "./db";
+import { larguraExtra, medir, violacoes } from "./medidas";
 import {
   apagarModelos,
   arquivosDe,
@@ -20,6 +21,8 @@ test.describe.configure({ mode: "default" });
 
 const VITRINE = "/admin/vitrine";
 const NOVO = "/admin/vitrine/novo";
+
+const FOTO = ".specs/features/e09-admin-vitrine-leads/captures/admin-vitrine-e-leads.running.png";
 
 const contas: ContaDeTeste[] = [];
 
@@ -58,6 +61,10 @@ test.describe("admin vitrine", () => {
     const page = await abrir(browser, VITRINE);
     await expect(page.getByRole("heading", { level: 1, name: "Vitrine" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Modelos na vitrine" })).toBeVisible();
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: FOTO });
     await page.getByRole("link", { name: "+ Novo modelo" }).click();
     await expect(page).toHaveURL(new RegExp(`${NOVO}$`));
   });
@@ -313,6 +320,93 @@ test.describe("admin vitrine", () => {
     await expect(page.getByText("Modelo não encontrado.")).toBeVisible();
     await page.getByRole("link", { name: "Voltar para a vitrine" }).click();
     await expect(page).toHaveURL(new RegExp(`${VITRINE}$`));
+  });
+
+  test("fits 360 px without side scroll", async ({ browser }) => {
+    // Um modelo do catálogo com todos os dados: os 3 destaques já estão ocupados.
+    const page = await abrir(browser, VITRINE);
+    for (const width of [360, 1023, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await larguraExtra(page), `${width}`).toBeLessThanOrEqual(0);
+      const l = linha(page, "Beltone Serene");
+      for (const texto of ["Beltone Serene", "Discreto", "Ativo", "Destaque"])
+        await expect(l.getByText(texto, { exact: texto !== "Discreto" })).toBeVisible();
+      for (const parte of [l.locator("img"), l.getByRole("link")]) {
+        const caixa = (await parte.boundingBox())!;
+        expect(caixa.x + caixa.width, `${width}`).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
+  test("the whole registration works without javascript", async ({ browser, page: site }) => {
+    const nome = nomeDeTeste();
+    const page = await abrir(browser, VITRINE, { semJs: true });
+    await page.getByRole("link", { name: "+ Novo modelo" }).click();
+    await campo(page, "Nome").fill(nome);
+    await campo(page, "Leve").check();
+    await salvar(page);
+    await expect(page.getByText("Preencha este campo.")).toBeVisible();
+    await expect(campo(page, "Nome")).toHaveValue(nome);
+    await expect(campo(page, "Leve")).toBeChecked();
+    await campo(page, "Resumo").fill("Um resumo de prova.");
+    await salvar(page);
+    await expect(page.getByText("Modelo salvo. Agora envie as fotos.")).toBeVisible();
+
+    const enviar = page.getByRole("form", { name: "Enviar foto" });
+    for (const descricao of ["Primeira foto", "Segunda foto"]) {
+      await enviar.getByLabel("Arquivo da foto").setInputFiles(await jpg());
+      await enviar.getByLabel("Descrição da foto").fill(descricao);
+      await enviar.getByRole("button", { name: "Enviar foto" }).click();
+      await expect(page.getByText("Foto enviada.", { exact: true })).toBeVisible();
+    }
+    const fotos = page.getByRole("region", { name: "Fotos do modelo" }).getByRole("listitem");
+    await expect(fotos).toHaveCount(2);
+    await fotos.first().getByLabel("Descrição").fill("Outra descrição");
+    await fotos.first().getByRole("button", { name: "Salvar descrição" }).click();
+    await expect(page.getByText("Descrição salva.")).toBeVisible();
+    await fotos
+      .nth(1)
+      .getByRole("link", { name: /^Remover/ })
+      .click();
+    await page.getByRole("button", { name: "Remover foto" }).click();
+    await expect(page.getByText("Foto removida.")).toBeVisible();
+
+    await page.getByRole("button", { name: "Mostrar no site" }).click();
+    await expect(page.getByText("O modelo já aparece no site.")).toBeVisible();
+    const publica = `/aparelhos-auditivos/${enderecoDe(nome)}`;
+    expect((await site.goto(publica))?.status()).toBe(200);
+    await page.getByRole("button", { name: "Ocultar do site" }).click();
+    await expect(page.getByText("O modelo não aparece mais no site.")).toBeVisible();
+    expect((await site.goto(publica))?.status()).toBe(404);
+  });
+
+  test("every page has no axe violations 44 px targets and 18 px text", async ({ browser }) => {
+    test.setTimeout(90_000);
+    const modelo = await criarModelo({ fotos: 2 });
+    const page = await abrir(browser, VITRINE);
+    const conferir = async (nome: string) => {
+      expect(await medir(page), nome).toEqual({ alvos: [], textos: [] });
+      expect((await violacoes(page)).violations, nome).toEqual([]);
+      expect(await larguraExtra(page), nome).toBeLessThanOrEqual(0);
+    };
+    for (const width of [1440, 360]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(VITRINE);
+      await conferir(`lista ${width}`);
+      await page.goto(NOVO);
+      await conferir(`novo ${width}`);
+      await campo(page, "Resumo").fill("Um teste grátis");
+      await salvar(page);
+      await expect(page.locator("mark")).toBeVisible();
+      await conferir(`novo com erro ${width}`);
+      await page.goto(`${edicao(modelo.id)}?remover=${modelo.fotos[0]}&aviso=salvo`);
+      await expect(page.getByRole("button", { name: "Remover foto" })).toBeVisible();
+      await page.getByRole("button", { name: "Enviar foto" }).click();
+      await expect(page.getByText("Descreva a foto para quem não pode ver.")).toBeVisible();
+      await conferir(`edição ${width}`);
+    }
+    await page.goto(edicao("00000000-0000-4000-8000-000000000000"));
+    await conferir("não encontrado");
   });
 });
 
