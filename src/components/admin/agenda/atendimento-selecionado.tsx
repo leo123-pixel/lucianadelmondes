@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { conversa, mascarar } from "@/lib/admin/agenda/contato";
+import { conversa, mascarar } from "@/lib/admin/contato";
 import type { Agendamento } from "@/lib/admin/agenda/leitura";
 import { enderecoDaAgenda, type Filtros, formatarQuando } from "@/lib/admin/agenda/periodo";
 import { ROTULO_STATUS } from "@/lib/admin/agenda/status";

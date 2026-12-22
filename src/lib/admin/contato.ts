@@ -7,7 +7,14 @@ export function mascarar(whatsapp: string): string {
   return `(${digitos.slice(0, 2)}) ${digitos.charAt(2)} ${resto}`;
 }
 
-/** A conversa com o paciente; o banco guarda o número sem o 55 (AL-01, AC 8). */
+/** "(67) 9····-1234": o DDD, o primeiro dígito e os 4 últimos (VL-04, AC 2). */
+export function mascararComFinal(whatsapp: string): string {
+  const digitos = whatsappDigits(whatsapp);
+  const meio = digitos.length === 11 ? "····" : "···";
+  return `(${digitos.slice(0, 2)}) ${digitos.charAt(2)}${meio}-${digitos.slice(-4)}`;
+}
+
+/** A conversa com a pessoa; o banco guarda o número sem o 55 (AL-01, AC 8). */
 export function conversa(whatsapp: string): string {
   return `https://wa.me/55${whatsappDigits(whatsapp)}`;
 }

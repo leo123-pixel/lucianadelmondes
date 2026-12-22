@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { conversa, mascarar } from "./contato";
+import { conversa, mascarar, mascararComFinal } from "./contato";
 
 describe("mascarar", () => {
   it("shows only the area code and the first digit", () => {
     expect(mascarar("67991272015")).toBe("(67) 9 ····-····");
     expect(mascarar("6733019858")).toBe("(67) 3 ···-····");
     expect(mascarar("5567991272015")).toBe("(67) 9 ····-····");
+  });
+});
+
+describe("mascararComFinal", () => {
+  it("shows the area code the first and the last four digits", () => {
+    expect(mascararComFinal("67991271234")).toBe("(67) 9····-1234");
+    expect(mascararComFinal("6733019858")).toBe("(67) 3···-9858");
   });
 });
 
