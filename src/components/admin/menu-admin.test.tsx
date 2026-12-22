@@ -12,6 +12,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
 // A Agenda lê o banco (E8); aqui só o título da seção importa.
 vi.mock("@/lib/admin/equipe", () => ({ exigirEquipe: vi.fn() }));
+vi.mock("@/lib/admin/agenda/acoes", () => ({ mudarStatusAction: vi.fn() }));
 vi.mock("@/lib/admin/agenda/leitura", () => ({
   POR_PAGINA: 50,
   listarAgendamentos: async () => ({ linhas: [], total: 0, pagina: 1 }),

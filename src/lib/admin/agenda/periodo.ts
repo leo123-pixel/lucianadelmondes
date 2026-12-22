@@ -96,6 +96,10 @@ export function formatarData(instante: string | Date): string {
   return `${dia}/${mes}`;
 }
 
+/** "14/10/2025", a data de Campo Grande do instante. */
+export const formatarDataComAno = (instante: string | Date): string =>
+  localDate(new Date(instante)).split("-").reverse().join("/");
+
 /** "Ter 14/10 · 10:00", como na captura. */
 export function formatarQuando(instante: string | Date): string {
   const nome = semana.format(new Date(instante)).replace(".", "");

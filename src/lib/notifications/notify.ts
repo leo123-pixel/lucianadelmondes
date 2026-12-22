@@ -246,6 +246,53 @@ export async function notifyCancelled(
   return { emailSent };
 }
 
+export type ClinicCancelledNotice = {
+  appointmentId: string;
+  typeName: string;
+  modality: Modality;
+  startsAt: string;
+  name: string;
+  /** O cadastro pode não ter e-mail. */
+  email: string | null;
+};
+
+/**
+ * Cancelamento feito pela clínica no painel (E8, AL-02 AC 5 e 8): só o e-mail ao paciente,
+ * sem aviso à clínica (AD-045, 4). Sem e-mail no cadastro, a falha fica registrada.
+ */
+export async function notifyCancelledByClinic(
+  event: ClinicCancelledNotice,
+  deps: NotifyDeps,
+): Promise<NotifyResult> {
+  const { appointmentId: id, email } = event;
+  if (!email) {
+    logEmail("cancelamento", id, { ok: false, reason: "sem-email" });
+    return { emailSent: false };
+  }
+  const settings = await loadSettings(deps);
+  if (!settings) {
+    logEmail("cancelamento", id, { ok: false, reason: "sem-settings" });
+    return { emailSent: false };
+  }
+  const emailSent = await deliver(deps, "cancelamento", id, async () =>
+    mail(
+      email,
+      await cancelamentoEmail(
+        {
+          name: event.name,
+          typeName: event.typeName,
+          modality: event.modality,
+          startsAt: event.startsAt,
+          siteUrl: deps.siteUrl,
+        },
+        settings,
+      ),
+      settings,
+    ),
+  );
+  return { emailSent };
+}
+
 /** Aviso de novo lead à clínica (NT-05 AC 4). O lead não tem e-mail ao paciente. */
 export async function notifyLead(event: LeadNotice, deps: NotifyDeps): Promise<void> {
   const settings = await loadSettings(deps);

@@ -4,18 +4,37 @@ import { AtendimentoSelecionado } from "@/components/admin/agenda/atendimento-se
 import { Aviso } from "@/components/admin/agenda/aviso";
 import { BOTAO_CLARO, TITULO } from "@/components/admin/agenda/estilos";
 import { Filtros } from "@/components/admin/agenda/filtros";
+import { ConfirmarCancelamento, FormStatus } from "@/components/admin/agenda/form-status";
 import { ListaAgendamentos } from "@/components/admin/agenda/lista-agendamentos";
+import { mudarStatusAction } from "@/lib/admin/agenda/acoes";
 import {
   type Agendamento,
   lerAgendamento,
   type Lista,
   listarAgendamentos,
 } from "@/lib/admin/agenda/leitura";
-import { lerFiltros, parametro, type ParametrosDaUrl } from "@/lib/admin/agenda/periodo";
+import { AVISOS_STATUS, type ResultadoDeStatus } from "@/lib/admin/agenda/mudar-status";
+import {
+  enderecoDaAgenda,
+  formatarDataComAno,
+  lerFiltros,
+  parametro,
+  type ParametrosDaUrl,
+} from "@/lib/admin/agenda/periodo";
+import { mudancasValidas } from "@/lib/admin/agenda/status";
 import { exigirEquipe } from "@/lib/admin/equipe";
+import { formatTime } from "@/lib/booking/timezone";
 import { cx } from "@/lib/cx";
 
 export const metadata: Metadata = { title: "Agenda" };
+
+/** O aviso da última mudança, pelo código da URL; código desconhecido não mostra nada. */
+function avisoDoStatus(codigo: string) {
+  const aviso = Object.hasOwn(AVISOS_STATUS, codigo)
+    ? AVISOS_STATUS[codigo as ResultadoDeStatus]
+    : undefined;
+  return aviso && <Aviso erro={aviso.erro}>{aviso.texto}</Aviso>;
+}
 
 /**
  * `/admin/agenda` (AL-01): a linha do topo da captura 12 e, no lugar da grade, a lista com
@@ -38,6 +57,24 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<P
     ]);
   } catch (error) {
     console.error("agenda: lista não carregou", error);
+  }
+
+  const codigo = parametro(params, "aviso");
+  let alterar = null;
+  if (aberto) {
+    const opcoes = mudancasValidas(aberto.status, aberto.inicio, agora);
+    const busca = enderecoDaAgenda(filtros).split("?")[1] ?? "";
+    const alvo = { acao: mudarStatusAction, id: aberto.id, atual: aberto.status, busca };
+    alterar =
+      codigo === "confirmar" && opcoes.includes("cancelado") ? (
+        <ConfirmarCancelamento
+          {...alvo}
+          pergunta={`Cancelar o atendimento de ${aberto.nome} em ${formatarDataComAno(aberto.inicio)} às ${formatTime(aberto.inicio)}? O paciente recebe um e-mail avisando.`}
+          voltar={`${enderecoDaAgenda(filtros, { ag: aberto.id })}#atendimento`}
+        />
+      ) : (
+        <FormStatus {...alvo} opcoes={opcoes} />
+      );
   }
 
   return (
@@ -67,7 +104,14 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<P
             <Aviso erro>Não foi possível carregar a agenda. Tente de novo.</Aviso>
           )}
         </section>
-        {aberto && <AtendimentoSelecionado agendamento={aberto} filtros={filtros} />}
+        {aberto && (
+          <AtendimentoSelecionado
+            agendamento={aberto}
+            filtros={filtros}
+            aviso={avisoDoStatus(codigo)}
+            alterar={alterar}
+          />
+        )}
       </div>
     </div>
   );

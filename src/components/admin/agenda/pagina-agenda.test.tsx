@@ -5,6 +5,7 @@ import { type Agendamento, lerAgendamento, listarAgendamentos } from "@/lib/admi
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
+vi.mock("@/lib/admin/agenda/acoes", () => ({ mudarStatusAction: vi.fn() }));
 vi.mock("@/lib/admin/equipe", () => ({
   exigirEquipe: async () => ({ userId: "u1", nome: "Luciana", papel: "admin" }),
 }));
@@ -76,5 +77,55 @@ describe("Agenda", () => {
       "true",
     );
     expect(document.body.textContent).not.toContain("67991272015");
+  });
+
+  it("offers the current status and only the valid changes", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue(MARIA);
+    await abrir({ ag: MARIA.id });
+    const opcoes = [...screen.getByRole("combobox", { name: "Alterar status" }).children];
+    expect(opcoes.map((o) => o.textContent)).toEqual([
+      "Confirmado",
+      "Realizado",
+      "Faltou",
+      "Cancelado",
+    ]);
+  });
+
+  it("shows the notice of the last change and nothing for an unknown one", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue(MARIA);
+    const { unmount } = await abrir({ ag: MARIA.id, aviso: "mudou" });
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Este agendamento mudou enquanto você olhava. Confira o status atual.",
+    );
+    unmount();
+    await abrir({ ag: MARIA.id, aviso: "constructor" });
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+});
+
+describe("AtendimentoSelecionado", () => {
+  it("asks before cancelling with name day and time", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue(MARIA);
+    await abrir({ ag: MARIA.id, aviso: "confirmar", status: "confirmado" });
+    expect(
+      screen.getByText(
+        "Cancelar o atendimento de Maria Alves em 14/10/2025 às 10:00? O paciente recebe um e-mail avisando.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancelar atendimento" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Voltar" })).toHaveAttribute(
+      "href",
+      `/admin/agenda?status=confirmado&ag=${MARIA.id}#atendimento`,
+    );
+    expect(screen.queryByRole("combobox")).toBeNull();
+  });
+
+  it("does not ask again once it is cancelled", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue({ ...MARIA, status: "cancelado" });
+    await abrir({ ag: MARIA.id, aviso: "confirmar" });
+    expect(screen.queryByRole("button", { name: "Cancelar atendimento" })).toBeNull();
+    expect(screen.getByRole("combobox")).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Salvar status" })).toBeNull();
   });
 });
