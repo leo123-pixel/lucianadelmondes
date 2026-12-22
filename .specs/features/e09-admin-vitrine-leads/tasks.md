@@ -156,16 +156,16 @@ T16 → T17
 ### T4: Regras da foto
 
 **What**: Conferir o tipo pelo conteúdo e os 4 MB, girar, reduzir para até 1600 px, converter para WebP sem metadados; validar a descrição. `sharp` entra no `package.json` na versão já instalada.
-**Where**: `src/lib/admin/vitrine/foto.ts`, `package.json`, `pnpm-lock.yaml`
+**Where**: `src/lib/admin/vitrine/foto.ts`, `src/lib/admin/vitrine/regras-da-foto.ts`, `package.json`, `pnpm-lock.yaml`
 **Depends on**: T3
 **Reuses**: `trechosProibidos`
 **Requirement**: VL-03
 
 **Done when**:
 
-- [ ] Cobre C26, C27, C28 e C35 (unit)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C26, C27, C28 e C35 (unit)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
