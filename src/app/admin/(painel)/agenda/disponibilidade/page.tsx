@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Aviso } from "@/components/admin/agenda/aviso";
-import { LINK, TITULO } from "@/components/admin/agenda/estilos";
+import { Aviso } from "@/components/admin/aviso";
+import { LINK, TITULO } from "@/components/admin/estilos";
 import { FormDisponibilidade } from "@/components/admin/agenda/form-disponibilidade";
 import { salvarDisponibilidadeAction } from "@/lib/admin/agenda/acoes";
 import {
@@ -11,7 +11,7 @@ import {
   type Regras,
 } from "@/lib/admin/agenda/disponibilidade";
 import { futurosForaDoHorario, lerRegras } from "@/lib/admin/agenda/leitura";
-import { parametro, type ParametrosDaUrl } from "@/lib/admin/agenda/periodo";
+import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { exigirEquipe } from "@/lib/admin/equipe";
 
 export const metadata: Metadata = { title: "Disponibilidade" };

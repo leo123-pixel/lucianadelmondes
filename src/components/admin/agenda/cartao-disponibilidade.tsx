@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { type Regras, resumo } from "@/lib/admin/agenda/disponibilidade";
-import { FOCO } from "./estilos";
+import { FOCO } from "../estilos";
 
 /**
  * O cartão "Disponibilidade" do menu na captura 12 (AL-03, AC 1), em 18 px (AD-044). Com o

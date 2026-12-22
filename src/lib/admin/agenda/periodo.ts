@@ -1,3 +1,4 @@
+import { paginaDaUrl, parametro, type ParametrosDaUrl } from "../url";
 import { addDays, CLINIC_TZ, formatTime, localDate, localToUtc } from "@/lib/booking/timezone";
 import { ehStatus, type StatusAgendamento } from "./status";
 
@@ -19,25 +20,16 @@ export type Filtros = {
   fora: boolean;
 };
 
-export type ParametrosDaUrl = Record<string, string | string[] | undefined>;
-
 export const ENDERECO_AGENDA = "/admin/agenda";
-
-/** O primeiro valor de um parâmetro da URL, ou vazio. */
-export const parametro = (params: ParametrosDaUrl, nome: string): string => {
-  const valor = params[nome];
-  return (Array.isArray(valor) ? valor[0] : valor) ?? "";
-};
 
 /** Os filtros da URL; valor ausente ou desconhecido vira o padrão. */
 export function lerFiltros(params: ParametrosDaUrl): Filtros {
   const periodo = PERIODOS.find((p) => p.valor === parametro(params, "periodo"))?.valor;
   const status = parametro(params, "status");
-  const pagina = parametro(params, "pagina");
   return {
     periodo: periodo ?? "a-partir-de-hoje",
     status: ehStatus(status) ? status : null,
-    pagina: /^[1-9]\d{0,5}$/.test(pagina) ? Number(pagina) : 1,
+    pagina: paginaDaUrl(params),
     fora: parametro(params, "fora") === "1",
   };
 }

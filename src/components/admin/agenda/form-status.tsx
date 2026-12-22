@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { SelectField } from "@/components/ui/field";
 import { ROTULO_STATUS, type StatusAgendamento } from "@/lib/admin/agenda/status";
-import { BotaoEnviar } from "./botao-enviar";
-import { LINK } from "./estilos";
+import { BotaoEnviar } from "../botao-enviar";
+import { LINK } from "../estilos";
 
 export type AcaoDeFormulario = (dados: FormData) => void | Promise<void>;
 

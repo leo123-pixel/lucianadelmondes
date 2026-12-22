@@ -3,8 +3,8 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { TextField } from "@/components/ui/field";
 import type { EstadoBloqueio, ValoresBloqueio } from "@/lib/admin/agenda/bloqueios";
-import { Aviso } from "./aviso";
-import { BotaoEnviar } from "./botao-enviar";
+import { Aviso } from "../aviso";
+import { BotaoEnviar } from "../botao-enviar";
 
 type Acao = (anterior: EstadoBloqueio, dados: FormData) => Promise<EstadoBloqueio>;
 

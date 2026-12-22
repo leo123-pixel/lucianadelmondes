@@ -1,5 +1,13 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import {
+  type ClienteDoPainel,
+  ehUuid,
+  FORA_DO_ALCANCE,
+  POR_PAGINA,
+  prazoDoBanco,
+  ultimaPagina,
+} from "../banco";
 import { type Filtros, type Intervalo, intervalo } from "./periodo";
 import { foraDasFaixas, type Regras } from "./disponibilidade";
 import { type Bloqueio, naoTerminados } from "./bloqueios";
@@ -9,13 +17,6 @@ import type { StatusAgendamento } from "./status";
  * Leituras do painel da agenda, com a sessão da pessoa (RLS): sem perfil, nada volta.
  * Erro do banco lança; a página mostra que não carregou.
  */
-
-export type ClienteDoPainel = Awaited<ReturnType<typeof createClient>>;
-
-const TEMPO_DO_BANCO = 3000;
-export const prazoDoBanco = () => AbortSignal.timeout(TEMPO_DO_BANCO);
-
-export const POR_PAGINA = 50;
 
 export type Agendamento = {
   id: string;
@@ -61,11 +62,6 @@ const doBanco = (l: Linha): Agendamento => ({
   modelo: l.hearing_aid_models?.name ?? null,
   origem: l.source,
 });
-
-/** Página pedida além da última. */
-const FORA_DO_ALCANCE = "PGRST103";
-
-const ultimaPagina = (total: number) => Math.max(1, Math.ceil(total / POR_PAGINA));
 
 function consulta(
   supabase: ClienteDoPainel,
@@ -113,9 +109,6 @@ export async function listarAgendamentos(
     return listarAgendamentos({ ...filtros, pagina: ultimaPagina(total) }, agora, supabase);
   return { linhas: data.map(doBanco), total, pagina };
 }
-
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-export const ehUuid = (valor: string) => UUID.test(valor);
 
 /** O agendamento pelo id, ou `null` quando não existe. */
 export async function lerAgendamento(

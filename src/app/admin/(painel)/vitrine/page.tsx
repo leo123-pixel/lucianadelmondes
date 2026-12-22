@@ -1,8 +1,35 @@
 import type { Metadata } from "next";
+import { Aviso } from "@/components/admin/aviso";
+import { Topo } from "@/components/admin/topo";
+import { ListaModelos } from "@/components/admin/vitrine/lista-modelos";
+import { Button } from "@/components/ui/button";
+import { exigirEquipe } from "@/lib/admin/equipe";
+import { listarModelos, type ModeloNaLista } from "@/lib/admin/vitrine/leitura";
 
 export const metadata: Metadata = { title: "Vitrine" };
 
-/** `/admin/vitrine` (AU-06, AC 6): só o título, à espera do E8 e do E9. */
-export default function Vitrine() {
-  return <h1 className="m-0 text-[2.5rem] leading-tight">Vitrine</h1>;
+/** `/admin/vitrine` (VL-01): os modelos da vitrine Beltone, ativos e ocultos. */
+export default async function Vitrine() {
+  const { papel } = await exigirEquipe();
+  const admin = papel === "admin";
+
+  let modelos: ModeloNaLista[] | null = null;
+  try {
+    modelos = await listarModelos();
+  } catch (error) {
+    console.error("vitrine: lista não carregou", error);
+  }
+
+  return (
+    <div className="grid gap-7">
+      <Topo titulo="Vitrine">
+        {admin && <Button href="/admin/vitrine/novo">+ Novo modelo</Button>}
+      </Topo>
+      {modelos ? (
+        <ListaModelos modelos={modelos} editavel={admin} />
+      ) : (
+        <Aviso erro>Não foi possível carregar. Tente de novo.</Aviso>
+      )}
+    </div>
+  );
 }

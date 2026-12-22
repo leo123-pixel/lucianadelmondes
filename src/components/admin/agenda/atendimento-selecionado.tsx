@@ -5,7 +5,7 @@ import { conversa, mascarar } from "@/lib/admin/contato";
 import type { Agendamento } from "@/lib/admin/agenda/leitura";
 import { enderecoDaAgenda, type Filtros, formatarQuando } from "@/lib/admin/agenda/periodo";
 import { ROTULO_STATUS } from "@/lib/admin/agenda/status";
-import { LINK } from "./estilos";
+import { LINK } from "../estilos";
 import { MODALIDADE } from "./lista-agendamentos";
 
 function Dado({ termo, children }: { termo: string; children: ReactNode }) {

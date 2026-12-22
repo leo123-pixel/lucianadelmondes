@@ -11,7 +11,8 @@ import { emailSettings } from "@/lib/notifications/settings";
 import { createClient } from "@/lib/supabase/server";
 import { apagarBloqueio, type EstadoBloqueio, lerBloqueio, salvarBloqueio } from "./bloqueios";
 import { type EstadoDisponibilidade, salvarDisponibilidade } from "./disponibilidade";
-import { ehUuid, lerAgendamento, lerBloqueioGravado, prazoDoBanco } from "./leitura";
+import { ehUuid, prazoDoBanco } from "../banco";
+import { lerAgendamento, lerBloqueioGravado } from "./leitura";
 import { mudarStatus } from "./mudar-status";
 import { enderecoDaAgenda, lerFiltros } from "./periodo";
 

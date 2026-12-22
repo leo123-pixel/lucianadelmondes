@@ -11,9 +11,9 @@ import {
   PASSOS,
   type Valores,
 } from "@/lib/admin/agenda/disponibilidade";
-import { Aviso } from "./aviso";
-import { BotaoEnviar } from "./botao-enviar";
-import { LINK } from "./estilos";
+import { Aviso } from "../aviso";
+import { BotaoEnviar } from "../botao-enviar";
+import { LINK } from "../estilos";
 
 type Acao = (anterior: EstadoDisponibilidade, dados: FormData) => Promise<EstadoDisponibilidade>;
 

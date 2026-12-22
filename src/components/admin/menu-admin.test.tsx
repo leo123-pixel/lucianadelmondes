@@ -10,8 +10,11 @@ let pathname = "/admin/agenda";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
-// A Agenda lê o banco (E8); aqui só o título da seção importa.
-vi.mock("@/lib/admin/equipe", () => ({ exigirEquipe: vi.fn() }));
+// As seções leem o banco (E8, E9); aqui só o título de cada uma importa.
+vi.mock("@/lib/admin/equipe", () => ({
+  exigirEquipe: async () => ({ userId: "u1", nome: "Luciana", papel: "admin" }),
+}));
+vi.mock("@/lib/admin/vitrine/leitura", () => ({ listarModelos: async () => [] }));
 vi.mock("@/lib/admin/agenda/acoes", () => ({ mudarStatusAction: vi.fn() }));
 vi.mock("@/lib/admin/agenda/leitura", () => ({
   POR_PAGINA: 50,
@@ -163,7 +166,7 @@ describe("secoes admin", () => {
   it("each section has its h1", async () => {
     for (const [pagina, titulo] of [
       [await Agenda({ searchParams: Promise.resolve({}) }), "Agenda"],
-      [<Vitrine key="vitrine" />, "Vitrine"],
+      [await Vitrine(), "Vitrine"],
       [<Leads key="leads" />, "Leads"],
     ] as const) {
       const { unmount } = render(pagina);

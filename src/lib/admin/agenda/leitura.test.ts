@@ -1,38 +1,12 @@
-import { createClient } from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
-import type { Database } from "@/lib/supabase/types";
-import { type ClienteDoPainel, lerAgendamento, listarAgendamentos } from "./leitura";
+import { bancoDeTeste } from "../banco-de-teste";
+import { lerAgendamento, listarAgendamentos } from "./leitura";
 import { lerFiltros } from "./periodo";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
 
 const AGORA = new Date("2026-12-22T15:00:00Z");
-
-type Resposta = { corpo: unknown; status?: number; total?: number };
-
-/** O cliente de verdade com a rede simulada: guarda cada endereço pedido ao PostgREST. */
-function banco(responder: (url: URL) => Resposta) {
-  const pedidos: URL[] = [];
-  const cliente = createClient<Database>("http://banco.local", "chave", {
-    auth: { persistSession: false },
-    global: {
-      fetch: async (entrada) => {
-        const url = new URL(entrada instanceof Request ? entrada.url : String(entrada));
-        pedidos.push(url);
-        const { corpo, status = 200, total } = responder(url);
-        return new Response(JSON.stringify(corpo), {
-          status,
-          headers: {
-            "content-type": "application/json",
-            ...(total === undefined ? {} : { "content-range": `0-0/${total}` }),
-          },
-        });
-      },
-    },
-  });
-  return { cliente: cliente as unknown as ClienteDoPainel, pedidos };
-}
 
 const linha = (id: string, extra: Record<string, unknown> = {}) => ({
   id,
@@ -49,7 +23,7 @@ const linha = (id: string, extra: Record<string, unknown> = {}) => ({
 
 describe("listarAgendamentos", () => {
   it("filters by status inside the period", async () => {
-    const { cliente, pedidos } = banco(() => ({ corpo: [linha("a")], total: 1 }));
+    const { cliente, pedidos } = bancoDeTeste(() => ({ corpo: [linha("a")], total: 1 }));
     const lista = await listarAgendamentos(
       lerFiltros({ periodo: "7-dias", status: "confirmado" }),
       AGORA,
@@ -84,7 +58,7 @@ describe("listarAgendamentos", () => {
   });
 
   it("asks for the second 50 and reverses the past", async () => {
-    const { cliente, pedidos } = banco(() => ({ corpo: [], total: 51 }));
+    const { cliente, pedidos } = bancoDeTeste(() => ({ corpo: [], total: 51 }));
     const lista = await listarAgendamentos(
       lerFiltros({ periodo: "passados", pagina: "2" }),
       AGORA,
@@ -98,7 +72,7 @@ describe("listarAgendamentos", () => {
   });
 
   it("goes back to the first page when the page asked is past the end", async () => {
-    const { cliente } = banco((url) =>
+    const { cliente } = bancoDeTeste((url) =>
       url.searchParams.get("offset") === "0"
         ? { corpo: [linha("a")], total: 1 }
         : { corpo: { code: "PGRST103", message: "fora do alcance" }, status: 416 },
@@ -109,7 +83,7 @@ describe("listarAgendamentos", () => {
   });
 
   it("opens the last page there is when the total drops to exactly 50", async () => {
-    const { cliente } = banco((url) =>
+    const { cliente } = bancoDeTeste((url) =>
       url.searchParams.get("offset") === "0"
         ? { corpo: Array.from({ length: 50 }, (_, i) => linha(`a${i}`)), total: 50 }
         : { corpo: [], total: 50 },
@@ -121,7 +95,7 @@ describe("listarAgendamentos", () => {
 
   it("opens the last page of the ones outside the hours too", async () => {
     // Sem faixa nenhuma, os 50 estão fora do horário.
-    const { cliente } = banco((url) => {
+    const { cliente } = bancoDeTeste((url) => {
       if (url.pathname.endsWith("/availability_rules")) return { corpo: [] };
       if (url.pathname.endsWith("/settings"))
         return {
@@ -139,7 +113,7 @@ describe("listarAgendamentos", () => {
   });
 
   it("lists only the future ones outside the hours", async () => {
-    const { cliente } = banco((url) => {
+    const { cliente } = bancoDeTeste((url) => {
       if (url.pathname.endsWith("/availability_rules"))
         return { corpo: [{ weekday: 3, start_time: "08:00:00", end_time: "10:30:00" }] };
       if (url.pathname.endsWith("/settings"))
@@ -169,7 +143,7 @@ describe("listarAgendamentos", () => {
 
 describe("lerAgendamento", () => {
   it("answers null to an id that is not one without asking the database", async () => {
-    const { cliente, pedidos } = banco(() => ({ corpo: null }));
+    const { cliente, pedidos } = bancoDeTeste(() => ({ corpo: null }));
     expect(await lerAgendamento("x' or 1=1", cliente)).toBeNull();
     expect(pedidos).toHaveLength(0);
   });

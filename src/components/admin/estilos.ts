@@ -1,4 +1,4 @@
-/** Classes que se repetem nas telas da agenda do painel. */
+/** Classes que se repetem nas telas do painel. */
 export const FOCO =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent-text)";
 

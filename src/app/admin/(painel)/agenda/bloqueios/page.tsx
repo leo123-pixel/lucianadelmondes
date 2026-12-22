@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Aviso } from "@/components/admin/agenda/aviso";
-import { LINK, TITULO } from "@/components/admin/agenda/estilos";
+import { Aviso } from "@/components/admin/aviso";
+import { LINK, TITULO } from "@/components/admin/estilos";
 import { FormBloqueio } from "@/components/admin/agenda/form-bloqueio";
 import { ListaBloqueios, MarcadosNoPeriodo } from "@/components/admin/agenda/lista-bloqueios";
 import { apagarBloqueioAction, salvarBloqueioAction } from "@/lib/admin/agenda/acoes";
@@ -13,7 +13,7 @@ import {
   lerBloqueioGravado,
   listarBloqueios,
 } from "@/lib/admin/agenda/leitura";
-import { parametro, type ParametrosDaUrl } from "@/lib/admin/agenda/periodo";
+import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { exigirEquipe } from "@/lib/admin/equipe";
 
 export const metadata: Metadata = { title: "Bloqueios" };

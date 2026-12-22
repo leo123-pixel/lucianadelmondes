@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { cx } from "@/lib/cx";
-import { type Agendamento, type Lista, POR_PAGINA } from "@/lib/admin/agenda/leitura";
+import type { Agendamento, Lista } from "@/lib/admin/agenda/leitura";
+import { POR_PAGINA } from "@/lib/admin/banco";
 import { enderecoDaAgenda, type Filtros, formatarQuando } from "@/lib/admin/agenda/periodo";
 import { ROTULO_STATUS } from "@/lib/admin/agenda/status";
-import { BOTAO_CLARO, FOCO, TEXTO } from "./estilos";
+import { BOTAO_CLARO, FOCO, TEXTO } from "../estilos";
 
 export const MODALIDADE: Record<Agendamento["modalidade"], string> = {
   presencial: "Presencial",

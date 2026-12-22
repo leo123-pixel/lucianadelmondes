@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AtendimentoSelecionado } from "@/components/admin/agenda/atendimento-selecionado";
-import { Aviso } from "@/components/admin/agenda/aviso";
-import { BOTAO_CLARO, TITULO } from "@/components/admin/agenda/estilos";
+import { Aviso } from "@/components/admin/aviso";
+import { BOTAO_CLARO, TITULO } from "@/components/admin/estilos";
 import { Filtros } from "@/components/admin/agenda/filtros";
 import { ConfirmarCancelamento, FormStatus } from "@/components/admin/agenda/form-status";
 import { ListaAgendamentos } from "@/components/admin/agenda/lista-agendamentos";
@@ -14,16 +14,11 @@ import {
   listarAgendamentos,
 } from "@/lib/admin/agenda/leitura";
 import { AVISOS_STATUS, type ResultadoDeStatus } from "@/lib/admin/agenda/mudar-status";
-import {
-  enderecoDaAgenda,
-  formatarDataComAno,
-  lerFiltros,
-  parametro,
-  type ParametrosDaUrl,
-} from "@/lib/admin/agenda/periodo";
+import { enderecoDaAgenda, formatarDataComAno, lerFiltros } from "@/lib/admin/agenda/periodo";
 import { mudancasValidas } from "@/lib/admin/agenda/status";
 import { exigirEquipe } from "@/lib/admin/equipe";
 import { formatTime } from "@/lib/booking/timezone";
+import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { cx } from "@/lib/cx";
 
 export const metadata: Metadata = { title: "Agenda" };

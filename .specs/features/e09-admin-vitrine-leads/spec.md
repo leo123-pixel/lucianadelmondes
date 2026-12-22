@@ -193,6 +193,7 @@ A vitrine Beltone (E3) e os leads (E6) já funcionam no site, mas a clínica nã
 | Captura 14: botão "Exportar leads (CSV)" | Sem o botão | E9-06 é da Etapa 2 | y (AD-048) |
 | Captura 14: leads sem data nem botão de conversa | Coluna "Data" e botão "WhatsApp" | VT-05 pede a data; a resposta sai pelo WhatsApp | y (AD-048) |
 | Captura 14: menu com Início, Blog, Depoimentos, Pacientes e Configurações | Só Agenda, Vitrine e Leads, com o desenho do E7 | AD-043, 5; AD-044 | y (AD-043) |
+| Captura 14: selos verdes e azuis | Selos em ouro claro, bronze e cinza do Manual; o texto do selo diz o status | CLAUDE.md, Marca: só a paleta do Manual | y (CLAUDE.md) |
 | Captura 14: aviso de 14 px no cartão | Texto de 18 px | CLAUDE.md, Técnico | y (AD-044) |
 
 ## Sources

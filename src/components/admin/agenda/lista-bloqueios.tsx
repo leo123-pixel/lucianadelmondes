@@ -6,9 +6,9 @@ import {
 } from "@/lib/admin/agenda/bloqueios";
 import type { Agendamento } from "@/lib/admin/agenda/leitura";
 import { formatarQuando } from "@/lib/admin/agenda/periodo";
-import { Aviso } from "./aviso";
-import { BotaoEnviar } from "./botao-enviar";
-import { LINK, TEXTO } from "./estilos";
+import { Aviso } from "../aviso";
+import { BotaoEnviar } from "../botao-enviar";
+import { LINK, TEXTO } from "../estilos";
 import type { AcaoDeFormulario } from "./form-status";
 
 /** Os agendamentos que continuam marcados no período do bloqueio salvo (AL-04, AC 5). */
