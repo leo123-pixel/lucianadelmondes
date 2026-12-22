@@ -343,9 +343,9 @@ T16 → T17
 
 **Done when**:
 
-- [ ] Cobre C36, C37, C38, C39, C40, C41, C42, C45 e C49 (unit); desenha `.specs/features/e09-admin-vitrine-leads/captures/admin-vitrine-e-leads.png`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C36, C37, C38, C39, C40, C41, C42, C45 e C49 (unit); desenha `.specs/features/e09-admin-vitrine-leads/captures/admin-vitrine-e-leads.png`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

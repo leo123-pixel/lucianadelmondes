@@ -14,6 +14,10 @@ vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
 vi.mock("@/lib/admin/equipe", () => ({
   exigirEquipe: async () => ({ userId: "u1", nome: "Luciana", papel: "admin" }),
 }));
+vi.mock("@/lib/admin/leads/leitura", () => ({
+  listarLeads: async () => ({ linhas: [], total: 0, pagina: 1 }),
+  contarNovosDaSemana: async () => 0,
+}));
 vi.mock("@/lib/admin/vitrine/leitura", () => ({ listarModelos: async () => [] }));
 vi.mock("@/lib/admin/agenda/acoes", () => ({ mudarStatusAction: vi.fn() }));
 vi.mock("@/lib/admin/agenda/leitura", () => ({
@@ -167,7 +171,7 @@ describe("secoes admin", () => {
     for (const [pagina, titulo] of [
       [await Agenda({ searchParams: Promise.resolve({}) }), "Agenda"],
       [await Vitrine(), "Vitrine"],
-      [<Leads key="leads" />, "Leads"],
+      [await Leads({ searchParams: Promise.resolve({}) }), "Leads"],
     ] as const) {
       const { unmount } = render(pagina);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(titulo);

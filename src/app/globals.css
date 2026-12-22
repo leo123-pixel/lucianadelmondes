@@ -116,6 +116,19 @@
   }
 }
 
+/*
+ * Cartão com tabela do painel (E9): blocos quando o cartão é estreito, tabela quando as
+ * colunas cabem. "larga" é a dos Leads, com mais colunas.
+ */
+@custom-variant tabela {
+  @container tabela (width >= 40rem) {
+    @slot;
+  }
+  @container tabela-larga (width >= 60rem) {
+    @slot;
+  }
+}
+
 @utility text-accent {
   color: var(--color-accent-text);
 }

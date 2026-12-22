@@ -4,7 +4,8 @@ import type { Agendamento, Lista } from "@/lib/admin/agenda/leitura";
 import { POR_PAGINA } from "@/lib/admin/banco";
 import { enderecoDaAgenda, type Filtros, formatarQuando } from "@/lib/admin/agenda/periodo";
 import { ROTULO_STATUS } from "@/lib/admin/agenda/status";
-import { BOTAO_CLARO, FOCO, TEXTO } from "../estilos";
+import { FOCO, TEXTO } from "../estilos";
+import { Paginas } from "../paginas";
 
 export const MODALIDADE: Record<Agendamento["modalidade"], string> = {
   presencial: "Presencial",
@@ -31,8 +32,6 @@ export function ListaAgendamentos({
   selecionado?: string;
 }) {
   const atual = { ...filtros, pagina: lista.pagina };
-  const anterior = lista.pagina > 1;
-  const proxima = lista.pagina * POR_PAGINA < lista.total;
 
   if (lista.linhas.length === 0)
     return (
@@ -73,28 +72,16 @@ export function ListaAgendamentos({
           </li>
         ))}
       </ul>
-      {(anterior || proxima) && (
-        <nav aria-label="Páginas" className="flex flex-wrap justify-between gap-3">
-          {anterior ? (
-            <Link
-              href={enderecoDaAgenda({ ...atual, pagina: lista.pagina - 1 })}
-              className={BOTAO_CLARO}
-            >
-              Anteriores
-            </Link>
-          ) : (
-            <span />
-          )}
-          {proxima && (
-            <Link
-              href={enderecoDaAgenda({ ...atual, pagina: lista.pagina + 1 })}
-              className={BOTAO_CLARO}
-            >
-              Próximos
-            </Link>
-          )}
-        </nav>
-      )}
+      <Paginas
+        anterior={
+          lista.pagina > 1 ? enderecoDaAgenda({ ...atual, pagina: lista.pagina - 1 }) : undefined
+        }
+        proxima={
+          lista.pagina * POR_PAGINA < lista.total
+            ? enderecoDaAgenda({ ...atual, pagina: lista.pagina + 1 })
+            : undefined
+        }
+      />
     </div>
   );
 }

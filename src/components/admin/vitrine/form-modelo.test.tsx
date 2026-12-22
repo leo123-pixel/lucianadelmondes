@@ -63,7 +63,7 @@ describe("FormModelo", () => {
     await salvar();
     const nome = await screen.findByRole("textbox", { name: "Nome", description: /Preencha/ });
     expect(nome).toHaveAccessibleDescription("Atenção: Preencha este campo.");
-    expect(nome).toHaveFocus();
+    await vi.waitFor(() => expect(nome).toHaveFocus());
     expect(screen.getByRole("textbox", { name: "Resumo" })).toHaveValue("Um resumo.");
     expect(screen.getByRole("textbox", { name: "Rótulo" })).toHaveValue("Discreto");
     expect(screen.getByRole("checkbox", { name: "Leve" })).toBeChecked();

@@ -56,13 +56,13 @@ export function ListaModelos({
               <span className="min-w-0 break-words">{m.nome}</span>
             </span>
           </Celula>
-          <Celula rotulo="Rótulo" className={m.rotulo ? undefined : "max-lg:hidden"}>
+          <Celula rotulo="Rótulo" vazia={!m.rotulo}>
             {m.rotulo}
           </Celula>
           <Celula rotulo="Status">
             <Selo tom={m.ativo ? "forte" : "neutro"}>{m.ativo ? "Ativo" : "Oculto"}</Selo>
           </Celula>
-          <Celula rotulo="Home" className={m.destaque ? undefined : "max-lg:hidden"}>
+          <Celula rotulo="Home" vazia={!m.destaque}>
             {m.destaque && <Selo tom="destaque">Destaque</Selo>}
           </Celula>
           {editavel && (

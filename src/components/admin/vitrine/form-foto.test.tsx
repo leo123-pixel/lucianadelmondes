@@ -43,7 +43,7 @@ describe("FormFoto", () => {
         "Atenção: Descreva a foto para quem não pode ver.",
       ),
     );
-    expect(descricao()).toHaveFocus();
+    await vi.waitFor(() => expect(descricao()).toHaveFocus());
   });
 
   it("highlights the forbidden term", async () => {
