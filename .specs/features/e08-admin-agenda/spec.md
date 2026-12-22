@@ -160,10 +160,10 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AL-01 | P1: Lista de agendamentos | T3, T6, T7, T13, T16 | Pending |
-| AL-02 | P1: Mudar o status | T1, T3, T8, T13, T16 | Pending |
-| AL-03 | P1: Disponibilidade | T2, T4, T9, T10, T14, T16 | Pending |
-| AL-04 | P1: Bloqueios | T5, T11, T12, T15, T16 | Pending |
+| AL-01 | P1: Lista de agendamentos | T3, T6, T7, T13, T16 | Verified |
+| AL-02 | P1: Mudar o status | T1, T3, T8, T13, T16 | Verified |
+| AL-03 | P1: Disponibilidade | T2, T4, T9, T10, T14, T16 | Verified |
+| AL-04 | P1: Bloqueios | T5, T11, T12, T15, T16 | Verified |
 
 **Coverage:** 4 total, 4 mapped to tasks, 0 unmapped.
 

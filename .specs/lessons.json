@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 54,
+  "next_id": 57,
   "lessons": [
     {
       "id": "L-001",
@@ -326,16 +326,18 @@
       "status": "confirmed",
       "features": [
         "e03-vitrine-beltone",
-        "e05-agendamento"
+        "e05-agendamento",
+        "e08-admin-agenda"
       ],
-      "recurrence": 2,
+      "recurrence": 3,
       "harmful": 0,
       "evidence": [
         "verification.md F2 (C28, C29, C33) (forms)",
-        "C37; src/lib/booking/book.test.ts (forms)"
+        "C37; src/lib/booking/book.test.ts (forms)",
+        "mudar-status.test.ts:152, C44, C18, C27 (forms)"
       ],
       "created": "2026-12-14T10:46:12Z",
-      "last_seen": "2026-12-14T21:35:46Z"
+      "last_seen": "2026-12-22T18:23:37Z"
     },
     {
       "id": "L-019",
@@ -966,6 +968,60 @@
       ],
       "created": "2026-12-19T16:50:52Z",
       "last_seen": "2026-12-19T16:50:52Z"
+    },
+    {
+      "id": "L-054",
+      "key": "ac_gap::paginacao e testada com o total exatamente no multiplo do tamanho da pagina e a pagina seguinte aberta",
+      "text": "Paginação é testada com o total exatamente no múltiplo do tamanho da página e a página seguinte aberta.",
+      "signal": "ac_gap",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "leitura.ts:102, C5 (data)"
+      ],
+      "created": "2026-12-22T18:23:37Z",
+      "last_seen": "2026-12-22T18:23:37Z"
+    },
+    {
+      "id": "L-055",
+      "key": "ac_gap::lista desenhada a partir de texto usa chave pela posicao quando duas linhas podem ter o mesmo texto e o teste redesenha o componente com dados novos",
+      "text": "Lista desenhada a partir de texto usa chave pela posição quando duas linhas podem ter o mesmo texto, e o teste redesenha o componente com dados novos.",
+      "signal": "ac_gap",
+      "scope": "components",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "cartao-disponibilidade.tsx:19, C21 (components)"
+      ],
+      "created": "2026-12-22T18:23:37Z",
+      "last_seen": "2026-12-22T18:23:37Z"
+    },
+    {
+      "id": "L-056",
+      "key": "spec_deviation::todo controle que o spec exige e a captura nao desenha entra em differences from the source com aprovacao antes da verificacao",
+      "text": "Todo controle que o spec exige e a captura não desenha entra em Differences from the source com aprovação antes da verificação.",
+      "signal": "spec_deviation",
+      "scope": "screens",
+      "status": "candidate",
+      "features": [
+        "e08-admin-agenda"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "screens.md round 1, AD-047 (screens)"
+      ],
+      "created": "2026-12-22T18:23:37Z",
+      "last_seen": "2026-12-22T18:23:37Z"
     }
   ]
 }

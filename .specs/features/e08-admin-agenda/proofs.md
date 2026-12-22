@@ -1,14 +1,14 @@
 # e08-admin-agenda proofs
 
-**HEAD**: f7bcfbf
-**Tree**: dirty - .claude/skills/tlc-spec-driven/scripts/__pycache__/lean_config.cpython-313.pyc
+**HEAD**: be88bfe
+**Tree**: clean
 **Shell**: /bin/sh
-**Result**: 97 pass, 1 fail
+**Result**: 104 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
 | C1 | `run e2e / ✓ admin agenda lists from today on in order of start` | pass |
-| C1 | `browser captures/admin-agenda.running.png` | **not judged** (screens.md) |
+| C1 | `browser captures/admin-agenda.running.png` | pass |
 | C2 | `run unit / ✓ ListaAgendamentos shows every field of a row and leaves out a missing model and source` | pass |
 | C2 | `run e2e / ✓ admin agenda a row shows the time in campo grande and every field` | pass |
 | C3 | `run unit / ✓ intervalo gives each period in campo grande time and reverses the past` | pass |
@@ -16,6 +16,8 @@
 | C4 | `run unit / ✓ listarAgendamentos filters by status inside the period` | pass |
 | C4 | `run e2e / ✓ admin agenda the status filter keeps the period` | pass |
 | C5 | `run unit / ✓ ListaAgendamentos shows anteriores and proximos only when there is a page` | pass |
+| C5 | `run unit / ✓ listarAgendamentos opens the last page there is when the total drops to exactly 50` | pass |
+| C5 | `run unit / ✓ listarAgendamentos opens the last page of the ones outside the hours too` | pass |
 | C5 | `run e2e / ✓ admin agenda 51 appointments take two pages` | pass |
 | C6 | `run unit / ✓ ListaAgendamentos shows the empty message` | pass |
 | C6 | `run e2e / ✓ admin agenda an empty period shows the empty message` | pass |
@@ -41,6 +43,7 @@
 | C17 | `run e2e / ✓ admin agenda a change made in another window is refused` | pass |
 | C18 | `run unit / ✓ mudarStatus keeps the cancellation and logs when the email fails` | pass |
 | C18 | `run unit / ✓ mudarStatus keeps the cancellation when the patient has no email` | pass |
+| C18 | `run unit / ✓ Agenda says that the cancellation email did not go out` | pass |
 | C19 | `run db / ok every status change outside the list is refused for the team` | pass |
 | C19 | `run db / ok realizado and faltou are refused before the start` | pass |
 | C19 | `run db / ok the service role is not held by the status rule` | pass |
@@ -48,6 +51,7 @@
 | C20 | `run e2e / ✓ admin agenda the audit log has the person and both statuses` | pass |
 | C21 | `run unit / ✓ resumo groups equal days and shows the break the notice and the deadline` | pass |
 | C21 | `run unit / ✓ CartaoDisponibilidade shows the summary and editar regras` | pass |
+| C21 | `run unit / ✓ CartaoDisponibilidade leaves no old line behind when two groups of days become one` | pass |
 | C21 | `run e2e / ✓ admin regras the card in the menu shows the saved rules` | pass |
 | C22 | `run unit / ✓ FormDisponibilidade shows monday to sunday with the saved values` | pass |
 | C22 | `run e2e / ✓ admin regras the page opens with the saved rules` | pass |
@@ -59,6 +63,7 @@
 | C25 | `run e2e / ✓ admin regras saving shows disponibilidade salva` | pass |
 | C26 | `run e2e / ✓ admin regras the site offers only the new times` | pass |
 | C27 | `run unit / ✓ foraDasFaixas finds appointments not fully inside a range` | pass |
+| C27 | `run unit / ✓ avisoForaDoHorario says how many future appointments were left outside` | pass |
 | C27 | `run e2e / ✓ admin regras appointments outside the new hours stay and are listed` | pass |
 | C28 | `run unit / ✓ FormDisponibilidade shows the end before start error next to the range` | pass |
 | C28 | `run e2e / ✓ admin regras an inverted range changes nothing in the database` | pass |
@@ -87,6 +92,7 @@
 | C43 | `run unit / ✓ FormBloqueio refuses 201 characters and accepts 200` | pass |
 | C43 | `run e2e / ✓ admin regras the reason never reaches the site` | pass |
 | C44 | `run unit / ✓ mudarStatus with the database down says it could not save` | pass |
+| C44 | `run unit / ✓ Agenda says that the status was not saved even when the list did not load either` | pass |
 | C44 | `run unit / ✓ salvarDisponibilidade with the database down says it could not save` | pass |
 | C44 | `run unit / ✓ salvarBloqueio with the database down says it could not save` | pass |
 | C45 | `run unit / ✓ acoes da agenda do nothing with an expired session` | pass |
@@ -112,40 +118,40 @@
 
 ```
   ✓   6 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:271:7 › admin regras › an inverted range changes nothing in the database (1.0s)
-  ✓   7 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:283:7 › admin regras › a day without ranges has no times on the site (1.1s)
+  ✓   7 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:283:7 › admin regras › a day without ranges has no times on the site (1.2s)
   ✓   8 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:333:7 › admin regras › bloquear horario opens the blocks page (1.1s)
-  ✓   9 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:347:7 › admin regras › a blocked day has no times on the site (1.0s)
+  ✓   9 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:347:7 › admin regras › a blocked day has no times on the site (1.1s)
   ✓  10 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:361:7 › admin regras › blocked hours take only the times that touch them (1.1s)
   ✓  11 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:377:7 › admin regras › a block over an appointment saves and lists it (1.1s)
   ✓  12 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:396:7 › admin regras › voltar keeps the block (1.3s)
   ✓  13 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:416:7 › admin regras › deleting a block brings the times back (1.4s)
   ✓  14 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:434:7 › admin regras › the reason never reaches the site (1.1s)
-  ✓  15 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:446:7 › admin regras › sending the same block twice saves one (2.3s)
-  ✓  16 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:469:7 › admin regras › a block over midnight takes times from both days (995ms)
-  ✓  17 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:483:7 › admin regras › the rules and the blocks work without javascript (2.1s)
-  ✓  18 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:512:7 › admin regras › both pages have no axe violations 44 px targets and 18 px text (7.1s)
+  ✓  15 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:446:7 › admin regras › sending the same block twice saves one (2.2s)
+  ✓  16 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:469:7 › admin regras › a block over midnight takes times from both days (1.0s)
+  ✓  17 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:483:7 › admin regras › the rules and the blocks work without javascript (2.3s)
+  ✓  18 [agenda-regras] › e2e/admin-agenda-regras.spec.ts:512:7 › admin regras › both pages have no axe violations 44 px targets and 18 px text (7.2s)
 
-  18 passed (37.3s)
+  18 passed (31.3s)
 ```
 
 `Run unit` - exit 0
 
 ```
 
-stderr | src/lib/admin/agenda/mudar-status.test.ts > mudarStatus > keeps the cancellation when the patient has no email
-[email] cancelamento 11111111-1111-4111-8111-111111111111 falhou: sem-email
-
-stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > asks for the second 50 and reverses the past
-GoTrueClient@sb-banco-auth-token:1 (2.120.0) 2026-12-22T17:09:03.664Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
-
 stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > goes back to the first page when the page asked is past the end
-GoTrueClient@sb-banco-auth-token:2 (2.120.0) 2026-12-22T17:09:03.667Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+GoTrueClient@sb-banco-auth-token:2 (2.120.0) 2026-12-22T18:22:27.024Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > opens the last page there is when the total drops to exactly 50
+GoTrueClient@sb-banco-auth-token:3 (2.120.0) 2026-12-22T18:22:27.026Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > opens the last page of the ones outside the hours too
+GoTrueClient@sb-banco-auth-token:4 (2.120.0) 2026-12-22T18:22:27.028Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 
 stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > lists only the future ones outside the hours
-GoTrueClient@sb-banco-auth-token:3 (2.120.0) 2026-12-22T17:09:03.671Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+GoTrueClient@sb-banco-auth-token:5 (2.120.0) 2026-12-22T18:22:27.031Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 
 stderr | src/lib/admin/agenda/leitura.test.ts > lerAgendamento > answers null to an id that is not one without asking the database
-GoTrueClient@sb-banco-auth-token:4 (2.120.0) 2026-12-22T17:09:03.674Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+GoTrueClient@sb-banco-auth-token:6 (2.120.0) 2026-12-22T18:22:27.033Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 ```
 
 `Run db` - exit 0

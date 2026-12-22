@@ -27,10 +27,10 @@ Corroborated across multiple features. Safe to apply as guidance.
 - last seen: 2026-12-14T10:46:12Z
 
 ### L-018 - O que a tela mostra num erro é provado no teste do formulário renderizado, não no estado que a ação devolve.
-- signal: `weak_test` · recurrence: 2 feature(s) · scope: `forms` · harmful: 0
-- features: e03-vitrine-beltone, e05-agendamento
-- evidence: verification.md F2 (C28, C29, C33) (forms) (+1 more)
-- last seen: 2026-12-14T21:35:46Z
+- signal: `weak_test` · recurrence: 3 feature(s) · scope: `forms` · harmful: 0
+- features: e03-vitrine-beltone, e05-agendamento, e08-admin-agenda
+- evidence: verification.md F2 (C28, C29, C33) (forms) (+2 more)
+- last seen: 2026-12-22T18:23:37Z
 
 ## Candidates (under observation - do NOT load as guidance yet)
 
@@ -329,6 +329,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - features: e07-admin-acesso
 - evidence: verification F3 (project)
 - last seen: 2026-12-19T16:50:52Z
+
+### L-054 - Paginação é testada com o total exatamente no múltiplo do tamanho da página e a página seguinte aberta.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e08-admin-agenda
+- evidence: leitura.ts:102, C5 (data)
+- last seen: 2026-12-22T18:23:37Z
+
+### L-055 - Lista desenhada a partir de texto usa chave pela posição quando duas linhas podem ter o mesmo texto, e o teste redesenha o componente com dados novos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `components` · harmful: 0
+- features: e08-admin-agenda
+- evidence: cartao-disponibilidade.tsx:19, C21 (components)
+- last seen: 2026-12-22T18:23:37Z
+
+### L-056 - Todo controle que o spec exige e a captura não desenha entra em Differences from the source com aprovação antes da verificação.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `screens` · harmful: 0
+- features: e08-admin-agenda
+- evidence: screens.md round 1, AD-047 (screens)
+- last seen: 2026-12-22T18:23:37Z
 
 ## Quarantined (failed when applied - ignore)
 
