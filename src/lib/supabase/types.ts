@@ -497,6 +497,9 @@ isOneToOne: false
                            },
 "save_availability":
 { Args: { "p_deadline": number,"p_min_notice": number,"p_rules": Json,"p_step": number }; Returns: undefined
+                           },
+"save_model":
+{ Args: { "p_apps": (string)[],"p_data": Json,"p_id": string,"p_version": string }; Returns: string
                            }
           }
           Enums: {

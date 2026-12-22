@@ -123,9 +123,9 @@ T16 → T17
 
 **Done when**:
 
-- [ ] Cobre C9, C10, C16, C17, C18, C23 e C48 (db)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C9, C10, C16, C17, C18, C23 e C48 (db)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: db
 **Gate**: Full
