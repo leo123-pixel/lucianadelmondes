@@ -1,6 +1,6 @@
 # E9 Admin: vitrine e leads (mínimo da Etapa 1) Specification
 
-**Approved**: pendente
+**Approved**: 2026-12-22 - user: "Pode aprop" e "Aprovar" (resposta a "Você aprova a especificação do E9, com fotos de até 4 MB?", recebida por outra sessão do usuário, com as palavras dele copiadas pelo servidor)
 
 ## Problem Statement
 
@@ -33,15 +33,15 @@ A vitrine Beltone (E3) e os leads (E6) já funcionam no site, mas a clínica nã
 | --- | --- | --- | --- |
 | Telas | `/admin/vitrine` e `/admin/leads` separadas, cada uma com o cartão da captura | AD-048, 1 | y - AD-048 |
 | Mostrar e ocultar | Entram na Etapa 1; o modelo novo nasce oculto e entra no fim da ordem | AD-048, 3 | y - AD-048 |
-| Tamanho da foto | Até 4 MB, no lugar dos 5 MB da AD-048 | A Vercel recusa envios acima de 4,5 MB; com 5 MB, parte das fotos falharia só em produção | aprovação da spec |
-| Apps compatíveis | Caixas de seleção com os apps já cadastrados | VT-01 lista "apps compatíveis" no cadastro; sem isso, a ficha do modelo novo mostraria o marcador "[conforme ficha Beltone]" | aprovação da spec |
-| Fotos em separado | Primeiro salva o modelo, depois envia as fotos na página dele, uma por vez | Uma foto recusada não perde o texto; funciona sem JavaScript | aprovação da spec |
+| Tamanho da foto | Até 4 MB, no lugar dos 5 MB da AD-048 | A Vercel recusa envios acima de 4,5 MB; com 5 MB, parte das fotos falharia só em produção | y - aprovação da spec |
+| Apps compatíveis | Caixas de seleção com os apps já cadastrados | VT-01 lista "apps compatíveis" no cadastro; sem isso, a ficha do modelo novo mostraria o marcador "[conforme ficha Beltone]" | y - aprovação da spec |
+| Fotos em separado | Primeiro salva o modelo, depois envia as fotos na página dele, uma por vez | Uma foto recusada não perde o texto; funciona sem JavaScript | y - aprovação da spec |
 | Permissões | Só o admin escreve; a recepção vê | AD-016; AD-048, 7; políticas da migração 0014 | y - AD-048 |
-| Origem do lead | O `utm_source` quando houver ("Instagram", "Google", "Facebook"; outro valor aparece como está gravado); sem ele, a página: "Vitrine", "Página do modelo", "Landing aparelhos" ou "Site" | Captura 14 mostra "Instagram", "Google" e "Landing aparelhos"; `LEAD_SOURCES` | aprovação da spec |
-| "Novos esta semana" | Leads recebidos de segunda-feira, 00:00 em America/Campo_Grande, até agora, com qualquer status | A captura não define a conta | aprovação da spec |
+| Origem do lead | O `utm_source` quando houver ("Instagram", "Google", "Facebook"; outro valor aparece como está gravado); sem ele, a página: "Vitrine", "Página do modelo", "Landing aparelhos" ou "Site" | Captura 14 mostra "Instagram", "Google" e "Landing aparelhos"; `LEAD_SOURCES` | y - aprovação da spec |
+| "Novos esta semana" | Leads recebidos de segunda-feira, 00:00 em America/Campo_Grande, até agora, com qualquer status | A captura não define a conta | y - aprovação da spec |
 | WhatsApp do lead | Mascarado como na captura, "(67) 9····-1234", com os 4 últimos dígitos à mostra | AD-048, 8; captura 14 | y - AD-048 |
-| Material Beltone | O painel não altera cor nem recorta a foto; só reduz fotos grandes para o site | CLAUDE.md, Marca | aprovação da spec |
-| Textos novos | As frases entre aspas que a captura não traz são propostas para a Luciana revisar | Padrão dos E5 a E8 (AD-024) | aprovação da spec |
+| Material Beltone | O painel não altera cor nem recorta a foto; só reduz fotos grandes para o site | CLAUDE.md, Marca | y - aprovação da spec |
+| Textos novos | As frases entre aspas que a captura não traz são propostas para a Luciana revisar | Padrão dos E5 a E8 (AD-024) | y - aprovação da spec |
 
 **Open questions:** none.
 
@@ -176,12 +176,12 @@ A vitrine Beltone (E3) e os leads (E6) já funcionam no site, mas a clínica nã
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| VL-01 | P1: Lista de modelos | - | Pending |
-| VL-02 | P1: Cadastrar, editar, mostrar e ocultar | - | Pending |
-| VL-03 | P1: Fotos do modelo | - | Pending |
-| VL-04 | P1: Lista de leads | - | Pending |
+| VL-01 | P1: Lista de modelos | T7, T14, T17 | Pending |
+| VL-02 | P1: Cadastrar, editar, mostrar e ocultar | T1, T2, T3, T8, T9, T10, T14, T17 | Pending |
+| VL-03 | P1: Fotos do modelo | T1, T4, T5, T11, T12, T15, T17 | Pending |
+| VL-04 | P1: Lista de leads | T6, T13, T16, T17 | Pending |
 
-**Coverage:** 4 total, 0 mapped to tasks, 4 unmapped.
+**Coverage:** 4 total, 4 mapped to tasks, 0 unmapped.
 
 ---
 
