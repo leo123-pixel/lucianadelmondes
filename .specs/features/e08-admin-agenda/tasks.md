@@ -130,9 +130,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C3, C8, C9, C11 e C12 (unit)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C3, C8, C9, C11 e C12 (unit)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
