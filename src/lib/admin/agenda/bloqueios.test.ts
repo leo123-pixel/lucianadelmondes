@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   type Bloqueio,
   descreverPeriodo,
   lerBloqueio,
   naoTerminados,
+  salvarBloqueio,
   validarBloqueio,
   type ValoresBloqueio,
 } from "./bloqueios";
@@ -172,5 +173,64 @@ describe("listarBloqueios", () => {
       b("amanhã", "2026-12-23T12:00:00Z", "2026-12-23T13:00:00Z"),
     ];
     expect(naoTerminados(lista, AGORA).map((x) => x.id)).toEqual(["em curso", "amanhã", "depois"]);
+  });
+});
+
+describe("salvarBloqueio", () => {
+  /** A tabela em memória, com o id único como no banco. */
+  function banco(fora = false) {
+    const linhas: Bloqueio[] = [];
+    const deps = {
+      async inserir(b: Bloqueio) {
+        if (fora) throw new Error("banco fora");
+        if (linhas.some((l) => l.id === b.id)) return false;
+        linhas.push(b);
+        return true;
+      },
+      ler: async (id: string) => linhas.find((l) => l.id === id) ?? null,
+      novoId: () => "novo",
+      agora: () => AGORA,
+    };
+    return { linhas, enviar: (v: ValoresBloqueio) => salvarBloqueio(v, 0, deps) };
+  }
+  const natal = valores({ dataInicial: "2026-12-24", dataFinal: "2026-12-25", motivo: "Natal" });
+
+  it("saves whole days and says bloqueio salvo", async () => {
+    const { linhas, enviar } = banco();
+    expect(await enviar(natal)).toEqual({ salvo: "b1" });
+    expect(linhas).toEqual([
+      {
+        id: "b1",
+        inicio: "2026-12-24T04:00:00.000Z",
+        fim: "2026-12-26T04:00:00.000Z",
+        motivo: "Natal",
+      },
+    ]);
+  });
+
+  it("saves once when sent twice", async () => {
+    const { linhas, enviar } = banco();
+    expect(await Promise.all([enviar(natal), enviar(natal)])).toEqual([
+      { salvo: "b1" },
+      { salvo: "b1" },
+    ]);
+    expect(linhas).toHaveLength(1);
+  });
+
+  it("does not lose a different block sent from a page reopened with back", async () => {
+    const { linhas, enviar } = banco();
+    await enviar(natal);
+    expect(await enviar({ ...natal, dataFinal: "2026-12-31" })).toEqual({ salvo: "novo" });
+    expect(linhas.map((l) => l.id)).toEqual(["b1", "novo"]);
+  });
+
+  it("with the database down says it could not save", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { linhas, enviar } = banco(true);
+    expect(await enviar(natal)).toMatchObject({
+      falha: "Não foi possível salvar. Tente de novo.",
+      valores: natal,
+    });
+    expect(linhas).toEqual([]);
   });
 });

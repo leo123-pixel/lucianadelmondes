@@ -31,6 +31,7 @@ export const MENSAGENS_BLOQUEIO = {
   horas: "Informe o início e o fim.",
   fimAntes: "O fim precisa ser depois do início.",
   passado: "O bloqueio precisa terminar no futuro.",
+  falha: "Não foi possível salvar. Tente de novo.",
   motivo: `Use até ${MOTIVO_MAXIMO} caracteres.`,
 } as const;
 
@@ -128,3 +129,73 @@ export function naoTerminados(bloqueios: Bloqueio[], agora: Date): Bloqueio[] {
     .filter((b) => new Date(b.fim) > agora)
     .sort((a, b) => new Date(a.inicio).getTime() - new Date(b.inicio).getTime());
 }
+
+export type EstadoBloqueio = {
+  /** Muda a cada resposta do servidor: os campos são desenhados de novo com os valores. */
+  versao: number;
+  valores: ValoresBloqueio;
+  erros: ErrosBloqueio | null;
+  falha: string | null;
+};
+
+export const bloqueioEmBranco = (id: string): EstadoBloqueio => ({
+  versao: 0,
+  valores: {
+    id,
+    tipo: "dias",
+    dataInicial: "",
+    dataFinal: "",
+    data: "",
+    inicio: "",
+    fim: "",
+    motivo: "",
+  },
+  erros: null,
+  falha: null,
+});
+
+export type DepsBloqueio = {
+  /** `false` quando já existe um bloqueio com esse id. */
+  inserir(bloqueio: Bloqueio): Promise<boolean>;
+  ler(id: string): Promise<Bloqueio | null>;
+  novoId(): string;
+  agora(): Date;
+};
+
+const igual = (a: Bloqueio, b: Bloqueio) =>
+  new Date(a.inicio).getTime() === new Date(b.inicio).getTime() &&
+  new Date(a.fim).getTime() === new Date(b.fim).getTime() &&
+  a.motivo === b.motivo;
+
+/**
+ * Grava o bloqueio uma vez só: o id vem do formulário, então o segundo envio do mesmo
+ * formulário encontra o bloqueio já gravado. Quem volta no navegador e muda as datas leva um
+ * id novo, para o bloqueio novo não se perder.
+ */
+export async function salvarBloqueio(
+  valores: ValoresBloqueio,
+  versaoAnterior: number,
+  deps: DepsBloqueio,
+): Promise<{ salvo: string } | EstadoBloqueio> {
+  const estado = { versao: versaoAnterior + 1, valores, erros: null, falha: null };
+  const conferido = validarBloqueio(valores, deps.agora());
+  if (!conferido.ok) return { ...estado, erros: conferido.erros };
+  const { bloqueio } = conferido;
+  try {
+    if (await deps.inserir(bloqueio)) return { salvo: bloqueio.id };
+    const gravado = await deps.ler(bloqueio.id);
+    if (gravado && igual(gravado, bloqueio)) return { salvo: bloqueio.id };
+    const outro = { ...bloqueio, id: deps.novoId() };
+    if (await deps.inserir(outro)) return { salvo: outro.id };
+    throw new Error("id de bloqueio repetido");
+  } catch (error) {
+    console.error("agenda: bloqueio não gravado", error);
+    return { ...estado, falha: MENSAGENS_BLOQUEIO.falha };
+  }
+}
+
+/** "Este período tem <n> agendamentos..." (AL-04, AC 5). */
+export const avisoMarcadosNoPeriodo = (n: number) =>
+  n === 1
+    ? "Este período tem 1 agendamento. Ele continua marcado:"
+    : `Este período tem ${n} agendamentos. Eles continuam marcados:`;

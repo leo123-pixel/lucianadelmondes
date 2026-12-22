@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { type Filtros, type Intervalo, intervalo } from "./periodo";
 import { foraDasFaixas, type Regras } from "./disponibilidade";
+import { type Bloqueio, naoTerminados } from "./bloqueios";
 import type { StatusAgendamento } from "./status";
 
 /*
@@ -169,4 +170,61 @@ export async function futurosForaDoHorario(
   ]);
   if (error) throw error;
   return foraDasFaixas(data.map(doBanco), regras.faixas);
+}
+
+const CAMPOS_DO_BLOQUEIO = "id, starts_at, ends_at, reason";
+
+const bloqueioDoBanco = (b: {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+  reason: string | null;
+}): Bloqueio => ({ id: b.id, inicio: b.starts_at, fim: b.ends_at, motivo: b.reason });
+
+/** Os bloqueios que ainda não terminaram, em ordem de início (AL-04, AC 6). */
+export async function listarBloqueios(agora: Date, cliente?: ClienteDoPainel): Promise<Bloqueio[]> {
+  const supabase = cliente ?? (await createClient());
+  const { data, error } = await supabase
+    .from("blocks")
+    .select(CAMPOS_DO_BLOQUEIO)
+    .gt("ends_at", agora.toISOString())
+    .order("starts_at")
+    .abortSignal(prazoDoBanco());
+  if (error) throw error;
+  return naoTerminados(data.map(bloqueioDoBanco), agora);
+}
+
+/** Um bloqueio pelo id, ou `null` quando não existe. */
+export async function lerBloqueioGravado(
+  id: string,
+  cliente?: ClienteDoPainel,
+): Promise<Bloqueio | null> {
+  if (!ehUuid(id)) return null;
+  const supabase = cliente ?? (await createClient());
+  const { data, error } = await supabase
+    .from("blocks")
+    .select(CAMPOS_DO_BLOQUEIO)
+    .eq("id", id)
+    .abortSignal(prazoDoBanco())
+    .maybeSingle();
+  if (error) throw error;
+  return data ? bloqueioDoBanco(data) : null;
+}
+
+/** Os não cancelados que tocam o período, mesmo os que começam antes dele (AL-04, AC 5). */
+export async function agendamentosNoPeriodo(
+  { inicio, fim }: Pick<Bloqueio, "inicio" | "fim">,
+  cliente?: ClienteDoPainel,
+): Promise<Agendamento[]> {
+  const supabase = cliente ?? (await createClient());
+  const { data, error } = await consulta(
+    supabase,
+    { de: null, ate: new Date(fim), ordem: "crescente" },
+    null,
+  )
+    .gt("ends_at", new Date(inicio).toISOString())
+    .neq("status", "cancelado")
+    .abortSignal(prazoDoBanco());
+  if (error) throw error;
+  return data.map(doBanco);
 }

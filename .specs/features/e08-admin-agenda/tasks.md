@@ -290,9 +290,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C33, C34, C35, C37, C38, C41, C42, C43, C44 e C46 (unit)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C33, C34, C35, C37, C38, C41, C42, C43, C44 e C46 (unit)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

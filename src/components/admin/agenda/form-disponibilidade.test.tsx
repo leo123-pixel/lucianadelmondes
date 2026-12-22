@@ -107,8 +107,9 @@ describe("FormDisponibilidade", () => {
     const { gravar } = abrir();
     await escrever(horario("Terça", 1, "Início"), "11:30");
     await salvar();
-    expect(await dia("Terça").findByRole("alert")).toHaveTextContent(
-      "As faixas de terça se sobrepõem.",
+    // O dia é procurado a cada tentativa: a resposta desenha os campos de novo.
+    await waitFor(() =>
+      expect(dia("Terça").getByRole("alert")).toHaveTextContent("As faixas de terça se sobrepõem."),
     );
     expect(dia("Segunda").queryByRole("alert")).toBeNull();
     expect(gravar).not.toHaveBeenCalled();

@@ -1,5 +1,6 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getServerEnv } from "@/env";
@@ -8,8 +9,9 @@ import { createMailer } from "@/lib/email/mailer";
 import { notifyCancelledByClinic } from "@/lib/notifications/notify";
 import { emailSettings } from "@/lib/notifications/settings";
 import { createClient } from "@/lib/supabase/server";
+import { type EstadoBloqueio, lerBloqueio, salvarBloqueio } from "./bloqueios";
 import { type EstadoDisponibilidade, salvarDisponibilidade } from "./disponibilidade";
-import { lerAgendamento, prazoDoBanco } from "./leitura";
+import { ehUuid, lerAgendamento, lerBloqueioGravado, prazoDoBanco } from "./leitura";
 import { mudarStatus } from "./mudar-status";
 import { enderecoDaAgenda, lerFiltros } from "./periodo";
 
@@ -19,6 +21,8 @@ const texto = (dados: FormData, nome: string) => {
 };
 
 const RECUSADA_PELO_BANCO = "23514"; // check_violation do trigger de status
+
+const ID_REPETIDO = "23505"; // unique_violation: o bloqueio já foi gravado
 
 /** "Salvar status" e "Cancelar atendimento" (AL-02). Volta à mesma lista, com o painel aberto. */
 export async function mudarStatusAction(dados: FormData) {
@@ -112,4 +116,41 @@ export async function salvarDisponibilidadeAction(
   revalidatePath("/admin", "layout");
   // O valor muda a cada gravação: a página abre o formulário de novo com o que foi salvo.
   redirect(`/admin/agenda/disponibilidade?salva=${Date.now().toString(36)}`);
+}
+
+/** "Salvar bloqueio" (AL-04). */
+export async function salvarBloqueioAction(
+  anterior: EstadoBloqueio,
+  dados: FormData,
+): Promise<EstadoBloqueio> {
+  const { userId } = await exigirEquipe();
+  const supabase = await createClient();
+  const valores = lerBloqueio(dados);
+  const resultado = await salvarBloqueio(
+    { ...valores, id: ehUuid(valores.id) ? valores.id : randomUUID() },
+    anterior.versao,
+    {
+      async inserir(b) {
+        const { error } = await supabase
+          .from("blocks")
+          .insert({
+            id: b.id,
+            starts_at: b.inicio,
+            ends_at: b.fim,
+            reason: b.motivo,
+            created_by: userId,
+          })
+          .abortSignal(prazoDoBanco());
+        if (error?.code === ID_REPETIDO) return false;
+        if (error) throw error;
+        return true;
+      },
+      ler: (id) => lerBloqueioGravado(id, supabase),
+      novoId: randomUUID,
+      agora: () => new Date(),
+    },
+  );
+  if (!("salvo" in resultado)) return resultado;
+  revalidatePath("/admin/agenda", "layout");
+  redirect(`/admin/agenda/bloqueios?salvo=${resultado.salvo}`);
 }
