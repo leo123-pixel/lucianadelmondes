@@ -1,7 +1,7 @@
 # E9 Admin: vitrine e leads (mínimo da Etapa 1) Design
 
 **Spec**: `.specs/features/e09-admin-vitrine-leads/spec.md`
-**Status**: Draft
+**Status**: Approved (com as tarefas, 2026-12-22)
 
 ---
 

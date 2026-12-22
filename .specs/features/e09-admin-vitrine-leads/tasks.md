@@ -11,8 +11,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e09-admin-vitrine-leads/spec.md`
 **Design**: `.specs/features/e09-admin-vitrine-leads/design.md`
-**Status**: Draft
-**Approved**: pendente
+**Status**: Approved
+**Approved**: 2026-12-22 - user: "Aprovar as 17 tarefas" (resposta a "Você aprova o desenho técnico e as 17 tarefas do E9, para eu executar aqui, uma por vez?", recebida por outra sessão do usuário, com as palavras dele copiadas pelo servidor)
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib/admin src/lib/catalog src/components/admin --reporter=verbose`
 **Run db**: `pnpm db:test`
@@ -95,17 +95,17 @@ T16 → T17
 
 ### T1: Fotos conferidas no banco
 
-**What**: Migration com os triggers: modelo sem foto não ativa, até 8 fotos por modelo, a última foto de um modelo ativo não sai; valem para todo papel, menos `service_role` e `postgres`.
-**Where**: `supabase/migrations/0031_fotos_do_modelo.sql`, `supabase/tests/0031_fotos_do_modelo.test.sql`
+**What**: Migration com os triggers: modelo sem foto não ativa, até 8 fotos por modelo, a última foto de um modelo ativo não sai; valem para todo papel, menos `service_role` e `postgres`. O teste 0016 ganha uma segunda foto no modelo ativo, porque a regra nova barra apagar a única; a matriz esperada fica igual.
+**Where**: `supabase/migrations/0031_fotos_do_modelo.sql`, `supabase/tests/0031_fotos_do_modelo.test.sql`, `supabase/tests/0016_matriz_rls.test.sql`
 **Depends on**: None
 **Reuses**: padrão da 0029
 **Requirement**: VL-02, VL-03
 
 **Done when**:
 
-- [ ] Cobre C20, C32 e C34 (db)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C20, C32 e C34 (db)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: db
 **Gate**: Full
