@@ -5,9 +5,10 @@ import { Aviso } from "@/components/admin/aviso";
 import { LINK } from "@/components/admin/estilos";
 import { Topo } from "@/components/admin/topo";
 import { FormModelo } from "@/components/admin/vitrine/form-modelo";
+import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { exigirAdminDaVitrine } from "@/lib/admin/vitrine/acesso";
 import { salvarModeloAction } from "@/lib/admin/vitrine/acoes";
-import { VITRINE } from "@/lib/admin/vitrine/enderecos";
+import { AVISOS_DO_MODELO, VITRINE } from "@/lib/admin/vitrine/enderecos";
 import { lerModeloGravado, listarApps } from "@/lib/admin/vitrine/leitura";
 import { estadoInicial } from "@/lib/admin/vitrine/salvar-modelo";
 
@@ -27,9 +28,17 @@ function Pagina({ titulo, children }: { titulo: string; children: ReactNode }) {
 }
 
 /** `/admin/vitrine/[id]`: a edição de um modelo (VL-02, VL-03). */
-export default async function EditarModelo({ params }: { params: Promise<{ id: string }> }) {
+export default async function EditarModelo({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<ParametrosDaUrl>;
+}) {
   await exigirAdminDaVitrine();
   const { id } = await params;
+  const codigo = parametro(await searchParams, "aviso");
+  const aviso = Object.hasOwn(AVISOS_DO_MODELO, codigo) ? AVISOS_DO_MODELO[codigo] : null;
 
   let lido: [Awaited<ReturnType<typeof lerModeloGravado>>, Awaited<ReturnType<typeof listarApps>>];
   try {
@@ -52,6 +61,7 @@ export default async function EditarModelo({ params }: { params: Promise<{ id: s
 
   return (
     <Pagina titulo={modelo.valores.nome}>
+      {aviso && <Aviso erro={aviso.erro}>{aviso.texto}</Aviso>}
       <FormModelo
         key={modelo.versao}
         acao={salvarModeloAction}

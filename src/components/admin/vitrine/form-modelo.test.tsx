@@ -10,8 +10,15 @@ const APP = { id: "22222222-2222-4222-8222-222222222222", nome: "App de teste" }
 /** O formulário com a conferência de verdade; o banco fica de fora. */
 const abrir = (
   valores: Partial<ValoresModelo> = {},
-  acao: (e: EstadoModelo, d: FormData) => Promise<EstadoModelo> = (e, d) =>
-    salvarModelo(d, e.rodada),
+  acao: (e: EstadoModelo, d: FormData) => Promise<EstadoModelo> = async (e, d) => {
+    const resultado = await salvarModelo(d, e.rodada, {
+      gravar: async () => "criado",
+      ler: async () => null,
+      novoId: () => ID,
+    });
+    if ("salvo" in resultado) throw new Error("este teste não grava");
+    return resultado;
+  },
 ) =>
   render(
     <FormModelo

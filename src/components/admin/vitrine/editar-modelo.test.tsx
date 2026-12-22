@@ -30,7 +30,13 @@ const SERENE: ModeloGravado = {
   ativo: true,
   fotos: [],
 };
-const abrir = async () => render(await EditarModelo({ params: Promise.resolve({ id: ID }) }));
+const abrir = async (busca: Record<string, string> = {}) =>
+  render(
+    await EditarModelo({
+      params: Promise.resolve({ id: ID }),
+      searchParams: Promise.resolve(busca),
+    }),
+  );
 
 describe("EditarModelo", () => {
   beforeEach(() => {
@@ -47,6 +53,19 @@ describe("EditarModelo", () => {
       expect(screen.getByRole("checkbox", { name: nome })).toBeChecked();
     expect(screen.getByRole("checkbox", { name: "Severa" })).not.toBeChecked();
     expect(container.querySelector('[name="versao"]')).toHaveValue(SERENE.versao);
+  });
+
+  it("says what was saved", async () => {
+    for (const [aviso, texto] of [
+      ["criado", "Modelo salvo. Agora envie as fotos."],
+      ["salvo", "Modelo salvo."],
+    ]) {
+      const { unmount } = await abrir({ aviso });
+      expect(screen.getByRole("status")).toHaveTextContent(texto);
+      unmount();
+    }
+    await abrir({ aviso: "constructor" });
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("shows not found and the way back", async () => {
