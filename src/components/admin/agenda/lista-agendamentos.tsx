@@ -52,7 +52,7 @@ export function ListaAgendamentos({
               href={`${enderecoDaAgenda(atual, { ag: a.id })}#atendimento`}
               aria-current={a.id === selecionado ? "true" : undefined}
               className={cx(
-                "grid gap-x-5 gap-y-1 px-5 py-4 font-ui text-[1.125rem] leading-normal text-(--color-text) no-underline transition-colors duration-200 sm:grid-cols-[10.5rem_minmax(0,1fr)_auto]",
+                "grid gap-x-5 gap-y-1 px-5 py-4 font-ui text-[1.125rem] leading-normal text-(--color-text) no-underline transition-colors duration-200 @xl:grid-cols-[10.5rem_minmax(0,1fr)_auto]",
                 a.id === selecionado
                   ? "shadow-[inset_4px_0_0_var(--color-ouro)]"
                   : "hover:bg-(--color-surface)",

@@ -210,9 +210,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C7 e C48 (unit); desenha `.specs/features/e08-admin-agenda/captures/admin-agenda.png`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C7 e C48 (unit); desenha `.specs/features/e08-admin-agenda/captures/admin-agenda.png`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Agenda from "@/app/admin/(painel)/agenda/page";
-import { type Agendamento, listarAgendamentos } from "@/lib/admin/agenda/leitura";
+import { type Agendamento, lerAgendamento, listarAgendamentos } from "@/lib/admin/agenda/leitura";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
@@ -11,6 +11,7 @@ vi.mock("@/lib/admin/equipe", () => ({
 vi.mock("@/lib/admin/agenda/leitura", async (original) => ({
   ...(await original<typeof import("@/lib/admin/agenda/leitura")>()),
   listarAgendamentos: vi.fn(),
+  lerAgendamento: vi.fn(),
 }));
 
 const MARIA: Agendamento = {
@@ -50,5 +51,30 @@ describe("a agenda", () => {
       "Não foi possível carregar a agenda. Tente de novo.",
     );
     expect(screen.queryByText("Nenhum agendamento neste período.")).toBeNull();
+  });
+});
+
+describe("Agenda", () => {
+  beforeEach(() => {
+    vi.mocked(listarAgendamentos).mockResolvedValue({ linhas: [MARIA], total: 1, pagina: 1 });
+  });
+
+  it("shows not found and the list for a missing appointment", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue(null);
+    await abrir({ ag: "22222222-2222-4222-8222-222222222222" });
+    expect(screen.getByRole("status")).toHaveTextContent("Agendamento não encontrado.");
+    expect(screen.getByRole("link", { name: /Maria Alves/ })).toBeInTheDocument();
+    expect(screen.queryByText("Atendimento selecionado")).toBeNull();
+  });
+
+  it("opens the chosen appointment beside the list", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue(MARIA);
+    await abrir({ ag: MARIA.id });
+    expect(screen.getByRole("region", { name: "Atendimento selecionado" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Maria Alves/ })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(document.body.textContent).not.toContain("67991272015");
   });
 });
