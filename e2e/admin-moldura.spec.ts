@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { apagarContas, type ContaDeTeste, criarConta, entrar } from "./admin";
+import { medir } from "./medidas";
 
 /**
  * A moldura do painel no navegador (AU-06): o menu lateral da captura 11 a 1440 px, o menu
@@ -183,7 +184,11 @@ test.describe("admin moldura", () => {
       const menuBox = await caixa(page, menu);
       expect(menuBox.y).toBeLessThanOrEqual(titulo.y);
       expect(menuBox.width).toBe(390);
-      await expect(menu.getByRole("link")).toHaveText(["Agenda", "Vitrine", "Leads"]);
+      await expect(menu.getByRole("navigation").getByRole("link")).toHaveText([
+        "Agenda",
+        "Vitrine",
+        "Leads",
+      ]);
       await expect(menu.getByRole("link", { name: "Agenda" })).toHaveAttribute(
         "aria-current",
         "page",
@@ -271,41 +276,16 @@ test.describe("admin moldura", () => {
 
   test("has 44 px targets and 18 px text", async ({ browser }) => {
     const { page, contexto } = await painel(browser, CAPTURA);
-    /** Alvos visíveis menores que 44 × 44 e textos visíveis menores que 18 px na moldura. */
-    const medir = () =>
-      page.evaluate(() => {
-        const visivel = (el: Element) => {
-          const r = el.getBoundingClientRect();
-          const s = getComputedStyle(el);
-          // Um elemento só para o leitor de tela (`sr-only`) mede 1 × 1 px.
-          return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
-        };
-        const alvos = [...document.querySelectorAll("a[href], button")]
-          .filter(visivel)
-          .map((el) => ({ el, r: el.getBoundingClientRect() }))
-          .filter(({ r }) => r.width < 44 || r.height < 44)
-          .map(({ el, r }) => `${el.textContent?.trim()} ${r.width}x${r.height}`);
-        const textos: string[] = [];
-        const andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        for (let n = andar.nextNode(); n; n = andar.nextNode()) {
-          const pai = n.parentElement;
-          if (!pai || !n.textContent?.trim() || !visivel(pai)) continue;
-          if (pai.closest("script, style, next-route-announcer, [aria-hidden='true']")) continue;
-          const px = parseFloat(getComputedStyle(pai).fontSize);
-          if (px < 18) textos.push(`${n.textContent.trim()} ${px}px`);
-        }
-        return { alvos, textos };
-      });
     try {
       for (const secao of SECOES) {
         await page.goto(secao.caminho);
-        expect(await medir()).toEqual({ alvos: [], textos: [] });
+        expect(await medir(page)).toEqual({ alvos: [], textos: [] });
       }
       await page.setViewportSize({ width: 390, height: 844 });
-      expect(await medir()).toEqual({ alvos: [], textos: [] });
+      expect(await medir(page)).toEqual({ alvos: [], textos: [] });
       await page.getByRole("button", { name: "Menu" }).click();
       await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
-      expect(await medir()).toEqual({ alvos: [], textos: [] });
+      expect(await medir(page)).toEqual({ alvos: [], textos: [] });
     } finally {
       await contexto.close();
     }

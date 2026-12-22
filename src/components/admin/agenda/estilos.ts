@@ -9,4 +9,4 @@ export const LINK = `inline-flex min-h-11 items-center font-ui text-[1.125rem] t
 
 export const TEXTO = "m-0 font-ui text-[1.125rem] leading-relaxed text-(--color-text)";
 
-export const TITULO = "m-0 text-[2rem] leading-tight font-normal lg:text-[2.5rem]";
+export const TITULO = "m-0 text-[2rem] leading-tight font-normal";

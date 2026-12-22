@@ -19,7 +19,7 @@ function borderFor(error?: string) {
 /** Mensagem de erro do campo: marcada com "Atenção:" para não depender só da cor. */
 function FieldError({ id, children }: { id: string; children: string }) {
   return (
-    <p id={id} role="alert" className="m-0 font-ui text-[1rem] text-(--color-accent-text)">
+    <p id={id} role="alert" className="m-0 font-ui text-[1.125rem] text-(--color-accent-text)">
       <span className="font-medium">Atenção:</span> {children}
     </p>
   );
