@@ -1,14 +1,14 @@
 # e09-admin-vitrine-leads proofs
 
-**HEAD**: e852346
+**HEAD**: fcf6532
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 114 pass, 2 fail
+**Result**: 129 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
 | C1 | `run e2e / ✓ admin vitrine shows the card and the new model button` | pass |
-| C1 | `browser captures/admin-vitrine-e-leads.running.png` | **not judged** (screens.md) |
+| C1 | `browser captures/admin-vitrine-e-leads.running.png` | pass |
 | C2 | `run unit / ✓ ListaModelos shows every field of active and hidden models` | pass |
 | C2 | `run unit / ✓ listarModelos keeps hidden models in catalogue order` | pass |
 | C2 | `run e2e / ✓ admin vitrine lists the eight models of the catalogue` | pass |
@@ -38,13 +38,20 @@
 | C15 | `run unit / ✓ validarModelo refuses a forbidden term in every text field` | pass |
 | C15 | `run unit / ✓ FormModelo highlights the forbidden term and keeps the text` | pass |
 | C15 | `run e2e / ✓ admin vitrine teste gratis is refused with the term highlighted` | pass |
+| C15 | `run e2e / ✓ admin vitrine a refused save takes the last success away` | pass |
 | C16 | `run db / ok save_model: recusa a versão antiga` | pass |
 | C16 | `run unit / ✓ salvarModelo refuses an old version` | pass |
 | C16 | `run e2e / ✓ admin vitrine an edit made in another window is refused` | pass |
 | C17 | `run db / ok save_model: a recepção não grava` | pass |
 | C17 | `run unit / ✓ salvarModeloAction refuses the reception` | pass |
+| C17 | `run unit / ✓ mostrarAction refuses the reception` | pass |
+| C17 | `run unit / ✓ ocultarAction refuses the reception` | pass |
+| C17 | `run unit / ✓ enviarFotoAction refuses the reception` | pass |
+| C17 | `run unit / ✓ salvarDescricaoAction refuses the reception` | pass |
+| C17 | `run unit / ✓ removerFotoAction refuses the reception` | pass |
 | C17 | `run e2e / ✓ admin vitrine the reception cannot open the form` | pass |
 | C18 | `run db / ok save_model: o registro guarda quem fez e a mudança` | pass |
+| C18 | `run db / ok save_model: os apps marcados ficam no registro` | pass |
 | C19 | `run unit / ✓ mostrarModelo activates a model with a photo` | pass |
 | C19 | `run e2e / ✓ admin vitrine show puts the model on the public page` | pass |
 | C20 | `run db / ok fotos: modelo sem foto não ativa` | pass |
@@ -63,6 +70,7 @@
 | C26 | `run unit / ✓ validarDescricao refuses an empty description` | pass |
 | C26 | `run unit / ✓ FormFoto shows the missing description` | pass |
 | C26 | `run e2e / ✓ admin fotos a photo without description is refused` | pass |
+| C26 | `run e2e / ✓ admin fotos a refused photo takes the last success away` | pass |
 | C27 | `run unit / ✓ validarDescricao refuses a long text and a forbidden term` | pass |
 | C27 | `run unit / ✓ FormFoto highlights the forbidden term` | pass |
 | C27 | `run unit / ✓ FotosDoModelo shows the refused description next to its photo` | pass |
@@ -82,13 +90,15 @@
 | C32 | `run unit / ✓ removerFoto explains the only photo of an active model` | pass |
 | C32 | `run e2e / ✓ admin fotos the only photo of an active model stays` | pass |
 | C33 | `run unit / ✓ salvarDescricao saves the description` | pass |
+| C33 | `run unit / ✓ salvarDescricao does not report a removed photo as saved` | pass |
+| C33 | `run e2e / ✓ admin fotos the description of a photo removed elsewhere is not saved` | pass |
 | C33 | `run e2e / ✓ admin fotos a new description is saved` | pass |
 | C34 | `run db / ok fotos: a nona foto é recusada` | pass |
 | C34 | `run unit / ✓ enviarFoto refuses the ninth photo` | pass |
 | C35 | `run unit / ✓ prepararFoto drops location and camera` | pass |
 | C36 | `run unit / ✓ listarLeads orders from the newest` | pass |
 | C36 | `run e2e / ✓ admin leads lists from the newest to the oldest` | pass |
-| C36 | `browser captures/admin-leads.running.png` | **not judged** (screens.md) |
+| C36 | `browser captures/admin-leads.running.png` | pass |
 | C37 | `run unit / ✓ mascararComFinal shows the area code the first and the last four digits` | pass |
 | C37 | `run unit / ✓ origemDoLead prefers the campaign and names each page` | pass |
 | C37 | `run unit / ✓ ListaLeads shows every field and the five statuses` | pass |
@@ -117,6 +127,9 @@
 | C50 | `run unit / ✓ EditarModelo shows not found and the way back` | pass |
 | C50 | `run e2e / ✓ admin vitrine a missing model shows not found` | pass |
 | C51 | `run e2e / ✓ admin vitrine the whole registration works without javascript` | pass |
+| C51 | `run e2e / ✓ admin fotos a big photo without javascript comes back with the reason` | pass |
+| C51 | `run e2e / ✓ admin fotos a refused photo takes the last success away without javascript` | pass |
+| C51 | `run unit / ✓ adminProxy sends a photo over the server limit back to the model with the reason` | pass |
 | C51 | `run e2e / ✓ admin leads the list works without javascript` | pass |
 | C52 | `run e2e / ✓ admin vitrine every page has no axe violations 44 px targets and 18 px text` | pass |
 | C52 | `run e2e / ✓ admin leads has no axe violations 44 px targets and 18 px text` | pass |
@@ -129,41 +142,41 @@
 `Run e2e` - exit 0
 
 ```
-  ✓  18 [vitrine-admin] › e2e/admin-vitrine.spec.ts:300:7 › admin vitrine › an expired session goes to the login and saves nothing (1.5s)
-  ✓  19 [vitrine-admin] › e2e/admin-vitrine.spec.ts:318:7 › admin vitrine › a missing model shows not found (935ms)
-  ✓  20 [vitrine-admin] › e2e/admin-vitrine.spec.ts:325:7 › admin vitrine › fits 360 px without side scroll (1.1s)
-  ✓  21 [vitrine-admin] › e2e/admin-vitrine.spec.ts:341:7 › admin vitrine › the whole registration works without javascript (3.0s)
-  ✓  22 [vitrine-admin] › e2e/admin-vitrine.spec.ts:383:7 › admin vitrine › every page has no axe violations 44 px targets and 18 px text (6.4s)
-  ✓  23 [vitrine-admin] › e2e/admin-vitrine.spec.ts:428:7 › admin fotos › the page lists the photos of the model (792ms)
-  ✓  24 [vitrine-admin] › e2e/admin-vitrine.spec.ts:441:7 › admin fotos › a sent photo shows on the public page (1.7s)
-  ✓  25 [vitrine-admin] › e2e/admin-vitrine.spec.ts:472:7 › admin fotos › a photo without description is refused (947ms)
-  ✓  26 [vitrine-admin] › e2e/admin-vitrine.spec.ts:481:7 › admin fotos › a text file and a big photo are refused (2.6s)
-  ✓  27 [vitrine-admin] › e2e/admin-vitrine.spec.ts:501:7 › admin fotos › removing asks first (1.0s)
-  ✓  28 [vitrine-admin] › e2e/admin-vitrine.spec.ts:515:7 › admin fotos › a removed photo leaves the model and the storage (1.4s)
-  ✓  29 [vitrine-admin] › e2e/admin-vitrine.spec.ts:532:7 › admin fotos › the only photo of an active model stays (1.2s)
-  ✓  30 [vitrine-admin] › e2e/admin-vitrine.spec.ts:548:7 › admin fotos › a new description is saved (1.2s)
+  ✓  23 [vitrine-admin] › e2e/admin-vitrine.spec.ts:398:7 › admin vitrine › every page has no axe violations 44 px targets and 18 px text (6.3s)
+  ✓  24 [vitrine-admin] › e2e/admin-vitrine.spec.ts:443:7 › admin fotos › the page lists the photos of the model (867ms)
+  ✓  25 [vitrine-admin] › e2e/admin-vitrine.spec.ts:456:7 › admin fotos › a sent photo shows on the public page (1.7s)
+  ✓  26 [vitrine-admin] › e2e/admin-vitrine.spec.ts:487:7 › admin fotos › a photo without description is refused (996ms)
+  ✓  27 [vitrine-admin] › e2e/admin-vitrine.spec.ts:496:7 › admin fotos › a text file and a big photo are refused (2.8s)
+  ✓  28 [vitrine-admin] › e2e/admin-vitrine.spec.ts:516:7 › admin fotos › a big photo without javascript comes back with the reason (1.9s)
+  ✓  29 [vitrine-admin] › e2e/admin-vitrine.spec.ts:530:9 › admin fotos › a refused photo takes the last success away (1.6s)
+  ✓  30 [vitrine-admin] › e2e/admin-vitrine.spec.ts:530:9 › admin fotos › a refused photo takes the last success away without javascript (1.3s)
+  ✓  31 [vitrine-admin] › e2e/admin-vitrine.spec.ts:546:7 › admin fotos › the description of a photo removed elsewhere is not saved (1.1s)
+  ✓  32 [vitrine-admin] › e2e/admin-vitrine.spec.ts:561:7 › admin fotos › removing asks first (1.1s)
+  ✓  33 [vitrine-admin] › e2e/admin-vitrine.spec.ts:575:7 › admin fotos › a removed photo leaves the model and the storage (1.5s)
+  ✓  34 [vitrine-admin] › e2e/admin-vitrine.spec.ts:592:7 › admin fotos › the only photo of an active model stays (1.1s)
+  ✓  35 [vitrine-admin] › e2e/admin-vitrine.spec.ts:608:7 › admin fotos › a new description is saved (1.1s)
 
-  30 passed (47.4s)
+  35 passed (52.8s)
 ```
 
 `Run unit` - exit 0
 
 ```
 
-stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > goes back to the first page when the page asked is past the end
-GoTrueClient@sb-banco-auth-token:2 (2.120.0) 2026-12-22T22:45:06.549Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+stderr | src/lib/admin/agenda/mudar-status.test.ts > mudarStatus > keeps the cancellation when the patient has no email
+[email] cancelamento 11111111-1111-4111-8111-111111111111 falhou: sem-email
 
-stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > opens the last page there is when the total drops to exactly 50
-GoTrueClient@sb-banco-auth-token:3 (2.120.0) 2026-12-22T22:45:06.553Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+stderr | src/lib/admin/leads/leitura.test.ts > listarLeads > opens the last page there is
+GoTrueClient@sb-banco-auth-token:1 (2.120.0) 2026-12-22T23:02:49.666Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 
-stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > opens the last page of the ones outside the hours too
-GoTrueClient@sb-banco-auth-token:4 (2.120.0) 2026-12-22T22:45:06.556Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+stderr | src/lib/admin/leads/leitura.test.ts > listarLeads > opens the last page when the total is exactly 50
+GoTrueClient@sb-banco-auth-token:2 (2.120.0) 2026-12-22T23:02:49.670Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 
-stderr | src/lib/admin/agenda/leitura.test.ts > listarAgendamentos > lists only the future ones outside the hours
-GoTrueClient@sb-banco-auth-token:5 (2.120.0) 2026-12-22T22:45:06.559Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+stderr | src/lib/admin/leads/leitura.test.ts > listarLeads > throws when the database fails
+GoTrueClient@sb-banco-auth-token:3 (2.120.0) 2026-12-22T23:02:49.672Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 
-stderr | src/lib/admin/agenda/leitura.test.ts > lerAgendamento > answers null to an id that is not one without asking the database
-GoTrueClient@sb-banco-auth-token:6 (2.120.0) 2026-12-22T22:45:06.562Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+stderr | src/lib/admin/leads/leitura.test.ts > contarNovosDaSemana > counts every status since monday
+GoTrueClient@sb-banco-auth-token:4 (2.120.0) 2026-12-22T23:02:49.675Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
 ```
 
 `Run db` - exit 0

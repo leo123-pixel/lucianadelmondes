@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 57,
+  "next_id": 62,
   "lessons": [
     {
       "id": "L-001",
@@ -1022,6 +1022,96 @@
       ],
       "created": "2026-12-22T18:23:37Z",
       "last_seen": "2026-12-22T18:23:37Z"
+    },
+    {
+      "id": "L-057",
+      "key": "ac_gap::um limite do servidor que age antes do nosso codigo e testado sem javascript com um envio acima dele",
+      "text": "Um limite do servidor que age antes do nosso código é testado sem JavaScript com um envio acima dele.",
+      "signal": "ac_gap",
+      "scope": "admin",
+      "status": "candidate",
+      "features": [
+        "e09-admin-vitrine-leads"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "next.config.ts:28, C51 (admin)"
+      ],
+      "created": "2026-12-22T23:03:50Z",
+      "last_seen": "2026-12-22T23:03:50Z"
+    },
+    {
+      "id": "L-058",
+      "key": "ac_gap::aviso de sucesso que vem da url e testado com um envio recusado logo depois",
+      "text": "Aviso de sucesso que vem da URL é testado com um envio recusado logo depois.",
+      "signal": "ac_gap",
+      "scope": "admin",
+      "status": "candidate",
+      "features": [
+        "e09-admin-vitrine-leads"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "vitrine/[id]/page.tsx:81, C15 e C26 (admin)"
+      ],
+      "created": "2026-12-22T23:03:50Z",
+      "last_seen": "2026-12-22T23:03:50Z"
+    },
+    {
+      "id": "L-059",
+      "key": "ac_gap::todo update pelo painel confere se alguma linha mudou antes de dizer que salvou",
+      "text": "Todo update pelo painel confere se alguma linha mudou antes de dizer que salvou.",
+      "signal": "ac_gap",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "e09-admin-vitrine-leads"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "acoes.ts:182, C33 (data)"
+      ],
+      "created": "2026-12-22T23:03:50Z",
+      "last_seen": "2026-12-22T23:03:50Z"
+    },
+    {
+      "id": "L-060",
+      "key": "ac_gap::funcao que grava em mais de uma tabela tem o registro de auditoria testado em cada uma delas",
+      "text": "Função que grava em mais de uma tabela tem o registro de auditoria testado em cada uma delas.",
+      "signal": "ac_gap",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "e09-admin-vitrine-leads"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "0032_save_model.sql:65, C18 (data)"
+      ],
+      "created": "2026-12-22T23:03:50Z",
+      "last_seen": "2026-12-22T23:03:50Z"
+    },
+    {
+      "id": "L-061",
+      "key": "weak_test::a regra de permissao e testada em cada server action e nao so em uma",
+      "text": "A regra de permissão é testada em cada Server Action, e não só em uma.",
+      "signal": "weak_test",
+      "scope": "admin",
+      "status": "candidate",
+      "features": [
+        "e09-admin-vitrine-leads"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "acoes.test.ts:24, C17 (admin)"
+      ],
+      "created": "2026-12-22T23:03:50Z",
+      "last_seen": "2026-12-22T23:03:50Z"
     }
   ]
 }

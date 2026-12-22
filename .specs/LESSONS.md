@@ -348,6 +348,36 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: screens.md round 1, AD-047 (screens)
 - last seen: 2026-12-22T18:23:37Z
 
+### L-057 - Um limite do servidor que age antes do nosso código é testado sem JavaScript com um envio acima dele.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `admin` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: next.config.ts:28, C51 (admin)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-058 - Aviso de sucesso que vem da URL é testado com um envio recusado logo depois.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `admin` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: vitrine/[id]/page.tsx:81, C15 e C26 (admin)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-059 - Todo update pelo painel confere se alguma linha mudou antes de dizer que salvou.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: acoes.ts:182, C33 (data)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-060 - Função que grava em mais de uma tabela tem o registro de auditoria testado em cada uma delas.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: 0032_save_model.sql:65, C18 (data)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-061 - A regra de permissão é testada em cada Server Action, e não só em uma.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `admin` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: acoes.test.ts:24, C17 (admin)
+- last seen: 2026-12-22T23:03:50Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

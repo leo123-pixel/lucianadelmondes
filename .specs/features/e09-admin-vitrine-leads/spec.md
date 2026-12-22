@@ -176,10 +176,10 @@ A vitrine Beltone (E3) e os leads (E6) já funcionam no site, mas a clínica nã
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| VL-01 | P1: Lista de modelos | T7, T14, T17 | Pending |
-| VL-02 | P1: Cadastrar, editar, mostrar e ocultar | T1, T2, T3, T8, T9, T10, T14, T17 | Pending |
-| VL-03 | P1: Fotos do modelo | T1, T4, T5, T11, T12, T15, T17 | Pending |
-| VL-04 | P1: Lista de leads | T6, T13, T16, T17 | Pending |
+| VL-01 | P1: Lista de modelos | T7, T14, T17 | Verified |
+| VL-02 | P1: Cadastrar, editar, mostrar e ocultar | T1, T2, T3, T8, T9, T10, T14, T17 | Verified |
+| VL-03 | P1: Fotos do modelo | T1, T4, T5, T11, T12, T15, T17 | Verified |
+| VL-04 | P1: Lista de leads | T6, T13, T16, T17 | Verified |
 
 **Coverage:** 4 total, 4 mapped to tasks, 0 unmapped.
 
