@@ -110,9 +110,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C25 (db)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C25 (db)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: db
 **Gate**: Full
