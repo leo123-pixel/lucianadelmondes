@@ -44,7 +44,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /settings\.spec\.ts/,
+      testIgnore: /(settings|admin-agenda-regras)\.spec\.ts/,
     },
     // Testes que alteram a linha única de settings rodam depois de todos os outros, para
     // não trocar dados da clínica que as demais páginas conferem em paralelo.
@@ -53,6 +53,14 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       testMatch: /settings\.spec\.ts/,
       dependencies: ["chromium"],
+    },
+    // Disponibilidade e bloqueios (E8) mudam os horários do site inteiro: um arquivo só, em
+    // série, depois de todos os outros.
+    {
+      name: "agenda-regras",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /admin-agenda-regras\.spec\.ts/,
+      dependencies: ["settings"],
     },
   ],
   webServer: {
