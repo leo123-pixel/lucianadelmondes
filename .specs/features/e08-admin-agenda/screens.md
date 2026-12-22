@@ -1,16 +1,17 @@
 # E8 Admin: agenda screens
 
 **Verifier**: independent sub-agent (author != verifier)
-**Round**: 1
+**Round**: 2
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
-| `captures/admin-agenda.running.png` | `captures/admin-agenda.png` | diverges | 1 row differs: "Salvar status" button in the panel, absent from the capture and from `## Differences from the source` |
+| `captures/admin-agenda.running.png` | `captures/admin-agenda.png` | matches | the 1 row that differed in round 1, the "Salvar status" button, is now an approved difference (AD-047) |
 
 Picture retaken by the verifier: production build on port 3100, Chromium window 1440 × 1000 at 1x,
 staff account and three appointments made for the picture (deleted after), `/admin/agenda` opened and
 the row of a "confirmado" appointment clicked in the list "A partir de hoje". Page scroll width 1440,
-scroll height 1000. Names, dates and hours follow the test data.
+scroll height 1000. Names, dates and hours follow the test data. Round 2 retook the picture the same way
+and judged only the row marked `differs`; the hours quoted in the other rows are from the round 1 picture.
 
 ### `captures/admin-agenda.running.png`
 
@@ -41,7 +42,7 @@ scroll height 1000. Names, dates and hours follow the test data.
 | row "Status": label left, "Confirmado" in gold right | same | |
 | label "ALTERAR STATUS" in spaced caps above the field | same | Note: brighter white than the capture's |
 | status select, full width, rounded, "Confirmado", arrow on the right | same | Note: fill darker than the panel, where the capture's is lighter than it; 52 px tall against 46 px |
-| controls between the select and the "WhatsApp" button: none | differs | an outlined pill button "SALVAR STATUS" on its own row, pushing "WhatsApp" down to a second row of buttons; not listed in `## Differences from the source` |
+| controls between the select and the "WhatsApp" button: none | same | an outlined pill button "SALVAR STATUS" on its own row under the select (approved difference, AD-047); "WhatsApp" sits one row lower because of it |
 | button "WHATSAPP", gold pill on the left | same | Note: 150 × 54 px against 135 × 46 px |
 | button "Reagendar" | same | absent (approved difference) |
 | closing sentence "Sem dados clínicos no sistema. Lembrete por e-mail enviado 24 h antes." | same | same copy, last in the panel. Note: three lines at 18 px against two smaller ones |
