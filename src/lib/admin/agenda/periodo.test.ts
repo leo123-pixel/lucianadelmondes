@@ -42,13 +42,23 @@ describe("lerFiltros", () => {
       pagina: 3,
       fora: false,
     });
-    const padrao = { periodo: "a-partir-de-hoje", status: null, pagina: 1, fora: false };
+    const padrao = {
+      periodo: "a-partir-de-hoje",
+      status: null,
+      pagina: 1,
+      fora: false,
+    };
     expect(lerFiltros({})).toEqual(padrao);
     expect(lerFiltros({ periodo: "ano", status: "x", pagina: "-1" })).toEqual(padrao);
   });
 
   it("goes back to the same filters through the address", () => {
-    const filtros = lerFiltros({ periodo: "passados", status: "faltou", pagina: "2", fora: "1" });
+    const filtros = lerFiltros({
+      periodo: "passados",
+      status: "faltou",
+      pagina: "2",
+      fora: "1",
+    });
     const url = new URL(enderecoDaAgenda(filtros, { ag: "abc" }), "http://x");
     expect(lerFiltros(Object.fromEntries(url.searchParams))).toEqual(filtros);
     expect(url.searchParams.get("ag")).toBe("abc");

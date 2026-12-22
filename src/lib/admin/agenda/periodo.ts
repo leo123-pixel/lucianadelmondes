@@ -58,7 +58,11 @@ export function enderecoDaAgenda(
   return texto ? `${ENDERECO_AGENDA}?${texto}` : ENDERECO_AGENDA;
 }
 
-export type Intervalo = { de: Date | null; ate: Date | null; ordem: "crescente" | "decrescente" };
+export type Intervalo = {
+  de: Date | null;
+  ate: Date | null;
+  ordem: "crescente" | "decrescente";
+};
 
 /**
  * O intervalo `[de, ate)` do período, em dias de Campo Grande (AL-01, AC 1 e 3). "Próximos
@@ -81,7 +85,10 @@ export function intervalo(periodo: Periodo, agora: Date): Intervalo {
   }
 }
 
-const semana = new Intl.DateTimeFormat("pt-BR", { timeZone: CLINIC_TZ, weekday: "short" });
+const semana = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: CLINIC_TZ,
+  weekday: "short",
+});
 
 /** "14/10", a data de Campo Grande do instante. */
 export function formatarData(instante: string | Date): string {
