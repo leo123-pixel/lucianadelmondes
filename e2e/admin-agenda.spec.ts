@@ -171,6 +171,14 @@ test.describe("admin agenda", () => {
     await expect(page.getByRole("link", { name: "Próximos", exact: true })).toHaveCount(0);
     await page.getByRole("link", { name: "Anteriores", exact: true }).click();
     await expect(lista(page).getByRole("listitem")).toHaveCount(50);
+
+    // O único da segunda página muda de status: a tela volta à última página que existe.
+    await page.getByRole("link", { name: "Próximos", exact: true }).click();
+    await expect(lista(page).getByRole("listitem")).toHaveCount(1);
+    await lista(page).getByRole("link").click();
+    await mudarPara(page, "Realizado");
+    await expect(page.getByText("Status atualizado.")).toBeVisible();
+    await expect(lista(page).getByRole("listitem")).toHaveCount(50);
     await contexto.close();
   });
 

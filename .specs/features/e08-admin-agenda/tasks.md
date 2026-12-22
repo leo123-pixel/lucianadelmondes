@@ -420,6 +420,8 @@ Proof: run e2e | ✓ admin agenda the status filter keeps the period
 
 **C5** - 51 agendamentos: 50 na primeira página e 1 na segunda, com "Anteriores" e "Próximos" (AL-01, AC 5)
 Proof: run unit | ✓ ListaAgendamentos shows anteriores and proximos only when there is a page
+Proof: run unit | ✓ listarAgendamentos opens the last page there is when the total drops to exactly 50
+Proof: run unit | ✓ listarAgendamentos opens the last page of the ones outside the hours too
 Proof: run e2e | ✓ admin agenda 51 appointments take two pages
 
 **C6** - "Nenhum agendamento neste período." (AL-01, AC 6)
@@ -471,6 +473,7 @@ Proof: run e2e | ✓ admin agenda a change made in another window is refused
 **C18** - E-mail que não sai: cancelamento fica, falha registrada, mensagem própria, inclusive sem e-mail no cadastro (AL-02, AC 8)
 Proof: run unit | ✓ mudarStatus keeps the cancellation and logs when the email fails
 Proof: run unit | ✓ mudarStatus keeps the cancellation when the patient has no email
+Proof: run unit | ✓ Agenda says that the cancellation email did not go out
 
 **C19** - O banco recusa mudança fora da lista e antes da hora para `authenticated`, e deixa o service role (AL-02, AC 9)
 Proof: run db | ok every status change outside the list is refused for the team
@@ -484,6 +487,7 @@ Proof: run e2e | ✓ admin agenda the audit log has the person and both statuses
 **C21** - O cartão "Disponibilidade" resume as regras gravadas e leva a "Editar regras" (AL-03, AC 1)
 Proof: run unit | ✓ resumo groups equal days and shows the break the notice and the deadline
 Proof: run unit | ✓ CartaoDisponibilidade shows the summary and editar regras
+Proof: run unit | ✓ CartaoDisponibilidade leaves no old line behind when two groups of days become one
 Proof: run e2e | ✓ admin regras the card in the menu shows the saved rules
 
 **C22** - A página mostra de segunda a domingo e os três campos com os valores gravados (AL-03, AC 2)
@@ -507,6 +511,7 @@ Proof: run e2e | ✓ admin regras the site offers only the new times
 
 **C27** - Agendamentos futuros fora do novo horário ficam, com a contagem e "Ver na lista" (AL-03, AC 7)
 Proof: run unit | ✓ foraDasFaixas finds appointments not fully inside a range
+Proof: run unit | ✓ avisoForaDoHorario says how many future appointments were left outside
 Proof: run e2e | ✓ admin regras appointments outside the new hours stay and are listed
 
 **C28** - Fim antes ou igual ao início: nada salvo, mensagem junto da faixa (AL-03, AC 8)
@@ -569,6 +574,7 @@ Proof: run e2e | ✓ admin regras the reason never reaches the site
 
 **C44** - Banco fora ao salvar: nada muda e "Não foi possível salvar. Tente de novo.", nas três gravações (Edge Cases)
 Proof: run unit | ✓ mudarStatus with the database down says it could not save
+Proof: run unit | ✓ Agenda says that the status was not saved even when the list did not load either
 Proof: run unit | ✓ salvarDisponibilidade with the database down says it could not save
 Proof: run unit | ✓ salvarBloqueio with the database down says it could not save
 
@@ -602,5 +608,5 @@ Proof: run e2e | ✓ admin regras both pages have no axe violations 44 px target
 ## Handoff
 
 **Settled mid-build:** 2026-12-22 - no T16: (a) com a sessão vencida, "Salvar status" não fazia nada com JavaScript, porque o navegador seguia o 303 do proxy por dentro da Server Action; o proxy do E7 passa a responder à ação com `x-action-redirect`, o cabeçalho do próprio Next; (b) os campos no fundo claro saíam com texto grafite sobre fundo quase preto, porque `--color-surface-sunken` só existia para o fundo escuro; ganhou o valor `off-white` em `[data-surface="light"]`; (c) os links "Voltar" ganharam 44 px de largura mínima.
-**Dispatched:** 2026-12-22 - Verifier (validate.md) sobre f7bcfbf: sent; 2026-12-22 - sub-agente das telas (verify-screens.md, captures/admin-agenda.png) sobre f7bcfbf: sent
+**Dispatched:** 2026-12-22 - Verifier (validate.md) sobre f7bcfbf: returned (FAIL, 6 achados); 2026-12-22 - sub-agente das telas (verify-screens.md, captures/admin-agenda.png) sobre f7bcfbf: returned (1 linha differs: botão "Salvar status")
 **Walked:** 2026-12-22 - no navegador (build de produção, porta 3100, 1440 x 1000), com uma conta de equipe: em /admin/agenda, a linha de um agendamento abriu o painel; "Confirmado" salvou com "Status atualizado."; "Cancelado" pediu a confirmação e "Cancelar atendimento" avisou o paciente; "Bloquear horário" abriu /admin/agenda/bloqueios, o bloqueio de dois dias foi salvo, listado e apagado com confirmação; "Editar regras" no cartão do menu abriu /admin/agenda/disponibilidade, que salvou. O estado da captura: um agendamento "confirmado" na lista "A partir de hoje", escolhido na linha. Nada fora do spec.

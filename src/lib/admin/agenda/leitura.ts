@@ -65,6 +65,8 @@ const doBanco = (l: Linha): Agendamento => ({
 /** Página pedida além da última. */
 const FORA_DO_ALCANCE = "PGRST103";
 
+const ultimaPagina = (total: number) => Math.max(1, Math.ceil(total / POR_PAGINA));
+
 function consulta(
   supabase: ClienteDoPainel,
   { de, ate, ordem }: Intervalo,
@@ -84,14 +86,16 @@ export async function listarAgendamentos(
   cliente?: ClienteDoPainel,
 ): Promise<Lista> {
   const supabase = cliente ?? (await createClient());
-  const { pagina } = filtros;
-  const primeiro = (pagina - 1) * POR_PAGINA;
 
   if (filtros.fora) {
     const fora = await futurosForaDoHorario(agora, supabase);
+    const pagina = Math.min(filtros.pagina, ultimaPagina(fora.length));
+    const primeiro = (pagina - 1) * POR_PAGINA;
     return { linhas: fora.slice(primeiro, primeiro + POR_PAGINA), total: fora.length, pagina };
   }
 
+  const { pagina } = filtros;
+  const primeiro = (pagina - 1) * POR_PAGINA;
   const { data, error, count } = await consulta(
     supabase,
     intervalo(filtros.periodo, agora),
@@ -102,7 +106,12 @@ export async function listarAgendamentos(
   if (error?.code === FORA_DO_ALCANCE && pagina > 1)
     return listarAgendamentos({ ...filtros, pagina: 1 }, agora, supabase);
   if (error) throw error;
-  return { linhas: data.map(doBanco), total: count ?? data.length, pagina };
+  const total = count ?? data.length;
+  // O total caiu para um múltiplo de 50 com a última página aberta: o banco devolve uma
+  // lista vazia, sem erro.
+  if (data.length === 0 && pagina > ultimaPagina(total))
+    return listarAgendamentos({ ...filtros, pagina: ultimaPagina(total) }, agora, supabase);
+  return { linhas: data.map(doBanco), total, pagina };
 }
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;

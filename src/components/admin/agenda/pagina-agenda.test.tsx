@@ -91,6 +91,29 @@ describe("Agenda", () => {
     ]);
   });
 
+  it("says that the status was not saved even when the list did not load either", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue(MARIA);
+    const { unmount } = await abrir({ ag: MARIA.id, aviso: "erro" });
+    expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível salvar. Tente de novo.");
+    unmount();
+
+    vi.mocked(listarAgendamentos).mockRejectedValue(new Error("banco fora"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await abrir({ ag: MARIA.id, aviso: "erro" });
+    expect(screen.getAllByRole("alert").map((a) => a.textContent)).toEqual([
+      "Não foi possível salvar. Tente de novo.",
+      "Não foi possível carregar a agenda. Tente de novo.",
+    ]);
+  });
+
+  it("says that the cancellation email did not go out", async () => {
+    vi.mocked(lerAgendamento).mockResolvedValue({ ...MARIA, status: "cancelado" });
+    await abrir({ ag: MARIA.id, aviso: "cancelado-sem-email" });
+    expect(
+      screen.getByText("Atendimento cancelado. Não conseguimos mandar o e-mail ao paciente agora."),
+    ).toBeInTheDocument();
+  });
+
   it("shows the notice of the last change and nothing for an unknown one", async () => {
     vi.mocked(lerAgendamento).mockResolvedValue(MARIA);
     const { unmount } = await abrir({ ag: MARIA.id, aviso: "mudou" });

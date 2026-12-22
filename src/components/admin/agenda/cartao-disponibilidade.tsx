@@ -15,8 +15,9 @@ export function CartaoDisponibilidade({ regras }: { regras: Regras | null }) {
       <p className="m-0 mb-2 text-ui leading-normal text-accent uppercase">Disponibilidade</p>
       {regras && (
         <ul className="m-0 grid list-none gap-1 p-0">
-          {resumo(regras).map((linha) => (
-            <li key={linha}>{linha}</li>
+          {/* Chave pela posição: dois grupos de dias podem ter o mesmo "Intervalo". */}
+          {resumo(regras).map((linha, i) => (
+            <li key={i}>{linha}</li>
           ))}
         </ul>
       )}

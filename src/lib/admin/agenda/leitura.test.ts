@@ -108,6 +108,36 @@ describe("listarAgendamentos", () => {
     expect(lista.linhas).toHaveLength(1);
   });
 
+  it("opens the last page there is when the total drops to exactly 50", async () => {
+    const { cliente } = banco((url) =>
+      url.searchParams.get("offset") === "0"
+        ? { corpo: Array.from({ length: 50 }, (_, i) => linha(`a${i}`)), total: 50 }
+        : { corpo: [], total: 50 },
+    );
+    const lista = await listarAgendamentos(lerFiltros({ pagina: "2" }), AGORA, cliente);
+    expect(lista).toMatchObject({ pagina: 1, total: 50 });
+    expect(lista.linhas).toHaveLength(50);
+  });
+
+  it("opens the last page of the ones outside the hours too", async () => {
+    // Sem faixa nenhuma, os 50 estão fora do horário.
+    const { cliente } = banco((url) => {
+      if (url.pathname.endsWith("/availability_rules")) return { corpo: [] };
+      if (url.pathname.endsWith("/settings"))
+        return {
+          corpo: {
+            booking_min_notice_hours: 12,
+            reschedule_deadline_hours: 24,
+            slot_step_minutes: 30,
+          },
+        };
+      return { corpo: Array.from({ length: 50 }, (_, i) => linha(`a${i}`)) };
+    });
+    const lista = await listarAgendamentos(lerFiltros({ fora: "1", pagina: "2" }), AGORA, cliente);
+    expect(lista).toMatchObject({ pagina: 1, total: 50 });
+    expect(lista.linhas).toHaveLength(50);
+  });
+
   it("lists only the future ones outside the hours", async () => {
     const { cliente } = banco((url) => {
       if (url.pathname.endsWith("/availability_rules"))

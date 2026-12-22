@@ -86,6 +86,8 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<P
         </Link>
       </div>
       {id && lista && !aberto && <Aviso>Agendamento não encontrado.</Aviso>}
+      {/* Com o banco fora, o painel não abre: a falha ao salvar aparece aqui. */}
+      {codigo === "erro" && !aberto && avisoDoStatus(codigo)}
       <div
         className={cx(
           "grid gap-8 lg:gap-5",

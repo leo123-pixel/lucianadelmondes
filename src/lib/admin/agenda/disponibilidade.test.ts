@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   alterarFaixas,
+  avisoForaDoHorario,
   foraDasFaixas,
   lerDisponibilidade,
   type Regras,
@@ -25,6 +26,17 @@ const UTEIS = [1, 2, 3, 4, 5].flatMap((d) => [
   faixa(d, "08:00", "12:00"),
   faixa(d, "13:30", "18:00"),
 ]);
+
+describe("avisoForaDoHorario", () => {
+  it("says how many future appointments were left outside", () => {
+    expect(avisoForaDoHorario(1)).toBe(
+      "1 agendamento futuro ficou fora do novo horário. Ele continua marcado.",
+    );
+    expect(avisoForaDoHorario(3)).toBe(
+      "3 agendamentos futuros ficaram fora do novo horário. Eles continuam marcados.",
+    );
+  });
+});
 
 describe("resumo", () => {
   it("groups equal days and shows the break the notice and the deadline", () => {
