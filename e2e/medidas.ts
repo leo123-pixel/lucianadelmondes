@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 /**
@@ -38,3 +39,11 @@ export function medir(page: Page) {
     return { alvos, textos };
   });
 }
+
+/** Quantos pixels a página passa da largura da janela. */
+export const larguraExtra = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+/** O axe com as regras WCAG 2.1 A e AA. */
+export const violacoes = (page: Page) =>
+  new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

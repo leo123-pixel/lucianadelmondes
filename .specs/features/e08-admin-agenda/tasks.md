@@ -390,9 +390,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cobre C10, C45, C49 e C50 (e2e)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C10, C45, C49 e C50 (e2e)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
@@ -601,6 +601,6 @@ Proof: run e2e | ✓ admin regras both pages have no axe violations 44 px target
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** 2026-12-22 - no T16: (a) com a sessão vencida, "Salvar status" não fazia nada com JavaScript, porque o navegador seguia o 303 do proxy por dentro da Server Action; o proxy do E7 passa a responder à ação com `x-action-redirect`, o cabeçalho do próprio Next; (b) os campos no fundo claro saíam com texto grafite sobre fundo quase preto, porque `--color-surface-sunken` só existia para o fundo escuro; ganhou o valor `off-white` em `[data-surface="light"]`; (c) os links "Voltar" ganharam 44 px de largura mínima.
 **Dispatched:** none
-**Walked:** none
+**Walked:** 2026-12-22 - no navegador (build de produção, porta 3100, 1440 x 1000), com uma conta de equipe: em /admin/agenda, a linha de um agendamento abriu o painel; "Confirmado" salvou com "Status atualizado."; "Cancelado" pediu a confirmação e "Cancelar atendimento" avisou o paciente; "Bloquear horário" abriu /admin/agenda/bloqueios, o bloqueio de dois dias foi salvo, listado e apagado com confirmação; "Editar regras" no cartão do menu abriu /admin/agenda/disponibilidade, que salvou. O estado da captura: um agendamento "confirmado" na lista "A partir de hoje", escolhido na linha. Nada fora do spec.

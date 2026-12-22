@@ -116,4 +116,29 @@ describe("adminProxy", () => {
     expect(fim.cookies.get(COOKIE_SESSAO)?.value).toBe("");
     expect(fim.cookies.get("sb-auth-token")?.value).toBe("");
   });
+
+  it("sends an expired form submission to the login the way a server action redirects", async () => {
+    const vencido = criarSessao(new Date(AGORA.getTime() - 2 * HORA - 60_000), SEGREDO);
+    const envio = (headers: Record<string, string>) =>
+      adminProxy(
+        new NextRequest("http://localhost:3000/admin/agenda?ag=1", {
+          method: "POST",
+          headers: { ...headers, cookie: `${COOKIE_SESSAO}=${vencido}` },
+        }),
+        deps(true),
+      );
+    const login = "/admin/login?voltar=%2Fadmin%2Fagenda%3Fag%3D1&motivo=expirou";
+
+    const comJs = await envio({ "next-action": "abc" });
+    expect(comJs.headers.get("x-action-redirect")).toBe(`${login};push`);
+    expect(comJs.headers.get("location")).toBeNull();
+    // A ação não segue para o Next, e a sessão acaba.
+    expect(comJs.headers.get("x-middleware-next")).toBeNull();
+    expect(comJs.cookies.get(COOKIE_SESSAO)?.value).toBe("");
+
+    // Sem JavaScript, o navegador segue o 303.
+    const semJs = await envio({});
+    expect(semJs.status).toBe(303);
+    expect(semJs.headers.get("location")).toBe(`http://localhost:3000${login}`);
+  });
 });

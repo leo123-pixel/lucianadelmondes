@@ -109,6 +109,7 @@
     --color-eyebrow: var(--color-accent-text);
     --color-surface: var(--color-off-white);
     --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
+    --color-surface-sunken: var(--color-off-white);
     --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);
     background-color: var(--color-surface);
     color: var(--color-text);

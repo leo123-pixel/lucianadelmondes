@@ -13,6 +13,7 @@ import {
 } from "./agenda-admin";
 import { serviceClient } from "./db";
 import { testWord } from "./mailpit";
+import { larguraExtra, medir, violacoes } from "./medidas";
 
 /**
  * Disponibilidade e bloqueios no navegador (E8, AL-03 e AL-04). Mudam as regras que o site
@@ -477,5 +478,68 @@ test.describe("admin regras", () => {
     expect(site.get(dataLocal(terca + 1)) ?? []).toEqual([]);
     expect(site.get(dataLocal(terca - 1))?.length).toBeGreaterThan(0);
     expect(site.get(dataLocal(terca + 2))?.length).toBeGreaterThan(0);
+  });
+
+  test("the rules and the blocks work without javascript", async ({ browser }) => {
+    const terca = diasAte(2);
+    const page = await abrir(browser, REGRAS, { semJs: true });
+    // "Remover" e "Adicionar faixa" vão ao servidor e voltam sem gravar.
+    await preencherDia(page, "Terça", [["09:00", "11:00"]]);
+    expect(await regrasDoBanco()).toEqual(originais);
+    await faixasDe(page, "Terça").first().getByLabel("Fim").fill("08:00");
+    await salvarRegras(page);
+    await expect(page.getByText("O fim precisa ser depois do início.")).toBeVisible();
+    await faixasDe(page, "Terça").first().getByLabel("Fim").fill("11:00");
+    await salvarRegras(page);
+    await regrasSalvas(page);
+    expect((await horariosDoSite(page)).get(dataLocal(terca))).toEqual(
+      inicios(terca, [["09:00", "11:00"]], originais.settings.slot_step_minutes),
+    );
+
+    await page.goto(BLOQUEIOS);
+    await preencherBloqueio(page, { em: terca, inicio: "09:00", fim: "11:00" });
+    await salvarBloqueio(page);
+    await salvo(page);
+    expect((await horariosDoSite(page)).get(dataLocal(terca)) ?? []).toEqual([]);
+    await cartaoDoBloqueio(page)
+      .getByRole("link", { name: /^Apagar/ })
+      .click();
+    await page.getByRole("button", { name: "Apagar bloqueio" }).click();
+    await expect(page.getByText("Bloqueio apagado.")).toBeVisible();
+    expect(await bloqueiosNoBanco()).toEqual([]);
+  });
+
+  test("both pages have no axe violations 44 px targets and 18 px text", async ({ browser }) => {
+    const page = await abrir(browser, BLOQUEIOS);
+    await preencherBloqueio(page, { de: diasAte(2) });
+    await salvarBloqueio(page);
+    await salvo(page);
+    const conferir = async (nome: string) => {
+      expect(await medir(page), nome).toEqual({ alvos: [], textos: [] });
+      expect((await violacoes(page)).violations, nome).toEqual([]);
+      expect(await larguraExtra(page), nome).toBeLessThanOrEqual(0);
+    };
+    for (const width of [1440, 360]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BLOQUEIOS);
+      await conferir(`bloqueios ${width}`);
+      await page.getByLabel("Algumas horas").check();
+      await salvarBloqueio(page);
+      await expect(page.getByText("Informe a data.")).toBeVisible();
+      await conferir(`bloqueios com erro ${width}`);
+      await cartaoDoBloqueio(page)
+        .getByRole("link", { name: /^Apagar/ })
+        .click();
+      await expect(page.getByRole("form", { name: "Apagar bloqueio" })).toBeVisible();
+      await conferir(`apagar ${width}`);
+
+      await page.goto(REGRAS);
+      await conferir(`disponibilidade ${width}`);
+      await faixasDe(page, "Terça").first().getByLabel("Fim").fill("07:00");
+      await faixasDe(page, "Quarta").first().getByLabel("Fim").fill("14:00");
+      await salvarRegras(page);
+      await expect(page.getByText("As faixas de quarta se sobrepõem.")).toBeVisible();
+      await conferir(`disponibilidade com erro ${width}`);
+    }
   });
 });

@@ -113,6 +113,19 @@ function authDoSupabase(
   };
 }
 
+/**
+ * O redirecionamento do proxy. Uma Server Action enviada pelo JavaScript da página é um
+ * `fetch`: ele seguiria o 303 por dentro, o Next descartaria o HTML do login e o botão
+ * pareceria não fazer nada. Para ela, o destino vai em `x-action-redirect`, o cabeçalho com
+ * que o Next responde a um `redirect()` numa ação, e o navegador abre o login.
+ */
+function redirecionar(request: NextRequest, destino: string) {
+  if (request.method === "POST" && request.headers.has("next-action")) {
+    return new NextResponse(null, { headers: { "x-action-redirect": `${destino};push` } });
+  }
+  return NextResponse.redirect(new URL(destino, request.url), 303);
+}
+
 const depsReais = (): DepsProxy => ({ auth: authDoSupabase, agora: () => new Date() });
 
 /**
@@ -142,7 +155,7 @@ export async function adminProxy(request: NextRequest, deps: DepsProxy = depsRea
   }
 
   const resposta = decisao.redirecionar
-    ? NextResponse.redirect(new URL(decisao.redirecionar, request.url), 303)
+    ? redirecionar(request, decisao.redirecionar)
     : NextResponse.next({ request });
   for (const c of cookiesDoAuth) resposta.cookies.set(c.name, c.value, c.options);
   if (decisao.sair) {

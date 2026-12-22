@@ -2,7 +2,8 @@ import { expect, type Page, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/types";
 import { formatTime } from "../src/lib/booking/timezone";
-import type { ContaDeTeste } from "./admin";
+import { type ContaDeTeste, cookieDoPrazo } from "./admin";
+import { larguraExtra, medir, violacoes } from "./medidas";
 import {
   abrirPainel,
   type AgendamentoDeTeste,
@@ -386,6 +387,98 @@ test.describe("admin agenda", () => {
     await expect(page.getByText("Agendamento não encontrado.")).toBeVisible();
     await expect(linha(page, a)).toBeVisible();
     await expect(painel(page)).toHaveCount(0);
+    await contexto.close();
+  });
+
+  test("below 1024 px the panel sits under the list without side scroll", async ({ browser }) => {
+    const a = await agendamento({ dias: 0 });
+    const { page, contexto } = await abrirPainel(browser, { contas });
+    for (const width of [360, 390, 768, 1023, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`/admin/agenda?periodo=hoje&ag=${a.id}`);
+      const caixaLista = (await lista(page).boundingBox())!;
+      const caixaPainel = (await painel(page).boundingBox())!;
+      const voltar = painel(page).getByRole("link", { name: "Voltar para a lista" });
+      if (width < 1024) {
+        expect(caixaPainel.y, `${width} px`).toBeGreaterThan(caixaLista.y + caixaLista.height);
+        await expect(voltar).toBeVisible();
+      } else {
+        expect(caixaPainel.x, `${width} px`).toBeGreaterThan(caixaLista.x + caixaLista.width);
+        await expect(voltar).toBeHidden();
+      }
+      expect(await larguraExtra(page), `${width} px`).toBeLessThanOrEqual(0);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/admin/agenda?periodo=hoje");
+    await linha(page, a).click();
+    // Escolher a linha leva a tela até o painel; "Voltar para a lista" traz de volta.
+    await expect(painel(page).getByRole("heading", { level: 2 })).toBeInViewport();
+    await painel(page).getByRole("link", { name: "Voltar para a lista" }).click();
+    await expect(painel(page)).toHaveCount(0);
+    await expect(filtro(page, "Período", "Hoje")).toHaveAttribute("aria-current", "true");
+    await contexto.close();
+  });
+
+  test("an expired session saves nothing and goes to the login", async ({ browser }) => {
+    const a = await agendamento({ dias: 3 });
+    const { page, contexto } = await abrirPainel(browser, { contas });
+    await page.goto(`/admin/agenda?ag=${a.id}`);
+    await seletor(page).selectOption("confirmado");
+    // As pré-buscas dos links renovam o cookie: só depois delas, última atividade há 2 horas
+    // e 1 minuto, com o formulário aberto.
+    await page.waitForLoadState("networkidle");
+    const agora = Date.now();
+    const cookie = (await contexto.cookies()).find((c) => c.name === "admin_sessao")!;
+    await contexto.addCookies([
+      { ...cookie, value: cookieDoPrazo(agora - 3 * 3_600_000, agora - 121 * 60_000) },
+    ]);
+    await painel(page).getByRole("button", { name: "Salvar status" }).click();
+    await expect(page).toHaveURL(/\/admin\/login\?/);
+    const url = new URL(page.url());
+    expect(url.searchParams.get("voltar")).toBe(`/admin/agenda?ag=${a.id}`);
+    expect(url.searchParams.get("motivo")).toBe("expirou");
+    expect(await statusNoBanco(a.id)).toBe("pendente");
+    await contexto.close();
+  });
+
+  test("the list filters and status work without javascript", async ({ browser }) => {
+    const a = await agendamento({ dias: 0, email: testEmail() });
+    const outro = await agendamento({ dias: 2 });
+    const { page, contexto } = await abrirPainel(browser, { contas, semJs: true });
+    await filtro(page, "Período", "Hoje").click();
+    await filtro(page, "Status", "Pendente").click();
+    await expect(linha(page, a)).toBeVisible();
+    await expect(linha(page, outro)).toHaveCount(0);
+    await linha(page, a).click();
+    await mudarPara(page, "Confirmado");
+    await expect(page.getByText("Status atualizado.")).toBeVisible();
+    expect(await statusNoBanco(a.id)).toBe("confirmado");
+    await mudarPara(page, "Cancelado");
+    await painel(page).getByRole("button", { name: "Cancelar atendimento" }).click();
+    await expect(page.getByText(/^Atendimento cancelado\./)).toBeVisible();
+    expect(await statusNoBanco(a.id)).toBe("cancelado");
+    await esperar(`to:${a.email}`, 1);
+    await contexto.close();
+  });
+
+  test("has no axe violations 44 px targets and 18 px text", async ({ browser }) => {
+    const a = await agendamento({ dias: 0, status: "confirmado", modelo: "beltone-serene" });
+    const { page, contexto } = await abrirPainel(browser, { contas });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      for (const caminho of [
+        "/admin/agenda",
+        `/admin/agenda?ag=${a.id}`,
+        `/admin/agenda?ag=${a.id}&aviso=confirmar`,
+        `/admin/agenda?ag=${a.id}&aviso=mudou`,
+        "/admin/agenda?fora=1",
+      ]) {
+        await page.goto(caminho);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        expect(await medir(page), `${caminho} ${width}`).toEqual({ alvos: [], textos: [] });
+        expect((await violacoes(page)).violations, `${caminho} ${width}`).toEqual([]);
+      }
+    }
     await contexto.close();
   });
 });
