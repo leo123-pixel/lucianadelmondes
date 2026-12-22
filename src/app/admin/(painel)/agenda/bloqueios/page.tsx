@@ -5,7 +5,7 @@ import { Aviso } from "@/components/admin/agenda/aviso";
 import { LINK, TITULO } from "@/components/admin/agenda/estilos";
 import { FormBloqueio } from "@/components/admin/agenda/form-bloqueio";
 import { ListaBloqueios, MarcadosNoPeriodo } from "@/components/admin/agenda/lista-bloqueios";
-import { salvarBloqueioAction } from "@/lib/admin/agenda/acoes";
+import { apagarBloqueioAction, salvarBloqueioAction } from "@/lib/admin/agenda/acoes";
 import { type Bloqueio, bloqueioEmBranco, MENSAGENS_BLOQUEIO } from "@/lib/admin/agenda/bloqueios";
 import {
   type Agendamento,
@@ -25,7 +25,9 @@ export default async function Bloqueios({
   searchParams: Promise<ParametrosDaUrl>;
 }) {
   await exigirEquipe();
-  const idSalvo = parametro(await searchParams, "salvo");
+  const params = await searchParams;
+  const idSalvo = parametro(params, "salvo");
+  const aviso = parametro(params, "aviso");
 
   let bloqueios: Bloqueio[] | null = null;
   let salvo: Bloqueio | null = null;
@@ -49,6 +51,8 @@ export default async function Bloqueios({
         <h1 className={TITULO}>Bloquear horário</h1>
       </div>
       {salvo && <Aviso>{MENSAGENS_BLOQUEIO.salvo}</Aviso>}
+      {aviso === "apagado" && <Aviso>{MENSAGENS_BLOQUEIO.apagado}</Aviso>}
+      {aviso === "falha" && <Aviso erro>{MENSAGENS_BLOQUEIO.falha}</Aviso>}
       <MarcadosNoPeriodo agendamentos={marcados} />
       <div className="grid items-start gap-8 xl:grid-cols-2">
         <FormBloqueio
@@ -57,7 +61,11 @@ export default async function Bloqueios({
           inicial={bloqueioEmBranco(randomUUID())}
         />
         {bloqueios ? (
-          <ListaBloqueios bloqueios={bloqueios} />
+          <ListaBloqueios
+            bloqueios={bloqueios}
+            apagar={parametro(params, "apagar")}
+            acaoApagar={apagarBloqueioAction}
+          />
         ) : (
           <Aviso erro>Não foi possível carregar os bloqueios. Tente de novo.</Aviso>
         )}

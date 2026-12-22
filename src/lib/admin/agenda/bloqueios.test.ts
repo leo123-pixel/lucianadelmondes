@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  apagarBloqueio,
   type Bloqueio,
   descreverPeriodo,
   lerBloqueio,
@@ -232,5 +233,24 @@ describe("salvarBloqueio", () => {
       valores: natal,
     });
     expect(linhas).toEqual([]);
+  });
+});
+
+describe("apagarBloqueio", () => {
+  it("deletes and says bloqueio apagado", async () => {
+    const linhas = new Set(["b1", "b2"]);
+    const apagar = async (id: string) => void linhas.delete(id);
+    expect(await apagarBloqueio("b1", { apagar })).toBe("apagado");
+    expect([...linhas]).toEqual(["b2"]);
+    // De novo (duplo clique): continua apagado, sem erro.
+    expect(await apagarBloqueio("b1", { apagar })).toBe("apagado");
+  });
+
+  it("with the database down says it could not save", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const apagar = async () => {
+      throw new Error("banco fora");
+    };
+    expect(await apagarBloqueio("b1", { apagar })).toBe("falha");
   });
 });

@@ -9,7 +9,7 @@ import { createMailer } from "@/lib/email/mailer";
 import { notifyCancelledByClinic } from "@/lib/notifications/notify";
 import { emailSettings } from "@/lib/notifications/settings";
 import { createClient } from "@/lib/supabase/server";
-import { type EstadoBloqueio, lerBloqueio, salvarBloqueio } from "./bloqueios";
+import { apagarBloqueio, type EstadoBloqueio, lerBloqueio, salvarBloqueio } from "./bloqueios";
 import { type EstadoDisponibilidade, salvarDisponibilidade } from "./disponibilidade";
 import { ehUuid, lerAgendamento, lerBloqueioGravado, prazoDoBanco } from "./leitura";
 import { mudarStatus } from "./mudar-status";
@@ -153,4 +153,24 @@ export async function salvarBloqueioAction(
   if (!("salvo" in resultado)) return resultado;
   revalidatePath("/admin/agenda", "layout");
   redirect(`/admin/agenda/bloqueios?salvo=${resultado.salvo}`);
+}
+
+/** "Apagar bloqueio", depois da confirmação (AL-04, AC 7 e 8). */
+export async function apagarBloqueioAction(dados: FormData) {
+  await exigirEquipe();
+  const supabase = await createClient();
+  const id = texto(dados, "id");
+  const resultado = await apagarBloqueio(id, {
+    async apagar(alvo) {
+      if (!ehUuid(alvo)) return;
+      const { error } = await supabase
+        .from("blocks")
+        .delete()
+        .eq("id", alvo)
+        .abortSignal(prazoDoBanco());
+      if (error) throw error;
+    },
+  });
+  revalidatePath("/admin/agenda", "layout");
+  redirect(`/admin/agenda/bloqueios?aviso=${resultado}`);
 }

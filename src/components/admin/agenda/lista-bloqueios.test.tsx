@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import type { Bloqueio } from "@/lib/admin/agenda/bloqueios";
 import type { Agendamento } from "@/lib/admin/agenda/leitura";
 import { ListaBloqueios, MarcadosNoPeriodo } from "./lista-bloqueios";
@@ -26,7 +26,13 @@ const ag = (id: string, nome: string, inicio: string): Agendamento => ({
 
 describe("ListaBloqueios", () => {
   it("shows the period and the reason of each block", () => {
-    render(<ListaBloqueios bloqueios={[NATAL, { ...NATAL, id: "b2", motivo: null }]} />);
+    render(
+      <ListaBloqueios
+        bloqueios={[NATAL, { ...NATAL, id: "b2", motivo: null }]}
+        apagar=""
+        acaoApagar={vi.fn()}
+      />,
+    );
     const [com, sem] = screen.getAllByRole("listitem");
     expect(com).toHaveTextContent("24/12/2026 a 25/12/2026");
     expect(com).toHaveTextContent("Natal");
@@ -51,5 +57,29 @@ describe("ListaBloqueios", () => {
     ]);
     rerender(<MarcadosNoPeriodo agendamentos={[]} />);
     expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("asks before deleting with the period", () => {
+    const outro = { ...NATAL, id: "b2", inicio: "2026-12-25T04:00:00Z" };
+    const { rerender } = render(
+      <ListaBloqueios bloqueios={[NATAL, outro]} apagar="" acaoApagar={vi.fn()} />,
+    );
+    expect(
+      screen.getByRole("link", { name: "Apagar bloqueio de 24/12/2026 a 25/12/2026" }),
+    ).toHaveAttribute("href", "/admin/agenda/bloqueios?apagar=b1");
+    expect(screen.queryByRole("button", { name: "Apagar bloqueio" })).toBeNull();
+
+    rerender(<ListaBloqueios bloqueios={[NATAL, outro]} apagar="b1" acaoApagar={vi.fn()} />);
+    const confirmacao = within(screen.getByRole("form", { name: "Apagar bloqueio" }));
+    expect(confirmacao.getByRole("alert")).toHaveTextContent(
+      "Apagar o bloqueio de 24/12/2026 a 25/12/2026? Os horários voltam a aparecer no site.",
+    );
+    expect(confirmacao.getByRole("button", { name: "Apagar bloqueio" })).toBeInTheDocument();
+    expect(confirmacao.getByRole("link", { name: "Voltar" })).toHaveAttribute(
+      "href",
+      "/admin/agenda/bloqueios",
+    );
+    // Só a linha escolhida pede a confirmação.
+    expect(screen.getAllByRole("form")).toHaveLength(1);
   });
 });

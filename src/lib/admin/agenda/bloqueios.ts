@@ -199,3 +199,17 @@ export const avisoMarcadosNoPeriodo = (n: number) =>
   n === 1
     ? "Este período tem 1 agendamento. Ele continua marcado:"
     : `Este período tem ${n} agendamentos. Eles continuam marcados:`;
+
+/** "Apagar bloqueio" (AL-04, AC 8). O que já não existe conta como apagado. */
+export async function apagarBloqueio(
+  id: string,
+  deps: { apagar(id: string): Promise<void> },
+): Promise<"apagado" | "falha"> {
+  try {
+    await deps.apagar(id);
+    return "apagado";
+  } catch (error) {
+    console.error("agenda: bloqueio não apagado", error);
+    return "falha";
+  }
+}
