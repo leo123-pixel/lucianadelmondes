@@ -4,8 +4,10 @@ import { abrirPainel, apagarContas } from "./agenda-admin";
 import { serviceClient } from "./db";
 import {
   apagarModelos,
+  arquivosDe,
   criarModelo,
   enderecoDe,
+  jpg,
   modeloNoBanco,
   nomeDeTeste,
 } from "./vitrine-admin";
@@ -311,5 +313,159 @@ test.describe("admin vitrine", () => {
     await expect(page.getByText("Modelo não encontrado.")).toBeVisible();
     await page.getByRole("link", { name: "Voltar para a vitrine" }).click();
     await expect(page).toHaveURL(new RegExp(`${VITRINE}$`));
+  });
+});
+
+test.describe("admin fotos", () => {
+  const fotos = (page: Page) => page.getByRole("region", { name: "Fotos do modelo" });
+  const itens = (page: Page) => fotos(page).getByRole("listitem");
+  const formFoto = (page: Page) => page.getByRole("form", { name: "Enviar foto" });
+
+  async function enviarFoto(
+    page: Page,
+    arquivo: { name: string; mimeType: string; buffer: Buffer },
+    descricao: string,
+  ) {
+    await formFoto(page).getByLabel("Arquivo da foto").setInputFiles(arquivo);
+    await formFoto(page).getByLabel("Descrição da foto").fill(descricao);
+    await formFoto(page).getByRole("button", { name: "Enviar foto" }).click();
+  }
+
+  test("the page lists the photos of the model", async ({ browser }) => {
+    const modelo = await criarModelo({ fotos: 3 });
+    const page = await abrir(browser, edicao(modelo.id));
+    await expect(itens(page)).toHaveCount(3);
+    for (const i of [0, 1, 2]) {
+      const item = itens(page).nth(i);
+      await expect(item.getByLabel("Descrição")).toHaveValue(`Foto de prova ${i + 1}`);
+      await expect(item.getByRole("button", { name: "Salvar descrição" })).toBeVisible();
+      await expect(item.getByRole("link", { name: /^Remover/ })).toBeVisible();
+    }
+    await expect(formFoto(page)).toBeVisible();
+  });
+
+  test("a sent photo shows on the public page", async ({ browser, page: site }) => {
+    const modelo = await criarModelo({ ativo: true, fotos: 1 });
+    const page = await abrir(browser, edicao(modelo.id));
+    // O que está digitado e não salvo no formulário do modelo fica.
+    await campo(page, "Rótulo").fill("Ainda não salvo");
+    await enviarFoto(page, await jpg(), "Aparelho na palma da mão");
+    await expect(page.getByText("Foto enviada.", { exact: true })).toBeVisible();
+    await expect(itens(page)).toHaveCount(2);
+    await expect(itens(page).last().getByLabel("Descrição")).toHaveValue(
+      "Aparelho na palma da mão",
+    );
+    await expect(campo(page, "Rótulo")).toHaveValue("Ainda não salvo");
+    const [arquivo] = await arquivosDe(modelo.id);
+    const gravada = (await modeloNoBanco(modelo.nome))!.hearing_aid_media[1];
+    expect(gravada.storage_path).toBe(`media/${arquivo}`);
+
+    await site.goto(`/aparelhos-auditivos/${modelo.slug}`);
+    await site.getByRole("button", { name: "Ver foto: Aparelho na palma da mão" }).click();
+    const foto = site.getByRole("img", { name: "Aparelho na palma da mão" });
+    await expect
+      .poll(() => foto.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+      .toBeGreaterThan(0);
+
+    // O arquivo público é WebP e não leva os dados da câmera.
+    const { data, error } = await serviceClient().storage.from("media").download(arquivo);
+    if (error) throw error;
+    const bytes = Buffer.from(await data.arrayBuffer());
+    expect(bytes.subarray(8, 12).toString()).toBe("WEBP");
+    expect(bytes.includes("Camera Teste")).toBe(false);
+  });
+
+  test("a photo without description is refused", async ({ browser }) => {
+    const modelo = await criarModelo();
+    const page = await abrir(browser, edicao(modelo.id));
+    await enviarFoto(page, await jpg(), "  ");
+    await expect(formFoto(page).getByText("Descreva a foto para quem não pode ver.")).toBeVisible();
+    expect((await modeloNoBanco(modelo.nome))?.hearing_aid_media).toEqual([]);
+    expect(await arquivosDe(modelo.id)).toEqual([]);
+  });
+
+  test("a text file and a big photo are refused", async ({ browser }) => {
+    const modelo = await criarModelo();
+    const page = await abrir(browser, edicao(modelo.id));
+    const recusa = formFoto(page).getByText("Envie uma foto JPG, PNG ou WebP de até 4 MB.");
+    const texto = { name: "foto.jpg", mimeType: "image/jpeg", buffer: Buffer.from("um texto") };
+    await enviarFoto(page, texto, "Uma foto");
+    await expect(recusa).toBeVisible();
+    await page.reload();
+    await expect(recusa).toHaveCount(0);
+    const foto = await jpg();
+    const grande = Buffer.concat([foto.buffer, Buffer.alloc(6 * 1024 * 1024)]);
+    await enviarFoto(page, { ...foto, buffer: grande }, "Uma foto");
+    await expect(recusa).toBeVisible();
+    expect((await modeloNoBanco(modelo.nome))?.hearing_aid_media).toEqual([]);
+    // Uma foto de quase 4 MB passa pelo limite do servidor.
+    const quase = Buffer.concat([foto.buffer, Buffer.alloc(4 * 1024 * 1024 - foto.buffer.length)]);
+    await enviarFoto(page, { ...foto, buffer: quase }, "Uma foto");
+    await expect(page.getByText("Foto enviada.", { exact: true })).toBeVisible();
+  });
+
+  test("removing asks first", async ({ browser }) => {
+    const modelo = await criarModelo({ fotos: 2 });
+    const page = await abrir(browser, edicao(modelo.id));
+    await itens(page)
+      .first()
+      .getByRole("link", { name: /^Remover/ })
+      .click();
+    await expect(itens(page).first().getByText("Remover esta foto do modelo?")).toBeVisible();
+    await itens(page).first().getByRole("link", { name: "Voltar" }).click();
+    await expect(page.getByText("Remover esta foto do modelo?")).toHaveCount(0);
+    await expect(itens(page)).toHaveCount(2);
+    expect((await modeloNoBanco(modelo.nome))?.hearing_aid_media).toHaveLength(2);
+  });
+
+  test("a removed photo leaves the model and the storage", async ({ browser }) => {
+    const modelo = await criarModelo();
+    const page = await abrir(browser, edicao(modelo.id));
+    await enviarFoto(page, await jpg(), "Uma foto");
+    await expect(page.getByText("Foto enviada.", { exact: true })).toBeVisible();
+    expect(await arquivosDe(modelo.id)).toHaveLength(1);
+    await itens(page)
+      .first()
+      .getByRole("link", { name: /^Remover/ })
+      .click();
+    await page.getByRole("button", { name: "Remover foto" }).click();
+    await expect(page.getByText("Foto removida.")).toBeVisible();
+    await expect(itens(page)).toHaveCount(0);
+    expect((await modeloNoBanco(modelo.nome))?.hearing_aid_media).toEqual([]);
+    expect(await arquivosDe(modelo.id)).toEqual([]);
+  });
+
+  test("the only photo of an active model stays", async ({ browser }) => {
+    const modelo = await criarModelo({ ativo: true, fotos: 1 });
+    const page = await abrir(browser, edicao(modelo.id));
+    await itens(page)
+      .first()
+      .getByRole("link", { name: /^Remover/ })
+      .click();
+    await page.getByRole("button", { name: "Remover foto" }).click();
+    await expect(
+      page.getByText(
+        "Esta é a única foto do modelo no site. Envie outra foto ou oculte o modelo antes.",
+      ),
+    ).toBeVisible();
+    expect((await modeloNoBanco(modelo.nome))?.hearing_aid_media).toHaveLength(1);
+  });
+
+  test("a new description is saved", async ({ browser }) => {
+    const modelo = await criarModelo({ fotos: 2 });
+    const page = await abrir(browser, edicao(modelo.id));
+    const segunda = itens(page).nth(1);
+    await segunda.getByLabel("Descrição").fill("Aparelho em promoção");
+    await segunda.getByRole("button", { name: "Salvar descrição" }).click();
+    await expect(segunda.locator("mark")).toHaveText("promoção");
+    await segunda.getByLabel("Descrição").fill("Aparelho atrás da orelha");
+    await segunda.getByRole("button", { name: "Salvar descrição" }).click();
+    await expect(page.getByText("Descrição salva.")).toBeVisible();
+    await expect(segunda.locator("mark")).toHaveCount(0);
+    await expect(segunda.getByLabel("Descrição")).toHaveValue("Aparelho atrás da orelha");
+    expect((await modeloNoBanco(modelo.nome))?.hearing_aid_media.map((f) => f.alt)).toEqual([
+      "Foto de prova 1",
+      "Aparelho atrás da orelha",
+    ]);
   });
 });

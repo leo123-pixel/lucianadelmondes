@@ -383,9 +383,9 @@ T16 → T17
 
 **Done when**:
 
-- [ ] Cobre C24 a C34 no que pede navegador (e2e)
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C24 a C34 no que pede navegador (e2e)
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full
