@@ -8,8 +8,10 @@ import { ehUuid, prazoDoBanco } from "../banco";
 import { exigirAdminDaVitrine } from "./acesso";
 import { enderecoDaEdicao, VITRINE } from "./enderecos";
 import { lerModeloGravado } from "./leitura";
+import { type DepsMostrar, mostrarModelo, ocultarModelo } from "./mostrar";
 import { type EstadoModelo, type ResultadoDoBanco, salvarModelo } from "./salvar-modelo";
 
+const RECUSADA_PELO_BANCO = "23514"; // check_violation dos triggers das fotos (0031)
 const NOME_JA_EXISTE = "23505"; // unique_violation do endereço (`slug`)
 
 /** "Salvar modelo" (VL-02): modelo novo ou edição. */
@@ -43,4 +45,38 @@ export async function salvarModeloAction(
   if (!("salvo" in resultado)) return resultado;
   revalidatePath(VITRINE, "layout");
   redirect(enderecoDaEdicao(resultado.salvo, { aviso: resultado.aviso }));
+}
+
+/** Muda se o modelo aparece no site e volta à edição com o resultado. */
+async function mudarNoSite(dados: FormData, mudar: typeof mostrarModelo) {
+  await exigirAdminDaVitrine();
+  const supabase = await createClient();
+  const enviado = dados.get("id");
+  const id = typeof enviado === "string" && ehUuid(enviado) ? enviado : null;
+  if (!id) redirect(VITRINE);
+  const deps: DepsMostrar = {
+    async ativar(alvo, ativo) {
+      const { error } = await supabase
+        .from("hearing_aid_models")
+        .update({ is_active: ativo })
+        .eq("id", alvo)
+        .abortSignal(prazoDoBanco());
+      if (error?.code === RECUSADA_PELO_BANCO) return false;
+      if (error) throw error;
+      return true;
+    },
+  };
+  const aviso = await mudar(id, deps);
+  revalidatePath(VITRINE, "layout");
+  redirect(enderecoDaEdicao(id, { aviso }));
+}
+
+/** "Mostrar no site" (VL-02, AC 12 e 13). */
+export async function mostrarAction(dados: FormData) {
+  await mudarNoSite(dados, mostrarModelo);
+}
+
+/** "Ocultar do site" (VL-02, AC 14). */
+export async function ocultarAction(dados: FormData) {
+  await mudarNoSite(dados, ocultarModelo);
 }

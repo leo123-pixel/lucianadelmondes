@@ -8,7 +8,11 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/admin/equipe", () => ({
   exigirEquipe: async () => ({ userId: "u1", nome: "Luciana", papel: "admin" }),
 }));
-vi.mock("@/lib/admin/vitrine/acoes", () => ({ salvarModeloAction: vi.fn() }));
+vi.mock("@/lib/admin/vitrine/acoes", () => ({
+  salvarModeloAction: vi.fn(),
+  mostrarAction: vi.fn(),
+  ocultarAction: vi.fn(),
+}));
 vi.mock("@/lib/admin/vitrine/leitura", () => ({
   lerModeloGravado: vi.fn(),
   listarApps: async () => [{ id: "a1", nome: "App de teste" }],
@@ -55,10 +59,29 @@ describe("EditarModelo", () => {
     expect(container.querySelector('[name="versao"]')).toHaveValue(SERENE.versao);
   });
 
+  it("offers to hide an active model and to show a hidden one", async () => {
+    const { unmount } = await abrir();
+    expect(screen.getByRole("button", { name: "Ocultar do site" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Mostrar no site" })).toBeNull();
+    unmount();
+    vi.mocked(lerModeloGravado).mockResolvedValue({ ...SERENE, ativo: false });
+    await abrir();
+    expect(screen.getByRole("button", { name: "Mostrar no site" })).toBeInTheDocument();
+  });
+
+  it("says why a model without photo stays hidden", async () => {
+    await abrir({ aviso: "sem-foto" });
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Envie pelo menos uma foto para mostrar o modelo no site.",
+    );
+  });
+
   it("says what was saved", async () => {
     for (const [aviso, texto] of [
       ["criado", "Modelo salvo. Agora envie as fotos."],
       ["salvo", "Modelo salvo."],
+      ["visivel", "O modelo já aparece no site."],
+      ["oculto", "O modelo não aparece mais no site."],
     ]) {
       const { unmount } = await abrir({ aviso });
       expect(screen.getByRole("status")).toHaveTextContent(texto);

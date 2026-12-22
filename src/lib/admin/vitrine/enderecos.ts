@@ -4,6 +4,13 @@ export const VITRINE = "/admin/vitrine";
 export const AVISOS_DO_MODELO: Record<string, { texto: string; erro?: boolean }> = {
   criado: { texto: "Modelo salvo. Agora envie as fotos." },
   salvo: { texto: "Modelo salvo." },
+  visivel: { texto: "O modelo já aparece no site." },
+  oculto: { texto: "O modelo não aparece mais no site." },
+  "sem-foto": {
+    texto: "Envie pelo menos uma foto para mostrar o modelo no site.",
+    erro: true,
+  },
+  falha: { texto: "Não foi possível salvar. Tente de novo.", erro: true },
 };
 
 /** A página de edição de um modelo, com os parâmetros da URL que não estão vazios. */

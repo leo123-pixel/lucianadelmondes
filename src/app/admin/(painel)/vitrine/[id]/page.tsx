@@ -5,9 +5,10 @@ import { Aviso } from "@/components/admin/aviso";
 import { LINK } from "@/components/admin/estilos";
 import { Topo } from "@/components/admin/topo";
 import { FormModelo } from "@/components/admin/vitrine/form-modelo";
+import { MostrarNoSite } from "@/components/admin/vitrine/mostrar-no-site";
 import { parametro, type ParametrosDaUrl } from "@/lib/admin/url";
 import { exigirAdminDaVitrine } from "@/lib/admin/vitrine/acesso";
-import { salvarModeloAction } from "@/lib/admin/vitrine/acoes";
+import { mostrarAction, ocultarAction, salvarModeloAction } from "@/lib/admin/vitrine/acoes";
 import { AVISOS_DO_MODELO, VITRINE } from "@/lib/admin/vitrine/enderecos";
 import { lerModeloGravado, listarApps } from "@/lib/admin/vitrine/leitura";
 import { estadoInicial } from "@/lib/admin/vitrine/salvar-modelo";
@@ -62,6 +63,11 @@ export default async function EditarModelo({
   return (
     <Pagina titulo={modelo.valores.nome}>
       {aviso && <Aviso erro={aviso.erro}>{aviso.texto}</Aviso>}
+      <MostrarNoSite
+        id={id}
+        ativo={modelo.ativo}
+        acao={modelo.ativo ? ocultarAction : mostrarAction}
+      />
       <FormModelo
         key={modelo.versao}
         acao={salvarModeloAction}
