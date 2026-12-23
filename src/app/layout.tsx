@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AvisoCookies } from "@/components/site/aviso-cookies";
 import { FontSizeScript } from "@/components/site/font-size-toggle";
 import { Medicao } from "@/components/site/medicao";
+import { COOKIES_SCRIPT } from "@/lib/consent/script";
 import { urlDoSite } from "@/lib/seo/dominio";
 import { robotsDoAmbiente } from "@/lib/seo/metadados";
 import { fontVariables } from "./fonts";
@@ -18,10 +19,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: o FontSizeScript pode pôr data-font-scale antes da hidratação.
+    // suppressHydrationWarning: os scripts do head põem data-font-scale e data-cookies antes da hidratação.
     <html lang="pt-BR" className={fontVariables} suppressHydrationWarning>
       <head>
         <FontSizeScript />
+        <script dangerouslySetInnerHTML={{ __html: COOKIES_SCRIPT }} />
       </head>
       <body>
         {/* Site, landings e agenda (CK-01): o aviso só aparece sem uma escolha guardada. Vem

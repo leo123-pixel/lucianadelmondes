@@ -342,31 +342,38 @@ test.describe("cookies", () => {
             await aviso(page).getByRole("button", { name: "Escolher" }).click();
           const whatsapp = page.locator("[data-whatsapp]").filter({ visible: true });
           await expect(whatsapp, ctx).toBeVisible();
-          const caixaW = (await whatsapp.boundingBox())!;
-          const caixaA = (await aviso(page).boundingBox())!;
-          const cruza =
-            caixaW.x < caixaA.x + caixaA.width &&
-            caixaA.x < caixaW.x + caixaW.width &&
-            caixaW.y < caixaA.y + caixaA.height &&
-            caixaA.y < caixaW.y + caixaW.height;
-          expect(cruza, `${ctx} ${vista}`).toBe(false);
-          // Nada por cima do botão: o clique chega nele.
-          await whatsapp.click({ trial: true });
-          // A leitura segue: não é um modal, não há fundo escuro sobre a página, o aviso
-          // ocupa no máximo 60% da altura e o que está acima dele é a própria página.
-          await expect(page.getByRole("dialog"), ctx).toHaveCount(0);
-          expect(caixaA.height, `${ctx} ${vista}`).toBeLessThanOrEqual(viewport.height * 0.6 + 1);
-          const acima = await page.evaluate(
-            ([x, y]) => {
-              const el = document.elementFromPoint(x!, y!);
-              return {
-                noAviso: !!el?.closest('[aria-label="Aviso de cookies"]'),
-                naPagina: !!el?.closest("main, header, footer"),
-              };
-            },
-            [viewport.width / 2, caixaA.y - 12],
-          );
-          expect(acima, `${ctx} ${vista}`).toEqual({ noAviso: false, naPagina: true });
+          // Logo depois de abrir, a página ainda pode trocar o conteúdo do streaming (o botão
+          // medido é trocado por outro igual): mede de novo até assentar.
+          await expect(async () => {
+            const caixaW = await whatsapp.boundingBox();
+            const caixaA = await aviso(page).boundingBox();
+            expect(caixaW, ctx).not.toBeNull();
+            expect(caixaA, ctx).not.toBeNull();
+            if (!caixaW || !caixaA) return;
+            const cruza =
+              caixaW.x < caixaA.x + caixaA.width &&
+              caixaA.x < caixaW.x + caixaW.width &&
+              caixaW.y < caixaA.y + caixaA.height &&
+              caixaA.y < caixaW.y + caixaW.height;
+            expect(cruza, `${ctx} ${vista}`).toBe(false);
+            // Nada por cima do botão: o clique chega nele.
+            await whatsapp.click({ trial: true, timeout: 1_000 });
+            // A leitura segue: não é um modal, não há fundo escuro sobre a página, o aviso
+            // ocupa no máximo 60% da altura e o que está acima dele é a própria página.
+            await expect(page.getByRole("dialog"), ctx).toHaveCount(0, { timeout: 1_000 });
+            expect(caixaA.height, `${ctx} ${vista}`).toBeLessThanOrEqual(viewport.height * 0.6 + 1);
+            const acima = await page.evaluate(
+              ([x, y]) => {
+                const el = document.elementFromPoint(x!, y!);
+                return {
+                  noAviso: !!el?.closest('[aria-label="Aviso de cookies"]'),
+                  naPagina: !!el?.closest("main, header, footer"),
+                };
+              },
+              [viewport.width / 2, caixaA.y - 12],
+            );
+            expect(acima, `${ctx} ${vista}`).toEqual({ noAviso: false, naPagina: true });
+          }, ctx).toPass({ timeout: 15_000 });
           // A página continua rolando com o aviso aberto.
           const antes = await page.evaluate(() => window.scrollY);
           await page.mouse.wheel(0, 300);
@@ -431,43 +438,50 @@ test.describe("cookies", () => {
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expect(aviso(page)).toHaveCount(0);
         const ctx = `${path} @${width}`;
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         const whatsapp = page.locator("[data-whatsapp]").filter({ visible: true });
-        await expect(whatsapp, ctx).toBeVisible();
         const preferencias = page
           .getByRole("contentinfo")
           .getByRole("button", { name: "Preferências de cookies" });
-        await expect(preferencias, ctx).toBeInViewport({ ratio: 1 });
-        const w = (await whatsapp.boundingBox())!;
-        const p = (await preferencias.boundingBox())!;
-        const cruza =
-          w.x < p.x + p.width &&
-          p.x < w.x + w.width &&
-          w.y < p.y + p.height &&
-          p.y < w.y + w.height;
-        expect(cruza, ctx).toBe(false);
-        // E nada do rodapé fica sob o botão.
-        const sob = await page.evaluate(() => {
-          const botao = [...document.querySelectorAll("[data-whatsapp]")].find(
-            (el) => el.getClientRects().length > 0,
-          )!;
-          const b = botao.getBoundingClientRect();
-          const rodape = [...document.querySelectorAll("footer")].at(-1)!;
-          return [...rodape.querySelectorAll("p, a, button, span, address")]
-            .filter((el) => (el as HTMLElement).innerText?.trim())
-            .filter((el) => {
-              const r = el.getBoundingClientRect();
-              return (
-                r.width > 0 &&
-                r.left < b.right &&
-                b.left < r.right &&
-                r.top < b.bottom &&
-                b.top < r.bottom
-              );
-            })
-            .map((el) => (el as HTMLElement).innerText.trim().slice(0, 30));
-        });
-        expect(sob, ctx).toEqual([]);
+        // Logo depois do título, a página ainda pode trocar o conteúdo do streaming e crescer
+        // (o rodapé sai da tela, o botão medido é trocado): rola e mede de novo até assentar.
+        await expect(async () => {
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          await expect(whatsapp, ctx).toBeVisible({ timeout: 1_000 });
+          await expect(preferencias, ctx).toBeInViewport({ ratio: 1, timeout: 1_000 });
+          const w = await whatsapp.boundingBox();
+          const p = await preferencias.boundingBox();
+          expect(w, ctx).not.toBeNull();
+          expect(p, ctx).not.toBeNull();
+          if (!w || !p) return;
+          const cruza =
+            w.x < p.x + p.width &&
+            p.x < w.x + w.width &&
+            w.y < p.y + p.height &&
+            p.y < w.y + w.height;
+          expect(cruza, ctx).toBe(false);
+          // E nada do rodapé fica sob o botão.
+          const sob = await page.evaluate(() => {
+            const botao = [...document.querySelectorAll("[data-whatsapp]")].find(
+              (el) => el.getClientRects().length > 0,
+            )!;
+            const b = botao.getBoundingClientRect();
+            const rodape = [...document.querySelectorAll("footer")].at(-1)!;
+            return [...rodape.querySelectorAll("p, a, button, span, address")]
+              .filter((el) => (el as HTMLElement).innerText?.trim())
+              .filter((el) => {
+                const r = el.getBoundingClientRect();
+                return (
+                  r.width > 0 &&
+                  r.left < b.right &&
+                  b.left < r.right &&
+                  r.top < b.bottom &&
+                  b.top < r.bottom
+                );
+              })
+              .map((el) => (el as HTMLElement).innerText.trim().slice(0, 30));
+          });
+          expect(sob, ctx).toEqual([]);
+        }, ctx).toPass({ timeout: 15_000 });
       }
     }
   });
@@ -499,5 +513,49 @@ test.describe("cookies", () => {
     // E nenhuma ferramenta, mesmo depois de "Aceitar todos".
     await page.waitForLoadState("networkidle");
     expect(pedidos.map((p) => p.url.href)).toEqual([]);
+  });
+
+  // E14 (LN-01, AC 6): o aviso vem no HTML e um script do head decide antes da pintura.
+  test("the notice is painted before the page scripts run", async ({ page }) => {
+    await page.route("**/_next/static/chunks/*.js*", (rota) => rota.abort());
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(aviso(page), path).toBeVisible();
+      await expect(aviso(page), path).toContainText("Usamos cookies necessários");
+    }
+  });
+
+  test("the notice never flashes for who already chose", async ({ page }) => {
+    const escolha = {
+      versao: 1,
+      estatistica: false,
+      marketing: false,
+      data: new Date().toISOString(),
+    };
+    await page.goto("/");
+    await guardar(page, escolha);
+    // Só com o HTML, sem os scripts da página: o CSS já o esconde.
+    await page.route("**/_next/static/chunks/*.js*", (rota) => rota.abort());
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.locator("[data-aviso-cookies]"), path).toBeHidden();
+    }
+    // Com os scripts, ele sai da página.
+    await page.unroute("**/_next/static/chunks/*.js*");
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.locator("[data-aviso-cookies]"), path).toHaveCount(0);
+    }
+  });
+
+  test("without javascript the page shows and the notice stays hidden", async ({ browser }) => {
+    const contexto = await browser.newContext({ javaScriptEnabled: false });
+    const page = await contexto.newPage();
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+      await expect(page.locator("[data-aviso-cookies]"), path).toBeHidden();
+    }
+    await contexto.close();
   });
 });
