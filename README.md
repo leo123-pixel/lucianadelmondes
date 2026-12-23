@@ -64,21 +64,29 @@ O Studio do banco fica em http://127.0.0.1:54323 e os e-mails enviados localment
 
 ### Comandos
 
-| Comando             | O que faz                                                    |
-| ------------------- | ------------------------------------------------------------ |
-| `pnpm dev`          | Servidor de desenvolvimento                                  |
-| `pnpm build`        | Build de produção                                            |
-| `pnpm typecheck`    | Checagem de tipos                                            |
-| `pnpm lint`         | ESLint, sem aceitar avisos                                   |
-| `pnpm format:check` | Confere a formatação (Prettier); `pnpm format` corrige       |
-| `pnpm test`         | Testes unitários e de componentes (Vitest)                   |
-| `pnpm test:e2e`     | Testes ponta a ponta (Playwright) contra o build de produção |
-| `pnpm db:start`     | Sobe o Supabase local; `pnpm db:stop` para                   |
-| `pnpm db:reset`     | Recria o banco local aplicando as migrations                 |
-| `pnpm db:test`      | Testes do banco (pgTAP)                                      |
-| `pnpm db:types`     | Regenera `src/lib/supabase/types.ts` a partir do banco local |
+| Comando                               | O que faz                                                    |
+| ------------------------------------- | ------------------------------------------------------------ |
+| `pnpm dev`                            | Servidor de desenvolvimento                                  |
+| `pnpm build`                          | Build de produção                                            |
+| `pnpm typecheck`                      | Checagem de tipos                                            |
+| `pnpm lint`                           | ESLint, sem aceitar avisos                                   |
+| `pnpm format:check`                   | Confere a formatação (Prettier); `pnpm format` corrige       |
+| `pnpm test`                           | Testes unitários e de componentes (Vitest)                   |
+| `pnpm test:e2e`                       | Testes ponta a ponta (Playwright) contra o build de produção |
+| `pnpm test:velocidade`                | Mede as 7 páginas com o Lighthouse, num build próprio        |
+| `pnpm lancamento:conferir <endereço>` | Confere o site publicado; só lê páginas                      |
+| `pnpm db:start`                       | Sobe o Supabase local; `pnpm db:stop` para                   |
+| `pnpm db:reset`                       | Recria o banco local aplicando as migrations                 |
+| `pnpm db:test`                        | Testes do banco (pgTAP)                                      |
+| `pnpm db:types`                       | Regenera `src/lib/supabase/types.ts` a partir do banco local |
 
 Para o Playwright, instale o navegador uma vez com `pnpm exec playwright install chromium`.
+
+## Lançamento e uso
+
+- `docs/lancamento/checklist-lancamento.md`: o que fazer, em ordem, e as travas.
+- `docs/lancamento/checklist-cffa-lgpd.md`: conformidade, para a clínica conferir e assinar.
+- `docs/guia-da-clinica.md`: guia do painel para a clínica.
 
 ## Fontes de verdade
 
