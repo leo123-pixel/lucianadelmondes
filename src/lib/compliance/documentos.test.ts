@@ -117,6 +117,8 @@ describe("checklist de lancamento", () => {
     expect(travas).toHaveLength(2);
     expect(travas[0]).toMatch(/^\[ \] \*\*Trava 1\. Resposta do CRFa 5ª Região\*\*/);
     expect(travas[1]).toMatch(/^\[ \] \*\*Trava 2\. Aprovação do conteúdo pela Luciana\*\*/);
+    // Os artigos não seguram o lançamento (AD-050, 5).
+    expect(travas[1]).toMatch(/se atrasarem, o site sai sem eles/);
     emBranco(travas[0]!, "Data da resposta");
     emBranco(travas[1]!, "Data da aprovação");
     for (const trava of travas) emBranco(trava, "Assinatura");

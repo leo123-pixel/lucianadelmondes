@@ -20,11 +20,23 @@ export function textoVisivel(html) {
   return semEntidades(corpo(html).replace(MARCA, " ")).replace(/\s+/g, " ").trim();
 }
 
-/** O que só o leitor de tela lê: textos alternativos, títulos e rótulos. */
+/** Marcas que não quebram a linha: a pessoa lê "grá<b>tis</b>" como uma palavra só. */
+const NA_LINHA =
+  /<\/?(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)(?=[\s>/])(?:"[^"]*"|'[^']*'|[^>"'])*>/gi;
+
+/**
+ * O texto para a busca de termos: no lugar de cada marca da linha fica um caractere
+ * invisível, que `findForbiddenTerms` lê como junção e como separação.
+ */
+const textoDosTermos = (html) =>
+  semEntidades(corpo(html).replace(NA_LINHA, "\u200B").replace(MARCA, " "));
+
+/** O que a pessoa lê fora do texto: descrições, títulos, rótulos, campos e botões. */
 function textosDosAtributos(html) {
   return (corpo(html).match(MARCA) ?? []).flatMap((marca) => {
-    const { alt, title, "aria-label": rotulo } = atributos(marca);
-    return [alt, title, rotulo].filter(Boolean);
+    const { alt, title, "aria-label": rotulo, placeholder, type, value } = atributos(marca);
+    const botao = /^<input\b/i.test(marca) && /^(submit|button|reset)$/i.test(type ?? "");
+    return [alt, title, rotulo, placeholder, botao ? value : ""].filter(Boolean);
   });
 }
 
@@ -33,8 +45,8 @@ const semRepetir = (lista) => [...new Set(lista)];
 /** Cada termo proibido ou "Dra.", visível, em atributo ou no que o Google lê. */
 export function termosProibidos(html) {
   const textos = [
-    { onde: "texto", texto: textoVisivel(html) },
-    ...textosDosAtributos(html).map((texto) => ({ onde: "texto alternativo", texto })),
+    { onde: "texto", texto: textoDosTermos(html) },
+    ...textosDosAtributos(html).map((texto) => ({ onde: "descrição, campo ou botão", texto })),
     ...textosDoHead(html),
   ];
   return semRepetir(

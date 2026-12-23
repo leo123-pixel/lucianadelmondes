@@ -266,7 +266,8 @@ describe("lead form", () => {
     render(<LeadForm modelos={modelos} source="vitrine" pagePath="/aparelhos-auditivos" />);
     fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
     await waitFor(() => expect(submitLead).toHaveBeenCalledTimes(1));
-    await screen.findByRole("checkbox", { name: /política de privacidade/ });
+    // A resposta chegou quando o erro aparece; antes disso, o clique seguinte se perde.
+    await screen.findByText("Para enviar, aceite a política de privacidade.");
     fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));
     expect(await screen.findByText("Não conseguimos enviar agora.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Quero conhecer este aparelho/ }));

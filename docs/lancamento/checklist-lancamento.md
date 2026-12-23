@@ -12,7 +12,7 @@ O site não vai ao domínio oficial sem as duas.
 
   Assinatura: ____________________
 
-- [ ] **Trava 2. Aprovação do conteúdo pela Luciana**: textos, fotos, os 3 artigos, os modelos e o `docs/lancamento/checklist-cffa-lgpd.md` assinado. Quem faz: Clínica.
+- [ ] **Trava 2. Aprovação do conteúdo pela Luciana**: textos, fotos, modelos e o `docs/lancamento/checklist-cffa-lgpd.md` assinado. Os 3 artigos entram nesta aprovação se estiverem prontos; se atrasarem, o site sai sem eles e cada um é aprovado depois. Quem faz: Clínica.
 
   Data da aprovação: ____________________
 

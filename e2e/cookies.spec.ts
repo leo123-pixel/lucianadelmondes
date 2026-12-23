@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { LANDINGS, PAGINAS_FIXAS } from "../src/lib/seo/paginas";
 import { interceptarFerramentas } from "./ferramentas";
 
 /** Navegador limpo: sem a escolha que o playwright.config.ts guarda para os outros testes. */
@@ -548,10 +549,19 @@ test.describe("cookies", () => {
     }
   });
 
-  test("without javascript the page shows and the notice stays hidden", async ({ browser }) => {
+  test("without javascript the page shows and the notice stays hidden", async ({
+    browser,
+    request,
+  }) => {
     const contexto = await browser.newContext({ javaScriptEnabled: false });
     const page = await contexto.newPage();
-    for (const path of PAGINAS) {
+    // Todas as rotas públicas: as do sitemap e as landings.
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const doSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (m) => new URL(m[1]!).pathname,
+    );
+    expect(doSitemap).toEqual(expect.arrayContaining([...PAGINAS_FIXAS]));
+    for (const path of [...doSitemap, ...LANDINGS]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
       await expect(page.locator("[data-aviso-cookies]"), path).toBeHidden();

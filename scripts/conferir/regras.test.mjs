@@ -48,9 +48,25 @@ describe("regras", () => {
       '<title>Oi</title><meta name="description" content="sem juros">',
     );
     expect(termosProibidos(html)).toEqual([
-      'termo proibido "Dra." em texto alternativo',
+      'termo proibido "Dra." em descrição, campo ou botão',
       'termo proibido "juros" em meta description',
     ]);
+  });
+
+  it("finds a term split by a mark and in a field or button", () => {
+    const termos = (corpo) => termosProibidos(pagina(corpo));
+    expect(termos("<p>É grá<b class='x'>tis</b> hoje</p>")).toEqual([
+      'termo proibido "grátis" em texto',
+    ]);
+    expect(termos("<span>Compre</span><span>já</span>")).toEqual([
+      'termo proibido "compre" em texto',
+    ]);
+    const campo = ['termo proibido "grátis" em descrição, campo ou botão'];
+    expect(termos('<input placeholder="Teste, é grátis">')).toEqual(campo);
+    expect(termos('<input type="submit" value="Peça grátis">')).toEqual(campo);
+    expect(termos('<input type="hidden" value="grátis">')).toEqual([]);
+    expect(termos("<p><b>compre</b>ender</p>")).toEqual([]);
+    expect(marcadores(pagina('<input placeholder="[telefone]">'))).toEqual(["marcador [telefone]"]);
   });
 
   it("checks noindex in the page and in the header", () => {

@@ -151,6 +151,14 @@ describe("forbidden terms", () => {
       expect(achados(`Um teste${oculto}grátis`)).toEqual([
         ["teste grátis", `teste${oculto}grátis`],
       ]);
+      // Dentro e ao lado do termo ao mesmo tempo.
+      const partido = `grá${oculto}tis`;
+      expect(achados(`Faça${oculto}${partido}`)).toEqual([["grátis", partido]]);
+      expect(achados(`É ${partido}${oculto}hoje`)).toEqual([["grátis", partido]]);
+      expect(achados(`Um teste${oculto}${oculto}${partido}`)).toEqual([
+        ["teste grátis", `teste${oculto}${oculto}${partido}`],
+      ]);
+      expect(achados(`Compre${oculto}agora`)).toEqual([["compre", "Compre"]]);
     }
   });
 
@@ -162,6 +170,13 @@ describe("forbidden terms", () => {
       "compreender",
       "compreensão",
       "Ajuda a compre\u00ADender a fala",
+      ...["\u200B", "\u2060", "\uFEFF"].flatMap((oculto) => [
+        `compre${oculto}ender`,
+        `compre${oculto}ensão`,
+        `com${oculto}pre${oculto}endemos`,
+        `promoção da sa${oculto}úde`,
+        `promo${oculto}ção${oculto}de saúde`,
+      ]),
       "Uma família 👨\u200D👩\u200D👧 na clínica",
     ]) {
       expect(achados(text), text).toEqual([]);

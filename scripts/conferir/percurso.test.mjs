@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LANDINGS, PAGINAS_FIXAS } from "../../src/lib/seo/paginas.ts";
-import { executar, USO } from "./percurso.mjs";
+import { conferir, executar, USO } from "./percurso.mjs";
 import { IDENTIFICACAO } from "./regras.mjs";
 
 const OFICIAL = "https://www.plenitudecentroauditivo.com.br";
@@ -141,6 +141,16 @@ describe("conferir", () => {
     expect(linhas.at(-1)).toBe("Faltam 2 itens.");
   });
 
+  it("fails the http address that leads to another site", async () => {
+    const { buscar } = site(OFICIAL);
+    const { linhas } = await rodar([OFICIAL], {
+      buscar: async (url, o) =>
+        url.startsWith("http://") ? desvio("https://outro.example/") : buscar(url, o),
+    });
+    expect(linhas).toContain("✗ HTTPS");
+    expect(linhas.at(-1)).toBe("Falta 1 item.");
+  });
+
   it("fails the temporary address when it is open to google", async () => {
     const { codigo, linhas } = await rodar(
       [PROVISORIO],
@@ -180,6 +190,21 @@ describe("conferir", () => {
       /\/contato: não respondeu em \d+ segundos, em duas tentativas/,
     );
     expect(linhas).toContain("✓ Painel fechado");
+
+    // Sem outro limite, cada pedido espera 15 segundos.
+    const relogio = vi.spyOn(AbortSignal, "timeout").mockImplementation(() => {
+      const controle = new AbortController();
+      setTimeout(() => controle.abort(new DOMException("tempo", "TimeoutError")), 30);
+      return controle.signal;
+    });
+    const itens = await conferir(OFICIAL, {
+      buscar: site(OFICIAL, { "/contato": semResposta }).buscar,
+    });
+    expect(new Set(relogio.mock.calls.map(([ms]) => ms))).toEqual(new Set([15_000]));
+    relogio.mockRestore();
+    expect(itens.flatMap((i) => i.problemas)).toEqual([
+      "/contato: não respondeu em 15 segundos, em duas tentativas",
+    ]);
 
     // Uma falha só não reprova.
     let vez = 0;

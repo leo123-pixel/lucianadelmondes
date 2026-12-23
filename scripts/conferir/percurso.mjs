@@ -77,9 +77,9 @@ export async function conferir(base, { buscar = fetch, limite = LIMITE_MS } = {}
     "HTTPS",
     semS.falha
       ? [`http://${host}/: ${semS.falha}`]
-      : ehDesvio(semS) && destinoDe(semS, `http://${host}/`).startsWith("https://")
+      : ehDesvio(semS) && destinoDe(semS, `http://${host}/`) === `${base}/`
         ? []
-        : [`http://${host}/ não leva ao https`],
+        : [`http://${host}/ não leva a ${base}/`],
   );
 
   if (host.startsWith("www.")) {

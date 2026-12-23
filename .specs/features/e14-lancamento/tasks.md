@@ -15,6 +15,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib src/components/site src/app scripts e2e velocidade --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test e2e/pages.spec.ts e2e/seo.spec.ts e2e/logo.spec.ts e2e/cookies.spec.ts e2e/home.spec.ts --project=chromium --reporter=list`
+**Run painel**: `pnpm exec playwright test e2e/medicao.spec.ts e2e/admin-acesso.spec.ts -g "no request to the tools before the choice|every admin page has the noindex" --project=chromium --reporter=list`
 **Run velocidade**: `pnpm exec playwright test --config playwright.velocidade.config.ts --reporter=list`
 
 Nada de deploy, `main`, DNS, conta nem banco remoto. Nenhuma migration nova.
@@ -371,6 +372,7 @@ Proof: run e2e | ✓ logo appears in the header the footer and the landing with 
 Proof: run unit | ✓ script de cookies agrees with lerConsentimento in every case
 Proof: run e2e | ✓ the notice is painted before the page scripts run
 Proof: run e2e | ✓ the notice never flashes for who already chose
+Proof: run painel | ✓ no request to the tools before the choice or with only the necessary
 
 **C7** - Fora do domínio oficial, toda página sai com `noindex, nofollow` (LN-02, AC 1)
 Proof: run unit | ✓ dominio oficial is only the www address over https in production
@@ -379,6 +381,7 @@ Proof: run velocidade | ✓ provisorio every public page is noindex nofollow
 **C8** - No domínio oficial, as páginas do E13 se indexam e landings, link de agendamento e painel não (LN-02, AC 2)
 Proof: run unit | ✓ robotsDoAmbiente indexes on the official domain
 Proof: run e2e | ✓ every public page is open to google on the official domain
+Proof: run painel | ✓ every admin page has the noindex header and meta
 Proof: run e2e | ✓ landings booking links the design system and the not found page are noindex
 
 **C9** - Fora do domínio oficial, `/robots.txt` libera as páginas públicas e não aponta sitemap (LN-02, AC 3)
@@ -460,5 +463,5 @@ Proof: run e2e | ✓ without javascript the page shows and the notice stays hidd
 ## Handoff
 
 **Settled mid-build:** 2026-12-23 - T4: a logo leve tem 395 x 144 e nasce em `scripts/gerar-logo-leve.mjs`, à parte de `gerar-imagens-marca.mjs`, que precisa de rede. T4, T5 e T6 mudam só a página inicial: a suíte de navegador inteira rodou uma vez sobre as três juntas. T5: o aviso visível desde a primeira pintura fez dois testes antigos do botão de WhatsApp medirem cedo demais; `e2e/cookies.spec.ts` recebeu a mesma espera do PR 3, com as mesmas asserções. T7: `PAGINAS_FIXAS` passou para `src/lib/seo/paginas.ts`, com `LANDINGS`, para a conferência ler sem dependências. A escrita dos arquivos de T7 a T13 andou enquanto as suítes anteriores rodavam; cada tarefa tem o seu commit
-**Dispatched:** nenhum
+**Dispatched:** 2026-12-23 - Verifier (validate.md) sobre e2e2270: returned (FAIL, 9 achados, nenhum grave); sem sub-agente das telas: nenhum critério cita captura
 **Walked:** 2026-12-23 - no navegador (build de produção, porta 3100, 1280 x 900): a Home mostra o aviso a quem não escolheu; "Só os necessários" o fecha, ele não volta ao recarregar e reabre por "Preferências de cookies"; no painel, com uma conta de equipe e seguindo só o passo 4 do guia, um dia inteiro bloqueado tirou os 15 horários dele do site, e "Apagar" os devolveu; `pnpm lancamento:conferir https://lucianadelmondes.vercel.app` leu 25 páginas e apontou os marcadores e a indexação aberta da versão no ar; o job "velocidade" do CI ficou verde no GitHub sobre df0c4a6. Nada fora do spec
