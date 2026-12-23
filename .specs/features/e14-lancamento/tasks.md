@@ -296,9 +296,9 @@ T12 → T13
 
 **Done when**:
 
-- [ ] Cobre C22 e C27
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C22 e C27
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, walk
 **Gate**: Quick
