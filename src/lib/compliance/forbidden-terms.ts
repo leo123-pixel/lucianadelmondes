@@ -9,7 +9,7 @@ export const FORBIDDEN_TERMS = [
   { term: "grátis", pattern: /\bgratis\b/g },
   { term: "gratuito", pattern: /\bgratuitos?\b/g },
   { term: "gratuita", pattern: /\bgratuitas?\b/g },
-  { term: "R$", pattern: /(?<![a-z0-9])r\$/g },
+  { term: "R$", pattern: /(?<![a-z0-9])r\s*\$/g },
   // Preço por extenso, em outra moeda, em centavos ou em parcelas (AP-07, AC 1).
   { term: "preço", pattern: /\bprecos?\b/g },
   { term: "valor em reais", pattern: /\d[\d.,]*\s*reais\b/g },
@@ -40,37 +40,51 @@ export type ForbiddenTermMatch = {
   length: number;
 };
 
+/** Caracteres que não aparecem na tela (espaço de largura zero, hífen opcional, marcas de direção). */
+const INVISIVEL = /[\p{Cf}\p{DI}]/u;
+/** Destes, os que só vivem dentro de uma palavra: nunca separam duas. */
+const DENTRO_DA_PALAVRA = /[\u00AD\u200C\u200D]/u;
+
 /**
- * Minúsculas sem acento, com o mapa de cada posição normalizada para a original.
+ * Minúsculas sem acento, com o começo e o fim de cada posição normalizada no original.
  * NFKD decompõe também as formas de compatibilidade: "ª" vira "a" ("Drª" → "dra").
  * O mapa é por unidade de código (UTF-16), como os índices de string do JavaScript:
- * um emoji ocupa duas posições nos dois textos.
+ * um emoji ocupa duas posições nos dois textos. Um caractere invisível some ou, com
+ * `separa`, vira espaço.
  */
-function normalize(text: string) {
+function normalize(text: string, separa = false) {
   let normalized = "";
-  const origin: number[] = [];
+  const starts: number[] = [];
+  const ends: number[] = [];
   let index = 0;
   for (const char of text) {
-    const plain = char
-      .normalize("NFKD")
-      .replace(/\p{Mn}/gu, "")
-      .toLowerCase();
+    const plain = INVISIVEL.test(char)
+      ? separa && !DENTRO_DA_PALAVRA.test(char)
+        ? " "
+        : ""
+      : char
+          .normalize("NFKD")
+          .replace(/\p{Mn}/gu, "")
+          .toLowerCase();
     for (let unit = 0; unit < plain.length; unit++) {
       normalized += plain[unit];
-      origin.push(index);
+      starts.push(index);
+      ends.push(index + char.length);
     }
     index += char.length;
   }
-  origin.push(text.length);
-  return { normalized, origin };
+  return { normalized, starts, ends };
 }
 
 const allowedPatterns = ALLOWED_PHRASES.map(
   (phrase) => new RegExp(normalize(phrase).normalized.replace(/\s+/g, "\\s+"), "g"),
 );
 
-export function findForbiddenTerms(text: string): ForbiddenTermMatch[] {
-  const { normalized, origin } = normalize(text);
+type Trecho = { term: string; start: number; end: number };
+
+/** Os termos de uma leitura do texto, com as posições do original. */
+function lerTermos(text: string, separa: boolean): Trecho[] {
+  const { normalized, starts, ends } = normalize(text, separa);
 
   const allowed: Array<[number, number]> = [];
   for (const pattern of allowedPatterns) {
@@ -81,12 +95,29 @@ export function findForbiddenTerms(text: string): ForbiddenTermMatch[] {
   const insideAllowed = (start: number, end: number) =>
     allowed.some(([from, to]) => start >= from && end <= to);
 
-  const found: Array<{ term: string; start: number; end: number }> = [];
+  const found: Trecho[] = [];
   for (const { term, pattern } of FORBIDDEN_TERMS) {
     for (const hit of normalized.matchAll(pattern)) {
       const start = hit.index;
       const end = start + hit[0].length;
-      if (!insideAllowed(start, end)) found.push({ term, start, end });
+      if (!insideAllowed(start, end)) {
+        found.push({ term, start: starts[start], end: ends[end - 1] });
+      }
+    }
+  }
+  return found;
+}
+
+export function findForbiddenTerms(text: string): ForbiddenTermMatch[] {
+  const found = lerTermos(text, false);
+  // Um caractere invisível pode partir uma palavra ("grá|tis") ou colar duas ("teste|grátis"):
+  // o texto é lido dos dois jeitos.
+  if (INVISIVEL.test(text)) {
+    for (const outro of lerTermos(text, true)) {
+      const repetido = found.some(
+        (t) => t.term === outro.term && t.start === outro.start && t.end === outro.end,
+      );
+      if (!repetido) found.push(outro);
     }
   }
 
@@ -104,9 +135,10 @@ export function findForbiddenTerms(text: string): ForbiddenTermMatch[] {
 
   return kept
     .sort((a, b) => a.start - b.start)
-    .map(({ term, start, end }) => {
-      const index = origin[start];
-      const stop = origin[end];
-      return { term, match: text.slice(index, stop), index, length: stop - index };
-    });
+    .map(({ term, start, end }) => ({
+      term,
+      match: text.slice(start, end),
+      index: start,
+      length: end - start,
+    }));
 }
