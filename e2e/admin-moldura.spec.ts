@@ -70,7 +70,7 @@ test.describe("admin moldura", () => {
 
       // Topo: a logo oficial e "PAINEL" em Cinzel caixa alta, sem negrito.
       const logo = menu.getByRole("img", { name: "Plenitude Centro Auditivo" });
-      await expect(logo).toHaveAttribute("src", /logo-plenitude\.png/);
+      await expect(logo).toHaveAttribute("src", /logo-plenitude-leve\.webp/);
       const painelTexto = menu.getByText("Painel", { exact: true });
       await expect(painelTexto).toBeVisible();
       expect(await estilo(page, painelTexto, "text-transform")).toBe("uppercase");
