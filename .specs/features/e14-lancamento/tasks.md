@@ -256,9 +256,9 @@ T12 → T13
 
 **Done when**:
 
-- [ ] Cobre C10, C11, C12, C13, C19, C21 e C28
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C10, C11, C12, C13, C19, C21 e C28
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit
 **Gate**: Quick
