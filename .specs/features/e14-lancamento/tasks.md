@@ -216,9 +216,9 @@ T12 → T13
 
 **Done when**:
 
-- [ ] Cobre C1, C2, C3, C4, C7 e C9
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C2, C3, C4, C7 e C9
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, e2e
 **Gate**: Full

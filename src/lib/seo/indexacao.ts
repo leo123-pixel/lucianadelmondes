@@ -1,23 +1,8 @@
 import type { MetadataRoute } from "next";
 import { estaPublicado } from "@/lib/blog/listar";
+import { PAGINAS_FIXAS } from "./paginas";
 
-/** Páginas públicas fixas do sitemap, na ordem da spec (SE-02, AC 1). */
-export const PAGINAS_FIXAS = [
-  "/",
-  "/a-clinica",
-  "/servicos",
-  "/servicos/avaliacao-auditiva",
-  "/servicos/adaptacao-de-aparelho-auditivo",
-  "/servicos/manutencao-e-acompanhamento",
-  "/servicos/tampoes-personalizados",
-  "/aparelhos-auditivos",
-  "/aparelhos-auditivos/apps-e-acessorios",
-  "/duvidas",
-  "/contato",
-  "/privacidade",
-  "/blog",
-  "/agendar",
-] as const;
+export { PAGINAS_FIXAS };
 
 /** Caminhos que nunca entram no sitemap (SE-02, AC 2; AU-04, AC 6). */
 const PRIVADOS = [

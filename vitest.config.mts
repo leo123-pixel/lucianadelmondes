@@ -11,6 +11,7 @@ export default defineConfig({
       "tests/**/*.test.{ts,tsx}",
       "scripts/**/*.test.mjs",
       "e2e/**/*.test.ts",
+      "velocidade/**/*.test.ts",
     ],
     setupFiles: ["./vitest.setup.ts"],
   },
