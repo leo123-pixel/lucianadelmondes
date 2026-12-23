@@ -459,6 +459,6 @@ Proof: run e2e | ✓ without javascript the page shows and the notice stays hidd
 
 ## Handoff
 
-**Settled mid-build:** nenhum
+**Settled mid-build:** 2026-12-23 - T4: a logo leve tem 395 x 144 e nasce em `scripts/gerar-logo-leve.mjs`, à parte de `gerar-imagens-marca.mjs`, que precisa de rede. T4, T5 e T6 mudam só a página inicial: a suíte de navegador inteira rodou uma vez sobre as três juntas. T5: o aviso visível desde a primeira pintura fez dois testes antigos do botão de WhatsApp medirem cedo demais; `e2e/cookies.spec.ts` recebeu a mesma espera do PR 3, com as mesmas asserções. T7: `PAGINAS_FIXAS` passou para `src/lib/seo/paginas.ts`, com `LANDINGS`, para a conferência ler sem dependências. A escrita dos arquivos de T7 a T13 andou enquanto as suítes anteriores rodavam; cada tarefa tem o seu commit
 **Dispatched:** nenhum
-**Walked:** nenhum
+**Walked:** 2026-12-23 - no navegador (build de produção, porta 3100, 1280 x 900): a Home mostra o aviso a quem não escolheu; "Só os necessários" o fecha, ele não volta ao recarregar e reabre por "Preferências de cookies"; no painel, com uma conta de equipe e seguindo só o passo 4 do guia, um dia inteiro bloqueado tirou os 15 horários dele do site, e "Apagar" os devolveu; `pnpm lancamento:conferir https://lucianadelmondes.vercel.app` leu 25 páginas e apontou os marcadores e a indexação aberta da versão no ar; o job "velocidade" do CI ficou verde no GitHub sobre df0c4a6. Nada fora do spec
