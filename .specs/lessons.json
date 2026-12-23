@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 62,
+  "next_id": 66,
   "lessons": [
     {
       "id": "L-001",
@@ -1112,6 +1112,78 @@
       ],
       "created": "2026-12-22T23:03:50Z",
       "last_seen": "2026-12-22T23:03:50Z"
+    },
+    {
+      "id": "L-062",
+      "key": "weak_test::quando o teste troca um limite de tempo por um menor outra assercao prende o valor real",
+      "text": "Quando o teste troca um limite de tempo por um menor, outra asserção prende o valor real.",
+      "signal": "weak_test",
+      "scope": "scripts",
+      "status": "candidate",
+      "features": [
+        "e14-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "percurso.test.mjs:57, C13 (scripts)"
+      ],
+      "created": "2026-12-23T13:09:10Z",
+      "last_seen": "2026-12-23T13:09:10Z"
+    },
+    {
+      "id": "L-063",
+      "key": "weak_test::uma regra sobre caracteres invisiveis e testada tambem com os casos combinados na mesma frase",
+      "text": "Uma regra sobre caracteres invisíveis é testada também com os casos combinados na mesma frase.",
+      "signal": "weak_test",
+      "scope": "compliance",
+      "status": "candidate",
+      "features": [
+        "e14-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "forbidden-terms.test.ts, C17 (compliance)"
+      ],
+      "created": "2026-12-23T13:09:10Z",
+      "last_seen": "2026-12-23T13:09:10Z"
+    },
+    {
+      "id": "L-064",
+      "key": "ac_gap::cada parte de um criterio composto tem a sua prova citada no check mesmo quando o teste ja existe em outro epico",
+      "text": "Cada parte de um critério composto tem a sua prova citada no check, mesmo quando o teste já existe em outro épico.",
+      "signal": "ac_gap",
+      "scope": "checks",
+      "status": "candidate",
+      "features": [
+        "e14-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tasks.md C6 C8 C31 (checks)"
+      ],
+      "created": "2026-12-23T13:09:11Z",
+      "last_seen": "2026-12-23T13:09:11Z"
+    },
+    {
+      "id": "L-065",
+      "key": "spec_deviation::um documento que descreve uma regra aprovada e conferido contra a decisao no state antes do commit",
+      "text": "Um documento que descreve uma regra aprovada é conferido contra a decisão no STATE antes do commit.",
+      "signal": "spec_deviation",
+      "scope": "docs",
+      "status": "candidate",
+      "features": [
+        "e14-lancamento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "checklist-lancamento.md:15, AD-050 (5) (docs)"
+      ],
+      "created": "2026-12-23T13:09:11Z",
+      "last_seen": "2026-12-23T13:09:11Z"
     }
   ]
 }

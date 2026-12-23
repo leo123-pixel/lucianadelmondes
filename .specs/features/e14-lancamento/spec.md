@@ -166,13 +166,13 @@ As telas da Etapa 1 estão prontas, mas falta o que garante o lançamento: a vel
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| LN-01 | P1: Site rápido no celular | - | Pending |
-| LN-02 | P1: Google só no domínio oficial | - | Pending |
-| LN-03 | P1: Conferência do site publicado | - | Pending |
-| LN-04 | P1: Conformidade em tudo que o Google e as redes leem | - | Pending |
-| LN-05 | P1: Guia e checklists | - | Pending |
+| LN-01 | P1: Site rápido no celular | T4, T5, T6, T7 | Verified |
+| LN-02 | P1: Google só no domínio oficial | T3, T7 | Verified |
+| LN-03 | P1: Conferência do site publicado | T8, T9, T10 | Verified |
+| LN-04 | P1: Conformidade em tudo que o Google e as redes leem | T1, T2 | Verified |
+| LN-05 | P1: Guia e checklists | T11, T12, T13 | Verified |
 
-**Coverage:** 5 total, 0 mapped to tasks, 5 unmapped (tarefas depois da aprovação).
+**Coverage:** 5 total, 5 mapped to tasks, 0 unmapped.
 
 ---
 
@@ -187,6 +187,6 @@ As telas da Etapa 1 estão prontas, mas falta o que garante o lançamento: a vel
 
 ## Success Criteria
 
-- [ ] As 7 páginas passam nos três limites no CI.
+- [x] As 7 páginas passam nos três limites no CI.
 - [ ] O endereço provisório responde `noindex` em toda página.
 - [ ] No dia do lançamento, a conferência mostra "Tudo certo." no domínio oficial.

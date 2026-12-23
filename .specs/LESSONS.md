@@ -378,6 +378,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: acoes.test.ts:24, C17 (admin)
 - last seen: 2026-12-22T23:03:50Z
 
+### L-062 - Quando o teste troca um limite de tempo por um menor, outra asserção prende o valor real.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `scripts` · harmful: 0
+- features: e14-lancamento
+- evidence: percurso.test.mjs:57, C13 (scripts)
+- last seen: 2026-12-23T13:09:10Z
+
+### L-063 - Uma regra sobre caracteres invisíveis é testada também com os casos combinados na mesma frase.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `compliance` · harmful: 0
+- features: e14-lancamento
+- evidence: forbidden-terms.test.ts, C17 (compliance)
+- last seen: 2026-12-23T13:09:10Z
+
+### L-064 - Cada parte de um critério composto tem a sua prova citada no check, mesmo quando o teste já existe em outro épico.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `checks` · harmful: 0
+- features: e14-lancamento
+- evidence: tasks.md C6 C8 C31 (checks)
+- last seen: 2026-12-23T13:09:11Z
+
+### L-065 - Um documento que descreve uma regra aprovada é conferido contra a decisão no STATE antes do commit.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `docs` · harmful: 0
+- features: e14-lancamento
+- evidence: checklist-lancamento.md:15, AD-050 (5) (docs)
+- last seen: 2026-12-23T13:09:11Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
