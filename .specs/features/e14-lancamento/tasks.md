@@ -10,8 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/e14-lancamento/spec.md`
 **Design**: `.specs/features/e14-lancamento/design.md`
-**Status**: Draft
-**Approved**: pendente
+**Status**: Approved
+**Approved**: 2026-12-23 - user: "Aprovar as 13 tarefas" (resposta a "Você aprova o desenho técnico e as 13 tarefas do E14, para eu executar aqui, uma por vez?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run unit**: `pnpm exec vitest run src/lib src/components/site src/app scripts e2e velocidade --reporter=verbose`
 **Run e2e**: `pnpm exec playwright test e2e/pages.spec.ts e2e/seo.spec.ts e2e/logo.spec.ts e2e/cookies.spec.ts e2e/home.spec.ts --project=chromium --reporter=list`

@@ -1,7 +1,7 @@
 # E14 Qualidade e lançamento Design
 
 **Spec**: `.specs/features/e14-lancamento/spec.md`
-**Status**: Draft (aprovação com as tarefas)
+**Status**: Approved (com as tarefas, 2026-12-23)
 
 ---
 
