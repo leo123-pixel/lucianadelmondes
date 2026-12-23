@@ -8,7 +8,8 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import type { PublicSettings } from "@/content/site";
 import { ClinicaJsonLd, JsonLd } from "@/components/site/json-ld";
-import { metadadosDaPagina, urlDoSite } from "@/lib/seo/metadados";
+import { urlDoSite } from "@/lib/seo/dominio";
+import { metadadosDaPagina } from "@/lib/seo/metadados";
 import { fundadoraSchema } from "@/lib/seo/schema";
 
 // Título e descrição da tabela do E13 (SE-01).

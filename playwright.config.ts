@@ -31,6 +31,8 @@ const ESTADO_CONSENTIDO = {
 
 export default defineConfig({
   testDir: "./e2e",
+  // Os `*.test.ts` da pasta são do Vitest.
+  testMatch: /\.spec\.ts$/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -82,6 +84,8 @@ export default defineConfig({
     env: {
       ENABLE_DESIGN_SYSTEM: "1",
       VERCEL_ENV: "production",
+      // O servidor local conta como o domínio oficial (E14, AD-051); só vale para `localhost`.
+      DOMINIO_OFICIAL_DE_TESTE: baseURL,
       NEXT_PUBLIC_GA4_ID: "G-TESTE00000",
       NEXT_PUBLIC_META_PIXEL_ID: "000000000000000",
       NEXT_PUBLIC_GOOGLE_ADS_ID: "AW-000000000",

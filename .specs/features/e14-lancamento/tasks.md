@@ -136,9 +136,9 @@ T12 → T13
 
 **Done when**:
 
-- [ ] Cobre C7, C8, C9, C29 e C30
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C7, C8, C9, C29 e C30
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, e2e
 **Gate**: Full
@@ -378,6 +378,7 @@ Proof: run velocidade | ✓ provisorio every public page is noindex nofollow
 
 **C8** - No domínio oficial, as páginas do E13 se indexam e landings, link de agendamento e painel não (LN-02, AC 2)
 Proof: run unit | ✓ robotsDoAmbiente indexes on the official domain
+Proof: run e2e | ✓ every public page is open to google on the official domain
 Proof: run e2e | ✓ landings booking links the design system and the not found page are noindex
 
 **C9** - Fora do domínio oficial, `/robots.txt` libera as páginas públicas e não aponta sitemap (LN-02, AC 3)

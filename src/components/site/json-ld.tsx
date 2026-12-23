@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { jsonLd } from "@/lib/blog/schema";
-import { urlDoSite } from "@/lib/seo/metadados";
+import { urlDoSite } from "@/lib/seo/dominio";
 import { clinicaSchema } from "@/lib/seo/schema";
 import { getPublicSettings } from "@/lib/settings";
 

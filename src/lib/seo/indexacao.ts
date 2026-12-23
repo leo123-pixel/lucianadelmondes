@@ -58,13 +58,12 @@ export function entradasDoSitemap(
 }
 
 /**
- * `/robots.txt` (SE-02, AC 3 e 4): em produção permite tudo, bloqueia `/api/` e o painel
- * (`/admin/`, AU-04, AC 6) e aponta o sitemap; fora da produção, bloqueia tudo.
+ * `/robots.txt` (SE-02, AC 3; LN-02, AC 3): libera a leitura e bloqueia `/api/` e o painel
+ * (`/admin/`, AU-04, AC 6). O sitemap só é apontado no domínio oficial; fora dele, as páginas
+ * saem com `noindex`, e o buscador precisa poder lê-las para ver isso (AD-051).
  */
-export function regrasDeRobots(base: string, producao: boolean): MetadataRoute.Robots {
-  if (!producao) return { rules: { userAgent: "*", disallow: "/" } };
-  return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
-    sitemap: `${base.replace(/\/+$/, "")}/sitemap.xml`,
-  };
+export function regrasDeRobots(base: string, oficial: boolean): MetadataRoute.Robots {
+  const rules = { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] };
+  if (!oficial) return { rules };
+  return { rules, sitemap: `${base.replace(/\/+$/, "")}/sitemap.xml` };
 }

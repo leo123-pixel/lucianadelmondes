@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { AvisoCookies } from "@/components/site/aviso-cookies";
 import { FontSizeScript } from "@/components/site/font-size-toggle";
 import { Medicao } from "@/components/site/medicao";
-import { robotsDoAmbiente, urlDoSite } from "@/lib/seo/metadados";
+import { urlDoSite } from "@/lib/seo/dominio";
+import { robotsDoAmbiente } from "@/lib/seo/metadados";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
