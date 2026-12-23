@@ -1,6 +1,6 @@
 # E14 Qualidade e lançamento Specification
 
-**Approved**: pendente
+**Approved**: 2026-12-23 - user: "Aprovar e enviar" (resposta a "Você aprova a especificação do E14 e o envio dos commits do E14 para a branch claude/busy-sagan-0l3hv0?")
 
 ## Problem Statement
 
@@ -32,14 +32,14 @@ As telas da Etapa 1 estão prontas, mas falta o que garante o lançamento: a vel
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | Escopo e ordem de publicação | As 6 regras do E14 | AD-050 | y - AD-050 |
-| Indexação | O site só se abre ao Google quando está em produção e `NEXT_PUBLIC_SITE_URL` é `https://www.plenitudecentroauditivo.com.br`; em qualquer outro endereço, todas as páginas saem com `noindex` | O endereço provisório já é público; a regra se liga sozinha no domínio oficial, sem chave para alguém esquecer | n |
-| Marcadores no lançamento | Qualquer marcador "[...]" visível numa página pública reprova a conferência | Texto provisório não vai ao ar no domínio oficial; hoje aparecem na Home, na vitrine, nos modelos, no contato e no blog | n |
+| Indexação | O site só se abre ao Google quando está em produção e `NEXT_PUBLIC_SITE_URL` é `https://www.plenitudecentroauditivo.com.br`; em qualquer outro endereço, todas as páginas saem com `noindex` | O endereço provisório já é público; a regra se liga sozinha no domínio oficial, sem chave para alguém esquecer | y - aprovação da spec |
+| Marcadores no lançamento | Qualquer marcador "[...]" visível numa página pública reprova a conferência | Texto provisório não vai ao ar no domínio oficial; hoje aparecem na Home, na vitrine, nos modelos, no contato e no blog | y - aprovação da spec |
 | Páginas medidas | Home, Vitrine, um modelo, as 2 landings, Blog e um artigo | PLAN E14-03 | y - AD-050 |
-| Nota do Lighthouse | Mediana de 3 medições por página, contra o build de produção no CI | Uma medição só varia de uma vez para outra | n |
-| Ponto de partida (medido em 2026-12-23, uma vez por página, no ambiente local) | Home 72, Vitrine 88, Modelo 85, landings 86 e 90, Blog 91, Artigo 85; LCP de 3,0 a 3,7 s | Causas vistas: logo de 277 KB, texto do aviso de cookies que só aparece depois do JavaScript e deslocamento na Home quando as fontes chegam | n |
-| Lista de termos proibidos | Passa a pegar "R $" com espaço e termos com caractere invisível no meio | Lacuna achada no E9; a aprovação desta especificação vale como a revisão da Onbind que a lista pede | n |
-| Conferência diária | Uma tarefa agendada do GitHub roda o comando no endereço de produção uma vez por dia; a falha aparece no GitHub e gera o aviso por e-mail dele | Cobre "monitoramento" de E14-08 sem serviço novo | n |
-| Guia da clínica | `docs/guia-da-clinica.md`, em português simples, com imagens das telas feitas com dados inventados | E14-07; nenhum dado de paciente real | n |
+| Nota do Lighthouse | Mediana de 3 medições por página, contra o build de produção no CI | Uma medição só varia de uma vez para outra | y - aprovação da spec |
+| Ponto de partida (medido em 2026-12-23, uma vez por página, no ambiente local) | Home 72, Vitrine 88, Modelo 85, landings 86 e 90, Blog 91, Artigo 85; LCP de 3,0 a 3,7 s | Causas vistas: logo de 277 KB, texto do aviso de cookies que só aparece depois do JavaScript e deslocamento na Home quando as fontes chegam | y - aprovação da spec |
+| Lista de termos proibidos | Passa a pegar "R $" com espaço e termos com caractere invisível no meio | Lacuna achada no E9; a aprovação desta especificação vale como a revisão da Onbind que a lista pede | y - aprovação da spec |
+| Conferência diária | Uma tarefa agendada do GitHub roda o comando no endereço de produção uma vez por dia; a falha aparece no GitHub e gera o aviso por e-mail dele | Cobre "monitoramento" de E14-08 sem serviço novo | y - aprovação da spec |
+| Guia da clínica | `docs/guia-da-clinica.md`, em português simples, com imagens das telas feitas com dados inventados | E14-07; nenhum dado de paciente real | y - aprovação da spec |
 
 **Open questions:** none.
 
