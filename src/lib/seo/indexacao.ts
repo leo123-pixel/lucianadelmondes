@@ -1,23 +1,8 @@
 import type { MetadataRoute } from "next";
 import { estaPublicado } from "@/lib/blog/listar";
+import { PAGINAS_FIXAS } from "./paginas";
 
-/** Páginas públicas fixas do sitemap, na ordem da spec (SE-02, AC 1). */
-export const PAGINAS_FIXAS = [
-  "/",
-  "/a-clinica",
-  "/servicos",
-  "/servicos/avaliacao-auditiva",
-  "/servicos/adaptacao-de-aparelho-auditivo",
-  "/servicos/manutencao-e-acompanhamento",
-  "/servicos/tampoes-personalizados",
-  "/aparelhos-auditivos",
-  "/aparelhos-auditivos/apps-e-acessorios",
-  "/duvidas",
-  "/contato",
-  "/privacidade",
-  "/blog",
-  "/agendar",
-] as const;
+export { PAGINAS_FIXAS };
 
 /** Caminhos que nunca entram no sitemap (SE-02, AC 2; AU-04, AC 6). */
 const PRIVADOS = [
@@ -58,13 +43,12 @@ export function entradasDoSitemap(
 }
 
 /**
- * `/robots.txt` (SE-02, AC 3 e 4): em produção permite tudo, bloqueia `/api/` e o painel
- * (`/admin/`, AU-04, AC 6) e aponta o sitemap; fora da produção, bloqueia tudo.
+ * `/robots.txt` (SE-02, AC 3; LN-02, AC 3): libera a leitura e bloqueia `/api/` e o painel
+ * (`/admin/`, AU-04, AC 6). O sitemap só é apontado no domínio oficial; fora dele, as páginas
+ * saem com `noindex`, e o buscador precisa poder lê-las para ver isso (AD-051).
  */
-export function regrasDeRobots(base: string, producao: boolean): MetadataRoute.Robots {
-  if (!producao) return { rules: { userAgent: "*", disallow: "/" } };
-  return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
-    sitemap: `${base.replace(/\/+$/, "")}/sitemap.xml`,
-  };
+export function regrasDeRobots(base: string, oficial: boolean): MetadataRoute.Robots {
+  const rules = { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] };
+  if (!oficial) return { rules };
+  return { rules, sitemap: `${base.replace(/\/+$/, "")}/sitemap.xml` };
 }

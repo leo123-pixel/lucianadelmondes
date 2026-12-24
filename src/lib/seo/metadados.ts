@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noDominioOficial, urlDoSite } from "./dominio";
 
 /** Nome do site nas marcas Open Graph. */
 export const NOME_DO_SITE = "Plenitude Centro Auditivo";
@@ -13,16 +14,6 @@ export const IMAGEM_PADRAO = {
 
 type Ambiente = Record<string, string | undefined>;
 
-/** A produção é a Vercel com `VERCEL_ENV=production`; sem a variável, fora da produção. */
-export function ehProducao(env: Ambiente = process.env): boolean {
-  return env.VERCEL_ENV === "production";
-}
-
-/** `NEXT_PUBLIC_SITE_URL` sem a barra final. */
-export function urlDoSite(env: Ambiente = process.env): string {
-  return (env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "");
-}
-
 /** Endereço absoluto de um caminho do site, sem a parte `?…` nem `#…`. */
 export function enderecoAbsoluto(caminho: string, env: Ambiente = process.env): string {
   const limpo = caminho.split(/[?#]/)[0] || "/";
@@ -30,9 +21,9 @@ export function enderecoAbsoluto(caminho: string, env: Ambiente = process.env): 
   return `${urlDoSite(env)}${comBarra === "/" ? "/" : comBarra}`;
 }
 
-/** `robots` do ambiente: fora da produção, nada se indexa. */
+/** `robots` do ambiente: só a produção no domínio oficial se indexa (AD-051). */
 export function robotsDoAmbiente(indexar = true, env: Ambiente = process.env) {
-  const sim = indexar && ehProducao(env);
+  const sim = indexar && noDominioOficial(env);
   return { index: sim, follow: sim };
 }
 

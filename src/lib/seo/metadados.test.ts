@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { metadadosDaPagina } from "./metadados";
+import { metadadosDaPagina, robotsDoAmbiente } from "./metadados";
 
-const PROD = { NEXT_PUBLIC_SITE_URL: "https://www.exemplo.com.br/", VERCEL_ENV: "production" };
-const PREVIEW = { NEXT_PUBLIC_SITE_URL: "https://www.exemplo.com.br", VERCEL_ENV: "preview" };
+const PROD = {
+  NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br/",
+  VERCEL_ENV: "production",
+};
+const PREVIEW = {
+  NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br",
+  VERCEL_ENV: "preview",
+};
 
 const PAGINA = {
   caminho: "/a-clinica",
@@ -13,10 +19,12 @@ const PAGINA = {
 describe("metadadosDaPagina", () => {
   it("builds an absolute canonical without the query", () => {
     const m = metadadosDaPagina({ ...PAGINA, caminho: "/blog?q=zumbido&pagina=2" }, PROD);
-    expect(m.alternates?.canonical).toBe("https://www.exemplo.com.br/blog");
-    expect((m.openGraph as { url?: string }).url).toBe("https://www.exemplo.com.br/blog");
+    expect(m.alternates?.canonical).toBe("https://www.plenitudecentroauditivo.com.br/blog");
+    expect((m.openGraph as { url?: string }).url).toBe(
+      "https://www.plenitudecentroauditivo.com.br/blog",
+    );
     expect(metadadosDaPagina({ ...PAGINA, caminho: "/" }, PROD).alternates?.canonical).toBe(
-      "https://www.exemplo.com.br/",
+      "https://www.plenitudecentroauditivo.com.br/",
     );
   });
 
@@ -27,7 +35,7 @@ describe("metadadosDaPagina", () => {
     expect(m.openGraph).toMatchObject({
       title: PAGINA.titulo,
       description: PAGINA.descricao,
-      url: "https://www.exemplo.com.br/a-clinica",
+      url: "https://www.plenitudecentroauditivo.com.br/a-clinica",
       type: "website",
       locale: "pt_BR",
     });
@@ -38,12 +46,12 @@ describe("metadadosDaPagina", () => {
   it("uses the default share image when the page has none", () => {
     const sem = metadadosDaPagina(PAGINA, PROD);
     expect((sem.openGraph as { images: unknown[] }).images[0]).toMatchObject({
-      url: "https://www.exemplo.com.br/og/plenitude.png",
+      url: "https://www.plenitudecentroauditivo.com.br/og/plenitude.png",
       width: 1200,
       height: 630,
     });
     expect((sem.twitter as { images: string[] }).images).toEqual([
-      "https://www.exemplo.com.br/og/plenitude.png",
+      "https://www.plenitudecentroauditivo.com.br/og/plenitude.png",
     ]);
     const com = metadadosDaPagina(
       { ...PAGINA, imagem: { url: "https://cdn.exemplo.com/capa.jpg" } },
@@ -57,9 +65,19 @@ describe("metadadosDaPagina", () => {
   it("marks every page noindex outside production", () => {
     expect(metadadosDaPagina(PAGINA, PREVIEW).robots).toEqual({ index: false, follow: false });
     expect(
-      metadadosDaPagina(PAGINA, { NEXT_PUBLIC_SITE_URL: "https://www.exemplo.com.br" }).robots,
+      metadadosDaPagina(PAGINA, {
+        NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br",
+      }).robots,
     ).toEqual({ index: false, follow: false });
     expect(metadadosDaPagina(PAGINA, PROD).robots).toEqual({ index: true, follow: true });
+  });
+
+  it("robotsDoAmbiente indexes on the official domain", () => {
+    const provisorio = { ...PROD, NEXT_PUBLIC_SITE_URL: "https://lucianadelmondes.vercel.app" };
+    expect(robotsDoAmbiente(true, PROD)).toEqual({ index: true, follow: true });
+    expect(robotsDoAmbiente(false, PROD)).toEqual({ index: false, follow: false });
+    expect(robotsDoAmbiente(true, provisorio)).toEqual({ index: false, follow: false });
+    expect(metadadosDaPagina(PAGINA, provisorio).robots).toEqual({ index: false, follow: false });
   });
 
   it("marks a page noindex when it is not to be indexed", () => {

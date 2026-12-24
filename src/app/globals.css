@@ -109,10 +109,33 @@
     --color-eyebrow: var(--color-accent-text);
     --color-surface: var(--color-off-white);
     --color-surface-raised: color-mix(in oklab, var(--color-off-white) 35%, white);
+    --color-surface-sunken: var(--color-off-white);
     --color-border: color-mix(in oklab, var(--color-grafite) 14%, transparent);
     background-color: var(--color-surface);
     color: var(--color-text);
   }
+}
+
+/*
+ * Cartão com tabela do painel (E9): blocos quando o cartão é estreito, tabela quando as
+ * colunas cabem. "larga" é a dos Leads, com mais colunas.
+ */
+@custom-variant tabela {
+  @container tabela (width >= 40rem) {
+    @slot;
+  }
+  @container tabela-larga (width >= 60rem) {
+    @slot;
+  }
+}
+
+/*
+ * Edição do modelo (E9): o aviso de sucesso vem da URL e continua nela quando o envio
+ * seguinte é recusado. A recusa na mesma parte da página o tira, também sem JavaScript.
+ */
+[data-edicao]:has(> form :is([aria-invalid="true"], [data-aviso="erro"])) > [data-aviso="sucesso"],
+#fotos:has(form :is([aria-invalid="true"], [data-aviso="erro"])) > [data-aviso="sucesso"] {
+  display: none;
 }
 
 @utility text-accent {
@@ -149,6 +172,11 @@
     line-height: var(--text-body--line-height);
     /* Com o aviso de cookies aberto, o fim da página rola até acima dele (CK-01, AC 8). */
     padding-bottom: var(--aviso-cookies-espaco, 0px);
+  }
+
+  /* O aviso de cookies vem pronto no HTML e só aparece a quem não escolheu (LN-01, AC 6). */
+  html:not([data-cookies="sem"]) [data-aviso-cookies=""] {
+    display: none;
   }
 
   h1,

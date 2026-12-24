@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { CardModeloProps } from "@/components/site/card-modelo";
 import { MODELOS_PLACEHOLDER } from "@/content/modelos-placeholder";
 import { getPublicEnv } from "@/env";
+import { enderecoDaFoto } from "./fotos";
 
 /** Linha de `hearing_aid_models` que a Home usa. A tabela não tem preço (AD-002). */
 export type FeaturedModelRow = {
@@ -42,14 +43,11 @@ const fetchFromDatabase: FeaturedModelsFetcher = async () => {
   return (data ?? []) as FeaturedModelRow[];
 };
 
-/** A primeira foto por `sort_order`; caminho relativo a `public/` vira endereço do site. */
+/** A primeira foto por `sort_order`. */
 function fotoPrincipal(row: FeaturedModelRow): Pick<CardModeloProps, "foto"> {
   const [primeira] = [...(row.hearing_aid_media ?? [])].sort((a, b) => a.sort_order - b.sort_order);
   if (!primeira) return {};
-  const src = /^https?:\/\//.test(primeira.storage_path)
-    ? primeira.storage_path
-    : `/${primeira.storage_path.replace(/^\/+/, "")}`;
-  return { foto: { src, alt: primeira.alt } };
+  return { foto: { src: enderecoDaFoto(primeira.storage_path), alt: primeira.alt } };
 }
 
 /**

@@ -19,6 +19,8 @@ export const serverSchema = publicSchema.extend({
   EMAIL_FROM: optional(z.string()),
   MAILPIT_URL: optional(z.url()),
   CRON_SECRET: optional(z.string().min(32)),
+  // Só nos testes: o servidor local no papel do domínio oficial (src/lib/seo/dominio.ts).
+  DOMINIO_OFICIAL_DE_TESTE: optional(z.url()),
   // Ferramentas de medição (E13): opcionais; sem código, a ferramenta não carrega. O
   // navegador lê cada uma pelo nome em src/lib/analytics/ferramentas.ts.
   NEXT_PUBLIC_GA4_ID: optional(z.string()),

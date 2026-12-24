@@ -27,10 +27,10 @@ Corroborated across multiple features. Safe to apply as guidance.
 - last seen: 2026-12-14T10:46:12Z
 
 ### L-018 - O que a tela mostra num erro é provado no teste do formulário renderizado, não no estado que a ação devolve.
-- signal: `weak_test` · recurrence: 2 feature(s) · scope: `forms` · harmful: 0
-- features: e03-vitrine-beltone, e05-agendamento
-- evidence: verification.md F2 (C28, C29, C33) (forms) (+1 more)
-- last seen: 2026-12-14T21:35:46Z
+- signal: `weak_test` · recurrence: 3 feature(s) · scope: `forms` · harmful: 0
+- features: e03-vitrine-beltone, e05-agendamento, e08-admin-agenda
+- evidence: verification.md F2 (C28, C29, C33) (forms) (+2 more)
+- last seen: 2026-12-22T18:23:37Z
 
 ## Candidates (under observation - do NOT load as guidance yet)
 
@@ -330,19 +330,91 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification F3 (project)
 - last seen: 2026-12-19T16:50:52Z
 
-### L-054 - Prove uma corrida no banco segurando a trava por outra conexão e conferindo quem espera, não repetindo o lote até a falha aparecer.
+### L-054 - Paginação é testada com o total exatamente no múltiplo do tamanho da página e a página seguinte aberta.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e08-admin-agenda
+- evidence: leitura.ts:102, C5 (data)
+- last seen: 2026-12-22T18:23:37Z
+
+### L-055 - Lista desenhada a partir de texto usa chave pela posição quando duas linhas podem ter o mesmo texto, e o teste redesenha o componente com dados novos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `components` · harmful: 0
+- features: e08-admin-agenda
+- evidence: cartao-disponibilidade.tsx:19, C21 (components)
+- last seen: 2026-12-22T18:23:37Z
+
+### L-056 - Todo controle que o spec exige e a captura não desenha entra em Differences from the source com aprovação antes da verificação.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `screens` · harmful: 0
+- features: e08-admin-agenda
+- evidence: screens.md round 1, AD-047 (screens)
+- last seen: 2026-12-22T18:23:37Z
+
+### L-057 - Um limite do servidor que age antes do nosso código é testado sem JavaScript com um envio acima dele.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `admin` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: next.config.ts:28, C51 (admin)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-058 - Aviso de sucesso que vem da URL é testado com um envio recusado logo depois.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `admin` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: vitrine/[id]/page.tsx:81, C15 e C26 (admin)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-059 - Todo update pelo painel confere se alguma linha mudou antes de dizer que salvou.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: acoes.ts:182, C33 (data)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-060 - Função que grava em mais de uma tabela tem o registro de auditoria testado em cada uma delas.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: 0032_save_model.sql:65, C18 (data)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-061 - A regra de permissão é testada em cada Server Action, e não só em uma.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `admin` · harmful: 0
+- features: e09-admin-vitrine-leads
+- evidence: acoes.test.ts:24, C17 (admin)
+- last seen: 2026-12-22T23:03:50Z
+
+### L-062 - Quando o teste troca um limite de tempo por um menor, outra asserção prende o valor real.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `scripts` · harmful: 0
+- features: e14-lancamento
+- evidence: percurso.test.mjs:57, C13 (scripts)
+- last seen: 2026-12-23T13:09:10Z
+
+### L-063 - Uma regra sobre caracteres invisíveis é testada também com os casos combinados na mesma frase.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `compliance` · harmful: 0
+- features: e14-lancamento
+- evidence: forbidden-terms.test.ts, C17 (compliance)
+- last seen: 2026-12-23T13:09:10Z
+
+### L-064 - Cada parte de um critério composto tem a sua prova citada no check, mesmo quando o teste já existe em outro épico.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `checks` · harmful: 0
+- features: e14-lancamento
+- evidence: tasks.md C6 C8 C31 (checks)
+- last seen: 2026-12-23T13:09:11Z
+
+### L-065 - Um documento que descreve uma regra aprovada é conferido contra a decisão no STATE antes do commit.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `docs` · harmful: 0
+- features: e14-lancamento
+- evidence: checklist-lancamento.md:15, AD-050 (5) (docs)
+- last seen: 2026-12-23T13:09:11Z
+
+### L-066 - Prove uma corrida no banco segurando a trava por outra conexão e conferindo quem espera, não repetindo o lote até a falha aparecer.
 - signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
 - features: e05b-reserva-concorrente
 - evidence: verification.md F1 (C1, C3) (e2e)
 - last seen: 2026-12-20T11:09:14Z
 
-### L-055 - Quando o critério fixa uma ordem (trava antes de gravar), o teste confere a ordem, não só que a trava existe depois da chamada.
+### L-067 - Quando o critério fixa uma ordem (trava antes de gravar), o teste confere a ordem, não só que a trava existe depois da chamada.
 - signal: `weak_test` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
 - features: e05b-reserva-concorrente
 - evidence: verification.md F2 (C2) (data)
 - last seen: 2026-12-20T11:09:14Z
 
-### L-056 - Um critério que nomeia dois valores tem uma prova para cada valor.
+### L-068 - Um critério que nomeia dois valores tem uma prova para cada valor.
 - signal: `weak_test` · recurrence: 1 feature(s) · scope: `unit` · harmful: 0
 - features: e05b-reserva-concorrente
 - evidence: verification.md F3 (C5) (unit)

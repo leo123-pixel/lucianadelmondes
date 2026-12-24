@@ -212,6 +212,15 @@ test.describe("seo", () => {
     }
   });
 
+  // E14 (LN-02, AC 2): o servidor do e2e faz o papel do domínio oficial.
+  test("every public page is open to google on the official domain", async ({ request }) => {
+    for (const caminho of PUBLICAS) {
+      const html = await (await request.get(caminho)).text();
+      const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]);
+      expect(robots, caminho).toEqual(["index, follow"]);
+    }
+  });
+
   test("landings booking links the design system and the not found page are noindex", async ({
     page,
   }) => {

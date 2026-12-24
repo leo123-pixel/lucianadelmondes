@@ -22,7 +22,7 @@ async function caixa(logo: Locator) {
   await expect(async () => {
     await logo.scrollIntoViewIfNeeded();
     const img = logo.getByRole("img", { name: ALT });
-    expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(946);
+    expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(395);
     medida = await img.boundingBox();
     expect(medida).not.toBeNull();
   }).toPass({ timeout: 10_000 });
@@ -37,7 +37,7 @@ test.describe("logo", () => {
       await page.goto(path);
       for (const logo of [cabecalho(page), rodape(page)]) {
         const img = logo.getByRole("img", { name: ALT });
-        await expect(img, path).toHaveAttribute("src", "/brand/logo-plenitude.png");
+        await expect(img, path).toHaveAttribute("src", "/brand/logo-plenitude-leve.webp");
         // Nenhum texto visível além da imagem: o logotipo textual (AD-019) saiu.
         await expect(logo, path).toHaveText("");
       }
@@ -46,7 +46,7 @@ test.describe("logo", () => {
     const logo = topoLanding(page);
     await expect(logo.getByRole("img", { name: ALT })).toHaveAttribute(
       "src",
-      "/brand/logo-plenitude.png",
+      "/brand/logo-plenitude-leve.webp",
     );
     await expect(logo).toHaveText("");
   });
@@ -158,7 +158,7 @@ test.describe("logo", () => {
   });
 
   test("fits the alt text in its box when the image does not load", async ({ page }) => {
-    await page.route("**/brand/logo-plenitude.png", (rota) => rota.abort());
+    await page.route("**/brand/logo-plenitude-leve.webp", (rota) => rota.abort());
     for (const largura of [390, 1440]) {
       await page.setViewportSize({ width: largura, height: 900 });
       await page.goto("/");

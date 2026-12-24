@@ -6,9 +6,9 @@ describe("logo", () => {
   it("shows the official logo image with its alt text and no text logotype", () => {
     const { container } = render(<Logo />);
     const img = screen.getByRole("img", { name: "Plenitude Centro Auditivo" });
-    expect(img).toHaveAttribute("src", "/brand/logo-plenitude.png");
-    expect(img).toHaveAttribute("width", "946");
-    expect(img).toHaveAttribute("height", "345");
+    expect(img).toHaveAttribute("src", "/brand/logo-plenitude-leve.webp");
+    expect(img).toHaveAttribute("width", "395");
+    expect(img).toHaveAttribute("height", "144");
     // Nada do logotipo textual provisório (AD-019) fica visível.
     const logo = container.querySelector("[data-logo]")!;
     expect(logo.textContent).toBe("");

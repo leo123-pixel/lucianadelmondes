@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { type ArtigoDoSitemap, entradasDoSitemap, type ModeloDoSitemap } from "./indexacao";
-import { urlDoSite } from "./metadados";
+import { urlDoSite } from "./dominio";
 
 type Fontes = {
   modelos: () => Promise<ModeloDoSitemap[]>;

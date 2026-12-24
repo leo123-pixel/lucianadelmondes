@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { CartaoDisponibilidade } from "@/components/admin/agenda/cartao-disponibilidade";
 import { MenuAdmin } from "@/components/admin/menu-admin";
 import { sairAction } from "@/lib/admin/acoes";
+import { lerRegras } from "@/lib/admin/agenda/leitura";
 import { exigirEquipe } from "@/lib/admin/equipe";
 
 // A moldura lê a sessão a cada requisição e pode esperar por ela (sem casca estática).
@@ -18,6 +20,11 @@ export const metadata: Metadata = {
  */
 export default async function PainelLayout({ children }: LayoutProps<"/admin">) {
   const equipe = await exigirEquipe();
+  // O layout não sabe a página: o cartão vai pronto e o menu o mostra só na Agenda (E8).
+  const regras = await lerRegras().catch((error) => {
+    console.error("painel: disponibilidade não carregou", error);
+    return null;
+  });
   return (
     <div className="min-h-dvh lg:flex">
       <a
@@ -26,7 +33,11 @@ export default async function PainelLayout({ children }: LayoutProps<"/admin">) 
       >
         Pular para o conteúdo
       </a>
-      <MenuAdmin nome={equipe.nome} acaoSair={sairAction} />
+      <MenuAdmin
+        nome={equipe.nome}
+        acaoSair={sairAction}
+        disponibilidade={<CartaoDisponibilidade regras={regras} />}
+      />
       <main
         id="conteudo"
         tabIndex={-1}

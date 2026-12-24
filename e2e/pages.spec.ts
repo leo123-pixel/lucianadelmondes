@@ -1,9 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { bookWithLinks, serviceClient, testIp, testWhatsapp } from "./db";
+import { rotasForaDaVarredura, termosDoHead } from "./varredura";
 import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findFirstPerson } from "../src/lib/compliance/first-person";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
+import { PAGINAS_FIXAS } from "../src/lib/seo/indexacao";
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappMessageFor } from "../src/content/whatsapp";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
@@ -348,6 +350,22 @@ test.describe("pages", () => {
       expect(findForbiddenTerms(attributes), path).toEqual([]);
       expect(html, path).not.toMatch(/\bDra\b\.?/);
     }
+  });
+
+  // E14 (LN-04, AC 1): o que o Google e as redes leem e não aparece na página.
+  test("no page tells google or the networks a forbidden term", async ({ request }) => {
+    const links = Object.values(linksDoWorker).map((token) => `/agendamento/${token}`);
+    for (const path of [...ALL_PAGES, "/design-system", ...links]) {
+      const html = await (await request.get(path)).text();
+      const rota = path.startsWith("/agendamento/") ? "/agendamento/[token]" : path;
+      expect(html, rota).toMatch(/<title\b[^>]*>[^<]+<\/title>/);
+      expect(termosDoHead(rota, html)).toEqual([]);
+    }
+  });
+
+  // E14 (LN-04, AC 2): uma página nova no sitemap precisa entrar na varredura.
+  test("the sweep visits every fixed route of the sitemap", () => {
+    expect(rotasForaDaVarredura(PAGINAS_FIXAS, ALL_PAGES)).toEqual([]);
   });
 
   test("every page shows the identification line", async ({ page }) => {

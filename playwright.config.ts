@@ -31,6 +31,8 @@ const ESTADO_CONSENTIDO = {
 
 export default defineConfig({
   testDir: "./e2e",
+  // Os `*.test.ts` da pasta são do Vitest.
+  testMatch: /\.spec\.ts$/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -44,7 +46,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(settings|agenda-trava)\.spec\.ts/,
+      testIgnore: /(settings|admin-agenda-regras|admin-vitrine|agenda-trava)\.spec\.ts/,
     },
     // Testes que alteram a linha única de settings rodam depois de todos os outros, para
     // não trocar dados da clínica que as demais páginas conferem em paralelo.
@@ -54,13 +56,28 @@ export default defineConfig({
       testMatch: /settings\.spec\.ts/,
       dependencies: ["chromium"],
     },
+    // Disponibilidade e bloqueios (E8) mudam os horários do site inteiro: um arquivo só, em
+    // série, depois de todos os outros.
+    {
+      name: "agenda-regras",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /admin-agenda-regras\.spec\.ts/,
+      dependencies: ["settings"],
+    },
+    // O cadastro (E9) muda a vitrine e a Home que os outros testes conferem: depois de todos.
+    {
+      name: "vitrine-admin",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /admin-vitrine\.spec\.ts/,
+      dependencies: ["agenda-regras"],
+    },
     // A prova da trava da agenda (E5b) segura a trava por uma conexão própria: roda depois
     // dos outros, para nenhum agendamento de outro teste ficar esperando por ela.
     {
       name: "agenda-trava",
       use: { ...devices["Desktop Chrome"] },
       testMatch: /agenda-trava\.spec\.ts/,
-      dependencies: ["chromium"],
+      dependencies: ["vitrine-admin"],
     },
   ],
   webServer: {
@@ -75,6 +92,8 @@ export default defineConfig({
     env: {
       ENABLE_DESIGN_SYSTEM: "1",
       VERCEL_ENV: "production",
+      // O servidor local conta como o domínio oficial (E14, AD-051); só vale para `localhost`.
+      DOMINIO_OFICIAL_DE_TESTE: baseURL,
       NEXT_PUBLIC_GA4_ID: "G-TESTE00000",
       NEXT_PUBLIC_META_PIXEL_ID: "000000000000000",
       NEXT_PUBLIC_GOOGLE_ADS_ID: "AW-000000000",
