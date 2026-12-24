@@ -46,7 +46,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(settings|admin-agenda-regras|admin-vitrine)\.spec\.ts/,
+      testIgnore: /(settings|admin-agenda-regras|admin-vitrine|agenda-trava)\.spec\.ts/,
     },
     // Testes que alteram a linha única de settings rodam depois de todos os outros, para
     // não trocar dados da clínica que as demais páginas conferem em paralelo.
@@ -70,6 +70,14 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       testMatch: /admin-vitrine\.spec\.ts/,
       dependencies: ["agenda-regras"],
+    },
+    // A prova da trava da agenda (E5b) segura a trava por uma conexão própria: roda depois
+    // dos outros, para nenhum agendamento de outro teste ficar esperando por ela.
+    {
+      name: "agenda-trava",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /agenda-trava\.spec\.ts/,
+      dependencies: ["vitrine-admin"],
     },
   ],
   webServer: {

@@ -402,6 +402,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: checklist-lancamento.md:15, AD-050 (5) (docs)
 - last seen: 2026-12-23T13:09:11Z
 
+### L-066 - Prove uma corrida no banco segurando a trava por outra conexão e conferindo quem espera, não repetindo o lote até a falha aparecer.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e05b-reserva-concorrente
+- evidence: verification.md F1 (C1, C3) (e2e)
+- last seen: 2026-12-20T11:09:14Z
+
+### L-067 - Quando o critério fixa uma ordem (trava antes de gravar), o teste confere a ordem, não só que a trava existe depois da chamada.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e05b-reserva-concorrente
+- evidence: verification.md F2 (C2) (data)
+- last seen: 2026-12-20T11:09:14Z
+
+### L-068 - Um critério que nomeia dois valores tem uma prova para cada valor.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `unit` · harmful: 0
+- features: e05b-reserva-concorrente
+- evidence: verification.md F3 (C5) (unit)
+- last seen: 2026-12-20T11:09:14Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

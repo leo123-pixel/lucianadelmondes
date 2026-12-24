@@ -12,6 +12,18 @@ import {
 import type { BookableType, FreeTimes } from "./free-times";
 import { verifyBookingToken } from "./tokens";
 
+vi.mock("server-only", () => ({}));
+
+/** Respostas do `rpc` do cliente de serviço falso, uma por chamada (C6, RC-03). */
+const respostasRpc: { data: unknown; error: unknown }[] = [];
+vi.mock("@/lib/supabase/service", () => ({
+  createServiceClient: () => ({
+    rpc: () => ({
+      abortSignal: () => Promise.resolve(respostasRpc.shift() ?? { data: null, error: null }),
+    }),
+  }),
+}));
+
 const SECRET = "segredo-de-teste-com-pelo-menos-32-caracteres";
 const NOW = new Date("2025-01-13T10:00:00Z");
 
@@ -361,5 +373,26 @@ describe("booking book", () => {
       await bookAppointment(input(overrides), d);
       expect(onBooked).not.toHaveBeenCalled();
     }
+  });
+});
+
+describe("booking book after a deadlock", () => {
+  it("book shows the taken message when the repository reports taken after a deadlock", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { serviceBookingRepository } = await import("./repository");
+    const deadlock = { code: "40P01", message: "deadlock detected" };
+    respostasRpc.push({ data: null, error: deadlock }, { data: null, error: deadlock });
+    const fresh: FreeTimes = { type: avaliacao, days: [LIVRES[1]!] };
+    const { d, onBooked } = deps({ freeTimesAfter: fresh });
+    const state = await bookAppointment(input(), { ...d, repo: serviceBookingRepository() });
+    expect(state).toEqual({ status: "taken", message: BOOKING_COPY.taken, days: fresh.days });
+    expect(BOOKING_COPY.taken).toBe(
+      "Este horário acabou de ser reservado. Escolha outro, por favor.",
+    );
+    expect(onBooked).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+    expect(respostasRpc).toHaveLength(0);
+    vi.restoreAllMocks();
   });
 });

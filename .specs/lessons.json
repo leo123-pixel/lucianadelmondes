@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 66,
+  "next_id": 69,
   "lessons": [
     {
       "id": "L-001",
@@ -1184,6 +1184,60 @@
       ],
       "created": "2026-12-23T13:09:11Z",
       "last_seen": "2026-12-23T13:09:11Z"
+    },
+    {
+      "id": "L-066",
+      "key": "weak_test::prove uma corrida no banco segurando a trava por outra conexao e conferindo quem espera nao repetindo o lote ate a falha aparecer",
+      "text": "Prove uma corrida no banco segurando a trava por outra conexão e conferindo quem espera, não repetindo o lote até a falha aparecer.",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e05b-reserva-concorrente"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F1 (C1, C3) (e2e)"
+      ],
+      "created": "2026-12-20T11:09:14Z",
+      "last_seen": "2026-12-20T11:09:14Z"
+    },
+    {
+      "id": "L-067",
+      "key": "weak_test::quando o criterio fixa uma ordem trava antes de gravar o teste confere a ordem nao so que a trava existe depois da chamada",
+      "text": "Quando o critério fixa uma ordem (trava antes de gravar), o teste confere a ordem, não só que a trava existe depois da chamada.",
+      "signal": "weak_test",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "e05b-reserva-concorrente"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F2 (C2) (data)"
+      ],
+      "created": "2026-12-20T11:09:14Z",
+      "last_seen": "2026-12-20T11:09:14Z"
+    },
+    {
+      "id": "L-068",
+      "key": "weak_test::um criterio que nomeia dois valores tem uma prova para cada valor",
+      "text": "Um critério que nomeia dois valores tem uma prova para cada valor.",
+      "signal": "weak_test",
+      "scope": "unit",
+      "status": "candidate",
+      "features": [
+        "e05b-reserva-concorrente"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F3 (C5) (unit)"
+      ],
+      "created": "2026-12-20T11:09:14Z",
+      "last_seen": "2026-12-20T11:09:14Z"
     }
   ]
 }
