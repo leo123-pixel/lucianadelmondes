@@ -80,9 +80,9 @@ T1 → T2
 
 **Done when**:
 
-- [ ] Cobre C4 em `e2e/agendar.spec.ts`; C5 segue verde em `src/components/booking/horario-step.test.tsx`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C4 em `e2e/agendar.spec.ts`; C5 segue verde em `src/components/booking/horario-step.test.tsx`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: e2e
 **Gate**: Full

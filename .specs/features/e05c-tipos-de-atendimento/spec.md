@@ -81,8 +81,8 @@ A tabela `appointment_types` está vazia em produção (consulta de 2026-12-28),
 | TA-01 | P1: Escolher o atendimento no site | Execute | Implementing |
 | TA-02 | P1: Escolher o atendimento no site | Execute | Implementing |
 | TA-03 | P1: Escolher o atendimento no site | Execute | Implementing |
-| TA-04 | P1: Escolher o atendimento no site | Tasks | In Tasks |
-| TA-05 | P1: Escolher o atendimento no site | Tasks | In Tasks |
+| TA-04 | P1: Escolher o atendimento no site | Execute | Implementing |
+| TA-05 | P1: Escolher o atendimento no site | Execute | Implementing |
 
 **Coverage:** 5 total, 5 mapped to tasks, 0 unmapped
 

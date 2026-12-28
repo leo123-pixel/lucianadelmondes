@@ -184,6 +184,19 @@ test.describe("agendar", () => {
     await expect(passoAtual(page)).toContainText("Atendimento");
   });
 
+  // TA-04: nomes escritos aqui, não lidos do banco, para falhar com a tabela vazia.
+  test("agendar offers exactly the four approved types in order", async ({ page }) => {
+    await page.goto("/agendar");
+    const opcoes = page.getByRole("radiogroup", { name: "Qual atendimento?" }).locator("label");
+    await expect(opcoes).toContainText([
+      "Avaliação auditiva",
+      "Adaptação de aparelho",
+      "Retorno e acompanhamento",
+      "Tampão sob medida",
+    ]);
+    await expect(opcoes).toHaveCount(4);
+  });
+
   test("agendar tipo param selects that type on step 1", async ({ page }) => {
     await page.goto("/agendar?tipo=retorno-e-ajuste");
     await expect(page.getByRole("radio", { name: /Retorno e acompanhamento/ })).toBeChecked();
