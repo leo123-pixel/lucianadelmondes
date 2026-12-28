@@ -66,6 +66,9 @@ where p.slug in ('m13-link-pub', 'm13-link-rasc') and m.slug = 'm13-link-ativo';
 insert into public.hearing_aid_media (model_id, storage_path, alt)
 select id, 'm13/' || slug || '.jpg', 'Foto' from public.hearing_aid_models
 where slug in ('m13-link-ativo', 'm13-link-inativo');
+-- Fora do alvo: sem ela, a 0031 não deixa apagar a única foto do modelo ativo.
+insert into public.hearing_aid_media (model_id, storage_path, alt)
+select id, 'm13/reserva.jpg', 'Foto' from public.hearing_aid_models where slug = 'm13-link-ativo';
 insert into public.model_apps (model_id, app_accessory_id)
 select m.id, a.id from public.hearing_aid_models m, public.apps_accessories a
 where m.slug in ('m13-link-ativo', 'm13-link-inativo') and a.slug = 'm13-link-app';

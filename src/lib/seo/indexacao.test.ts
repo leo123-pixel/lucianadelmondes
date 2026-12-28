@@ -81,7 +81,7 @@ describe("entradasDoSitemap", () => {
 });
 
 describe("regrasDeRobots", () => {
-  it("in production allows all blocks api and points to the sitemap", () => {
+  it("on the official domain allows all blocks api and points to the sitemap", () => {
     expect(regrasDeRobots(BASE, true)).toEqual({
       rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
       sitemap: "https://www.exemplo.com.br/sitemap.xml",
@@ -97,10 +97,10 @@ describe("regrasDeRobots", () => {
     expect([disallow].flat()).toContain("/api/");
   });
 
-  it("outside production blocks everything", () => {
-    const robots = regrasDeRobots(BASE, false);
-    expect(robots.rules).toEqual({ userAgent: "*", disallow: "/" });
-    expect(robots.sitemap).toBeUndefined();
+  it("off the official domain allows reading and has no sitemap", () => {
+    expect(regrasDeRobots(BASE, false)).toEqual({
+      rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
+    });
   });
 });
 

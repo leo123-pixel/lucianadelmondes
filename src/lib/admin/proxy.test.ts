@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { adminProxy, decidirAdmin, type DepsProxy } from "./proxy";
 import { COOKIE_SESSAO, criarSessao, lerSessao } from "./sessao";
+import { LIMITE_DO_ENVIO } from "./vitrine/limite";
 
 const SEGREDO = "s".repeat(32);
 const AGORA = new Date("2026-12-19T15:00:00Z");
@@ -115,5 +116,52 @@ describe("adminProxy", () => {
     expect(registro).toEqual(["sair"]);
     expect(fim.cookies.get(COOKIE_SESSAO)?.value).toBe("");
     expect(fim.cookies.get("sb-auth-token")?.value).toBe("");
+  });
+
+  it("sends an expired form submission to the login the way a server action redirects", async () => {
+    const vencido = criarSessao(new Date(AGORA.getTime() - 2 * HORA - 60_000), SEGREDO);
+    const envio = (headers: Record<string, string>) =>
+      adminProxy(
+        new NextRequest("http://localhost:3000/admin/agenda?ag=1", {
+          method: "POST",
+          headers: { ...headers, cookie: `${COOKIE_SESSAO}=${vencido}` },
+        }),
+        deps(true),
+      );
+    const login = "/admin/login?voltar=%2Fadmin%2Fagenda%3Fag%3D1&motivo=expirou";
+
+    const comJs = await envio({ "next-action": "abc" });
+    expect(comJs.headers.get("x-action-redirect")).toBe(`${login};push`);
+    expect(comJs.headers.get("location")).toBeNull();
+    // A ação não segue para o Next, e a sessão acaba.
+    expect(comJs.headers.get("x-middleware-next")).toBeNull();
+    expect(comJs.cookies.get(COOKIE_SESSAO)?.value).toBe("");
+
+    // Sem JavaScript, o navegador segue o 303.
+    const semJs = await envio({});
+    expect(semJs.status).toBe(303);
+    expect(semJs.headers.get("location")).toBe(`http://localhost:3000${login}`);
+  });
+
+  it("sends a photo over the server limit back to the model with the reason", async () => {
+    const emDia = criarSessao(new Date(AGORA.getTime() - HORA), SEGREDO);
+    const modelo = "/admin/vitrine/32000000-0000-4000-8000-000000000001";
+    const enviar = (tamanho: number, caminho = modelo, usuario = true) =>
+      adminProxy(
+        new NextRequest(`http://localhost:3100${caminho}?aviso=salvo`, {
+          method: "POST",
+          headers: { cookie: `${COOKIE_SESSAO}=${emDia}`, "content-length": `${tamanho}` },
+        }),
+        deps(usuario),
+      );
+    const grande = await enviar(LIMITE_DO_ENVIO + 1);
+    expect(grande.status).toBe(303);
+    expect(grande.headers.get("location")).toBe(
+      `http://localhost:3100${modelo}?fotos=grande#fotos`,
+    );
+    // No limite, a ação decide; fora da edição e sem sessão, vale a regra de sempre.
+    expect((await enviar(LIMITE_DO_ENVIO)).headers.get("location")).toBeNull();
+    expect((await enviar(9e6, "/admin/vitrine/novo")).headers.get("location")).toBeNull();
+    expect((await enviar(9e6, modelo, false)).headers.get("location")).toContain("/admin/login");
   });
 });

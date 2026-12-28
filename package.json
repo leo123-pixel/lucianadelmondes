@@ -12,12 +12,14 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:velocidade": "playwright test --config playwright.velocidade.config.ts",
     "test:e2e": "playwright test",
     "db:start": "node scripts/require-supabase.mjs && supabase start",
     "db:stop": "node scripts/require-supabase.mjs && supabase stop",
     "db:reset": "node scripts/require-supabase.mjs && supabase db reset",
     "db:test": "node scripts/require-supabase.mjs && supabase test db --debug",
     "admin:criar": "node --env-file-if-exists=.env.local scripts/admin-criar.mjs",
+    "lancamento:conferir": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/lancamento-conferir.mjs",
     "db:types": "node scripts/require-supabase.mjs && supabase gen types typescript --schema public > src/lib/supabase/types.ts"
   },
   "dependencies": {
@@ -31,6 +33,7 @@
     "resend": "6.45.0",
     "sanitize-html": "2.18.2",
     "server-only": "^0.0.1",
+    "sharp": "0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -51,6 +54,7 @@
     "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "^10.2.0",
     "jsdom": "^31.0.1",
+    "lighthouse": "13.9.1",
     "postcss": "^8.5.34",
     "prettier": "^3.10.2",
     "supabase": "^3.5.0",

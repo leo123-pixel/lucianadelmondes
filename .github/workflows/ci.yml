@@ -51,6 +51,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
+      # O build pré-renderiza rotas que validam o ambiente (src/env.ts), como /api/cron/lembretes.
+      # Valores locais de demonstração, sem banco: as leituras caem no fallback (AD-024).
+      - name: .env.local com valores locais (de demonstração)
+        run: |
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=ci-build-sem-banco"
+            echo "SUPABASE_SERVICE_ROLE_KEY=ci-build-sem-banco"
+            echo "BOOKING_TOKEN_SECRET=$(openssl rand -hex 32)"
+          } > .env.local
       - run: pnpm build
 
   e2e:
@@ -81,3 +92,27 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  # Velocidade das páginas principais e endereço provisório fechado ao Google (E14, LN-01 e LN-02).
+  velocidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Supabase local
+        run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector
+      - name: .env.local com as chaves locais (públicas, de demonstração)
+        run: |
+          eval "$(pnpm exec supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3200"
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "BOOKING_TOKEN_SECRET=$(openssl rand -hex 32)"
+            echo "MAILPIT_URL=$MAILPIT_URL"
+            echo "EMAIL_FROM=Plenitude Centro Auditivo <nao-responda@plenitudecentroauditivo.com.br>"
+            echo "CRON_SECRET=$(openssl rand -hex 32)"
+          } > .env.local
+      - run: pnpm test:velocidade

@@ -52,4 +52,31 @@ describe("featured models", () => {
       { slug: "modelo-c", nome: "Modelo C", resumo: "Resumo c" },
     ]);
   });
+
+  it("shows the first official photo of each featured model", async () => {
+    const models = await getFeaturedModels(async () => [
+      {
+        slug: "beltone-rely",
+        name: "Beltone Rely",
+        label: null,
+        summary: "Resumo",
+        is_active: true,
+        is_featured: true,
+        hearing_aid_media: [
+          { storage_path: "beltone/modelos/beltone-rely/02.webp", alt: "Segunda", sort_order: 2 },
+          { storage_path: "beltone/modelos/beltone-rely/01.webp", alt: "Primeira", sort_order: 1 },
+        ],
+      },
+    ]);
+    expect(models[0]?.foto).toEqual({
+      src: "/beltone/modelos/beltone-rely/01.webp",
+      alt: "Primeira",
+    });
+  });
+
+  it("every placeholder carries an official photo", () => {
+    for (const m of MODELOS_PLACEHOLDER) {
+      expect(m.foto?.src, m.slug).toBe(`/beltone/modelos/${m.slug}/01.webp`);
+    }
+  });
 });

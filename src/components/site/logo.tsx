@@ -2,11 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { cx } from "@/lib/cx";
 
-/** A logo oficial com só o fundo preto recortado (AD-038): 946 × 345, para superfícies escuras. */
-export const LOGO_SRC = "/brand/logo-plenitude.png";
+/**
+ * A logo oficial com só o fundo preto recortado (AD-038), reduzida para a tela por
+ * scripts/gerar-logo-leve.mjs (E14): 395 × 144, para superfícies escuras.
+ */
+export const LOGO_SRC = "/brand/logo-plenitude-leve.webp";
 export const LOGO_ALT = "Plenitude Centro Auditivo";
-const LOGO_LARGURA = 946;
-const LOGO_ALTURA = 345;
+const LOGO_LARGURA = 395;
+const LOGO_ALTURA = 144;
 
 /**
  * Alturas de AD-039 em px, não em rem: o botão A+ aumenta o texto, não a logo. A largura

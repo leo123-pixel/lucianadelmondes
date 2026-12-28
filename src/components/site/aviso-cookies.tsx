@@ -25,12 +25,17 @@ type Vista = "inicio" | "escolher";
 
 const SEM_ESCOLHA: Categorias = { estatistica: false, marketing: false };
 
-/** "sem" quando não há escolha válida guardada. No servidor, "com": o aviso só nasce no navegador. */
+/**
+ * "sem" quando não há escolha válida guardada. No servidor, "sem": o aviso vai pronto no HTML,
+ * escondido pelo CSS, e o `COOKIES_SCRIPT` o mostra antes da primeira pintura a quem ainda não
+ * escolheu (E14, LN-01, AC 6). Sem JavaScript, continua escondido.
+ */
 function subscribe(onChange: () => void) {
   return assinarConsentimento(() => onChange());
 }
 const temEscolha = () => (lerConsentimento() ? "com" : "sem");
-const temEscolhaNoServidor = () => "com" as const;
+const temEscolhaNoServidor = () => "sem" as const;
+const nuncaMuda = () => () => {};
 
 /** Leva o foco ao início do conteúdo (o `<main id="conteudo">`), sem rolar a página. */
 function focarConteudo() {
@@ -83,6 +88,12 @@ const botao = "w-full motion-reduce:transition-none motion-reduce:hover:translat
  */
 export function AvisoCookies() {
   const estado = useSyncExternalStore(subscribe, temEscolha, temEscolhaNoServidor);
+  // No navegador, quem decide é o componente, e não mais o CSS (reabrir pelo rodapé).
+  const noNavegador = useSyncExternalStore(
+    nuncaMuda,
+    () => true,
+    () => false,
+  );
   // Fechado nesta página mesmo quando o navegador não guarda a escolha.
   const [dispensado, setDispensado] = useState(false);
   const [reaberto, setReaberto] = useState(0);
@@ -153,7 +164,7 @@ export function AvisoCookies() {
       aria-label="Aviso de cookies"
       aria-describedby={tituloId}
       data-surface="dark"
-      data-aviso-cookies=""
+      data-aviso-cookies={noNavegador ? "pronto" : ""}
       className="fixed inset-x-3 bottom-[5.75rem] z-40 max-h-[60dvh] overflow-y-auto rounded-card border border-ouro/35 bg-(--color-surface-raised) p-5 shadow-raised md:right-[7.5rem] md:bottom-7 md:left-7 md:max-h-[calc(100dvh-4rem)] md:max-w-[56rem] md:p-7"
     >
       <p
