@@ -1,6 +1,6 @@
 # E5c Tipos de atendimento em produção Specification
 
-**Approved**: pendente
+**Approved**: 2026-12-28 - user: "Aprovar e enviar" (resposta a "Você aprova a especificação e as 2 tarefas do cadastro dos tipos de atendimento, e autoriza o envio dos commits deste trabalho para a branch `claude/intelligent-shannon-2skzx7` no GitHub?")
 
 ## Problem Statement
 

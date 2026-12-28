@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Spec**: `.specs/features/e05c-tipos-de-atendimento/spec.md` (sem design: segue a AD-031 e a AD-033)
-**Status**: Draft
-**Approved**: pendente
+**Status**: Approved
+**Approved**: 2026-12-28 - user: "Aprovar e enviar" (resposta a "Você aprova a especificação e as 2 tarefas do cadastro dos tipos de atendimento, e autoriza o envio dos commits deste trabalho para a branch `claude/intelligent-shannon-2skzx7` no GitHub?")
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:reset && pnpm db:test`
 **Run unit**: `pnpm exec vitest run src/components/booking/horario-step.test.tsx --reporter=verbose`
