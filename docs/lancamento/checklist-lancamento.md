@@ -26,6 +26,7 @@ Quem faz: Responsável técnica.
 
 - [ ] Entra primeiro a correção de reservas simultâneas, com a migration 0028 (PR 1 do repositório). Espere o fluxo "Produção" terminar verde.
 - [ ] Só depois entram as migrations 0029 a 0033, com o painel e o lançamento. Se elas entrarem antes, o banco recusa a 0028 por estar fora de ordem e a publicação para.
+- [ ] Por último entra a migration 0034, com os 6 tipos de atendimento. Os horários não vêm com ela: a clínica cadastra os seus no painel (item 7).
 - [ ] O fluxo "Produção" aplica as migrations e só publica o site se elas passarem.
 
 ### 2. Contas e segredos de produção
@@ -128,7 +129,7 @@ Quem faz: Responsável técnica.
 Quem faz: Responsável técnica.
 
 1. Na Vercel, abra o projeto, escolha a última publicação que funcionava e use "Instant Rollback". O site volta em segundos.
-2. O banco não volta junto. As migrations 0028 a 0033 só acrescentam e ajustam regras do banco; um erro nelas se corrige com uma migration nova.
+2. O banco não volta junto. As migrations 0028 a 0034 só acrescentam e ajustam regras do banco; um erro nelas se corrige com uma migration nova.
 3. Restaurar uma cópia do banco é o último recurso: o site fica fora do ar durante a volta e os agendamentos feitos depois da cópia se perdem.
 4. Corrija o problema na `main` e, com a nova publicação pronta, promova-a a produção na Vercel. Depois de um rollback, a Vercel não troca o domínio sozinha.
 5. Rode a conferência do site de novo.

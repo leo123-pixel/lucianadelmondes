@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 71,
+  "next_id": 72,
   "lessons": [
     {
       "id": "L-001",
@@ -1241,6 +1241,24 @@
     },
     {
       "id": "L-069",
+      "key": "weak_test::o teste de uma migration que insere dados apaga as linhas e reaplica so a migration antes de comparar para o seed nao esconder o que falta",
+      "text": "O teste de uma migration que insere dados apaga as linhas e reaplica só a migration antes de comparar, para o seed não esconder o que falta.",
+      "signal": "weak_test",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "e05c-tipos-de-atendimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C1, supabase/tests/0034_tipos_de_atendimento.test.sql (data)"
+      ],
+      "created": "2026-12-28T13:04:57Z",
+      "last_seen": "2026-12-28T13:04:57Z"
+    },
+    {
+      "id": "L-070",
       "key": "weak_test::para provar que uma imagem nao tem moldura e se funde ao fundo medir os pixels da tela nas bordas contra a cor da secao e olhar borda canto contorno sombra e recorte de cada caixa ate a coluna checar so a string da mascara passa com um degrade que nao apaga nada",
       "text": "Para provar que uma imagem não tem moldura e se funde ao fundo, medir os pixels da tela nas bordas contra a cor da seção e olhar borda, canto, contorno, sombra e recorte de cada caixa até a coluna; checar só a string da máscara passa com um degradê que não apaga nada.",
       "signal": "weak_test",
@@ -1258,7 +1276,7 @@
       "last_seen": "2026-12-28T12:39:02Z"
     },
     {
-      "id": "L-070",
+      "id": "L-071",
       "key": "spec_precision_gap::caixa com aspect ratio e imagem com width e height declarados a imagem precisa de absolute inset 0 senao a altura da imagem estica a caixa e a proporcao pedida nao vale",
       "text": "Caixa com aspect-ratio e imagem com width e height declarados: a imagem precisa de absolute inset-0, senão a altura da imagem estica a caixa e a proporção pedida não vale.",
       "signal": "spec_precision_gap",

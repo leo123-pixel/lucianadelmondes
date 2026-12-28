@@ -423,6 +423,23 @@ test.describe("pages", () => {
     }
   });
 
+  // A palavra mais longa do título passava da coluna e, conforme a largura das letras da
+  // fonte, também da tela (322 px na CI). A folga de 0,5 px por letra repete essa diferença.
+  test("not found title fits its column at 320px with the larger font", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addInitScript((key) => localStorage.setItem(key, "lg"), FONT_SCALE_KEY);
+    await page.goto("/pagina-que-nao-existe");
+    await page.evaluate(() => document.fonts.ready);
+    const titulo = page.getByRole("heading", { level: 1 });
+    await expect(titulo).toHaveText("Página não encontrada");
+    const sobra = await titulo.evaluate((h1) => {
+      h1.style.letterSpacing = "0.5px";
+      const coluna = h1.parentElement!.getBoundingClientRect().right;
+      return h1.getBoundingClientRect().right - coluna;
+    });
+    expect(sobra).toBeLessThanOrEqual(0.5);
+  });
+
   test("every page passes axe", async ({ page }) => {
     test.setTimeout(240_000);
     await page.emulateMedia({ reducedMotion: "reduce" });

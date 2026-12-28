@@ -70,7 +70,7 @@ Funções auxiliares (`security definer`, `stable`, `search_path` fixo):
 
 ### Agenda
 
-**appointment_types** `name`, `slug unique`, `description`, `duration_minutes`, `buffer_minutes default 0`, `allows_presential bool`, `allows_teleconsult bool`, `bookable_online bool`, `is_active`, `sort_order`, `color`. Check: pelo menos uma modalidade. Seed com os 6 tipos de Q33 (AD-031; teleconsulta é modalidade, AD-013), com os nomes e as descrições de Q40 (AD-033): "Avaliação auditiva" (`avaliacao-auditiva`, 40 min, "Conversa, exames e resultado explicado"), "Adaptação de aparelho" (`adaptacao`, 60, "Seleção, ajuste e orientação de uso"), "Retorno e acompanhamento" (`retorno-e-ajuste`, 30, "Para quem já é paciente") e "Tampão sob medida" (`tampao`, 30, "Natação, EPI ou pós-cirúrgico") agendáveis online; "Seleção e teste de aparelho" (60) e "Manutenção e limpeza" (30), sem descrição, só na agenda interna até a Luciana confirmar as durações. Teleconsulta só em avaliação auditiva e retorno e acompanhamento.
+**appointment_types** `name`, `slug unique`, `description`, `duration_minutes`, `buffer_minutes default 0`, `allows_presential bool`, `allows_teleconsult bool`, `bookable_online bool`, `is_active`, `sort_order`, `color`. Check: pelo menos uma modalidade. A migration `0034_tipos_de_atendimento` cria os 6 tipos de Q33 (AD-031; teleconsulta é modalidade, AD-013), com os nomes e as descrições de Q40 (AD-033): "Avaliação auditiva" (`avaliacao-auditiva`, 40 min, "Conversa, exames e resultado explicado"), "Adaptação de aparelho" (`adaptacao`, 60, "Seleção, ajuste e orientação de uso"), "Retorno e acompanhamento" (`retorno-e-ajuste`, 30, "Para quem já é paciente") e "Tampão sob medida" (`tampao`, 30, "Natação, EPI ou pós-cirúrgico") agendáveis online; "Seleção e teste de aparelho" (60) e "Manutenção e limpeza" (30), sem descrição, só na agenda interna até a Luciana confirmar as durações. Teleconsulta só em avaliação auditiva e retorno e acompanhamento.
 
 **availability_rules** `weekday smallint` (0 a 6), `start_time time`, `end_time time`, `valid_from date null`, `valid_to date null`. Check `end_time > start_time`. Intervalos são a ausência de regra (ex.: 08:00 a 12:00 e 13:30 a 18:00). O seed local cria segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00 (Q34); produção começa sem regra até a Luciana cadastrar o horário dela.
 
@@ -196,6 +196,7 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0022_lead_aviso` | `insert_lead`, que devolve o id do lead e o nome do modelo; `insert_lead_unless_recent` passa a chamá-la |
 | `0023_blog_busca` | extensão `unaccent` (schema `extensions`), configuração `pt_unaccent`, `posts.search` refeita com ela e o índice GIN, `posts.cover_title` |
 | `0024_blog_listagem` | `list_published_posts` |
+| `0034_tipos_de_atendimento` | as 6 linhas de `appointment_types` |
 
 ## Fora do modelo
 

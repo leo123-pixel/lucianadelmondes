@@ -420,13 +420,19 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F3 (C5) (unit)
 - last seen: 2026-12-20T11:09:14Z
 
-### L-069 - Para provar que uma imagem não tem moldura e se funde ao fundo, medir os pixels da tela nas bordas contra a cor da seção e olhar borda, canto, contorno, sombra e recorte de cada caixa até a coluna; checar só a string da máscara passa com um degradê que não apaga nada.
+### L-069 - O teste de uma migration que insere dados apaga as linhas e reaplica só a migration antes de comparar, para o seed não esconder o que falta.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e05c-tipos-de-atendimento
+- evidence: C1, supabase/tests/0034_tipos_de_atendimento.test.sql (data)
+- last seen: 2026-12-28T13:04:57Z
+
+### L-070 - Para provar que uma imagem não tem moldura e se funde ao fundo, medir os pixels da tela nas bordas contra a cor da seção e olhar borda, canto, contorno, sombra e recorte de cada caixa até a coluna; checar só a string da máscara passa com um degradê que não apaga nada.
 - signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
 - features: e02c-foto-fundadora
 - evidence: C6 (e2e)
 - last seen: 2026-12-28T12:39:02Z
 
-### L-070 - Caixa com aspect-ratio e imagem com width e height declarados: a imagem precisa de absolute inset-0, senão a altura da imagem estica a caixa e a proporção pedida não vale.
+### L-071 - Caixa com aspect-ratio e imagem com width e height declarados: a imagem precisa de absolute inset-0, senão a altura da imagem estica a caixa e a proporção pedida não vale.
 - signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `components` · harmful: 0
 - features: e02c-foto-fundadora
 - evidence: spec Recorte (components)
