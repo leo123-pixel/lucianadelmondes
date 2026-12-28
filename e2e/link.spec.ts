@@ -275,16 +275,27 @@ test.describe("link", () => {
     const whatsapp = testWhatsapp();
     try {
       const agendado = await agendar(page, whatsapp);
-      // Daqui a 2 horas: antes da antecedência mínima, onde o site não agenda ninguém.
-      const inicio = new Date(Math.ceil((Date.now() + 2 * HORA) / 60_000) * 60_000);
-      const { error } = await serviceClient()
-        .from("appointments")
-        .update({
-          starts_at: inicio.toISOString(),
-          ends_at: new Date(inicio.getTime() + 40 * 60_000).toISOString(),
-        })
-        .eq("id", agendado.appointmentId);
-      if (error) throw error;
+      // Entre 2 e 11 horas daqui: antes da antecedência mínima (12 horas), onde o site não
+      // agenda ninguém, e bem dentro das 24 horas. Outros testes em paralelo podem ter
+      // ocupado o instante sorteado: tenta os seguintes, de 5 em 5 minutos.
+      const primeiro =
+        Math.ceil((Date.now() + 2 * HORA) / 60_000) * 60_000 +
+        Math.floor(Math.random() * 4 * 60) * 60_000;
+      let movido = false;
+      for (let passo = 0; passo < 60 && !movido; passo++) {
+        const inicio = new Date(primeiro + passo * 5 * 60_000);
+        const { error } = await serviceClient()
+          .from("appointments")
+          .update({
+            starts_at: inicio.toISOString(),
+            ends_at: new Date(inicio.getTime() + 40 * 60_000).toISOString(),
+          })
+          .eq("id", agendado.appointmentId);
+        if (error?.code === "23P01") continue; // appointments_no_overlap
+        if (error) throw error;
+        movido = true;
+      }
+      expect(movido, "nenhum horário livre entre 2 e 11 horas daqui").toBe(true);
 
       for (const token of [agendado.rescheduleToken, agendado.cancelToken]) {
         await page.goto(link(token));

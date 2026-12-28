@@ -120,21 +120,32 @@ test.describe("medicao", () => {
     const pedidos = await interceptarFerramentas(page);
     await page.goto("/");
     await aceitarTodos(page);
-    await expect.poll(() => enviosGa4(pedidos).length).toBe(1);
+    // Com a suíte inteira em paralelo, o envio pode passar dos 5 segundos padrão: cada passo
+    // espera a visita da página anterior antes de seguir, com mais prazo.
+    const visitas = () => enviosGa4(pedidos).map((e) => `${e.en} ${e["ep.page_path"]}`);
+    const prazo = { timeout: 15_000 };
+    await expect.poll(visitas, prazo).toEqual(["page_view /"]);
 
     await irPeloMenu(page, "A clínica", "/a-clinica");
+    await expect.poll(visitas, prazo).toEqual(["page_view /", "page_view /a-clinica"]);
     await irPeloMenu(page, "Serviços", "/servicos");
+    await expect
+      .poll(visitas, prazo)
+      .toEqual(["page_view /", "page_view /a-clinica", "page_view /servicos"]);
     // Carregada do zero, com a escolha guardada, a página também manda a visita.
     await page.goto("/duvidas");
+    await page.waitForLoadState("load");
     await expect
-      .poll(() => enviosGa4(pedidos).map((e) => `${e.en} ${e["ep.page_path"]}`))
+      .poll(visitas, prazo)
       .toEqual([
         "page_view /",
         "page_view /a-clinica",
         "page_view /servicos",
         "page_view /duvidas",
       ]);
-    await expect.poll(() => enviosMeta(pedidos).filter((e) => e.ev === "PageView").length).toBe(4);
+    await expect
+      .poll(() => enviosMeta(pedidos).filter((e) => e.ev === "PageView").length, prazo)
+      .toBe(4);
   });
 
   test("withdrawing the choice stops the requests", async ({ page }) => {
