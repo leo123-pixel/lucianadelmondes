@@ -420,6 +420,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F3 (C5) (unit)
 - last seen: 2026-12-20T11:09:14Z
 
+### L-069 - O teste de uma migration que insere dados apaga as linhas e reaplica só a migration antes de comparar, para o seed não esconder o que falta.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: e05c-tipos-de-atendimento
+- evidence: C1, supabase/tests/0034_tipos_de_atendimento.test.sql (data)
+- last seen: 2026-12-28T13:04:57Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 69,
+  "next_id": 70,
   "lessons": [
     {
       "id": "L-001",
@@ -1238,6 +1238,24 @@
       ],
       "created": "2026-12-20T11:09:14Z",
       "last_seen": "2026-12-20T11:09:14Z"
+    },
+    {
+      "id": "L-069",
+      "key": "weak_test::o teste de uma migration que insere dados apaga as linhas e reaplica so a migration antes de comparar para o seed nao esconder o que falta",
+      "text": "O teste de uma migration que insere dados apaga as linhas e reaplica só a migration antes de comparar, para o seed não esconder o que falta.",
+      "signal": "weak_test",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "e05c-tipos-de-atendimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C1, supabase/tests/0034_tipos_de_atendimento.test.sql (data)"
+      ],
+      "created": "2026-12-28T13:04:57Z",
+      "last_seen": "2026-12-28T13:04:57Z"
     }
   ]
 }
