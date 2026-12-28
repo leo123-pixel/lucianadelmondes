@@ -426,6 +426,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C1, supabase/tests/0034_tipos_de_atendimento.test.sql (data)
 - last seen: 2026-12-28T13:04:57Z
 
+### L-070 - Para provar que uma imagem não tem moldura e se funde ao fundo, medir os pixels da tela nas bordas contra a cor da seção e olhar borda, canto, contorno, sombra e recorte de cada caixa até a coluna; checar só a string da máscara passa com um degradê que não apaga nada.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e02c-foto-fundadora
+- evidence: C6 (e2e)
+- last seen: 2026-12-28T12:39:02Z
+
+### L-071 - Caixa com aspect-ratio e imagem com width e height declarados: a imagem precisa de absolute inset-0, senão a altura da imagem estica a caixa e a proporção pedida não vale.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `components` · harmful: 0
+- features: e02c-foto-fundadora
+- evidence: spec Recorte (components)
+- last seen: 2026-12-28T12:39:03Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
