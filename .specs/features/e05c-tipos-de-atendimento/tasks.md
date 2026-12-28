@@ -111,4 +111,6 @@ Proof: run unit | ✓ says there is no free time with the whatsapp link
 
 ## Handoff
 
-**Dispatched:** none
+**Dispatched:** 2026-12-28 - Verifier (sub-agente independente) sobre a faixa 7439c04..HEAD; sem sub-agente de telas (nenhum critério cita captura)
+**Settled mid-build:** 2026-12-28 - envio e PR autorizados: "quando terminar, pode enviar e abrir o PR"
+**Walked:** 2026-12-28 - banco local refeito do zero, `/agendar` a 1440 px: os 4 atendimentos com descrição e duração, em ordem. Com as regras de disponibilidade apagadas do banco local, "Tampão sob medida" leva à mensagem de falta de horário e ao link "Falar no WhatsApp".
