@@ -60,9 +60,9 @@ T1 → T2
 
 **Done when**:
 
-- [ ] Cobre C1, C2 e C3 em `supabase/tests/0034_tipos_de_atendimento.test.sql`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1, C2 e C3 em `supabase/tests/0034_tipos_de_atendimento.test.sql`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: pgTAP
 **Gate**: Full

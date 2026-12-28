@@ -160,18 +160,6 @@ insert into public.categories (name, slug, sort_order) values
   ('Saúde auditiva no trabalho', 'saude-auditiva-no-trabalho', 5),
   ('Prevenção e proteção', 'prevencao-e-protecao', 6);
 
--- Tipos de atendimento (Q33, AD-031). Teleconsulta é modalidade (AD-013), não tipo.
--- Os 4 com duração aprovada são agendáveis online. Seleção e teste e manutenção e
--- limpeza ficam só na agenda interna, com duração provisória, até a Luciana confirmar.
-insert into public.appointment_types
-  (name, slug, description, duration_minutes, allows_presential, allows_teleconsult, bookable_online, sort_order) values
-  ('Avaliação auditiva', 'avaliacao-auditiva', 'Conversa, exames e resultado explicado', 40, true, true, true, 1),
-  ('Seleção e teste de aparelho', 'selecao-e-teste-de-aparelho', null, 60, true, false, false, 2),
-  ('Adaptação de aparelho', 'adaptacao', 'Seleção, ajuste e orientação de uso', 60, true, false, true, 3),
-  ('Retorno e acompanhamento', 'retorno-e-ajuste', 'Para quem já é paciente', 30, true, true, true, 4),
-  ('Manutenção e limpeza', 'manutencao-e-limpeza', null, 30, true, false, false, 5),
-  ('Tampão sob medida', 'tampao', 'Natação, EPI ou pós-cirúrgico', 30, true, false, true, 6);
-
 -- Disponibilidade local (Q34, AD-031): segunda a sexta, 08:00 a 12:00 e 13:30 a 18:00,
 -- no fuso America/Campo_Grande. Só para o E5 ter com o que testar: produção começa sem
 -- regra até a Luciana cadastrar o horário dela.

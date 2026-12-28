@@ -78,9 +78,9 @@ A tabela `appointment_types` está vazia em produção (consulta de 2026-12-28),
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TA-01 | P1: Escolher o atendimento no site | Tasks | In Tasks |
-| TA-02 | P1: Escolher o atendimento no site | Tasks | In Tasks |
-| TA-03 | P1: Escolher o atendimento no site | Tasks | In Tasks |
+| TA-01 | P1: Escolher o atendimento no site | Execute | Implementing |
+| TA-02 | P1: Escolher o atendimento no site | Execute | Implementing |
+| TA-03 | P1: Escolher o atendimento no site | Execute | Implementing |
 | TA-04 | P1: Escolher o atendimento no site | Tasks | In Tasks |
 | TA-05 | P1: Escolher o atendimento no site | Tasks | In Tasks |
 
