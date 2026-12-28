@@ -3,6 +3,7 @@ import { createServiceClient } from "@/lib/supabase/service";
 import type { BookingRepository } from "./book";
 import type { AgendaReader, BookableType } from "./free-times";
 import type { LinkDbStatus, LinkRepository, TokenRow } from "./link";
+import { retryOnConflict } from "./retry";
 
 const TIMEOUT_MS = 3000;
 const timeout = () => AbortSignal.timeout(TIMEOUT_MS);
@@ -126,25 +127,29 @@ export function serviceBookingRepository(): BookingRepository {
       return data ? { id: data.id, name: data.name } : null;
     },
     async book(row) {
-      const { data, error } = await supabase
-        .rpc("book_appointment", {
-          p_type_id: row.typeId,
-          p_modality: row.modality,
-          p_starts_at: row.startsAt,
-          p_name: row.name,
-          p_whatsapp: row.whatsapp,
-          p_email: row.email,
-          p_consent_at: row.consentAt,
-          p_consent_version: row.consentVersion,
-          // O tipo gerado não marca o parâmetro como anulável; a função aceita null.
-          p_interest_model_id: row.interestModelId as string,
-          p_source: row.source,
-          p_utm: row.utm,
-          p_reschedule_hash: row.rescheduleHash,
-          p_cancel_hash: row.cancelHash,
-        })
-        .abortSignal(timeout());
-      if (error) throw error;
+      // Conflito de concorrência: uma nova tentativa e, depois, "taken" (AD-046, RC-03).
+      const data = await retryOnConflict(async () => {
+        const { data, error } = await supabase
+          .rpc("book_appointment", {
+            p_type_id: row.typeId,
+            p_modality: row.modality,
+            p_starts_at: row.startsAt,
+            p_name: row.name,
+            p_whatsapp: row.whatsapp,
+            p_email: row.email,
+            p_consent_at: row.consentAt,
+            p_consent_version: row.consentVersion,
+            // O tipo gerado não marca o parâmetro como anulável; a função aceita null.
+            p_interest_model_id: row.interestModelId as string,
+            p_source: row.source,
+            p_utm: row.utm,
+            p_reschedule_hash: row.rescheduleHash,
+            p_cancel_hash: row.cancelHash,
+          })
+          .abortSignal(timeout());
+        if (error) throw error;
+        return data;
+      });
       const result = data as { status: string; appointment_id?: string; ends_at?: string };
       if (result.status === "taken") return { status: "taken" };
       if (result.status === "ok" && result.appointment_id && result.ends_at) {
@@ -236,15 +241,19 @@ export function serviceLinkRepository(): LinkRepository {
       return data.reschedule_deadline_hours;
     },
     async reschedule(hash, startsAt, rescheduleHash, cancelHash) {
-      const { data, error } = await supabase
-        .rpc("reschedule_appointment", {
-          p_token_hash: hash,
-          p_starts_at: startsAt,
-          p_reschedule_hash: rescheduleHash,
-          p_cancel_hash: cancelHash,
-        })
-        .abortSignal(timeout());
-      if (error) throw error;
+      // Conflito de concorrência: uma nova tentativa e, depois, "taken" (AD-046, RC-03).
+      const data = await retryOnConflict(async () => {
+        const { data, error } = await supabase
+          .rpc("reschedule_appointment", {
+            p_token_hash: hash,
+            p_starts_at: startsAt,
+            p_reschedule_hash: rescheduleHash,
+            p_cancel_hash: cancelHash,
+          })
+          .abortSignal(timeout());
+        if (error) throw error;
+        return data;
+      });
       const status = linkStatus(data);
       if (status !== "ok") return { status };
       const sequence = (data as { sequence?: number }).sequence;

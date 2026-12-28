@@ -8,8 +8,8 @@ export type Escolha = { estatistica: boolean; marketing: boolean; data: string }
 export type Categorias = Pick<Escolha, "estatistica" | "marketing">;
 
 export const CHAVE_CONSENTIMENTO = "plenitude.cookies";
-const VERSAO = 1;
-const VALIDADE_MESES = 12;
+export const VERSAO = 1;
+export const VALIDADE_MESES = 12;
 
 /** O armazenamento do navegador, ou `null` quando não existe ou está bloqueado. */
 function armazenamento(): Storage | null {

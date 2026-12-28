@@ -15,7 +15,10 @@ const EXPECTED = {
 function readFontCalls() {
   const file = path.resolve(__dirname, "fonts.ts");
   const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest);
-  const calls: Record<string, { weight: string[]; style: string[]; subsets: string[] }> = {};
+  const calls: Record<
+    string,
+    { weight: string[]; style: string[]; subsets: string[]; preload: boolean }
+  > = {};
 
   const strings = (node: ts.Expression | undefined) =>
     node && ts.isArrayLiteralExpression(node)
@@ -37,6 +40,7 @@ function readFontCalls() {
           weight: strings(prop("weight")) ?? [],
           style: strings(prop("style")) ?? ["normal"],
           subsets: strings(prop("subsets")) ?? [],
+          preload: prop("preload")?.kind === ts.SyntaxKind.TrueKeyword,
         };
       }
     }
@@ -55,5 +59,11 @@ describe("fonts", () => {
       expect(calls[family].style, family).toEqual(expected.style);
       expect(calls[family].subsets, family).toEqual(["latin"]);
     }
+  });
+
+  it("preloads only the fonts of the titles and of the text", () => {
+    const calls = readFontCalls();
+    const preloaded = Object.keys(calls).filter((family) => calls[family].preload);
+    expect(preloaded.sort()).toEqual(["Cinzel", "Cormorant_Garamond"]);
   });
 });

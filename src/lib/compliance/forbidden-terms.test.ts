@@ -116,4 +116,70 @@ describe("forbidden terms", () => {
     // "Drº" (masculino) e palavras com "dra" dentro não são o termo.
     expect(findForbiddenTerms("Drº Paulo, drama, Sandra")).toEqual([]);
   });
+
+  // E14 (LN-04, AC 3 a 5).
+  const achados = (text: string) =>
+    findForbiddenTerms(text).map(({ term, match }) => [term, match]);
+
+  it("findForbiddenTerms finds R $ with any space", () => {
+    for (const espaco of ["", " ", "  ", "\u00A0", "\u202F", "\u2009", "\n", "\t"]) {
+      const text = `Sai por R${espaco}$ 10 na clínica`;
+      expect(achados(text), JSON.stringify(espaco)).toEqual([["R$", `R${espaco}$`]]);
+    }
+    expect(achados("Valor $ e mar $")).toEqual([]);
+  });
+
+  it("findForbiddenTerms finds a term with an invisible character", () => {
+    for (const oculto of [
+      "\u200B",
+      "\u200C",
+      "\u200D",
+      "\u2060",
+      "\uFEFF",
+      "\u00AD",
+      "\u200E",
+      "\u202E",
+    ]) {
+      const nome = `U+${oculto.charCodeAt(0).toString(16)}`;
+      expect(achados(`É grá${oculto}tis hoje`), nome).toEqual([["grátis", `grá${oculto}tis`]]);
+      expect(achados(`Por R${oculto}$ 10`), nome).toEqual([["R$", `R${oculto}$`]]);
+      expect(achados(`Com a D${oculto}ra. Luciana`), nome).toEqual([["Dra.", `D${oculto}ra.`]]);
+    }
+    // Entre duas palavras, o invisível não esconde nenhuma das duas.
+    for (const oculto of ["\u200B", "\u2060", "\uFEFF"]) {
+      expect(achados(`Faça${oculto}grátis${oculto}hoje`)).toEqual([["grátis", "grátis"]]);
+      expect(achados(`Um teste${oculto}grátis`)).toEqual([
+        ["teste grátis", `teste${oculto}grátis`],
+      ]);
+      // Dentro e ao lado do termo ao mesmo tempo.
+      const partido = `grá${oculto}tis`;
+      expect(achados(`Faça${oculto}${partido}`)).toEqual([["grátis", partido]]);
+      expect(achados(`É ${partido}${oculto}hoje`)).toEqual([["grátis", partido]]);
+      expect(achados(`Um teste${oculto}${oculto}${partido}`)).toEqual([
+        ["teste grátis", `teste${oculto}${oculto}${partido}`],
+      ]);
+      expect(achados(`Compre${oculto}agora`)).toEqual([["compre", "Compre"]]);
+    }
+  });
+
+  it("findForbiddenTerms still accepts the allowed phrases and words", () => {
+    for (const text of [
+      "promoção da saúde",
+      "promoção de saúde",
+      "Trabalhamos pela promo\u00ADção da saúde.",
+      "compreender",
+      "compreensão",
+      "Ajuda a compre\u00ADender a fala",
+      ...["\u200B", "\u2060", "\uFEFF"].flatMap((oculto) => [
+        `compre${oculto}ender`,
+        `compre${oculto}ensão`,
+        `com${oculto}pre${oculto}endemos`,
+        `promoção da sa${oculto}úde`,
+        `promo${oculto}ção${oculto}de saúde`,
+      ]),
+      "Uma família 👨\u200D👩\u200D👧 na clínica",
+    ]) {
+      expect(achados(text), text).toEqual([]);
+    }
+  });
 });

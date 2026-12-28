@@ -171,4 +171,36 @@ test.describe("home", () => {
     await expect(page.locator("[data-hero-foto]")).toBeHidden();
     await expect(page.locator("[data-hero-numeros]")).toBeHidden();
   });
+
+  // E14 (LN-01, AC 3): numa rede lenta, a troca das fontes não empurra o começo da página.
+  test("the home hero stays in place when the fonts arrive", async ({ browser, baseURL }) => {
+    for (const largura of [360, 390, 412]) {
+      const contexto = await browser.newContext({
+        baseURL,
+        viewport: { width: largura, height: 823 },
+      });
+      const page = await contexto.newPage();
+      await page.route("**/*.woff2", async (rota) => {
+        await new Promise((ok) => setTimeout(ok, 1_000));
+        await rota.continue();
+      });
+      await page.addInitScript(() => {
+        const w = window as unknown as { cls: number };
+        w.cls = 0;
+        new PerformanceObserver((lista) => {
+          for (const e of lista.getEntries() as unknown as {
+            value: number;
+            hadRecentInput: boolean;
+          }[])
+            if (!e.hadRecentInput) w.cls += e.value;
+        }).observe({ type: "layout-shift", buffered: true });
+      });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+      const cls = await page.evaluate(() => (window as unknown as { cls: number }).cls);
+      expect(cls, `${largura} px`).toBeLessThanOrEqual(0.1);
+      await contexto.close();
+    }
+  });
 });

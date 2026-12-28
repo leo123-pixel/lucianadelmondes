@@ -8,6 +8,22 @@ import { MenuAdmin } from "./menu-admin";
 
 let pathname = "/admin/agenda";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
+// As seções leem o banco (E8, E9); aqui só o título de cada uma importa.
+vi.mock("@/lib/admin/equipe", () => ({
+  exigirEquipe: async () => ({ userId: "u1", nome: "Luciana", papel: "admin" }),
+}));
+vi.mock("@/lib/admin/leads/leitura", () => ({
+  listarLeads: async () => ({ linhas: [], total: 0, pagina: 1 }),
+  contarNovosDaSemana: async () => 0,
+}));
+vi.mock("@/lib/admin/vitrine/leitura", () => ({ listarModelos: async () => [] }));
+vi.mock("@/lib/admin/agenda/acoes", () => ({ mudarStatusAction: vi.fn() }));
+vi.mock("@/lib/admin/agenda/leitura", () => ({
+  POR_PAGINA: 50,
+  listarAgendamentos: async () => ({ linhas: [], total: 0, pagina: 1 }),
+}));
 
 const menuLateral = () => screen.getByRole("navigation", { name: "Painel" });
 
@@ -117,14 +133,47 @@ describe("MenuAdmin", () => {
   });
 });
 
-describe("secoes admin", () => {
-  it("each section has its h1", () => {
-    for (const [Pagina, titulo] of [
-      [Agenda, "Agenda"],
-      [Vitrine, "Vitrine"],
-      [Leads, "Leads"],
+describe("o cartão da disponibilidade", () => {
+  const mostrar = (caminho: string) => {
+    pathname = caminho;
+    return render(
+      <MenuAdmin
+        nome="Luciana Delmondes"
+        acaoSair={vi.fn()}
+        disponibilidade={<a href="#regras">Editar regras</a>}
+      />,
+    );
+  };
+
+  it("shows in both menus only on the agenda and the pages under it", () => {
+    for (const [caminho, vezes] of [
+      ["/admin/agenda", 2],
+      ["/admin/agenda/bloqueios", 2],
+      ["/admin/leads", 0],
     ] as const) {
-      const { unmount } = render(<Pagina />);
+      const { unmount } = mostrar(caminho);
+      expect(screen.queryAllByText("Editar regras"), caminho).toHaveLength(vezes);
+      unmount();
+    }
+  });
+
+  it("closes the mobile menu when its link is chosen", async () => {
+    mostrar("/admin/agenda");
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const dialogo = screen.getByRole("dialog", { name: "Menu" });
+    await userEvent.click(within(dialogo).getByText("Editar regras"));
+    expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+describe("secoes admin", () => {
+  it("each section has its h1", async () => {
+    for (const [pagina, titulo] of [
+      [await Agenda({ searchParams: Promise.resolve({}) }), "Agenda"],
+      [await Vitrine(), "Vitrine"],
+      [await Leads({ searchParams: Promise.resolve({}) }), "Leads"],
+    ] as const) {
+      const { unmount } = render(pagina);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(titulo);
       unmount();
     }

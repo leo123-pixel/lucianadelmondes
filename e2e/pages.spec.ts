@@ -1,9 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { bookWithLinks, serviceClient, testIp, testWhatsapp } from "./db";
+import { rotasForaDaVarredura, termosDoHead } from "./varredura";
 import { FONT_SCALE_KEY } from "../src/components/site/font-size-toggle";
 import { findFirstPerson } from "../src/lib/compliance/first-person";
 import { findForbiddenTerms } from "../src/lib/compliance/forbidden-terms";
+import { PAGINAS_FIXAS } from "../src/lib/seo/indexacao";
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappMessageFor } from "../src/content/whatsapp";
 
 /** Páginas do grupo (site) deste épico. Cada tarefa acrescenta a sua. */
@@ -350,6 +352,22 @@ test.describe("pages", () => {
     }
   });
 
+  // E14 (LN-04, AC 1): o que o Google e as redes leem e não aparece na página.
+  test("no page tells google or the networks a forbidden term", async ({ request }) => {
+    const links = Object.values(linksDoWorker).map((token) => `/agendamento/${token}`);
+    for (const path of [...ALL_PAGES, "/design-system", ...links]) {
+      const html = await (await request.get(path)).text();
+      const rota = path.startsWith("/agendamento/") ? "/agendamento/[token]" : path;
+      expect(html, rota).toMatch(/<title\b[^>]*>[^<]+<\/title>/);
+      expect(termosDoHead(rota, html)).toEqual([]);
+    }
+  });
+
+  // E14 (LN-04, AC 2): uma página nova no sitemap precisa entrar na varredura.
+  test("the sweep visits every fixed route of the sitemap", () => {
+    expect(rotasForaDaVarredura(PAGINAS_FIXAS, ALL_PAGES)).toEqual([]);
+  });
+
   test("every page shows the identification line", async ({ page }) => {
     for (const path of ALL_PAGES) {
       await page.goto(path);
@@ -403,6 +421,23 @@ test.describe("pages", () => {
         expect(result.scroll, `${path} ${scale}`).toBeLessThanOrEqual(result.width);
       }
     }
+  });
+
+  // A palavra mais longa do título passava da coluna e, conforme a largura das letras da
+  // fonte, também da tela (322 px na CI). A folga de 0,5 px por letra repete essa diferença.
+  test("not found title fits its column at 320px with the larger font", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addInitScript((key) => localStorage.setItem(key, "lg"), FONT_SCALE_KEY);
+    await page.goto("/pagina-que-nao-existe");
+    await page.evaluate(() => document.fonts.ready);
+    const titulo = page.getByRole("heading", { level: 1 });
+    await expect(titulo).toHaveText("Página não encontrada");
+    const sobra = await titulo.evaluate((h1) => {
+      h1.style.letterSpacing = "0.5px";
+      const coluna = h1.parentElement!.getBoundingClientRect().right;
+      return h1.getBoundingClientRect().right - coluna;
+    });
+    expect(sobra).toBeLessThanOrEqual(0.5);
   });
 
   test("every page passes axe", async ({ page }) => {

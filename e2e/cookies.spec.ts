@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { LANDINGS, PAGINAS_FIXAS } from "../src/lib/seo/paginas";
 import { interceptarFerramentas } from "./ferramentas";
 
 /** Navegador limpo: sem a escolha que o playwright.config.ts guarda para os outros testes. */
@@ -513,5 +514,58 @@ test.describe("cookies", () => {
     // E nenhuma ferramenta, mesmo depois de "Aceitar todos".
     await page.waitForLoadState("networkidle");
     expect(pedidos.map((p) => p.url.href)).toEqual([]);
+  });
+
+  // E14 (LN-01, AC 6): o aviso vem no HTML e um script do head decide antes da pintura.
+  test("the notice is painted before the page scripts run", async ({ page }) => {
+    await page.route("**/_next/static/chunks/*.js*", (rota) => rota.abort());
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(aviso(page), path).toBeVisible();
+      await expect(aviso(page), path).toContainText("Usamos cookies necessários");
+    }
+  });
+
+  test("the notice never flashes for who already chose", async ({ page }) => {
+    const escolha = {
+      versao: 1,
+      estatistica: false,
+      marketing: false,
+      data: new Date().toISOString(),
+    };
+    await page.goto("/");
+    await guardar(page, escolha);
+    // Só com o HTML, sem os scripts da página: o CSS já o esconde.
+    await page.route("**/_next/static/chunks/*.js*", (rota) => rota.abort());
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.locator("[data-aviso-cookies]"), path).toBeHidden();
+    }
+    // Com os scripts, ele sai da página.
+    await page.unroute("**/_next/static/chunks/*.js*");
+    for (const path of PAGINAS) {
+      await page.goto(path);
+      await expect(page.locator("[data-aviso-cookies]"), path).toHaveCount(0);
+    }
+  });
+
+  test("without javascript the page shows and the notice stays hidden", async ({
+    browser,
+    request,
+  }) => {
+    const contexto = await browser.newContext({ javaScriptEnabled: false });
+    const page = await contexto.newPage();
+    // Todas as rotas públicas: as do sitemap e as landings.
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const doSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (m) => new URL(m[1]!).pathname,
+    );
+    expect(doSitemap).toEqual(expect.arrayContaining([...PAGINAS_FIXAS]));
+    for (const path of [...doSitemap, ...LANDINGS]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+      await expect(page.locator("[data-aviso-cookies]"), path).toBeHidden();
+    }
+    await contexto.close();
   });
 });

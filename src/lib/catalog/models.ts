@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { getPublicEnv } from "@/env";
 import type { Database } from "@/lib/supabase/types";
+import { enderecoDaFoto } from "./fotos";
 
 type ModelTable = Database["public"]["Tables"]["hearing_aid_models"]["Row"];
 type MediaTable = Database["public"]["Tables"]["hearing_aid_media"]["Row"];
@@ -92,16 +93,10 @@ const fetchFromDatabase: ModelsFetcher = async () => {
   return (data ?? []) as unknown as ModelRow[];
 };
 
-/** Caminho relativo a `public/` vira endereço do site; URL completa fica como está. */
-function photoSrc(path: string): string {
-  if (/^https?:\/\//.test(path)) return path;
-  return `/${path.replace(/^\/+/, "")}`;
-}
-
 function toModel(row: ModelRow): CatalogModel {
   const photos = [...(row.hearing_aid_media ?? [])]
     .sort((a, b) => a.sort_order - b.sort_order)
-    .map((m) => ({ src: photoSrc(m.storage_path), alt: m.alt }));
+    .map((m) => ({ src: enderecoDaFoto(m.storage_path), alt: m.alt }));
   return {
     id: row.id,
     slug: row.slug,

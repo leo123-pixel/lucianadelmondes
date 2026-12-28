@@ -1,4 +1,10 @@
-import { type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, useId } from "react";
+import {
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+  useId,
+} from "react";
 import { cx } from "@/lib/cx";
 
 /*
@@ -12,14 +18,14 @@ const labelClass = "font-ui text-ui tracking-[0.2em] text-(--color-text) upperca
 const controlClass =
   "min-h-[52px] w-full rounded-[14px] border bg-(--color-surface-sunken) px-4 font-ui text-[1.125rem] text-(--color-text) outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--color-accent-text)";
 
-function borderFor(error?: string) {
+function borderFor(error?: ReactNode) {
   return error ? "border-(--color-accent-text)" : "border-(--color-border)";
 }
 
 /** Mensagem de erro do campo: marcada com "Atenção:" para não depender só da cor. */
-function FieldError({ id, children }: { id: string; children: string }) {
+function FieldError({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} role="alert" className="m-0 font-ui text-[1rem] text-(--color-accent-text)">
+    <p id={id} role="alert" className="m-0 font-ui text-[1.125rem] text-(--color-accent-text)">
       <span className="font-medium">Atenção:</span> {children}
     </p>
   );
@@ -28,9 +34,9 @@ function FieldError({ id, children }: { id: string; children: string }) {
 type TextFieldProps = {
   label: string;
   name: string;
-  error?: string;
+  error?: ReactNode;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "id" | "className" | "type"> & {
-    type?: "text" | "tel" | "email" | "password";
+    type?: "text" | "tel" | "email" | "password" | "date" | "time" | "number" | "file";
   };
 
 export function TextField({ label, name, error, type = "text", ...input }: TextFieldProps) {
@@ -48,7 +54,46 @@ export function TextField({ label, name, error, type = "text", ...input }: TextF
         type={type}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={cx(controlClass, borderFor(error))}
+        className={cx(
+          controlClass,
+          type === "file" && "py-2.5 file:mr-4 file:cursor-pointer file:font-ui",
+          borderFor(error),
+        )}
+      />
+      {error && <FieldError id={errorId}>{error}</FieldError>}
+    </div>
+  );
+}
+
+type TextAreaFieldProps = {
+  label: string;
+  name: string;
+  error?: ReactNode;
+  /** Como preencher, abaixo do rótulo. */
+  hint?: string;
+} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "name" | "id" | "className">;
+
+export function TextAreaField({ label, name, error, hint, ...textarea }: TextAreaFieldProps) {
+  const id = useId();
+  const errorId = `${id}-erro`;
+  const hintId = `${id}-dica`;
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      {hint && (
+        <p id={hintId} className="m-0 font-ui text-[1.125rem] text-(--color-text)">
+          {hint}
+        </p>
+      )}
+      <textarea
+        {...textarea}
+        id={id}
+        name={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={cx(hint && hintId, error ? errorId : undefined) || undefined}
+        className={cx(controlClass, "py-3 leading-relaxed", borderFor(error))}
       />
       {error && <FieldError id={errorId}>{error}</FieldError>}
     </div>
@@ -58,7 +103,7 @@ export function TextField({ label, name, error, type = "text", ...input }: TextF
 type SelectFieldProps = {
   label: string;
   name: string;
-  error?: string;
+  error?: ReactNode;
   options: { value: string; label: string }[];
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, "name" | "id" | "className" | "children">;
 
@@ -93,7 +138,7 @@ type CheckboxFieldProps = {
   /** Texto ao lado da caixa; pode ter link, como o da política de privacidade. */
   label: ReactNode;
   name: string;
-  error?: string;
+  error?: ReactNode;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "id" | "className" | "type">;
 
 export function CheckboxField({ label, name, error, ...input }: CheckboxFieldProps) {

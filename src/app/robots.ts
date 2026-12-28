@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { regrasDeRobots } from "@/lib/seo/indexacao";
-import { ehProducao, urlDoSite } from "@/lib/seo/metadados";
+import { noDominioOficial, urlDoSite } from "@/lib/seo/dominio";
 
-/** `/robots.txt` (SE-02, AC 3 e 4): o ambiente decide se o site se indexa. */
+/** `/robots.txt` (SE-02, AC 3; LN-02): só o domínio oficial aponta o sitemap. */
 export default function robots(): MetadataRoute.Robots {
-  return regrasDeRobots(urlDoSite(), ehProducao());
+  return regrasDeRobots(urlDoSite(), noDominioOficial());
 }

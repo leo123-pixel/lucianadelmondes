@@ -160,12 +160,12 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AL-01 | P1: Lista de agendamentos | - | Pending |
-| AL-02 | P1: Mudar o status | - | Pending |
-| AL-03 | P1: Disponibilidade | - | Pending |
-| AL-04 | P1: Bloqueios | - | Pending |
+| AL-01 | P1: Lista de agendamentos | T3, T6, T7, T13, T16 | Verified |
+| AL-02 | P1: Mudar o status | T1, T3, T8, T13, T16 | Verified |
+| AL-03 | P1: Disponibilidade | T2, T4, T9, T10, T14, T16 | Verified |
+| AL-04 | P1: Bloqueios | T5, T11, T12, T15, T16 | Verified |
 
-**Coverage:** 4 total, 0 mapped to tasks, 4 unmapped (tarefas depois da aprovação).
+**Coverage:** 4 total, 4 mapped to tasks, 0 unmapped.
 
 ---
 
@@ -178,6 +178,7 @@ Pacientes já agendam pelo site (E5), mas a clínica não tem onde ver os agenda
 | Captura 12: botão "Reagendar" no painel | Sem o botão | Reagendar pela clínica é da Etapa 2 | y (AD-045) |
 | Captura 12: cartão "Sincronizado com Google Agenda" | Sem o cartão | E8-09 é da Etapa 2 | y (AD-045) |
 | Captura 12: menu com Início, Blog, Pacientes e Configurações | Só Agenda, Vitrine e Leads, com o desenho do E7 | AD-043, 5; AD-044 | y (AD-043) |
+| Captura 12: nenhum controle entre "Alterar status" e "WhatsApp" | Botão "Salvar status" abaixo do campo | O status só muda quando a pessoa confirma, e funciona sem JavaScript | y (AD-047) |
 | Captura 12: só desktop | Abaixo de 1024 px, o painel abre abaixo da lista | Uso no celular (E7-04) | y (AD-045) |
 
 ## Sources
