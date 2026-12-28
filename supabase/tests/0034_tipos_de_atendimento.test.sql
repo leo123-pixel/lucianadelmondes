@@ -3,8 +3,26 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(3);
 
--- C1 (TA-01, AD-031, AD-033): os 6 tipos aprovados, ativos, com folga 0. O seed não os
--- cria: só a migration.
+-- Roda de novo o SQL aplicado da migration. Tudo é desfeito no fim.
+create function pg_temp.reaplica() returns void
+language plpgsql as $$
+declare
+  comando text;
+begin
+  for comando in
+    select unnest(statements) from supabase_migrations.schema_migrations where version = '0034'
+  loop
+    execute comando;
+  end loop;
+end;
+$$;
+
+-- C1 (TA-01, AD-031, AD-033): num banco sem tipos, a migration sozinha cria os 6 aprovados,
+-- ativos, com folga 0. Sem apagar antes, um tipo criado só pelo seed passaria por ela.
+delete from public.appointments;
+delete from public.appointment_types;
+select pg_temp.reaplica();
+
 select is(
   (select string_agg(concat_ws('|', sort_order, name, slug, coalesce(description, '-'),
                                duration_minutes, buffer_minutes, allows_presential,
@@ -20,9 +38,8 @@ select is(
   'migration creates the six approved appointment types'
 );
 
--- C2 e C3: roda de novo o SQL aplicado da migration, com um tipo ajustado, um a menos e
--- nenhuma regra de disponibilidade. Tudo é desfeito no fim.
-delete from public.appointments;
+-- C2 e C3: a migration de novo, com um tipo ajustado, um a menos e nenhuma regra de
+-- disponibilidade.
 delete from public.availability_rules;
 delete from public.appointment_types where slug = 'tampao';
 update public.appointment_types
@@ -32,17 +49,7 @@ update public.appointment_types
 
 create temporary table antes as select * from public.appointment_types;
 
-do $$
-declare
-  comando text;
-begin
-  for comando in
-    select unnest(statements) from supabase_migrations.schema_migrations where version = '0034'
-  loop
-    execute comando;
-  end loop;
-end;
-$$;
+select pg_temp.reaplica();
 
 select is(
   (select count(*) from antes a join public.appointment_types t on to_jsonb(t) = to_jsonb(a))
