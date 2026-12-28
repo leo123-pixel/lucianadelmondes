@@ -11,7 +11,7 @@ export function NotFoundContent() {
     <Section surface="dark">
       <div className="flex max-w-[44rem] flex-col items-start gap-7">
         <Eyebrow>Erro 404</Eyebrow>
-        <h1 className="m-0 text-h1 max-sm:text-[2.25rem]">Página não encontrada</h1>
+        <h1 className="m-0 text-h1 max-sm:text-[min(2.25rem,11.25vw)]">Página não encontrada</h1>
         <p className="m-0 text-lead text-muted">
           O endereço pode ter mudado ou estar incompleto. Volte para o início ou marque a sua
           avaliação auditiva.
