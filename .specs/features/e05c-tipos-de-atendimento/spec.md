@@ -9,7 +9,7 @@ A tabela `appointment_types` está vazia em produção (consulta de 2026-12-28),
 ## Goals
 
 - [ ] O banco de produção recebe os 6 tipos já aprovados pelo mesmo caminho das outras mudanças de banco: uma migration.
-- [ ] Os tipos têm uma única fonte: o banco local e o de produção recebem as mesmas linhas.
+- [x] Os tipos têm uma única fonte: o banco local e o de produção recebem as mesmas linhas.
 
 ## Out of Scope
 
@@ -78,11 +78,11 @@ A tabela `appointment_types` está vazia em produção (consulta de 2026-12-28),
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TA-01 | P1: Escolher o atendimento no site | Execute | Implementing |
-| TA-02 | P1: Escolher o atendimento no site | Execute | Implementing |
-| TA-03 | P1: Escolher o atendimento no site | Execute | Implementing |
-| TA-04 | P1: Escolher o atendimento no site | Execute | Implementing |
-| TA-05 | P1: Escolher o atendimento no site | Execute | Implementing |
+| TA-01 | P1: Escolher o atendimento no site | Execute | Verified |
+| TA-02 | P1: Escolher o atendimento no site | Execute | Verified |
+| TA-03 | P1: Escolher o atendimento no site | Execute | Verified |
+| TA-04 | P1: Escolher o atendimento no site | Execute | Verified |
+| TA-05 | P1: Escolher o atendimento no site | Execute | Verified |
 
 **Coverage:** 5 total, 5 mapped to tasks, 0 unmapped
 
