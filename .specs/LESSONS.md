@@ -438,6 +438,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: spec Recorte (components)
 - last seen: 2026-12-28T12:39:03Z
 
+### L-072 - Corte de largura escrito fora do Tailwind (source, matchMedia) usa rem como as classes md: e lg:, e o teste cobre a letra do navegador aumentada.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `css, responsive` · harmful: 0
+- features: e02d-foto-hero-celular
+- evidence: verification.md F1, C3 (css, responsive)
+- last seen: 2026-12-30T01:37:28Z
+
+### L-073 - Prioridade de carregamento e recorte decididos no spec têm asserção própria no teste.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
+- features: e02d-foto-hero-celular
+- evidence: verification.md F3, C2 (e2e)
+- last seen: 2026-12-30T01:37:28Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

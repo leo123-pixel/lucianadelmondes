@@ -70,11 +70,12 @@ Proof: run e2e | ✓ mobile hero photo fills the arch
 
 **C3** - A partir de 768 px, arco escondido e foto não baixada (FH-01, AC 3)
 Proof: run e2e | ✓ mobile hero photo is not downloaded on desktop
+Proof: run e2e | ✓ mobile hero arch always has the photo with a larger browser font
 
 ---
 
 ## Handoff
 
-**Dispatched:** 2026-12-30 - Verifier (sub-agente independente), faixa 1b8a45f..629f9f3; sem sub-agente de telas (nenhum critério cita captura)
+**Dispatched:** 2026-12-30 - Verifier (sub-agente independente), faixa 1b8a45f..629f9f3; returned (FAIL: 3 achados fechados); sem sub-agente de telas (nenhum critério cita captura)
 **Settled mid-build:** nada
 **Walked:** 2026-12-30, servidor de produção local, movimento reduzido. `/` a 390 px: depois do título e do texto, o arco com a foto da Luciana de blazer branco, sorrindo, rosto inteiro, e em seguida os botões; a 320 e a 767 px, o mesmo arranjo, sem rolagem lateral. `/` a 1440 px: sem arco, página como antes, e a foto não é baixada.

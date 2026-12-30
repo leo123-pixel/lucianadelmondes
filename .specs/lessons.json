@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 72,
+  "next_id": 74,
   "lessons": [
     {
       "id": "L-001",
@@ -1292,6 +1292,42 @@
       ],
       "created": "2026-12-28T12:39:03Z",
       "last_seen": "2026-12-28T12:39:03Z"
+    },
+    {
+      "id": "L-072",
+      "key": "ac_gap::corte de largura escrito fora do tailwind source matchmedia usa rem como as classes md e lg e o teste cobre a letra do navegador aumentada",
+      "text": "Corte de largura escrito fora do Tailwind (source, matchMedia) usa rem como as classes md: e lg:, e o teste cobre a letra do navegador aumentada.",
+      "signal": "ac_gap",
+      "scope": "css, responsive",
+      "status": "candidate",
+      "features": [
+        "e02d-foto-hero-celular"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F1, C3 (css, responsive)"
+      ],
+      "created": "2026-12-30T01:37:28Z",
+      "last_seen": "2026-12-30T01:37:28Z"
+    },
+    {
+      "id": "L-073",
+      "key": "weak_test::prioridade de carregamento e recorte decididos no spec tem assercao propria no teste",
+      "text": "Prioridade de carregamento e recorte decididos no spec têm asserção própria no teste.",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "e02d-foto-hero-celular"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F3, C2 (e2e)"
+      ],
+      "created": "2026-12-30T01:37:28Z",
+      "last_seen": "2026-12-30T01:37:28Z"
     }
   ]
 }
