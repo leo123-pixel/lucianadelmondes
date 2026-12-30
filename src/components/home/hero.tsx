@@ -34,16 +34,16 @@ export function HomeHero() {
             className="relative aspect-[350/380] w-full overflow-hidden rounded-t-full rounded-b-[1.25rem] border border-ouro/30 bg-grafite md:hidden"
           >
             <picture>
-              {/* No desktop o arco não aparece: a imagem vazia evita baixar a foto à toa. */}
+              {/* No desktop o arco não aparece: a imagem vazia evita baixar a foto à toa. O corte é em rem, como o `md:` do Tailwind. */}
               <source
-                media="(min-width: 768px)"
+                media="(min-width: 48rem)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
               />
               <img
                 src="/img/fundadora/luciana-sorrindo.webp"
                 alt="Luciana Delmondes, fonoaudióloga e fundadora da Plenitude, sorrindo"
                 width={800}
-                height={1199}
+                height={1198}
                 fetchPriority="high"
                 className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
               />

@@ -210,10 +210,32 @@ test.describe("home", () => {
         return [cs.objectFit, cs.objectPosition];
       });
       expect(ajuste).toEqual(["cover", "50% 15%"]);
+      await expect(arco).toHaveCSS("overflow", "hidden");
+      // Começo da página no celular: carrega de imediato e com prioridade.
+      await expect(foto).toHaveAttribute("fetchpriority", "high");
+      await expect(foto).not.toHaveAttribute("loading", "lazy");
+      await expect(foto).toHaveAttribute("width", "800");
+      await expect(foto).toHaveAttribute("height", "1198");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         largura,
       );
     }
+  });
+
+  // Quem aumenta a letra do navegador muda o ponto de corte: o arco visível nunca fica vazio.
+  test("mobile hero arch always has the photo with a larger browser font", async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 24 } });
+    await page.setViewportSize({ width: 900, height: 900 });
+    await page.goto("/");
+    await expect(page.locator("[data-hero-foto]")).toBeVisible();
+    await expect
+      .poll(() =>
+        page
+          .locator("[data-hero-foto] img")
+          .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth),
+      )
+      .toBe(800);
   });
 
   test("mobile hero photo is not downloaded on desktop", async ({ page }) => {
