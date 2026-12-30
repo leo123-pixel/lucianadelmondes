@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Spec**: `.specs/features/e14b-dominio-oficial/spec.md` (sem design)
-**Status**: Draft
-**Approved**: pending
+**Status**: Approved
+**Approved**: 2026-12-30 - user: "Aprovar, corrigir e publicar" (resposta a "Aprovar a especificação e as 2 tarefas da correção do domínio e do e-mail?", opção que inclui enviar ao GitHub, juntar na `main` e publicar, com a troca do e-mail no banco de produção)
 **Build**: `pnpm build; pnpm typecheck; pnpm lint`
 **Run db**: `pnpm db:reset && pnpm db:test`
 **Run unit**: `pnpm exec vitest run src/lib/seo/dominio.test.ts src/lib/notifications/settings.test.ts tests/tooling/dominio-oficial.test.ts --reporter=verbose`
@@ -52,17 +52,17 @@ T1 → T2
 
 ### T1: Migration 0035 com o e-mail certo
 
-**What**: Criar a migration que troca o padrão das colunas `email` e `notification_email` e, coluna por coluna, o valor antigo exato na linha existente; ajustar o teste 0007 ao valor novo.
-**Where**: `supabase/migrations/0035_dominio_oficial.sql`, `supabase/tests/0035_dominio_oficial.test.sql`, `supabase/tests/0007_settings.test.sql`
+**What**: Criar a migration que troca o padrão das colunas `email` e `notification_email` e, coluna por coluna, o valor antigo exato na linha existente; ajustar o teste 0007 ao valor novo. O e-mail de reserva em `site.ts` muda junto, porque o rodapé o mostra enquanto lê o banco.
+**Where**: `supabase/migrations/0035_dominio_oficial.sql`, `src/content/site.ts`, `supabase/tests/0035_dominio_oficial.test.sql`, `supabase/tests/0007_settings.test.sql`, `e2e/privacidade.spec.ts` e `e2e/rendered.spec.ts` (leem o e-mail do banco)
 **Depends on**: None
 **Reuses**: o modo de reaplicar a migration de `supabase/tests/0034_tipos_de_atendimento.test.sql`
 **Requirement**: DO-01, DO-02
 
 **Done when**:
 
-- [ ] Cobre C1 e C2 em `supabase/tests/0035_dominio_oficial.test.sql`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C1 e C2 em `supabase/tests/0035_dominio_oficial.test.sql`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: pgTAP
 **Gate**: Full
@@ -72,8 +72,8 @@ T1 → T2
 
 ### T2: Domínio certo no código e nos documentos
 
-**What**: Trocar o domínio em `dominio.ts`, `site.ts`, no padrão dos avisos e no identificador do calendário, com os testes, o CI, `.env.example`, `docs/` e a AD-051; criar a varredura que impede a volta do nome antigo.
-**Where**: `src/lib/seo/dominio.ts`, `src/content/site.ts`, `src/lib/notifications/settings.ts`, `src/lib/email/ics.ts`, `tests/tooling/dominio-oficial.test.ts`, testes que citam o domínio, `.github/workflows/ci.yml`, `.env.example`, `docs/`, `.specs/STATE.md`
+**What**: Trocar o domínio em `dominio.ts`, no padrão dos avisos e no identificador do calendário, com os testes, o CI, `.env.example`, `docs/` e a AD-051; criar a varredura que impede a volta do nome antigo.
+**Where**: `src/lib/seo/dominio.ts`, `src/lib/notifications/settings.ts`, `src/lib/email/ics.ts`, `tests/tooling/dominio-oficial.test.ts`, testes que citam o domínio, `.github/workflows/ci.yml`, `.env.example`, `docs/`, `.specs/STATE.md`
 **Depends on**: T1
 **Reuses**: os testes atuais de cada arquivo
 **Requirement**: DO-03, DO-04, DO-05, DO-06, DO-07

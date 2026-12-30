@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const EMAIL = "contato@plenitudecentroauditivo.com.br";
+const EMAIL = "contato@centroauditivoplenitude.com.br";
 
 test.describe("privacidade", () => {
   test.beforeEach(async ({ page }) => {

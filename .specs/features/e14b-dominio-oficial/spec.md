@@ -1,6 +1,6 @@
 # E14b Domínio e e-mail corretos Specification
 
-**Approved**: pending
+**Approved**: 2026-12-30 - user: "Aprovar, corrigir e publicar" (resposta a "Aprovar a especificação e as 2 tarefas da correção do domínio e do e-mail?", opção que inclui enviar ao GitHub, juntar na `main` e publicar, com a troca do e-mail no banco de produção)
 
 ## Problem Statement
 
@@ -78,8 +78,8 @@ O domínio da clínica é `centroauditivoplenitude.com.br`, e `https://www.centr
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| DO-01 | P1: E-mail certo | Tasks | Pending |
-| DO-02 | P1: E-mail certo | Tasks | Pending |
+| DO-01 | P1: E-mail certo | Execute | Implemented |
+| DO-02 | P1: E-mail certo | Execute | Implemented |
 | DO-03 | P1: E-mail certo | Tasks | Pending |
 | DO-04 | P1: E-mail certo | Tasks | Pending |
 | DO-05 | P1: Domínio verdadeiro | Tasks | Pending |
