@@ -636,7 +636,7 @@ test.describe("rendered", () => {
     expect(await visibleTexts("footer [data-footer-atendimento] > *")).toEqual([
       "ATENDIMENTO",
       "WhatsApp (67) 99127-2015",
-      "contato@plenitudecentroauditivo.com.br",
+      "contato@centroauditivoplenitude.com.br",
       "Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS",
       "Teleconsulta para todo o MS",
     ]);
@@ -672,7 +672,7 @@ test.describe("rendered", () => {
     ).toEqual([
       "ATENDIMENTO",
       "WhatsApp (67) 99127-2015",
-      "contato@plenitudecentroauditivo.com.br",
+      "contato@centroauditivoplenitude.com.br",
       "Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS",
       "Teleconsulta para todo o MS",
       "REDES",

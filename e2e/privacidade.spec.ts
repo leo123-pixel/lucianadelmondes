@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const EMAIL = "contato@plenitudecentroauditivo.com.br";
+const EMAIL = "contato@centroauditivoplenitude.com.br";
 
 test.describe("privacidade", () => {
   test.beforeEach(async ({ page }) => {
@@ -38,6 +38,14 @@ test.describe("privacidade", () => {
       "href",
       `mailto:${EMAIL}`,
     );
+  });
+
+  test("privacidade shows the clinic address on the official domain", async ({ page }) => {
+    const enderecos = await page
+      .locator('main a[href^="mailto:"]')
+      .evaluateAll((links) => links.map((a) => a.textContent?.trim()));
+    expect(new Set(enderecos)).toEqual(new Set(["contato@centroauditivoplenitude.com.br"]));
+    await expect(page.locator("body")).not.toContainText("plenitudecentroauditivo.com");
   });
 
   test("privacidade states that the site collects no health data", async ({ page }) => {

@@ -11,7 +11,7 @@ import {
   textoVisivel,
 } from "./regras.mjs";
 
-const BASE = "https://www.plenitudecentroauditivo.com.br";
+const BASE = "https://www.centroauditivoplenitude.com.br";
 const pagina = (body, head = "<title>Contato</title>") =>
   `<!DOCTYPE html><html><head>${head}</head><body>${body}<footer>${IDENTIFICACAO}</footer></body></html>`;
 

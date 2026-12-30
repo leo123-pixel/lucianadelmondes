@@ -229,7 +229,7 @@ test.describe("emails agendar", () => {
       expect(mensagem.Attachments[0]!.ContentType).toBe("text/calendar");
       const ics = await anexo(mensagem.ID, mensagem.Attachments[0]!.PartID);
       expect(ics.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
-      expect(campoIcs(ics, "UID")).toBe(`${gravado.id}@plenitudecentroauditivo.com.br`);
+      expect(campoIcs(ics, "UID")).toBe(`${gravado.id}@centroauditivoplenitude.com.br`);
       expect(campoIcs(ics, "DTSTART")).toBe(utcIcs(gravado.starts_at));
       expect(campoIcs(ics, "DTEND")).toBe(utcIcs(gravado.ends_at));
       expect(campoIcs(ics, "SEQUENCE")).toBe("0");

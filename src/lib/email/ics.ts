@@ -64,7 +64,7 @@ export function buildIcs(input: IcsInput): string {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${input.id}@plenitudecentroauditivo.com.br`,
+    `UID:${input.id}@centroauditivoplenitude.com.br`,
     `DTSTAMP:${utc(input.now)}`,
     `DTSTART:${utc(input.startsAt)}`,
     `DTEND:${utc(input.endsAt)}`,

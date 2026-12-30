@@ -9,7 +9,7 @@ import {
 } from "./paciente";
 import { visibleText } from "./test-utils";
 
-const SITE_URL = "https://plenitudecentroauditivo.com.br";
+const SITE_URL = "https://centroauditivoplenitude.com.br";
 const ADDRESS = "Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS";
 const MAP =
   "https://www.google.com/maps/search/?api=1&query=Rua%20da%20Paz%2C%20468%2C%20Jardim%20dos%20Estados%2C%20Campo%20Grande%2FMS";

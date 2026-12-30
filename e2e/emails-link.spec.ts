@@ -210,7 +210,7 @@ test.describe("emails link", () => {
       const mensagem = await ler(resumo!.ID);
       const ics = await anexo(mensagem.ID, mensagem.Attachments[0]!.PartID);
       // O UID da confirmação (`<id do agendamento>@...`), agora com SEQUENCE 1.
-      expect(campoIcs(ics, "UID")).toBe(`${agendado.appointmentId}@plenitudecentroauditivo.com.br`);
+      expect(campoIcs(ics, "UID")).toBe(`${agendado.appointmentId}@centroauditivoplenitude.com.br`);
       expect(campoIcs(ics, "SEQUENCE")).toBe("1");
       expect(campoIcs(ics, "DTSTART")).toBe(utcIcs(gravado.starts_at));
       expect(campoIcs(ics, "DTEND")).toBe(utcIcs(gravado.ends_at));

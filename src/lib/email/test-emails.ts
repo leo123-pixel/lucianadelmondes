@@ -20,7 +20,7 @@ const BASE = {
   name: "Maria da Silva",
   typeName: "Avaliação auditiva",
   startsAt: "2026-12-15T14:00:00.000Z",
-  siteUrl: "https://plenitudecentroauditivo.com.br",
+  siteUrl: "https://centroauditivoplenitude.com.br",
   rescheduleToken: "tok-r",
   cancelToken: "tok-c",
   deadlineHours: 24,

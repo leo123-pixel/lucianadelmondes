@@ -176,7 +176,7 @@ describe("notifications notify", () => {
     expect(file.filename).toBe("agendamento.ics");
     expect(file.contentType).toMatch(/^text\/calendar/);
     const ics = decode(file.content);
-    expect(ics).toContain(`UID:${BOOKED.appointmentId}@plenitudecentroauditivo.com.br\r\n`);
+    expect(ics).toContain(`UID:${BOOKED.appointmentId}@centroauditivoplenitude.com.br\r\n`);
     expect(ics).toContain("DTSTART:20261215T140000Z\r\n");
     expect(ics).toContain("DTEND:20261215T150000Z\r\n");
     expect(ics).toContain("SEQUENCE:0\r\n");
@@ -195,7 +195,7 @@ describe("notifications notify", () => {
     );
     expect(file.filename).toBe("agendamento.ics");
     const ics = decode(file.content);
-    expect(ics).toContain(`UID:${BOOKED.appointmentId}@plenitudecentroauditivo.com.br\r\n`);
+    expect(ics).toContain(`UID:${BOOKED.appointmentId}@centroauditivoplenitude.com.br\r\n`);
     expect(ics).toContain("DTSTART:20261217T183000Z\r\n");
     expect(ics).toContain("DTEND:20261217T193000Z\r\n");
     expect(ics).toContain("SEQUENCE:1\r\n");

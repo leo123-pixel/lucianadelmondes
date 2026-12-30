@@ -22,7 +22,7 @@ Em conflito: Manual > PRD > telas > briefing. Exemplos: o briefing cita verde e 
 - Fundadora e única profissional: Luciana Delmondes, Fonoaudióloga. O número do CRFa NÃO aparece no site por decisão da cliente (09/12/2026); deixe o campo `crfa` em `settings`, vazio e desligado, para ativar se o CRFa 5ª Região exigir.
 - Endereço: Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS, CEP 79020-250
 - Celular e WhatsApp: (67) 99127-2015 · Fixo: (67) 3301-9858
-- E-mail: contato@plenitudecentroauditivo.com.br · Domínio: www.plenitudecentroauditivo.com.br
+- E-mail: contato@centroauditivoplenitude.com.br · Domínio: www.centroauditivoplenitude.com.br
 - Instagram: @lucianacdelmondes (perfil da clínica a confirmar)
 - Assinatura: "Ouça a vida em plenitude."
 

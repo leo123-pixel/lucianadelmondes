@@ -4,7 +4,7 @@ import { LANDINGS, PAGINAS_FIXAS } from "../../src/lib/seo/paginas.ts";
 import { conferir, executar, USO } from "./percurso.mjs";
 import { IDENTIFICACAO } from "./regras.mjs";
 
-const OFICIAL = "https://www.plenitudecentroauditivo.com.br";
+const OFICIAL = "https://www.centroauditivoplenitude.com.br";
 const PROVISORIO = "https://lucianadelmondes.vercel.app";
 
 const pagina = (caminho, { indexa, corpo = "" }) =>
@@ -166,8 +166,8 @@ describe("conferir", () => {
     for (const argv of [
       [],
       [""],
-      ["plenitudecentroauditivo.com.br"],
-      ["http://www.plenitudecentroauditivo.com.br"],
+      ["centroauditivoplenitude.com.br"],
+      ["http://www.centroauditivoplenitude.com.br"],
       ["https://localhost"],
       ["https://pessoa:senha@exemplo.com"],
       ["ftp://exemplo.com"],
