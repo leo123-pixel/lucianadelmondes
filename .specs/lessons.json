@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 72,
+  "next_id": 74,
   "lessons": [
     {
       "id": "L-001",
@@ -1292,6 +1292,42 @@
       ],
       "created": "2026-12-28T12:39:03Z",
       "last_seen": "2026-12-28T12:39:03Z"
+    },
+    {
+      "id": "L-072",
+      "key": "ac_gap::quando a coluna e not null e aceita texto vazio trate vazio e so espacos como ausente e prove os dois casos",
+      "text": "Quando a coluna é not null e aceita texto vazio, trate vazio e só espaços como ausente e prove os dois casos.",
+      "signal": "ac_gap",
+      "scope": "settings",
+      "status": "candidate",
+      "features": [
+        "e14b-dominio-oficial"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C4 src/lib/notifications/settings.ts (settings)"
+      ],
+      "created": "2026-12-30T01:35:18Z",
+      "last_seen": "2026-12-30T01:35:18Z"
+    },
+    {
+      "id": "L-073",
+      "key": "weak_test::uma varredura que proibe um texto ignora maiusculas e minusculas",
+      "text": "Uma varredura que proíbe um texto ignora maiúsculas e minúsculas.",
+      "signal": "weak_test",
+      "scope": "tooling",
+      "status": "candidate",
+      "features": [
+        "e14b-dominio-oficial"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C7 tests/tooling/dominio-oficial.test.ts (tooling)"
+      ],
+      "created": "2026-12-30T01:35:18Z",
+      "last_seen": "2026-12-30T01:35:18Z"
     }
   ]
 }

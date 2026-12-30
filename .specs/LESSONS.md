@@ -438,6 +438,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: spec Recorte (components)
 - last seen: 2026-12-28T12:39:03Z
 
+### L-072 - Quando a coluna é not null e aceita texto vazio, trate vazio e só espaços como ausente e prove os dois casos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `settings` · harmful: 0
+- features: e14b-dominio-oficial
+- evidence: C4 src/lib/notifications/settings.ts (settings)
+- last seen: 2026-12-30T01:35:18Z
+
+### L-073 - Uma varredura que proíbe um texto ignora maiúsculas e minúsculas.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `tooling` · harmful: 0
+- features: e14b-dominio-oficial
+- evidence: C7 tests/tooling/dominio-oficial.test.ts (tooling)
+- last seen: 2026-12-30T01:35:18Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

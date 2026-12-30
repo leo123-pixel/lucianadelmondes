@@ -78,13 +78,13 @@ O domínio da clínica é `centroauditivoplenitude.com.br`, e `https://www.centr
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| DO-01 | P1: E-mail certo | Execute | Implemented |
-| DO-02 | P1: E-mail certo | Execute | Implemented |
-| DO-03 | P1: E-mail certo | Execute | Implemented |
-| DO-04 | P1: E-mail certo | Execute | Implemented |
-| DO-05 | P1: Domínio verdadeiro | Execute | Implemented |
-| DO-06 | P1: Domínio verdadeiro | Execute | Implemented |
-| DO-07 | P1: Domínio verdadeiro | Execute | Implemented |
+| DO-01 | P1: E-mail certo | Execute | Verified |
+| DO-02 | P1: E-mail certo | Execute | Verified |
+| DO-03 | P1: E-mail certo | Execute | Verified |
+| DO-04 | P1: E-mail certo | Execute | Verified |
+| DO-05 | P1: Domínio verdadeiro | Execute | Verified |
+| DO-06 | P1: Domínio verdadeiro | Execute | Verified |
+| DO-07 | P1: Domínio verdadeiro | Execute | Verified |
 
 **Coverage:** 7 total, 7 mapped to tasks, 0 unmapped
 
