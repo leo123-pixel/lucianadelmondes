@@ -1,7 +1,7 @@
 type Ambiente = Record<string, string | undefined>;
 
 /** O endereço do lançamento (RT-02). Só nele o site se abre ao Google (AD-051). */
-export const DOMINIO_OFICIAL = "https://www.plenitudecentroauditivo.com.br";
+export const DOMINIO_OFICIAL = "https://www.centroauditivoplenitude.com.br";
 
 /** A produção é a Vercel com `VERCEL_ENV=production`; sem a variável, fora da produção. */
 export function ehProducao(env: Ambiente = process.env): boolean {

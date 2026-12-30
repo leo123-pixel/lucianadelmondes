@@ -197,6 +197,7 @@ O job `limpeza-diaria` do `pg_cron` roda às 07:17 UTC (03:17 em Campo Grande) e
 | `0023_blog_busca` | extensão `unaccent` (schema `extensions`), configuração `pt_unaccent`, `posts.search` refeita com ela e o índice GIN, `posts.cover_title` |
 | `0024_blog_listagem` | `list_published_posts` |
 | `0034_tipos_de_atendimento` | as 6 linhas de `appointment_types` |
+| `0035_dominio_oficial` | padrão e valor de `settings.email` e `settings.notification_email` no domínio `centroauditivoplenitude.com.br` |
 
 ## Fora do modelo
 

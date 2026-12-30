@@ -40,6 +40,14 @@ test.describe("privacidade", () => {
     );
   });
 
+  test("privacidade shows the clinic address on the official domain", async ({ page }) => {
+    const enderecos = await page
+      .locator('main a[href^="mailto:"]')
+      .evaluateAll((links) => links.map((a) => a.textContent?.trim()));
+    expect(new Set(enderecos)).toEqual(new Set(["contato@centroauditivoplenitude.com.br"]));
+    await expect(page.locator("body")).not.toContainText("plenitudecentroauditivo.com");
+  });
+
   test("privacidade states that the site collects no health data", async ({ page }) => {
     await expect(page.locator('main [data-privacidade="saude"]')).toContainText(
       "Este site não coleta dados de saúde.",

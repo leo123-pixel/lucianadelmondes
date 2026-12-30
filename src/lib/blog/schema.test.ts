@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Artigo } from "./artigo";
 import { blogPosting, jsonLd } from "./schema";
 
-const SITE_URL = "https://plenitudecentroauditivo.com.br";
+const SITE_URL = "https://centroauditivoplenitude.com.br";
 
 function artigo(extra: Partial<Artigo> = {}): Artigo {
   return {
@@ -39,14 +39,14 @@ describe("blog schema", () => {
       author: { "@type": "Person", name: "Luciana Delmondes", jobTitle: "Fonoaudióloga" },
       publisher: { "@type": "Organization", name: "Plenitude Centro Auditivo", url: SITE_URL },
       mainEntityOfPage:
-        "https://plenitudecentroauditivo.com.br/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem",
+        "https://centroauditivoplenitude.com.br/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem",
       articleSection: "Perda auditiva",
       inLanguage: "pt-BR",
     });
     // Endereço do site com barra no fim não duplica a barra.
     expect(blogPosting(artigo(), `${SITE_URL}/`)).toMatchObject({
       mainEntityOfPage:
-        "https://plenitudecentroauditivo.com.br/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem",
+        "https://centroauditivoplenitude.com.br/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem",
     });
   });
 

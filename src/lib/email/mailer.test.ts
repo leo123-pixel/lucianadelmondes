@@ -5,14 +5,14 @@ vi.mock("server-only", () => ({}));
 
 const { createMailer } = await import("./mailer");
 
-const FROM = "Plenitude Centro Auditivo <nao-responda@plenitudecentroauditivo.com.br>";
+const FROM = "Plenitude Centro Auditivo <nao-responda@centroauditivoplenitude.com.br>";
 
 const MAIL = {
   to: "maria@teste.local",
   subject: "Agendamento confirmado: Avaliação auditiva",
   html: "<p>Olá, Maria.</p>",
   text: "Olá, Maria.",
-  replyTo: "contato@plenitudecentroauditivo.com.br",
+  replyTo: "contato@centroauditivoplenitude.com.br",
   attachments: [
     { filename: "agendamento.ics", content: "QkVHSU46VkNBTEVOREFS", contentType: "text/calendar" },
   ],
@@ -89,7 +89,7 @@ describe("email mailer", () => {
     expect(sentBody()).toEqual({
       From: {
         Name: "Plenitude Centro Auditivo",
-        Email: "nao-responda@plenitudecentroauditivo.com.br",
+        Email: "nao-responda@centroauditivoplenitude.com.br",
       },
       To: [{ Email: "maria@teste.local" }],
       ReplyTo: [{ Email: MAIL.replyTo }],

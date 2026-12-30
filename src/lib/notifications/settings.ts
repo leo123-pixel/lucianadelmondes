@@ -2,8 +2,8 @@ import "server-only";
 import { SITE, type PublicSettings } from "@/content/site";
 import { createServiceClient } from "@/lib/supabase/service";
 
-/** Endereço padrão do aviso à clínica, o mesmo da migration 0008. */
-export const DEFAULT_NOTIFICATION_EMAIL = "contato@plenitudecentroauditivo.com.br";
+/** Endereço padrão do aviso à clínica, o mesmo da migration 0035. */
+export const DEFAULT_NOTIFICATION_EMAIL = "contato@centroauditivoplenitude.com.br";
 /** Prazo padrão para reagendar ou cancelar pelo link, o mesmo da migration 0008. */
 export const DEFAULT_DEADLINE_HOURS = 24;
 

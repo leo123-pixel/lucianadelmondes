@@ -72,7 +72,7 @@ T1 → T2
 
 ### T2: Domínio certo no código e nos documentos
 
-**What**: Trocar o domínio em `dominio.ts`, no padrão dos avisos e no identificador do calendário, com os testes, o CI, `.env.example`, `docs/` e a AD-051; criar a varredura que impede a volta do nome antigo.
+**What**: Trocar o domínio em `dominio.ts`, no padrão dos avisos e no identificador do calendário, com os testes, o CI, `.env.example`, `docs/` e uma AD nova que atualiza a AD-051; criar a varredura que impede a volta do nome antigo.
 **Where**: `src/lib/seo/dominio.ts`, `src/lib/notifications/settings.ts`, `src/lib/email/ics.ts`, `tests/tooling/dominio-oficial.test.ts`, testes que citam o domínio, `.github/workflows/ci.yml`, `.env.example`, `docs/`, `.specs/STATE.md`
 **Depends on**: T1
 **Reuses**: os testes atuais de cada arquivo
@@ -80,9 +80,9 @@ T1 → T2
 
 **Done when**:
 
-- [ ] Cobre C3 em `e2e/privacidade.spec.ts`, C4 em `src/lib/notifications/settings.test.ts`, C5 e C6 em `src/lib/seo/dominio.test.ts` e C7 em `tests/tooling/dominio-oficial.test.ts`
-- [ ] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
-- [ ] Test count: nenhum teste anterior a menos
+- [x] Cobre C3 em `e2e/privacidade.spec.ts`, C4 em `src/lib/notifications/settings.test.ts`, C5 e C6 em `src/lib/seo/dominio.test.ts` e C7 em `tests/tooling/dominio-oficial.test.ts`
+- [x] Gate check passes: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm db:test && pnpm test && pnpm test:e2e`
+- [x] Test count: nenhum teste anterior a menos
 
 **Tests**: unit, e2e
 **Gate**: Full
@@ -116,4 +116,7 @@ Proof: run unit | ✓ no current file cites the swapped domain
 ---
 
 ## Handoff
+
+**Dispatched:** 2026-12-30 - Verifier (sub-agente independente) sobre a faixa 0ff1241..T2; sem sub-agente de telas (nenhum critério cita captura)
+**Settled mid-build:** 2026-12-30 - publicação autorizada na mesma aprovação: "Aprovar, corrigir e publicar"
 

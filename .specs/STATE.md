@@ -410,6 +410,14 @@
 - **Date**: 2026-12-23
 - **Status**: active
 
+### AD-052 · active
+- **Decision**: O domínio da clínica é `centroauditivoplenitude.com.br`, e o e-mail é `contato@centroauditivoplenitude.com.br`. Na AD-051 e nas especificações antigas, o endereço oficial passa a ser `https://www.centroauditivoplenitude.com.br`; o nome trocado não existe no DNS.
+- **Reason**: O usuário confirmou a caixa no Zoho em 2026-12-30 ("corrigi, ja existi no zoho") e aprovou a correção ("Aprovar, corrigir e publicar").
+- **Trade-off**: `NEXT_PUBLIC_SITE_URL` em produção fica no endereço provisório, sem Google, até as travas do checklist de lançamento.
+- **Scope**: e14b-dominio-oficial, `src/lib/seo/`, `settings`.
+- **Date**: 2026-12-30
+- **Status**: active
+
 ## Handoff
 
 - **E5c** (`e05c-tipos-de-atendimento`) fechado em 2026-12-28 na branch `claude/intelligent-shannon-2skzx7`: a migration 0034 cria os 6 tipos de atendimento (AD-031, AD-033), que saíram do seed; Verifier FAIL com 1 achado de teste, fechado em 57bc7d7. A produção estava sem nenhum tipo; a 0034 só chega lá com a entrada na `main`, que pede autorização. Depois dela faltam os horários de atendimento, que a Luciana cadastra no painel, de preferência com os e-mails já ligados.

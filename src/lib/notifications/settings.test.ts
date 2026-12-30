@@ -17,7 +17,7 @@ describe("notifications settings", () => {
   it("falls back to content site when settings fail", async () => {
     const expected = {
       ...SITE,
-      notification_email: "contato@plenitudecentroauditivo.com.br",
+      notification_email: "contato@centroauditivoplenitude.com.br",
       reschedule_deadline_hours: 24,
     };
     await expect(
@@ -26,6 +26,11 @@ describe("notifications settings", () => {
       }),
     ).resolves.toEqual(expected);
     await expect(emailSettings(async () => null)).resolves.toEqual(expected);
+  });
+
+  it("falls back to the clinic address on the official domain", async () => {
+    const settings = await emailSettings(async () => ({ email: "recepcao@clinica.test" }));
+    expect(settings.notification_email).toBe("contato@centroauditivoplenitude.com.br");
   });
 
   it("reads the notification address the deadline and the public data from settings", async () => {

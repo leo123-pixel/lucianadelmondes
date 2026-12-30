@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { CompartilharArtigo } from "./compartilhar-artigo";
 
 const titulo = "5 sinais de que você não está ouvindo bem";
-const url = "https://plenitudecentroauditivo.com.br/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem";
+const url = "https://centroauditivoplenitude.com.br/blog/5-sinais-de-que-voce-nao-esta-ouvindo-bem";
 
 /** Área de transferência simulada: guarda o texto copiado, ou recusa a cópia. */
 function simularAreaDeTransferencia(recusa = false) {
