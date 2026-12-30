@@ -44,7 +44,7 @@ describe("email ics", () => {
     const tele = buildIcs({ ...BASE, location: "Teleconsulta" });
 
     for (const ics of [presencial, tele]) {
-      expect(prop(ics, "UID")).toEqual([`${ID}@plenitudecentroauditivo.com.br`]);
+      expect(prop(ics, "UID")).toEqual([`${ID}@centroauditivoplenitude.com.br`]);
       expect(prop(ics, "SUMMARY")).toEqual(["Avaliação auditiva · Plenitude Centro Auditivo"]);
     }
     expect(prop(presencial, "LOCATION")).toEqual([

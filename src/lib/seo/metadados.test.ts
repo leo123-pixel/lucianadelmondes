@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { metadadosDaPagina, robotsDoAmbiente } from "./metadados";
 
 const PROD = {
-  NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br/",
+  NEXT_PUBLIC_SITE_URL: "https://www.centroauditivoplenitude.com.br/",
   VERCEL_ENV: "production",
 };
 const PREVIEW = {
-  NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br",
+  NEXT_PUBLIC_SITE_URL: "https://www.centroauditivoplenitude.com.br",
   VERCEL_ENV: "preview",
 };
 
@@ -19,12 +19,12 @@ const PAGINA = {
 describe("metadadosDaPagina", () => {
   it("builds an absolute canonical without the query", () => {
     const m = metadadosDaPagina({ ...PAGINA, caminho: "/blog?q=zumbido&pagina=2" }, PROD);
-    expect(m.alternates?.canonical).toBe("https://www.plenitudecentroauditivo.com.br/blog");
+    expect(m.alternates?.canonical).toBe("https://www.centroauditivoplenitude.com.br/blog");
     expect((m.openGraph as { url?: string }).url).toBe(
-      "https://www.plenitudecentroauditivo.com.br/blog",
+      "https://www.centroauditivoplenitude.com.br/blog",
     );
     expect(metadadosDaPagina({ ...PAGINA, caminho: "/" }, PROD).alternates?.canonical).toBe(
-      "https://www.plenitudecentroauditivo.com.br/",
+      "https://www.centroauditivoplenitude.com.br/",
     );
   });
 
@@ -35,7 +35,7 @@ describe("metadadosDaPagina", () => {
     expect(m.openGraph).toMatchObject({
       title: PAGINA.titulo,
       description: PAGINA.descricao,
-      url: "https://www.plenitudecentroauditivo.com.br/a-clinica",
+      url: "https://www.centroauditivoplenitude.com.br/a-clinica",
       type: "website",
       locale: "pt_BR",
     });
@@ -46,12 +46,12 @@ describe("metadadosDaPagina", () => {
   it("uses the default share image when the page has none", () => {
     const sem = metadadosDaPagina(PAGINA, PROD);
     expect((sem.openGraph as { images: unknown[] }).images[0]).toMatchObject({
-      url: "https://www.plenitudecentroauditivo.com.br/og/plenitude.png",
+      url: "https://www.centroauditivoplenitude.com.br/og/plenitude.png",
       width: 1200,
       height: 630,
     });
     expect((sem.twitter as { images: string[] }).images).toEqual([
-      "https://www.plenitudecentroauditivo.com.br/og/plenitude.png",
+      "https://www.centroauditivoplenitude.com.br/og/plenitude.png",
     ]);
     const com = metadadosDaPagina(
       { ...PAGINA, imagem: { url: "https://cdn.exemplo.com/capa.jpg" } },
@@ -66,7 +66,7 @@ describe("metadadosDaPagina", () => {
     expect(metadadosDaPagina(PAGINA, PREVIEW).robots).toEqual({ index: false, follow: false });
     expect(
       metadadosDaPagina(PAGINA, {
-        NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br",
+        NEXT_PUBLIC_SITE_URL: "https://www.centroauditivoplenitude.com.br",
       }).robots,
     ).toEqual({ index: false, follow: false });
     expect(metadadosDaPagina(PAGINA, PROD).robots).toEqual({ index: true, follow: true });

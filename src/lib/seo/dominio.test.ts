@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { noDominioOficial } from "./dominio";
+import { robotsDoAmbiente } from "./metadados";
 
-const OFICIAL = "https://www.plenitudecentroauditivo.com.br";
+const OFICIAL = "https://www.centroauditivoplenitude.com.br";
 const no = (NEXT_PUBLIC_SITE_URL?: string, VERCEL_ENV: string | undefined = "production") =>
   noDominioOficial({ NEXT_PUBLIC_SITE_URL, VERCEL_ENV });
 
@@ -10,8 +11,8 @@ describe("dominio oficial", () => {
     expect(no(OFICIAL)).toBe(true);
     for (const outro of [
       "https://lucianadelmondes.vercel.app",
-      "http://www.plenitudecentroauditivo.com.br",
-      "https://www.plenitudecentroauditivo.com.br.exemplo.com",
+      "http://www.centroauditivoplenitude.com.br",
+      "https://www.centroauditivoplenitude.com.br.exemplo.com",
       "http://localhost:3100",
       "",
       undefined,
@@ -24,7 +25,21 @@ describe("dominio oficial", () => {
 
   it("accepts the final slash and refuses the address without www", () => {
     expect(no(`${OFICIAL}/`)).toBe(true);
-    expect(no("https://plenitudecentroauditivo.com.br")).toBe(false);
+    expect(no("https://centroauditivoplenitude.com.br")).toBe(false);
+  });
+
+  it("the clinic domain in production is official", () => {
+    expect(no("https://www.centroauditivoplenitude.com.br")).toBe(true);
+  });
+
+  it("the swapped domain is not official", () => {
+    expect(no("https://www.plenitudecentroauditivo.com.br")).toBe(false);
+    expect(
+      robotsDoAmbiente(true, {
+        NEXT_PUBLIC_SITE_URL: "https://www.plenitudecentroauditivo.com.br",
+        VERCEL_ENV: "production",
+      }),
+    ).toEqual({ index: false, follow: false });
   });
 
   it("ignores a test domain that is not localhost", () => {

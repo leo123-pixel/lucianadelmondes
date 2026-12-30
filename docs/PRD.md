@@ -16,8 +16,8 @@ A Plenitude Centro Auditivo é a clínica de audiologia da fonoaudióloga Lucian
 | Serviços | Avaliação auditiva, seleção e adaptação de aparelho auditivo, acompanhamento e manutenção, tampões personalizados |
 | Endereço | Rua da Paz, 468, Jardim dos Estados, Campo Grande/MS, CEP 79020-250 |
 | Telefones | Celular e WhatsApp (67) 99127-2015 · Fixo (67) 3301-9858 |
-| E-mail | contato@plenitudecentroauditivo.com.br |
-| Domínio | www.plenitudecentroauditivo.com.br |
+| E-mail | contato@centroauditivoplenitude.com.br |
+| Domínio | www.centroauditivoplenitude.com.br |
 | Redes | Instagram @lucianacdelmondes (perfil da clínica a confirmar) |
 | Experiência | 24 anos de atuação da fundadora; graduada em Fonoaudiologia pela UCDB (2001) |
 | Atendimento | Particular, presencial na clínica; teleconsulta para orientação |
@@ -215,7 +215,7 @@ Palavras-chave iniciais (validar volume no Planejador do Google Ads):
 | ID | Requisito | Critério de aceite |
 | --- | --- | --- |
 | RT-01 | Stack | Next.js + Supabase (Postgres, Auth, Storage) na Vercel; repositório no GitHub da Onbind; e-mails transacionais via Resend |
-| RT-02 | Domínio | www.plenitudecentroauditivo.com.br com HTTPS; apex redireciona para www; e-mails do site saem do domínio (SPF, DKIM, DMARC) |
+| RT-02 | Domínio | www.centroauditivoplenitude.com.br com HTTPS; apex redireciona para www; e-mails do site saem do domínio (SPF, DKIM, DMARC) |
 | RT-03 | Mobile first | Layout pensado primeiro para celular |
 | RT-04 | Performance | Lighthouse mobile ≥ 90; LCP < 2,5 s; imagens WebP/AVIF, fotos da Beltone otimizadas |
 | RT-05 | SEO on-page | Title e description únicos, H1 único, URLs amigáveis, sitemap com modelos, robots, Open Graph |

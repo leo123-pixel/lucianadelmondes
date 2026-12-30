@@ -47,7 +47,7 @@ export const SITE: PublicSettings = {
   phone_mobile: "(67) 99127-2015",
   phone_landline: "(67) 3301-9858",
   whatsapp: "5567991272015",
-  email: "contato@plenitudecentroauditivo.com.br",
+  email: "contato@centroauditivoplenitude.com.br",
   address_street: "Rua da Paz",
   address_number: "468",
   address_district: "Jardim dos Estados",

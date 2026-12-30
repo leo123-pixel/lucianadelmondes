@@ -39,7 +39,7 @@ describe("email log", () => {
       subject: "Agendamento confirmado",
       html: "<p>Olá, Maria.</p>",
       text: "Olá, Maria. WhatsApp 67999990000",
-      replyTo: "contato@plenitudecentroauditivo.com.br",
+      replyTo: "contato@centroauditivoplenitude.com.br",
     };
     const failed = await createMailer({ RESEND_API_KEY: "re_teste", EMAIL_FROM: "x <a@b.c>" }).send(
       mail,

@@ -2,8 +2,8 @@ import "server-only";
 import { SITE, type PublicSettings } from "@/content/site";
 import { createServiceClient } from "@/lib/supabase/service";
 
-/** Endereço padrão do aviso à clínica, o mesmo da migration 0008. */
-export const DEFAULT_NOTIFICATION_EMAIL = "contato@plenitudecentroauditivo.com.br";
+/** Endereço padrão do aviso à clínica, o mesmo da migration 0035. */
+export const DEFAULT_NOTIFICATION_EMAIL = "contato@centroauditivoplenitude.com.br";
 /** Prazo padrão para reagendar ou cancelar pelo link, o mesmo da migration 0008. */
 export const DEFAULT_DEADLINE_HOURS = 24;
 
@@ -51,6 +51,8 @@ export async function emailSettings(
         ([key, value]) => key in FALLBACK_EMAIL_SETTINGS && value !== undefined && value !== null,
       ),
     ) as Partial<EmailSettings>;
+    // A coluna aceita texto vazio: sem endereço, o aviso vai ao padrão (DO-04).
+    if (!defined.notification_email?.trim()) delete defined.notification_email;
     return { ...FALLBACK_EMAIL_SETTINGS, ...defined };
   } catch (error) {
     console.warn("e-mail: usando content/site.ts porque settings não foi lido", error);

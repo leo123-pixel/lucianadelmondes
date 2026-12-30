@@ -438,17 +438,29 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: spec Recorte (components)
 - last seen: 2026-12-28T12:39:03Z
 
-### L-072 - Corte de largura escrito fora do Tailwind (source, matchMedia) usa rem como as classes md: e lg:, e o teste cobre a letra do navegador aumentada.
+### L-072 - Quando a coluna é not null e aceita texto vazio, trate vazio e só espaços como ausente e prove os dois casos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `settings` · harmful: 0
+- features: e14b-dominio-oficial
+- evidence: C4 src/lib/notifications/settings.ts (settings)
+- last seen: 2026-12-30T01:35:18Z
+
+### L-073 - Uma varredura que proíbe um texto ignora maiúsculas e minúsculas.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `tooling` · harmful: 0
+- features: e14b-dominio-oficial
+- evidence: C7 tests/tooling/dominio-oficial.test.ts (tooling)
+- last seen: 2026-12-30T01:35:18Z
+
+### L-074 - Corte de largura escrito fora do Tailwind (source, matchMedia) usa rem como as classes md: e lg:, e o teste cobre a letra do navegador aumentada.
 - signal: `ac_gap` · recurrence: 1 feature(s) · scope: `css, responsive` · harmful: 0
 - features: e02d-foto-hero-celular
 - evidence: verification.md F1, C3 (css, responsive)
-- last seen: 2026-12-30T01:37:28Z
+- last seen: 2026-12-30T01:46:14Z
 
-### L-073 - Prioridade de carregamento e recorte decididos no spec têm asserção própria no teste.
+### L-075 - Prioridade de carregamento e recorte decididos no spec têm asserção própria no teste.
 - signal: `weak_test` · recurrence: 1 feature(s) · scope: `e2e` · harmful: 0
 - features: e02d-foto-hero-celular
 - evidence: verification.md F3, C2 (e2e)
-- last seen: 2026-12-30T01:37:28Z
+- last seen: 2026-12-30T01:46:14Z
 
 ## Quarantined (failed when applied - ignore)
 
