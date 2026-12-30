@@ -1,7 +1,7 @@
 # e14b-dominio-oficial proofs
 
-**HEAD**: 6f4e295
-**Tree**: dirty - .claude/skills/tlc-spec-driven/scripts/__pycache__/lean_config.cpython-313.pyc
+**HEAD**: 0b4f49a
+**Tree**: clean
 **Shell**: /bin/sh
 **Result**: 10 pass, 0 fail
 
@@ -45,13 +45,13 @@ psql:/home/user/lucianadelmondes/supabase/tests/0035_dominio_oficial.test.sql:2:
 ```
 Running 5 tests using 2 workers
 
-  ✓  1 [chromium] › e2e/privacidade.spec.ts:32:7 › privacidade › privacidade explains access correction and deletion by email (591ms)
-  ✓  2 [chromium] › e2e/privacidade.spec.ts:10:7 › privacidade › privacidade names controller data purposes providers retention and cookies (655ms)
-  ✓  4 [chromium] › e2e/privacidade.spec.ts:51:7 › privacidade › privacidade states that the site collects no health data (322ms)
-  ✓  3 [chromium] › e2e/privacidade.spec.ts:43:7 › privacidade › privacidade shows the clinic address on the official domain (397ms)
-  ✓  5 [chromium] › e2e/privacidade.spec.ts:57:7 › privacidade › privacidade shows the last update date (294ms)
+  ✓  1 [chromium] › e2e/privacidade.spec.ts:32:7 › privacidade › privacidade explains access correction and deletion by email (595ms)
+  ✓  2 [chromium] › e2e/privacidade.spec.ts:10:7 › privacidade › privacidade names controller data purposes providers retention and cookies (648ms)
+  ✓  4 [chromium] › e2e/privacidade.spec.ts:51:7 › privacidade › privacidade states that the site collects no health data (324ms)
+  ✓  3 [chromium] › e2e/privacidade.spec.ts:43:7 › privacidade › privacidade shows the clinic address on the official domain (378ms)
+  ✓  5 [chromium] › e2e/privacidade.spec.ts:57:7 › privacidade › privacidade shows the last update date (236ms)
 
-  5 passed (9.0s)
+  5 passed (8.9s)
 ```
 
 `Run unit` - exit 0
@@ -68,8 +68,8 @@ Running 5 tests using 2 workers
 
  Test Files  3 passed (3)
       Tests  9 passed (9)
-   Start at  01:32:11
-   Duration  717ms (environment 60%, setup 24%, tests 7%, import 5%, transform 3%, worker 1%)
+   Start at  01:35:51
+   Duration  527ms (environment 58%, setup 25%, tests 8%, import 4%, transform 4%, worker 1%)
 
 The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
 ```
