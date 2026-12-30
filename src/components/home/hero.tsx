@@ -28,16 +28,26 @@ export function HomeHero() {
             Um exame mostra como está a sua audição. <em className="text-accent">A sua história</em>{" "}
             nos ajuda a entender o que você sente falta de ouvir.
           </p>
-          {/* Celular: foto do ensaio em arco, como na captura home-mobile. */}
+          {/* Celular: foto da Luciana em arco, como na captura home-mobile. */}
           <div
-            aria-hidden="true"
             data-hero-foto=""
-            className="relative flex aspect-[350/380] w-full items-end overflow-hidden rounded-t-full rounded-b-[1.25rem] border border-ouro/30 bg-radial-[80%_70%_at_50%_30%] from-grafite-medio to-grafite p-5 md:hidden"
+            className="relative aspect-[350/380] w-full overflow-hidden rounded-t-full rounded-b-[1.25rem] border border-ouro/30 bg-grafite md:hidden"
           >
-            <span className="pointer-events-none absolute top-[45%] left-[42%] aspect-square w-[85%] rounded-full border border-ouro/70" />
-            <span className="relative font-ui text-[0.6875rem] tracking-[0.14em] text-cinza-nevoa uppercase">
-              [Foto do ensaio: fachada ou recepção da Plenitude]
-            </span>
+            <picture>
+              {/* No desktop o arco não aparece: a imagem vazia evita baixar a foto à toa. O corte é em rem, como o `md:` do Tailwind. */}
+              <source
+                media="(min-width: 48rem)"
+                srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              />
+              <img
+                src="/img/fundadora/luciana-sorrindo.webp"
+                alt="Luciana Delmondes, fonoaudióloga e fundadora da Plenitude, sorrindo"
+                width={800}
+                height={1198}
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
+              />
+            </picture>
           </div>
           <div className="mt-2 flex flex-wrap gap-3.5">
             <Button href="/agendar" arrow="sm" className="w-full sm:w-auto">

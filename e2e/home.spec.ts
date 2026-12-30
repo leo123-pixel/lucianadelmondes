@@ -172,6 +172,83 @@ test.describe("home", () => {
     await expect(page.locator("[data-hero-numeros]")).toBeHidden();
   });
 
+  const FOTO_HERO = "/img/fundadora/luciana-sorrindo.webp";
+  const FOTO_HERO_ALT = "Luciana Delmondes, fonoaudióloga e fundadora da Plenitude, sorrindo";
+
+  test("mobile hero shows the photo of Luciana", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const foto = page.locator("[data-hero-foto]").getByRole("img", { name: FOTO_HERO_ALT });
+    await expect(foto).toBeVisible();
+    await expect
+      .poll(() =>
+        foto.evaluate((img: HTMLImageElement) => [
+          img.complete && img.naturalWidth,
+          img.currentSrc && new URL(img.currentSrc).pathname,
+        ]),
+      )
+      .toEqual([800, FOTO_HERO]);
+    await expect(page.locator("body")).not.toContainText("[Foto do ensaio: fachada");
+  });
+
+  test("mobile hero photo fills the arch", async ({ page }) => {
+    for (const largura of [320, 390]) {
+      await page.setViewportSize({ width: largura, height: 844 });
+      await page.goto("/");
+      const arco = page.locator("[data-hero-foto]");
+      const foto = arco.getByRole("img", { name: FOTO_HERO_ALT });
+      const a = (await arco.boundingBox())!;
+      const f = (await foto.boundingBox())!;
+      // Até 1 px de cada lado: a borda do arco.
+      expect(Math.abs(f.x - a.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(f.y - a.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(f.width - a.width)).toBeLessThanOrEqual(2);
+      expect(Math.abs(f.height - a.height)).toBeLessThanOrEqual(2);
+      expect(a.width / a.height).toBeCloseTo(350 / 380, 2);
+      const ajuste = await foto.evaluate((img) => {
+        const cs = getComputedStyle(img);
+        return [cs.objectFit, cs.objectPosition];
+      });
+      expect(ajuste).toEqual(["cover", "50% 15%"]);
+      await expect(arco).toHaveCSS("overflow", "hidden");
+      // Começo da página no celular: carrega de imediato e com prioridade.
+      await expect(foto).toHaveAttribute("fetchpriority", "high");
+      await expect(foto).not.toHaveAttribute("loading", "lazy");
+      await expect(foto).toHaveAttribute("width", "800");
+      await expect(foto).toHaveAttribute("height", "1198");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        largura,
+      );
+    }
+  });
+
+  // Quem aumenta a letra do navegador muda o ponto de corte: o arco visível nunca fica vazio.
+  test("mobile hero arch always has the photo with a larger browser font", async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 24 } });
+    await page.setViewportSize({ width: 900, height: 900 });
+    await page.goto("/");
+    await expect(page.locator("[data-hero-foto]")).toBeVisible();
+    await expect
+      .poll(() =>
+        page
+          .locator("[data-hero-foto] img")
+          .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth),
+      )
+      .toBe(800);
+  });
+
+  test("mobile hero photo is not downloaded on desktop", async ({ page }) => {
+    const pedidos: string[] = [];
+    page.on("request", (r) => pedidos.push(r.url()));
+    for (const largura of [768, 1440]) {
+      await page.setViewportSize({ width: largura, height: 900 });
+      await page.goto("/", { waitUntil: "load" });
+      await expect(page.locator("[data-hero-foto]")).toBeHidden();
+    }
+    expect(pedidos.filter((url) => url.includes("luciana-sorrindo"))).toEqual([]);
+  });
+
   // E14 (LN-01, AC 3): numa rede lenta, a troca das fontes não empurra o começo da página.
   test("the home hero stays in place when the fonts arrive", async ({ browser, baseURL }) => {
     for (const largura of [360, 390, 412]) {
