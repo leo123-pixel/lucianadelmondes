@@ -18,7 +18,7 @@ const PERMITIDOS = [
 
 it("no current file cites the swapped domain", () => {
   // `.specs/` é o histórico das decisões.
-  const busca = spawnSync("git", ["grep", "-lIF", "--untracked", TROCADO, "--", ".", ":!.specs"], {
+  const busca = spawnSync("git", ["grep", "-liIF", "--untracked", TROCADO, "--", ".", ":!.specs"], {
     cwd: root,
     encoding: "utf8",
   });

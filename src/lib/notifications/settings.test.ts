@@ -29,8 +29,15 @@ describe("notifications settings", () => {
   });
 
   it("falls back to the clinic address on the official domain", async () => {
-    const settings = await emailSettings(async () => ({ email: "recepcao@clinica.test" }));
-    expect(settings.notification_email).toBe("contato@centroauditivoplenitude.com.br");
+    for (const vazio of [undefined, "", "  "]) {
+      const settings = await emailSettings(async () => ({
+        email: "recepcao@clinica.test",
+        notification_email: vazio,
+      }));
+      expect(settings.notification_email, JSON.stringify(vazio)).toBe(
+        "contato@centroauditivoplenitude.com.br",
+      );
+    }
   });
 
   it("reads the notification address the deadline and the public data from settings", async () => {

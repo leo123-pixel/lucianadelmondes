@@ -51,6 +51,8 @@ export async function emailSettings(
         ([key, value]) => key in FALLBACK_EMAIL_SETTINGS && value !== undefined && value !== null,
       ),
     ) as Partial<EmailSettings>;
+    // A coluna aceita texto vazio: sem endereço, o aviso vai ao padrão (DO-04).
+    if (!defined.notification_email?.trim()) delete defined.notification_email;
     return { ...FALLBACK_EMAIL_SETTINGS, ...defined };
   } catch (error) {
     console.warn("e-mail: usando content/site.ts porque settings não foi lido", error);
